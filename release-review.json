@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0rc6",
+  "version": "1.0.0",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -7,8 +7,10 @@
       "evidence": "On 2026-12-12 Teemu Arina confirmed control of the original code rights and requested author credit. The owner selected AGPL-3.0-only for BioMathKit. Scope excludes third-party material."
     },
     "scientific_review": {
-      "decision": "pending",
-      "evidence": "Automated source comparisons and software tests documented in docs/methods.md. No independent reviewer sign-off on file."
+      "decision": "waived",
+      "reviewer": "Teemu Arina",
+      "version": "1.0.0",
+      "evidence": "On 2026-12-13 the project owner authorized the 1.0.0 software release without independent scientific review. See docs/methods.md for the automated comparisons and limitations. No clinical validation is claimed."
     },
     "who_growth": {
       "decision": "cleared",

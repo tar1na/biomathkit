@@ -69,3 +69,21 @@ def test_publication_review():
         jobs = yaml.safe_load(Path(".github/workflows", name + ".yml").read_text())["jobs"]
         assert jobs[job]["needs"] == "review"
         assert jobs["review"]["uses"] == "./.github/workflows/review.yml"
+
+
+def test_science_waiver_is_scoped_to_the_owner_and_first_release():
+    reviews = {k: dict(reviewer="test", evidence="fixture", decision="cleared") for k in CHECKS}
+    waiver = dict(reviewer="Teemu Arina", evidence="fixture", decision="waived", version="1.0.0")
+    reviews["scientific_review"] = waiver
+    record = dict(version="1.0.0", review=reviews)
+    assert not blockers("v1.0.0", "1.0.0", record)
+    for field in ("version", "reviewer", "evidence"):
+        reviews["scientific_review"] = waiver | {field: ""}
+        assert blockers("v1.0.0", "1.0.0", record)
+    reviews["scientific_review"] = waiver
+    reviews["who_growth"] = waiver
+    assert blockers("v1.0.0", "1.0.0", record)
+    reviews["who_growth"] = dict(reviewer="test", evidence="fixture", decision="cleared")
+    record["version"] = "1.0.1"
+    reviews["scientific_review"] = waiver | {"version": "1.0.1"}
+    assert blockers("v1.0.1", "1.0.1", record)

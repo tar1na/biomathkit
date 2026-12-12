@@ -1,3 +1,14 @@
+# BioMathKit 1.0.0
+
+First stable software release by Teemu Arina. Run 43 calculations from Python, the command line, HTTP or MCP. Each result identifies its method and sources. The API includes separate child and adolescent calculations, API keys, origin controls, reverse proxy support and optional shared rate limits.
+
+**For research and education.** This software has automated reference comparisons and has not undergone independent scientific review or clinical validation.
+
+- [Read the documentation](https://tar1na.github.io/biomathkit/) and [install the Python package](https://pypi.org/project/biomathkit/).
+- The CDC extended BMI reference is bundled. [Optional reference files](https://tar1na.github.io/biomathkit/methods.html#optional-reference-files) enable WHO growth, blood pressure below age 13 and dietary reference values.
+- ADA and FINDRISC scoring use structured inputs. See the [method notes](https://tar1na.github.io/biomathkit/methods.html#diabetes-screening-scores) for the applicable editions.
+- This release breaks compatibility with Health Calculator. See the [migration guide](https://tar1na.github.io/biomathkit/audit.html).
+
 # BioMathKit 1.0.0rc6
 
 All 43 calculators are available. Restored structured scoring for ADA and FINDRISC with verified family-history categories and links to the official instruments. ADA now takes `parent_or_sibling_history`. FINDRISC uses `extended` in place of `second_degree` to include first cousins. No questionnaires or weight chart ship with the package.

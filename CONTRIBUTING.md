@@ -25,7 +25,7 @@ Generate the local checkout profile with `uv run --no-sync python scripts/deploy
 3. Configure GitHub Packages permissions, the PyPI trusted publisher for `pypi.yml` and the protected `pypi` environment. Do not use permanent publishing credentials.
 4. Push a release tag matching the package version. CI tests both architectures, stages a commit-addressed GHCR image, exercises its immutable digest on each architecture and promotes that verified digest. Review the draft, attached kits, notices, provenance and checksums. Mark release candidates as prereleases.
 5. Verify package visibility and anonymous pulls before publishing. The published release event sends only the checksummed BioMathKit wheel and sdist to PyPI. Serve the static contents of docs at the chosen domain after DNS and TLS are configured. Site publication is separate from the private calculation service.
-6. Rehearse upgrades and rollback with the last supported release. This first candidate has no previous BioMathKit image. Never replace the content of a released version.
+6. Rehearse upgrades and rollback with the last supported release. Version 1.0.0 has no earlier stable image. Never replace the content of a released version.
 
 ## Local candidate and public repository
 
@@ -33,7 +33,7 @@ Render a Pages preview with `uv run --no-sync python -m scripts.site dist/site-p
 
 Create a fresh local tree using `python scripts/snapshot.py dist/review-tree`. It copies allowlisted release sources, including untracked project files, and excludes private history, caches, experiments and local data. Run Gitleaks with redaction on the exported directory, inspect THIRD_PARTY.md and rerun checks from that directory. Do not expose a review snapshot or its history publicly.
 
-Before publication resolve each entry in release-review.json. Record the version, a reviewer and verifiable evidence of clearance. If a method or dataset cannot be distributed, remove it and all dependent operations, examples and generated references in the release tree, regenerate the registry artifacts and record the exclusion with evidence. Never leave unavailable methods advertised. The review report must contain no personal or private correspondence. Sign off code ownership and independent scientific review. At that point prepare the stable package version and run `python scripts/release_gate.py v1.0.0`. Use the clean tree as the initial source for the public repository. Keep the existing private repository, histories and RC archives separate.
+Before publication resolve each entry in release-review.json. Record the version, a reviewer and verifiable evidence of clearance. If a method or dataset cannot be distributed, remove it and all dependent operations, examples and generated references in the release tree, regenerate the registry artifacts and record the exclusion with evidence. Never leave unavailable methods advertised. The review report must contain no personal or private correspondence. Record code ownership and independent scientific review. The project owner expressly waived independent scientific review for version 1.0.0 alone. The waiver cannot be reused for later versions or for third-party rights. At that point prepare the stable package version and run `python scripts/release_gate.py v1.0.0`. Use the clean tree as the initial source for the public repository. Keep the existing private repository, histories and RC archives separate.
 
 ## Publisher settings
 

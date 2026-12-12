@@ -2,7 +2,7 @@
 
 Start with the method's population and required units. The [catalog](index.html) includes synthetic results, equations, source links and JSON Schema. [OpenAPI](openapi.json) describes the shared deployment. The [audit register](audit.md) accounts for 78 legacy calculation endpoints and 66 MCP tools.
 
-A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. The release candidate has software test coverage and has not undergone independent clinical validation.
+A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 1.0.0 has automated software tests. It has not undergone independent scientific review or clinical validation.
 
 ## Optional reference files
 
@@ -95,6 +95,8 @@ Use the original instruments for collection and eligibility. BioMathKit accepts 
 
 Each of the 43 contracts has a synthetic fixture with at least one asserted reference outcome in [the example set](../examples/cases.py). Transport tests compare whole responses against the Python implementation. These tests establish parity, not independent evidence for every output.
 
-The candidate was compared to WHO AnthroPlus sample data for 924 height, 919 BMI and 258 weight z-scores within 0.006 units. Each available reference output was checked independently, including fractional ages in the last supported month. The [verification script](../scripts/compare_growth.py) accepts the public sample CSV locally. A second check compared 336 pediatric blood-pressure threshold pairs with the [boys](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-boys-by-age-and-height-measured-and-percentile) and [girls](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-girls-by-age-and-height-measured-and-percentile) tables.
+The implementation was compared to WHO AnthroPlus sample data for 924 height, 919 BMI and 258 weight z-scores within 0.006 units. Each available reference output was checked independently, including fractional ages in the last supported month. The [verification script](../scripts/compare_growth.py) accepts the public sample CSV locally. A second check compared 336 pediatric blood-pressure threshold pairs with the [boys](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-boys-by-age-and-height-measured-and-percentile) and [girls](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-girls-by-age-and-height-measured-and-percentile) tables.
 
-Independent review of every equation, input domain and dataset's redistribution terms is still required before a stable public release. The software does not claim that every possible input is physiologically plausible.
+Source comparisons also covered all 438 CDC rows, 5,642 percentile results, 80 energy equations and four Framingham examples. The largest observed CDC percentile deviation was below 0.00176 percentage points. [Screening tests](../tests/test_screening.py) exercise 576 ADA and 9,216 FINDRISC input combinations. See [reproduction instructions](../THIRD_PARTY.md#reproduce-the-comparisons).
+
+Version 1.0.0 describes software stability. The [release record](../release-review.json) describes the scope of review. The software does not claim that every possible input is physiologically plausible.

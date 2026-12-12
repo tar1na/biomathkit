@@ -1,6 +1,6 @@
 # HTTP API reference
 
-Generated for BioMathKit 1.0.0rc6 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 1.0.0 from the registered methods and [OpenAPI](openapi.json).
 
 The service has 56 HTTP operations, including 43 typed calculator endpoints. Start with the [calculator index](calculators.md), [usage guide](usage.md) or [MCP guide](mcp.md).
 

@@ -1,6 +1,6 @@
 # Reference data and dependencies
 
-Copyright © 2026 Teemu Arina. The [AGPL-3.0-only licence](LICENSE) covers BioMathKit code. Teemu Arina confirmed control of the original code and selected this licence for the rebuild. Third-party material retains its own terms. This is a research release candidate. An independent scientific review is outstanding.
+Copyright © 2026 Teemu Arina. The [AGPL-3.0-only licence](LICENSE) covers BioMathKit code. Teemu Arina confirmed control of the original code and selected this licence for the rebuild. Third-party material retains its own terms. Version 1.0.0 is research software released without independent scientific review.
 
 **Source: CDC/NCHS.** The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 
@@ -39,7 +39,7 @@ uv run --locked --with pyreadr --with pandas --with xlrd python -m scripts.revie
 uv run --locked python -m scripts.compare_growth DIRECTORY/check.csv
 ```
 
-The first command runs [the importer](scripts/import_tables.py) in a temporary directory, compares the manifest and all twelve SHA-256 checksums and checks CDC percentiles, estimated energy requirements and Framingham risk. The second compares WHO growth z-scores. Keep downloaded inputs private. These checks cover selected results. Independent scientific review remains open.
+The first command runs [the importer](scripts/import_tables.py) in a temporary directory, compares the manifest and all twelve SHA-256 checksums and checks CDC percentiles, estimated energy requirements and Framingham risk. The second compares WHO growth z-scores. Keep downloaded inputs private. These checks cover selected results. No independent scientific validation is claimed.
 
 ## Software and artwork
 

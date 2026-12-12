@@ -21,13 +21,13 @@ The sample stayed the same. Changing one argument made the difference. [Try the 
 
 BioMathKit puts 43 calculations behind a Python library, an HTTP API, a command line and an MCP server. Each answer includes the method revision, references and limitations. The scientific code and tables run offline. You can use the library without starting a server.
 
-[Quick start](#quick-start) · [HTTP reference](docs/api.md) · [Calculator index](docs/calculators.md) · [MCP](docs/mcp.md) · [Deployment](deploy/README.md)
+[Documentation site](https://tar1na.github.io/biomathkit/) · [Quick start](#quick-start) · [HTTP reference](docs/api.md) · [Calculator index](docs/calculators.md) · [MCP](docs/mcp.md) · [Deployment](deploy/README.md)
 
 CDC BMI-for-age and the equation-based calculations work immediately. WHO growth, blood pressure below age 13 and dietary reference lookups need [optional reference files](docs/methods.md#optional-reference-files). The library never downloads them in the background.
 
 ## Quick start
 
-This checkout is a release candidate. Use synthetic data for evaluation. BioMathKit is for research and education. It has no clinical certification and does not provide diagnoses or treatment recommendations.
+**BioMathKit 1.0.0 is for research and education.** The calculations have automated test coverage and published references. They have not undergone independent scientific review or clinical validation. Use synthetic data to explore the API. The results cannot diagnose a condition or recommend treatment.
 
 ### Run locally with Docker
 
@@ -67,7 +67,7 @@ Use `python -m pip install .` for the library alone. To start the HTTP server wi
 
 ### Install a published version
 
-Once the first stable release is on PyPI, choose one of these alternatives. The first installs the library in your current environment. The other two give the command line its own environment.
+Choose one of these installation commands. The first installs the library in your current environment. The other two give the command line its own environment.
 
 ```sh
 python -m pip install biomathkit

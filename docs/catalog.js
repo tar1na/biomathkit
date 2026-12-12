@@ -8648,5 +8648,5 @@ const catalog = {
     "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028",
     "who-waist": "https://www.who.int/publications/i/item/9789241501491"
   },
-  "version": "1.0.0rc6"
+  "version": "1.0.0"
 };

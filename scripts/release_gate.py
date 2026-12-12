@@ -63,6 +63,17 @@ def blockers(tag, version, record):
     entries = record.get("review", {})
     for k in sorted(CHECKS):
         entry = entries.get(k)
+        # Owner decision for the first software release only. Never waive data rights.
+        if (
+            k == "scientific_review"
+            and isinstance(entry, dict)
+            and entry.get("decision") == "waived"
+            and version == entry.get("version") == "1.0.0"
+            and entry.get("reviewer") == "Teemu Arina"
+            and isinstance(entry.get("evidence"), str)
+            and entry["evidence"].strip()
+        ):
+            continue
         if (
             not isinstance(entry, dict)
             or entry.get("decision") not in ("cleared", "excluded")

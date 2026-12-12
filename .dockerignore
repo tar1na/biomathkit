@@ -1,0 +1,12 @@
+**
+!biomathkit/
+!biomathkit/**
+!licenses/
+!licenses/**
+!LICENSE
+!README.md
+!THIRD_PARTY.md
+!pyproject.toml
+!uv.lock
+**/__pycache__
+**/*.pyc

@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0rc5",
+  "review": {
+    "original_code_and_agpl": {
+      "decision": "cleared",
+      "reviewer": "Teemu Arina",
+      "evidence": "On 2026-12-12 Teemu Arina confirmed control of the original code rights and requested author credit. The owner selected AGPL-3.0-only for BioMathKit. Scope excludes third-party material."
+    },
+    "scientific_review": {
+      "decision": "pending",
+      "evidence": "Automated source comparisons and software tests documented in docs/methods.md. No independent reviewer sign-off on file."
+    },
+    "who_growth": {
+      "decision": "cleared",
+      "reviewer": "Codex (automated distribution scope review)",
+      "evidence": "Code-only scope. Nine WHO files are operator supplied. No WHO reference table, executable, R code or manual is redistributed. See THIRD_PARTY.md for the basis and scope."
+    },
+    "cdc_growth": {
+      "decision": "cleared",
+      "reviewer": "Codex (automated distribution scope review)",
+      "evidence": "The 438 coefficient rows are unchanged. Checked NCHS public domain and CDC agency reuse guidance, source notices, attribution and disclaimers. Limited to cdc.json SHA-256 0cb1ed000ab21c4d3123f0003e27526192aa245cc09ce97c3e459204800a53dc. See THIRD_PARTY.md for the basis and scope."
+    },
+    "aap_blood_pressure": {
+      "decision": "cleared",
+      "reviewer": "Codex (automated distribution scope review)",
+      "evidence": "Code-only scope. No AAP tables, pedbp code or thresholds file. Local aap.json is required for ages 1 through 12. See THIRD_PARTY.md for the basis and scope."
+    },
+    "health_canada_references": {
+      "decision": "cleared",
+      "reviewer": "Codex (automated distribution scope review)",
+      "evidence": "Code-only scope. Locally supplied dri.json. Reference tables and the example nutrient row are omitted. Only independently programmed numeric rules and energy formulas are shipped. See THIRD_PARTY.md for the basis and scope."
+    },
+    "ada_and_findrisc": {
+      "decision": "excluded",
+      "reviewer": "Codex (automated distribution scope review)",
+      "evidence": "Both questionnaires and scoring operations excluded from all public interfaces, examples and artifacts. See THIRD_PARTY.md for the basis and scope."
+    },
+    "nice_guidance": {
+      "decision": "cleared",
+      "reviewer": "Codex (automated distribution scope review)",
+      "evidence": "Original arithmetic comparisons for waist-to-height bands only. No NICE text, tables, pathways or syndication content. Cite NG246 as the scientific reference. See THIRD_PARTY.md for the basis and scope."
+    },
+    "martin_hopkins": {
+      "decision": "cleared",
+      "reviewer": "Codex (automated distribution scope review)",
+      "evidence": "Independent standard equation implementation, including its numerical factors. Johns Hopkins states the equations have no IP restrictions. No publisher figure, workbook or software reproduced. See THIRD_PARTY.md for the basis and scope."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+# Reference data and dependencies
+
+Copyright © 2026 Teemu Arina. The [AGPL-3.0-only licence](LICENSE) covers BioMathKit code. Teemu Arina confirmed control of the original code and selected this licence for the rebuild. Third-party material retains its own terms. This is a research release candidate. An independent scientific review is outstanding.
+
+**Source: CDC/NCHS.** The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
+
+## Publication review ledger
+
+See [release-review.json](release-review.json) for the version, decisions and outstanding checks. This review distinguishes using a published equation from copying a source publication or database. [US Copyright Office guidance](https://www.copyright.gov/help/faq/faq-protect.html) and the [EU Database Directive](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A31996L0009) illustrate why the scope matters. A pending decision means the basis for this distribution needs review. These automated decisions apply only to the material actually shipped. They do not represent legal advice, independent scientific approval, permission from the publishers or a grant for downstream use of additional datasets.
+
+### Reference tables
+
+The [dataset manifest](biomathkit/datasets/manifest.json) lists expected hashes and sources for all twelve normalized files. Only cdc.json is bundled. The other eleven references are optional local inputs. Users must establish their own rights for retrieval, use and any redistribution.
+
+| Source | What ships | Review as of 2026-12-12 |
+|---|---|---|
+| WHO 2006 and 2007 | Import code only. Nine LMS files remain external | The pinned [anthro](https://github.com/WorldHealthOrganization/anthro/blob/b776d8a12b1c97369c748b561159fd2ec4f4db58/DESCRIPTION) and [anthroplus](https://github.com/WorldHealthOrganization/anthroplus/blob/7cfcdb39026e9a55de55732bc3cf14c82261bcf7/DESCRIPTION) packages specify GPL-3 and GPL version 3 or later respectively. For use beyond this code, consult [WHO policy](https://www.who.int/about/policies/publishing/copyright). |
+| CDC/NCHS | 438 sex and age rows with unchanged LMS and sigma values from the [2022 CSV](https://www.cdc.gov/growthcharts/data/extended-bmi/bmi-age-2022.csv) | [NCHS](https://www.cdc.gov/nchs/products/citations.htm) states a public domain default with identified exceptions. No contrary notice found for these coefficients. The [agency reuse guidance](https://www.cdc.gov/other/agencymaterials.html) specifies attribution, free access, disclaimers and international caveats. Retain the notice above. The review relies on the published terms for these unchanged numeric fields only. Local law may differ. |
+| AAP | Import code only. The optional file contains 336 systolic and diastolic pairs from [Flynn et al.](https://doi.org/10.1542/peds.2017-1904), tables 4 and 5, ages 1–12, seven height columns, P90 and P95 | [pedbp 2.1.0](https://github.com/cran/pedbp/blob/0f52b99d1a25ae41fd4bc0dbdb560db641d0f107/DESCRIPTION) specifies GPL-2. Confirm underlying table rights with [AAP permissions](https://publications.aap.org/journals/pages/faq) before redistribution. |
+| Health Canada | Import code only. The optional file contains [dietary reference values](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html) for vitamins, elements and macronutrients. Undefined entries omitted. | [Canada's terms](https://www.canada.ca/en/transparency/terms.html) generally require permission for commercial redistribution of protected material. The extract is excluded. The code implements the mathematical energy equations independently. |
+
+The GPL texts in [licenses](licenses) document upstream package terms. No R package code is included.
+
+### Equations, thresholds and scoring instruments
+
+- The [Framingham Heart Study policy](https://www.framinghamheartstudy.org/fhs-for-researchers/policies-and-procedures/framingham-risk-score-policy/) permits public use of the calculators without a licence fee. The study does not endorse BioMathKit. The workbook stays outside the distribution.
+- [Johns Hopkins](https://www.hopkinsmedicine.org/news/newsroom/news-releases/2023/06/martinhopkins-method-to-calculate-ldl-or-bad-cholesterol-outperforms-other-equations-study-shows) reports abandonment of the Martin–Hopkins patent application. Its [2026 statement](https://www.hopkinsmedicine.org/news/newsroom/news-releases/2026/07/machine-learning-method-enables-easier-and-wider-use-of-martin-hopkins-equation-to-accurately-assess-ldl-cholesterol-risk) explicitly describes the equations as unrestricted. The standard equation uses 174 numerical divisors below 400 mg/dL from [Martin et al., Figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/#F2). Only numeric parameters necessary for computation are used. The article, figure, publisher software and workbook are excluded.
+- We excluded both the [ADA screening test](https://professional.diabetes.org/sites/dpro/files/2023-12/type_2_diabetes_risk_test.pdf) under the [ADA terms](https://professional.diabetes.org/disclaimer/terms-use) and the eight-item FINDRISC under the applicable [Finnish Diabetes Association guidance](https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/). Their software scoring rights remain unconfirmed. Both scoring functions and forms are excluded.
+- The [NICE UK licence](https://www.nice.org.uk/reusing-our-content/nice-uk-open-content-licence) has geographic limits. BioMathKit independently compares a ratio with numeric boundaries, with age and BMI eligibility checks. It cites [NG246](https://www.nice.org.uk/guidance/ng246) without copying guidance text, charts, recommendation structure or pathways. Seek [permission](https://www.nice.org.uk/reusing-our-content) for reuse of NICE content.
+
+### Reproduce the comparisons
+
+Use a private input directory. Save the nine original WHO text files by filename, the CDC file as `cdc.csv`, the pedbp data as `bp.rda` and Health Canada's three pages as `vitamins.html`, `elements.html` and `macronutrients.html`. Use the URLs in the manifest. Add [the equation page](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html) as `eer.html`, [the Framingham workbook](https://www.framinghamheartstudy.org/files/2017/08/gencardio_lipids.xls) as `framingham.xls` and [the AnthroPlus comparison](https://raw.githubusercontent.com/WorldHealthOrganization/anthroplus/7cfcdb39026e9a55de55732bc3cf14c82261bcf7/data-raw/survey_who2007_z.csv) as `check.csv`.
+
+```sh
+uv run --locked --with pyreadr --with pandas --with xlrd python -m scripts.review_sources DIRECTORY --rebuild
+uv run --locked python -m scripts.compare_growth DIRECTORY/check.csv
+```
+
+The first command runs [the importer](scripts/import_tables.py) in a temporary directory, compares the manifest and all twelve SHA-256 checksums and checks CDC percentiles, estimated energy requirements and Framingham risk. The second compares WHO growth z-scores. Keep downloaded inputs private. These checks cover selected results. Independent scientific review remains open.
+
+## Software and artwork
+
+Dependencies are locked in uv.lock. Release CI requires a software bill of materials for each container architecture. Interactive API documentation uses Swagger UI and ReDoc from their default CDNs. The static catalog has no CDN dependency. Only the approved BioMathKit Crescent artwork is included. Design studies and third-party project artwork are excluded.

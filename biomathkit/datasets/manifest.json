@@ -1,0 +1,77 @@
+{
+  "aap.json": {
+    "sha256": "8b094b825b61d8792afd3f5c46a33168147ec5c54fe52e090ab137932de7befc",
+    "sources": [
+      "https://raw.githubusercontent.com/cran/pedbp/0f52b99d1a25ae41fd4bc0dbdb560db641d0f107/data/flynn2017.rda",
+      "https://doi.org/10.1542/peds.2017-1904"
+    ]
+  },
+  "bfa.json": {
+    "sha256": "da712bd9fbe4c0f71ce2f01b7ce3019b185785c59ca39631bc9e1ac299376722",
+    "sources": [
+      "https://raw.githubusercontent.com/WorldHealthOrganization/anthroplus/7cfcdb39026e9a55de55732bc3cf14c82261bcf7/data-raw/growthstandards/bfawho2007.txt"
+    ]
+  },
+  "bmi.json": {
+    "sha256": "6da826a0333f5b49acacaf6e19317db38fe3f41a5add0e802a8540c1c36a446b",
+    "sources": [
+      "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/bmianthro.txt"
+    ]
+  },
+  "cdc.json": {
+    "sha256": "0cb1ed000ab21c4d3123f0003e27526192aa245cc09ce97c3e459204800a53dc",
+    "sources": [
+      "https://www.cdc.gov/growthcharts/data/extended-bmi/bmi-age-2022.csv"
+    ]
+  },
+  "dri.json": {
+    "sha256": "9121fd1132cd6ed9f7ac8d4b3269284758fd7b34d2571228c72550fcfa3693fa",
+    "sources": [
+      "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html",
+      "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html",
+      "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html"
+    ]
+  },
+  "hc.json": {
+    "sha256": "fff413a734dcd85eea76eafd796f48dececcbd9f35c5c90ea3d18befa67a356e",
+    "sources": [
+      "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/hcanthro.txt"
+    ]
+  },
+  "hfa.json": {
+    "sha256": "3c9f8afa9608f9d90f49b89d2983d547158bfebac2c8da0e5e3d70ab8a6dc0f0",
+    "sources": [
+      "https://raw.githubusercontent.com/WorldHealthOrganization/anthroplus/7cfcdb39026e9a55de55732bc3cf14c82261bcf7/data-raw/growthstandards/hfawho2007.txt"
+    ]
+  },
+  "len.json": {
+    "sha256": "aa04c54dd29adc7144b5602c3c6ef1a31d1efd7867766ab05989f6c546c982d0",
+    "sources": [
+      "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/lenanthro.txt"
+    ]
+  },
+  "wei.json": {
+    "sha256": "b864fb5769a56d9a8df2e0fc2d7a03eecc68f09929244b88b334fd7ee7c6c1fe",
+    "sources": [
+      "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/weianthro.txt"
+    ]
+  },
+  "wfa.json": {
+    "sha256": "ece3d6f3eb7579d1efa10ac0b38fec6c34eecaf8a4c12aa71be33ef762d7650e",
+    "sources": [
+      "https://raw.githubusercontent.com/WorldHealthOrganization/anthroplus/7cfcdb39026e9a55de55732bc3cf14c82261bcf7/data-raw/growthstandards/wfawho2007.txt"
+    ]
+  },
+  "wfh.json": {
+    "sha256": "9a4eac3c3fa192001ee4581af85a0a9932acfeef6307dc51c2d3554262026146",
+    "sources": [
+      "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/wfhanthro.txt"
+    ]
+  },
+  "wfl.json": {
+    "sha256": "abfe51a8839754806968e60bf09fd091e9d1ac530f3cbd1c6f8d9b008dd469d2",
+    "sources": [
+      "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/wflanthro.txt"
+    ]
+  }
+}

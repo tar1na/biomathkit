@@ -1,0 +1,108 @@
+import argparse
+import json
+import logging
+import os
+import secrets
+from typing import Any
+
+from . import REGISTRY, __version__, calculate
+from .config import ConfigurationError, Settings
+from .core import MANIFEST, DatasetUnavailable, dataset_path, verify_data
+from .registry import POPULATIONS
+
+
+def value(raw: str) -> Any:
+    try:
+        return json.loads(raw)
+    except ValueError:
+        return raw
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="biomathkit")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    for name in ("version", "mcp", "verify"):
+        sub.add_parser(name)
+    sub.add_parser("key").add_argument("action", choices=["generate"])
+    sub.add_parser("preflight").add_argument("--require-auth", action="store_true")
+    serve = sub.add_parser("serve")
+    serve.add_argument("--host")
+    serve.add_argument("--port", type=int)
+    sub.add_parser("list").add_argument("--population", choices=list(POPULATIONS))
+    sub.add_parser("describe").add_argument("calculator", choices=REGISTRY)
+    calc = sub.add_parser("calculate")
+    calc.add_argument("calculator", choices=REGISTRY)
+    calc.add_argument("fields", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    try:
+        if args.cmd == "version":
+            print(__version__)
+        elif args.cmd == "key":
+            print(secrets.token_hex(32))
+        elif args.cmd == "list":
+            for s in REGISTRY.values():
+                if s.supports(args.population):
+                    print(s.slug)
+        elif args.cmd == "describe":
+            s = REGISTRY[args.calculator]
+            print(
+                json.dumps(
+                    dict(
+                        **s.info(),
+                        inputs=s.request.model_json_schema(),
+                        outputs=s.response.model_json_schema(),
+                    ),
+                    indent=2,
+                )
+            )
+        elif args.cmd == "calculate":
+            if len(args.fields) % 2 or any(not key.startswith("--") for key in args.fields[::2]):
+                parser.error("Use --field-name value pairs")
+            inputs = {
+                k[2:].replace("-", "_"): value(v)
+                for k, v in zip(args.fields[::2], args.fields[1::2], strict=True)
+            }
+            print(json.dumps(calculate(args.calculator, **inputs), indent=2))
+        elif args.cmd == "mcp":
+            from .mcp import build_mcp
+
+            verify_data()
+            build_mcp().run(transport="stdio", show_banner=False)
+        elif args.cmd == "verify":
+            verify_data()
+            for s in REGISTRY.values():
+                s.request.model_json_schema()
+                s.response.model_json_schema()
+            count = sum(dataset_path(k) is not None for k in MANIFEST)
+            print(f"{len(REGISTRY)} contracts and {count}/{len(MANIFEST)} datasets verified")
+        elif args.cmd == "preflight":
+            cfg = Settings(require_auth=args.require_auth)
+            print(
+                f"Preflight passed. Authentication {'enabled' if cfg.keys else 'disabled'}, {len(REGISTRY)} methods"
+            )
+        else:
+            import uvicorn
+
+            from .api import create_app
+
+            env = dict(os.environ)
+            if args.host:
+                env["BIOMATHKIT_HOST"] = args.host
+            if args.port is not None:
+                env["BIOMATHKIT_PORT"] = str(args.port)
+            cfg = Settings(env)
+            logging.basicConfig(level=cfg.log_level, format="%(message)s")
+            uvicorn.run(
+                create_app(cfg),
+                host=cfg.host,
+                port=cfg.port,
+                access_log=False,
+                log_level=cfg.log_level.lower(),
+                proxy_headers=bool(cfg.proxies),
+                forwarded_allow_ips=cfg.proxies,
+                root_path=cfg.root,
+            )
+    except (ConfigurationError, DatasetUnavailable) as exc:
+        parser.error(str(exc))
+    except ValueError:
+        parser.error("Invalid input or configuration. Check the method schema.")

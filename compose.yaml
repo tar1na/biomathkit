@@ -1,0 +1,25 @@
+name: biomathkit-local
+services:
+  biomathkit:
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+    - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 128
+    environment:
+      BIOMATHKIT_RATE_LIMIT: ${BIOMATHKIT_RATE_LIMIT:-120}
+      BIOMATHKIT_MAX_BATCH_SIZE: ${BIOMATHKIT_MAX_BATCH_SIZE:-100}
+      BIOMATHKIT_MAX_BODY_BYTES: ${BIOMATHKIT_MAX_BODY_BYTES:-1048576}
+      BIOMATHKIT_MAX_CONCURRENCY: ${BIOMATHKIT_MAX_CONCURRENCY:-32}
+      BIOMATHKIT_REQUEST_TIMEOUT: ${BIOMATHKIT_REQUEST_TIMEOUT:-15}
+      BIOMATHKIT_LOG_LEVEL: ${BIOMATHKIT_LOG_LEVEL:-INFO}
+      BIOMATHKIT_LOCAL_CONTAINER: '1'
+    ports:
+    - 127.0.0.1:8000:8000
+    build: .

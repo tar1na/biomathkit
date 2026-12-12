@@ -1,0 +1,751 @@
+# Metabolism calculations
+
+BioMathKit 1.0.0rc5 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+
+Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
+
+[estimated-average-glucose](#estimated-average-glucose) · [friedewald](#friedewald) · [homa1](#homa1) · [lipid-panel](#lipid-panel) · [lipid-ratios](#lipid-ratios) · [metabolic-criteria](#metabolic-criteria) · [quicki](#quicki)
+
+## estimated-average-glucose
+
+`POST /v1/calculate/estimated-average-glucose` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**adag** · Revision 1.0.0 · 18 ≤ age < 125 years
+
+**Calculation**
+
+28.7 × HbA1c − 46.7 mg/dL. SI regression 1.59 × HbA1c − 2.59.
+
+Adult ADAG estimate. Altered erythrocyte turnover may invalidate it.
+
+
+
+Sources include [adag-2008](../references.md#adag-2008).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `age_years` | number | Yes | Age at measurement in years. For integer inputs use completed years. ≥ `18`, < `125` |
+| `hba1c_percent` | number | Yes | HbA1c on the NGSP percentage scale. ≥ `4`, ≤ `12` |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | EstimatedAverageGlucoseResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.mg_dl` | number | Yes | Estimated average glucose in mg/dL. |
+| `result.mmol_l` | number | Yes | Estimated average glucose in mmol/L. |
+| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/estimated-average-glucose \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "age_years": 50,
+  "hba1c_percent": 6
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'age_years': 50, 'hba1c_percent': 6}
+print(calculate("estimated-average-glucose", **inputs))
+```
+
+```json
+{
+  "calculator": "estimated-average-glucose",
+  "method": "adag",
+  "method_version": "1.0.0",
+  "result": {
+    "mg_dl": 125.49999999999999,
+    "mmol_l": 6.950000000000001
+  },
+  "warnings": [
+    "Adult ADAG estimate. Altered erythrocyte turnover may invalidate it."
+  ],
+  "references": [
+    "adag-2008"
+  ]
+}
+```
+
+## friedewald
+
+`POST /v1/calculate/friedewald` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**friedewald-1972** · Revision 1.0.0 · 18 ≤ age < 125 years
+
+**Calculation**
+
+VLDL-C = TG/5. LDL-C = TC − HDL-C − VLDL-C.
+
+Fasting sample, TG below 400 mg/dL. Unreliable at low LDL and high TG. Exclude dysbetalipoproteinemia.
+
+
+
+Sources include [friedewald-1972](../references.md#friedewald-1972).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `age_years` | number | Yes | Age at measurement in years. For integer inputs use completed years. ≥ `18`, < `125` |
+| `hdl_mg_dl` | number | Yes | HDL cholesterol concentration in mg/dL. ≤ `10000000.0`, > `0` |
+| `total_cholesterol_mg_dl` | number | Yes | Total cholesterol in mg/dL. ≤ `10000000.0`, > `0` |
+| `fasting_triglycerides_mg_dl` | number | Yes | Triglycerides in a fasting sample in mg/dL. > `0`, < `400` |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | FriedewaldResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.ldl_mg_dl` | number | Yes | LDL cholesterol in mg/dL. A lipid panel returns null without an equation. |
+| `result.vldl_mg_dl` | number | Yes | Estimated VLDL cholesterol in mg/dL, when calculated. |
+| `result.non_hdl_mg_dl` | number | Yes | Total minus HDL cholesterol in mg/dL, if both were supplied. |
+| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/friedewald \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "age_years": 45,
+  "hdl_mg_dl": 50,
+  "total_cholesterol_mg_dl": 200,
+  "fasting_triglycerides_mg_dl": 150
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'age_years': 45,
+ 'fasting_triglycerides_mg_dl': 150,
+ 'hdl_mg_dl': 50,
+ 'total_cholesterol_mg_dl': 200}
+print(calculate("friedewald", **inputs))
+```
+
+```json
+{
+  "calculator": "friedewald",
+  "method": "friedewald-1972",
+  "method_version": "1.0.0",
+  "result": {
+    "ldl_mg_dl": 120.0,
+    "vldl_mg_dl": 30.0,
+    "non_hdl_mg_dl": 150.0
+  },
+  "warnings": [
+    "Fasting sample, TG below 400 mg/dL. Unreliable at low LDL and high TG. Exclude dysbetalipoproteinemia."
+  ],
+  "references": [
+    "friedewald-1972"
+  ]
+}
+```
+
+## homa1
+
+`POST /v1/calculate/homa1` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**matthews-homa1** · Revision 1.0.0 · 18 ≤ age < 125 years
+
+**Calculation**
+
+IR = GI/405, %S = 100/IR, %B = 360I/(G−63).
+
+Fasting steady state only. HOMA1 approximation. Beta unavailable at glucose ≤63 mg/dL.
+
+
+
+Sources include [matthews-1985](../references.md#matthews-1985).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `age_years` | number | Yes | Age at measurement in years. For integer inputs use completed years. ≥ `18`, < `125` |
+| `fasting_glucose_mg_dl` | number | Yes | Fasting plasma glucose in mg/dL. ≤ `10000000.0`, > `0` |
+| `fasting_insulin_uiu_ml` | number | Yes | Fasting insulin in µIU/mL. ≤ `10000000.0`, > `0` |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | Homa1Result | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.ir` | number | Yes | Fasting HOMA1 insulin resistance index. |
+| `result.sensitivity_percent` | number | Yes | HOMA1 sensitivity as a percentage. |
+| `result.beta_percent` | number or null | Yes | HOMA1 beta-cell function percentage, null when glucose is at most 63 mg/dL. |
+| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/homa1 \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "age_years": 50,
+  "fasting_insulin_uiu_ml": 10,
+  "fasting_glucose_mg_dl": 90
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'age_years': 50,
+ 'fasting_glucose_mg_dl': 90,
+ 'fasting_insulin_uiu_ml': 10}
+print(calculate("homa1", **inputs))
+```
+
+```json
+{
+  "calculator": "homa1",
+  "method": "matthews-homa1",
+  "method_version": "1.0.0",
+  "result": {
+    "ir": 2.2222222222222223,
+    "sensitivity_percent": 45.0,
+    "beta_percent": 133.33333333333334
+  },
+  "warnings": [
+    "Fasting steady state only. HOMA1 approximation. Beta unavailable at glucose ≤63 mg/dL."
+  ],
+  "references": [
+    "matthews-1985"
+  ]
+}
+```
+
+## lipid-panel
+
+`POST /v1/calculate/lipid-panel` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**lipid-panel** · Revision 1.0.0 · No age parameter
+
+**Calculation**
+
+Non-HDL = TC − HDL. Martin–Hopkins uses TG / stratum factor. Sampson uses the NIH quadratic regression. All concentrations in mg/dL.
+
+Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories.
+
+TC must cover HDL. Omit equation to skip estimation. For LDL include triglycerides and the chosen equation. Invalid estimates are rejected.
+
+Sources include [acc-lipids-2026](../references.md#acc-lipids-2026), [sampson-2020](../references.md#sampson-2020), [martin-2013](../references.md#martin-2013), [friedewald-1972](../references.md#friedewald-1972), [lipid-ratios](../references.md#lipid-ratios).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `total_cholesterol_mg_dl` | number | Yes | Total cholesterol in mg/dL. ≤ `10000000.0`, > `0` |
+| `hdl_mg_dl` | number | Yes | HDL cholesterol concentration in mg/dL. ≤ `10000000.0`, > `0` |
+| `triglycerides_mg_dl` | number or null | No | Triglycerides in mg/dL. ≤ `10000000.0`, > `0`, default `null` |
+| `equation` | `sampson`, `martin-hopkins`, `friedewald` or null | No | Selected equation. Omit for a lipid panel without an LDL estimate. default `null` |
+| `fasting` | boolean or null | No | Whether the sample was taken fasting. default `null` |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | LipidPanelResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.non_hdl_mg_dl` | number | Yes | Total minus HDL cholesterol in mg/dL, if both were supplied. |
+| `result.ldl_mg_dl` | number or null | Yes | LDL cholesterol in mg/dL. A lipid panel returns null without an equation. |
+| `result.vldl_mg_dl` | number or null | Yes | Estimated VLDL cholesterol in mg/dL, when calculated. |
+| `result.equation` | string or null | Yes | Selected equation. Omit for a lipid panel without an LDL estimate. |
+| `result.martin_factor` | number or null | Yes | TG to VLDL-C factor from the selected stratum, only for Martin–Hopkins. |
+| `result.ratios` | map of number | Yes | Ratios to HDL computed from the available concentrations in mg/dL. |
+| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+
+### Martin–Hopkins
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/lipid-panel \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "total_cholesterol_mg_dl": 250,
+  "hdl_mg_dl": 40,
+  "triglycerides_mg_dl": 300,
+  "equation": "martin-hopkins"
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'equation': 'martin-hopkins',
+ 'hdl_mg_dl': 40,
+ 'total_cholesterol_mg_dl': 250,
+ 'triglycerides_mg_dl': 300}
+print(calculate("lipid-panel", **inputs))
+```
+
+```json
+{
+  "calculator": "lipid-panel",
+  "method": "lipid-panel",
+  "method_version": "1.0.0",
+  "result": {
+    "non_hdl_mg_dl": 210.0,
+    "ldl_mg_dl": 163.84615384615384,
+    "vldl_mg_dl": 46.15384615384615,
+    "equation": "martin-hopkins",
+    "martin_factor": 6.5,
+    "ratios": {
+      "ldl_hdl": 4.096153846153846,
+      "tc_hdl": 6.25,
+      "tg_hdl": 7.5
+    }
+  },
+  "warnings": [
+    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
+  ],
+  "references": [
+    "acc-lipids-2026",
+    "sampson-2020",
+    "martin-2013",
+    "friedewald-1972",
+    "lipid-ratios"
+  ]
+}
+```
+
+### Non-HDL only
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/lipid-panel \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "total_cholesterol_mg_dl": 250,
+  "hdl_mg_dl": 40
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'hdl_mg_dl': 40, 'total_cholesterol_mg_dl': 250}
+print(calculate("lipid-panel", **inputs))
+```
+
+```json
+{
+  "calculator": "lipid-panel",
+  "method": "lipid-panel",
+  "method_version": "1.0.0",
+  "result": {
+    "non_hdl_mg_dl": 210.0,
+    "ldl_mg_dl": null,
+    "vldl_mg_dl": null,
+    "equation": null,
+    "martin_factor": null,
+    "ratios": {
+      "tc_hdl": 6.25
+    }
+  },
+  "warnings": [
+    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
+  ],
+  "references": [
+    "acc-lipids-2026",
+    "sampson-2020",
+    "martin-2013",
+    "friedewald-1972",
+    "lipid-ratios"
+  ]
+}
+```
+
+### Sampson–NIH
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/lipid-panel \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "total_cholesterol_mg_dl": 250,
+  "hdl_mg_dl": 40,
+  "triglycerides_mg_dl": 300,
+  "equation": "sampson"
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'equation': 'sampson',
+ 'hdl_mg_dl': 40,
+ 'total_cholesterol_mg_dl': 250,
+ 'triglycerides_mg_dl': 300}
+print(calculate("lipid-panel", **inputs))
+```
+
+```json
+{
+  "calculator": "lipid-panel",
+  "method": "lipid-panel",
+  "method_version": "1.0.0",
+  "result": {
+    "non_hdl_mg_dl": 210.0,
+    "ldl_mg_dl": 154.18251627597692,
+    "vldl_mg_dl": 58.89591919660997,
+    "equation": "sampson",
+    "martin_factor": null,
+    "ratios": {
+      "ldl_hdl": 3.854562906899423,
+      "tc_hdl": 6.25,
+      "tg_hdl": 7.5
+    }
+  },
+  "warnings": [
+    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
+  ],
+  "references": [
+    "acc-lipids-2026",
+    "sampson-2020",
+    "martin-2013",
+    "friedewald-1972",
+    "lipid-ratios"
+  ]
+}
+```
+
+### Friedewald
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/lipid-panel \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "total_cholesterol_mg_dl": 250,
+  "hdl_mg_dl": 40,
+  "triglycerides_mg_dl": 300,
+  "equation": "friedewald",
+  "fasting": true
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'equation': 'friedewald',
+ 'fasting': True,
+ 'hdl_mg_dl': 40,
+ 'total_cholesterol_mg_dl': 250,
+ 'triglycerides_mg_dl': 300}
+print(calculate("lipid-panel", **inputs))
+```
+
+```json
+{
+  "calculator": "lipid-panel",
+  "method": "lipid-panel",
+  "method_version": "1.0.0",
+  "result": {
+    "non_hdl_mg_dl": 210.0,
+    "ldl_mg_dl": 150.0,
+    "vldl_mg_dl": 60.0,
+    "equation": "friedewald",
+    "martin_factor": null,
+    "ratios": {
+      "ldl_hdl": 3.75,
+      "tc_hdl": 6.25,
+      "tg_hdl": 7.5
+    }
+  },
+  "warnings": [
+    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
+  ],
+  "references": [
+    "acc-lipids-2026",
+    "sampson-2020",
+    "martin-2013",
+    "friedewald-1972",
+    "lipid-ratios"
+  ]
+}
+```
+
+## lipid-ratios
+
+`POST /v1/calculate/lipid-ratios` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**lipid-ratios** · Revision 1.1.0 · No age parameter
+
+**Calculation**
+
+Divide each supplied lipid concentration by HDL-C.
+
+TG/HDL depends on concentration units. Use mg/dL.
+
+Supply at least one of LDL, total cholesterol or triglycerides in addition to HDL.
+
+Sources include [lipid-ratios](../references.md#lipid-ratios), [acc-lipids-2026](../references.md#acc-lipids-2026).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `hdl_mg_dl` | number | Yes | HDL cholesterol concentration in mg/dL. ≤ `10000000.0`, > `0` |
+| `ldl_mg_dl` | number or null | No | Measured LDL cholesterol in mg/dL. ≤ `10000000.0`, > `0`, default `null` |
+| `total_cholesterol_mg_dl` | number or null | No | Total cholesterol in mg/dL. ≤ `10000000.0`, > `0`, default `null` |
+| `triglycerides_mg_dl` | number or null | No | Triglycerides in mg/dL. ≤ `10000000.0`, > `0`, default `null` |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | LipidRatiosResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.non_hdl_mg_dl` | number or null | Yes | Total minus HDL cholesterol in mg/dL, if both were supplied. |
+| `result.ratios` | map of number | Yes | Ratios to HDL computed from the available concentrations in mg/dL. |
+| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/lipid-ratios \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "hdl_mg_dl": 50,
+  "total_cholesterol_mg_dl": 200
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'hdl_mg_dl': 50, 'total_cholesterol_mg_dl': 200}
+print(calculate("lipid-ratios", **inputs))
+```
+
+```json
+{
+  "calculator": "lipid-ratios",
+  "method": "lipid-ratios",
+  "method_version": "1.1.0",
+  "result": {
+    "non_hdl_mg_dl": 150.0,
+    "ratios": {
+      "tc_hdl": 4.0
+    }
+  },
+  "warnings": [
+    "TG/HDL depends on concentration units. Use mg/dL."
+  ],
+  "references": [
+    "lipid-ratios",
+    "acc-lipids-2026"
+  ]
+}
+```
+
+## metabolic-criteria
+
+`POST /v1/calculate/metabolic-criteria` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**harmonized-2009** · Revision 1.0.0 · 18 ≤ age < 125 years
+
+**Calculation**
+
+Count waist, TG ≥150, low HDL, BP ≥130 or ≥85, glucose ≥100 including applicable treatment.
+
+Provide the population- and sex-specific waist threshold from your guideline. Criteria count only.
+
+Systolic pressure must exceed diastolic. Provide the appropriate waist threshold for the population.
+
+Sources include [metabolic-2009](../references.md#metabolic-2009).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `age_years` | number | Yes | Age at measurement in years. For integer inputs use completed years. ≥ `18`, < `125` |
+| `sex` | `female`, `male` | Yes | Sex category used by the source equation or reference table. |
+| `waist_cm` | number | Yes | Waist circumference in centimetres, using the specified protocol. ≤ `10000000.0`, > `0` |
+| `waist_cutoff_cm` | number | Yes | Population-specific waist threshold in centimetres, supplied by the caller. ≤ `10000000.0`, > `0` |
+| `triglycerides_mg_dl` | number | Yes | Triglycerides in mg/dL. ≤ `10000000.0`, > `0` |
+| `hdl_mg_dl` | number | Yes | HDL cholesterol concentration in mg/dL. ≤ `10000000.0`, > `0` |
+| `systolic_mmhg` | number | Yes | Systolic pressure in mmHg, above the diastolic value. ≤ `10000000.0`, > `0` |
+| `diastolic_mmhg` | number | Yes | Diastolic pressure in mmHg. ≤ `10000000.0`, > `0` |
+| `fasting_glucose_mg_dl` | number | Yes | Fasting plasma glucose in mg/dL. ≤ `10000000.0`, > `0` |
+| `treated_high_tg` | boolean | Yes | Treatment for high triglycerides. |
+| `treated_low_hdl` | boolean | Yes | Treatment for low HDL. |
+| `treated_hypertension` | boolean | Yes | Treatment for high blood pressure. |
+| `treated_hyperglycemia` | boolean | Yes | Treatment for high glucose. |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | MetabolicCriteriaResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.criteria_met` | integer | Yes | Number of criteria met out of five. |
+| `result.criteria` | map of boolean | Yes | Flags for individual metabolic criteria. |
+| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/metabolic-criteria \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "age_years": 50,
+  "sex": "male",
+  "waist_cm": 102,
+  "waist_cutoff_cm": 102,
+  "triglycerides_mg_dl": 150,
+  "hdl_mg_dl": 40,
+  "systolic_mmhg": 130,
+  "diastolic_mmhg": 80,
+  "fasting_glucose_mg_dl": 90,
+  "treated_high_tg": false,
+  "treated_low_hdl": false,
+  "treated_hypertension": false,
+  "treated_hyperglycemia": false
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'age_years': 50,
+ 'diastolic_mmhg': 80,
+ 'fasting_glucose_mg_dl': 90,
+ 'hdl_mg_dl': 40,
+ 'sex': 'male',
+ 'systolic_mmhg': 130,
+ 'treated_high_tg': False,
+ 'treated_hyperglycemia': False,
+ 'treated_hypertension': False,
+ 'treated_low_hdl': False,
+ 'triglycerides_mg_dl': 150,
+ 'waist_cm': 102,
+ 'waist_cutoff_cm': 102}
+print(calculate("metabolic-criteria", **inputs))
+```
+
+```json
+{
+  "calculator": "metabolic-criteria",
+  "method": "harmonized-2009",
+  "method_version": "1.0.0",
+  "result": {
+    "criteria_met": 3,
+    "criteria": {
+      "waist": true,
+      "triglycerides": true,
+      "hdl": false,
+      "pressure": true,
+      "glucose": false
+    }
+  },
+  "warnings": [
+    "Provide the population- and sex-specific waist threshold from your guideline. Criteria count only."
+  ],
+  "references": [
+    "metabolic-2009"
+  ]
+}
+```
+
+## quicki
+
+`POST /v1/calculate/quicki` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**katz** · Revision 1.0.0 · 18 ≤ age < 125 years
+
+**Calculation**
+
+1 / (log10 fasting insulin + log10 fasting glucose)
+
+Use µIU/mL and mg/dL.
+
+The sum of the two logarithms must be positive.
+
+Sources include [katz-2000](../references.md#katz-2000).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `age_years` | number | Yes | Age at measurement in years. For integer inputs use completed years. ≥ `18`, < `125` |
+| `fasting_glucose_mg_dl` | number | Yes | Fasting plasma glucose in mg/dL. ≤ `10000000.0`, > `0` |
+| `fasting_insulin_uiu_ml` | number | Yes | Fasting insulin in µIU/mL. ≤ `10000000.0`, > `0` |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | QuickiResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.quicki` | number | Yes | Quantitative insulin sensitivity check index. |
+| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/quicki \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "age_years": 50,
+  "fasting_insulin_uiu_ml": 10,
+  "fasting_glucose_mg_dl": 100
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'age_years': 50,
+ 'fasting_glucose_mg_dl': 100,
+ 'fasting_insulin_uiu_ml': 10}
+print(calculate("quicki", **inputs))
+```
+
+```json
+{
+  "calculator": "quicki",
+  "method": "katz",
+  "method_version": "1.0.0",
+  "result": {
+    "quicki": 0.3333333333333333
+  },
+  "warnings": [
+    "Use µIU/mL and mg/dL."
+  ],
+  "references": [
+    "katz-2000"
+  ]
+}
+```

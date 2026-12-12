@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioMathKit · Method reference</title>
+<meta name="description" content="Explore the equations, inputs, limitations and published sources behind BioMathKit's offline health calculations.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="brand/favicon.png"><link rel="stylesheet" href="style.css"><script defer src="catalog.js"></script><script defer src="app.js"></script></head>
+<body><header><img src="wordmark.svg" width="209" height="40" alt="BioMathKit">
+<nav><a href="usage.md">Start</a><a href="api.md">HTTP API</a><a href="mcp.md">MCP</a><a href="methods.md">Methods</a><a href="openapi.json">OpenAPI</a><a href="https://github.com/tar1na/biomathkit">GitHub</a></nav></header>
+<div id="layout"><aside>
+<label for="query">Method index <span id="count"></span></label>
+<input id="query" type="search" placeholder="Search methods">
+<select id="category" aria-label="Calculation category"><option value="">All categories</option></select>
+<nav id="index" aria-label="Calculations"></nav>
+</aside>
+<main><div id="eyebrow"></div><h1></h1>
+<div id="path"><b>POST</b> <code></code></div>
+<section><h2>Equation</h2><p id="formula"></p><p id="limit"></p></section>
+<p id="conditions"></p><a id="manual">Input and response fields</a><section><h2>Example</h2><select hidden id="scenario" aria-label="Example input"></select><div class="tabs"><button id="curl">curl</button><button id="python">Python</button><button id="json">JSON</button><button id="copy">Copy</button></div><pre id="example"></pre>
+<details open><summary>Calculated result</summary><pre id="output"></pre></details>
+<details hidden id="pal"><summary>Physical activity levels</summary><pre></pre></details>
+<details><summary>Input schema</summary><pre id="input"></pre></details>
+<details><summary>Response schema</summary><pre id="schema"></pre></details></section>
+<section><h2>Sources</h2><ul id="references"></ul></section>
+<footer>Examples use synthetic inputs. Research and education only. <span id="version"></span> · AGPL-3.0-only<br>Source: CDC/NCHS. The <a href="https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm" target="_blank" rel="noopener noreferrer">2022 extended BMI data</a> are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.</footer>
+</main></div></body></html>

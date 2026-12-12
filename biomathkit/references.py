@@ -1,0 +1,76 @@
+"""Stable reference identities. PubMed keys resolve to the original records."""
+
+from .core import MANIFEST
+
+SOURCES = {
+    k: f"https://pubmed.ncbi.nlm.nih.gov/{pid}/"
+    for k, pid in {
+        "kouri-1995": 7496846,
+        "bergman-2011": 21372804,
+        "krakauer-2012": 22815707,
+        "thomas-2013": 23519954,
+        "boer-1984": 6496691,
+        "valdez-1993": 8384168,
+        "mosteller-1987": 3657876,
+        "mifflin-1990": 2305711,
+        "roza-1984": 6741850,
+        "enright-1998": 9817683,
+        "framingham-2008": 18212285,
+        "tanaka-2001": 11153730,
+        "qtc-comparison": 39009079,
+        "matthews-1985": 3899825,
+        "katz-2000": 10902785,
+        "adag-2008": 18540046,
+        "friedewald-1972": 4337382,
+        "liu-2018": 30596641,
+        "klemera-2006": 16318865,
+        "searle-2008": 18826625,
+        "metabolic-2009": 19805654,
+        "abi-2012": 23159553,
+        "ase-2017": 28385280,
+        "hrv-1996": 8598068,
+        "ashwell-2012": 22106927,
+    }.items()
+}
+SOURCES.update(
+    {
+        "cdc-adult": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+        "who-waist": "https://www.who.int/publications/i/item/9789241501491",
+        "navy-1984": "Hodgdon & Beckett, Naval Health Research Center reports 84-11 and 84-29 (1984), Siri density conversion",
+        "devine-1974": "Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650–655.",
+        "who-2006": "https://www.who.int/tools/child-growth-standards/standards",
+        "who-2007": "https://www.who.int/toolkits/growth-reference-data-for-5to19-years",
+        "cdc-2022": "https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm",
+        "aap-2017": "https://doi.org/10.1542/peds.2017-1904",
+        "aha-2025": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings",
+        "dri-energy-2023": MANIFEST["dri.json"]["sources"][0].replace(
+            "reference-values-vitamins", "equations-estimate-energy-requirement"
+        ),
+        "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
+        "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm",
+        "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028",
+        "si": "https://www.amamanualofstyle.com/page/si-conversion-calculator",
+        "salt": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Chloride",
+        "pnn50": "https://physionet.org/physiotools/wag/pnnlis-1.htm",
+        "karvonen": "Karvonen MJ et al. The effects of training on heart rate. Ann Med Exp Biol Fenn 1957;35:307–315.",
+    }
+)
+SOURCES.update(
+    {
+        "phenoage-coefficients": "https://doi.org/10.3389/fendo.2026.1995443",
+        "lipid-ratios": "https://doi.org/10.2147/VHRM.S6269",
+    }
+)
+SOURCES.update(
+    {
+        "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
+        "sampson-2020": "https://pubmed.ncbi.nlm.nih.gov/32101259/",
+        "martin-2013": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/#F2",
+        "nice-ng246": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+        "fao-pal": "https://www.fao.org/4/Y5686e/y5686e07.htm",
+        "who-fats-2023": "https://www.who.int/publications/i/item/9789240073630",
+        "aspc-exercise": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9586849/",
+    }
+)
+
+CDC_NOTICE = "Source: CDC/NCHS. The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government."

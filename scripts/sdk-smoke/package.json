@@ -1,0 +1,16 @@
+{
+  "name": "biomathkit-contract-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "openapi-typescript ../../docs/openapi.json -o schema.d.ts --default-non-nullable false",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types client.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "openapi-fetch": "0.17.0",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}

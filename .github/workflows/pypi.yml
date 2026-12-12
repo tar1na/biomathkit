@@ -1,0 +1,49 @@
+name: Publish verified PyPI files
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable tag to retry
+        required: true
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.repository == 'tar1na/biomathkit' && !github.event.repository.private
+    uses: ./.github/workflows/review.yml
+    with:
+      tag: ${{ github.event.release.tag_name || inputs.tag }}
+  publish:
+    needs: review
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/biomathkit/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Fetch and verify exact stable release distributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease | jq -e '(.isDraft or .isPrerelease) | not'
+          version=${TAG#v}
+          wheel="biomathkit-$version-py3-none-any.whl"
+          sdist="biomathkit-$version.tar.gz"
+          mkdir dist
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -D "$RUNNER_TEMP/kit" -p "$wheel" -p "$sdist" -p SHA256SUMS
+          cd "$RUNNER_TEMP/kit"
+          for name in "$wheel" "$sdist"; do
+            awk -v file="$name" '$2==file || $2=="./"file {print $1"  "file}' SHA256SUMS > selection
+            test "$(wc -l < selection)" -eq 1
+            sha256sum -c selection
+            cp "$name" "$GITHUB_WORKSPACE/dist/"
+          done
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          skip-existing: ${{ github.event_name == 'workflow_dispatch' }}

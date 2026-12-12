@@ -1,0 +1,71 @@
+import json
+import tomllib
+from pathlib import Path
+
+from scripts.release_gate import CHECKS, blockers
+from scripts.snapshot import export
+
+
+def test_gate():
+    v = "1.0.0"
+    record = dict(
+        version=v,
+        review={k: dict(reviewer="test", evidence="fixture", decision="cleared") for k in CHECKS},
+    )
+    assert not blockers("v" + v, v, record)
+    record["review"]["who_growth"]["decision"] = "excluded"
+    assert blockers("v" + v, v, record)
+    record["review"]["who_growth"]["decision"] = "cleared"
+    assert blockers("v1.0.0rc3", v, record)
+    assert blockers("v" + v, v, dict(version=v, review={}))
+    record["review"]["scientific_review"]["decision"] = "excluded"
+    assert blockers("v" + v, v, record)
+    version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+    if "rc" in version:
+        assert blockers("v" + version, version, json.loads(Path("release-review.json").read_text()))
+
+
+def test_snapshot(tmp_path):
+    tree = tmp_path / "review"
+    export(tree)
+    assert {f.name for f in (tree / "biomathkit/datasets").iterdir()} == {"manifest.json", "cdc.json"}
+    assert (tree / "docs/api.md").is_file()
+    assert (tree / ".github/workflows/check.yml").is_file()
+    assert (tree / "tests/test_reference.py").is_file()
+    assert (tree / "docs/brand/wordmark-dark.svg").is_file()
+    assert not any(
+        (tree / name).exists()
+        for name in ["dist", ".env", ".git", ".venv", "secrets", "scripts/sdk-smoke/node_modules"]
+    )
+
+
+def test_https_reserves_distinct_addresses():
+    from ipaddress import ip_address, ip_network
+
+    from scripts.deployment import render
+
+    config = render("https", "biomathkit:ci")
+    subnet = ip_network(config["networks"]["backend"]["ipam"]["config"][0]["subnet"])
+    api = config["services"]["biomathkit"]
+    proxy = config["services"]["proxy"]
+    trusted = proxy["networks"]["backend"]["ipv4_address"]
+    backend = api["networks"]["backend"]["ipv4_address"]
+    assert ip_address(trusted) in subnet and ip_address(backend) in subnet
+    assert trusted != backend
+    assert api["environment"]["BIOMATHKIT_TRUSTED_PROXIES"] == trusted
+    assert "ports" not in api
+    assert render("proxy", "biomathkit:ci")["services"]["biomathkit"]["networks"] == ["backend"]
+    assert render("local", "biomathkit:ci")["services"]["biomathkit"]["ports"] == ["127.0.0.1:8000:8000"]
+
+
+def test_publication_review():
+    import yaml
+
+    record = json.loads(Path("release-review.json").read_text())
+    assert record["version"] == tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+    assert CHECKS == set(record["review"])
+    assert all(entry["evidence"].strip() for entry in record["review"].values())
+    for name, job in [("pages", "site"), ("pypi", "publish")]:
+        jobs = yaml.safe_load(Path(".github/workflows", name + ".yml").read_text())["jobs"]
+        assert jobs[job]["needs"] == "review"
+        assert jobs["review"]["uses"] == "./.github/workflows/review.yml"

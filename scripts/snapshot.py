@@ -1,0 +1,57 @@
+"""Export an independent release-review tree. Never use a Git history clone as the public root."""
+
+import argparse
+import shutil
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+files = """.gitignore .dockerignore .env.example README.md LICENSE THIRD_PARTY.md CONTRIBUTING.md
+CHANGELOG.md SECURITY.md Dockerfile Makefile compose.yaml pyproject.toml uv.lock release-review.json
+.github/dependabot.yml .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE/bug.md
+.github/ISSUE_TEMPLATE/calculation.md .github/workflows/check.yml .github/workflows/pypi.yml
+.github/workflows/pages.yml .github/workflows/review.yml deploy/Caddyfile deploy/README.md scripts/sdk-smoke/package.json
+scripts/sdk-smoke/package-lock.json scripts/sdk-smoke/tsconfig.json scripts/sdk-smoke/client.ts
+biomathkit/py.typed biomathkit/datasets/manifest.json docs/app.js docs/catalog.js docs/style.css
+docs/index.html docs/wordmark.svg docs/favicon.svg docs/openapi.json examples/client.ts""".split()
+patterns = [
+    "biomathkit/*.py",
+    "biomathkit/calculators/*.py",
+    "tests/test_*.py",
+    "examples/*.py",
+    "licenses/*.txt",
+    "docs/*.md",
+    "docs/api/*.md",
+    "docs/brand/*.png",
+    "docs/brand/*.svg",
+    "scripts/*.sh",
+    "scripts/*.py",
+]
+
+
+def export(destination):
+    destination = destination.resolve()
+    if destination.exists():
+        raise FileExistsError("Use a new empty destination")
+    paths = set(files)
+    for pattern in patterns:
+        paths.update(p.relative_to(root).as_posix() for p in root.glob(pattern))
+    paths.add("biomathkit/datasets/cdc.json")
+    for name in sorted(paths):
+        source = root / name
+        if (
+            not source.is_file()
+            or source.resolve() != source
+            or any(part.startswith(("_private", "tmp-", "temp-")) for part in source.parts)
+        ):
+            raise ValueError(name)
+    for name in sorted(paths):
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(root / name, target)
+    print(f"Copied {len(paths)} review files without private Git history")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("destination", type=Path)
+    export(parser.parse_args().destination)

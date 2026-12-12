@@ -1,0 +1,215 @@
+name: BioMathKit checks
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UV_VERSION: '0.13.15'
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Validate source and public contracts
+        run: |
+          uv sync --locked --python 3.14 --all-extras
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+          uv run --no-sync mypy --cache-dir=/dev/null biomathkit
+          export BIOMATHKIT_DATA_DIR="$RUNNER_TEMP/references"
+          uv run --locked --all-extras --with pyreadr==0.5.9 --with pandas python -m scripts.prepare_data "$BIOMATHKIT_DATA_DIR" --download
+          uv run --no-sync python -m scripts.docs
+          uv run --no-sync python scripts/deployment.py --out .
+          test -z "$(git status --porcelain -- docs compose.yaml)"
+          uv run --no-sync python -m scripts.site "$RUNNER_TEMP/site"
+          uv export --no-dev --all-extras --no-emit-project --locked -o "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit==2.10.1 --disable-pip -r "$RUNNER_TEMP/requirements.txt"
+      - name: Scan tracked history for secrets
+        run: |
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o "$RUNNER_TEMP/scanner.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $RUNNER_TEMP/scanner.tar.gz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/scanner.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
+      - name: Stage one wheel and sdist for all installation tests
+        run: |
+          stage="$RUNNER_TEMP/stage"
+          uv build --out-dir "$stage"
+          uv run --no-sync twine check --strict "$stage"/*.whl "$stage"/*.tar.gz
+          uv run --no-sync python scripts/check_metadata.py "$stage"
+          git archive --prefix=biomathkit-source/ -o "$stage/source-$GITHUB_SHA.tar.gz" "$GITHUB_SHA"
+          tar -czf "$stage/website.tar.gz" -C "$RUNNER_TEMP/site" .
+          cp docs/{api.md,openapi.json,methods.md,audit.md} CHANGELOG.md "$stage"
+          (cd "$stage" && sha256sum ./* > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          path: ${{ runner.temp }}/stage
+          name: staged-release
+          if-no-files-found: error
+  tests:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-15-intel, macos-15]
+        python: ['3.12', '3.13', '3.14']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: ${{ env.UV_VERSION }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: staged-release
+          path: ${{ runner.temp }}/stage
+      - if: runner.os == 'Linux'
+        name: Start isolated Redis
+        run: |
+          docker run --rm -d -p 127.0.0.1:6379:6379 redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+          echo "TEST_REDIS_URL=redis://127.0.0.1:6379/15" >> "$GITHUB_ENV"
+      - run: |
+          uv sync --locked --python ${{ matrix.python }} --all-extras
+          export BIOMATHKIT_DATA_DIR="$RUNNER_TEMP/references"
+          uv run --locked --all-extras --with pyreadr==0.5.9 --with pandas python -m scripts.prepare_data "$BIOMATHKIT_DATA_DIR" --download
+          uv run --no-sync pytest -q --cov=biomathkit --cov-report=term-missing
+          uv run --no-sync coverage report --include='biomathkit/core.py,biomathkit/registry.py,biomathkit/calculators/*' --fail-under=100
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - name: Generate TypeScript and execute against installed wheel
+        run: |
+          (cd scripts/sdk-smoke && npm ci --ignore-scripts && npm run generate && npm run check)
+          (cd "$RUNNER_TEMP/stage" && shasum -c -a 256 SHA256SUMS)
+          SDK_DIR="$PWD/scripts/sdk-smoke" bash scripts/check_packages.sh "$RUNNER_TEMP/stage" ${{ matrix.python }}
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-latest }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: '3.14'
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - run: bash scripts/oci.sh native ${{ matrix.arch }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: native-${{ matrix.arch }}
+          path: ${{ runner.temp }}/native
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  merge:
+    needs: native
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.assemble.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: native-*
+          path: ${{ runner.temp }}/tested
+      - id: assemble
+        run: bash scripts/oci.sh merge
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: merged-image
+          path: ${{ runner.temp }}/merged
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  publish:
+    needs: [tests,merge]
+    if: github.repository == 'tar1na/biomathkit' && !github.event.repository.private && startsWith(github.ref, 'refs/tags/v')
+    environment: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.registry.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: python3 scripts/release_gate.py "$GITHUB_REF_NAME"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: merged-image
+          path: ${{ runner.temp }}/merged
+      - id: registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_DIGEST: ${{ needs.merge.outputs.digest }}
+        run: bash scripts/oci.sh publish
+  verify:
+    needs: publish
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: '3.14'
+      - env:
+          IMAGE: ${{ needs.publish.outputs.image }}
+        run: |
+          docker pull "$IMAGE"
+          uv run --locked python scripts/deployment.py --image "$IMAGE" --out "$RUNNER_TEMP/kit"
+          bash scripts/rehearse.sh "$RUNNER_TEMP/kit"
+  release:
+    needs: [verify,publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: '3.14'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: staged-release
+          path: ${{ runner.temp }}/stage
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: merged-image
+          path: ${{ runner.temp }}/merged
+      - name: Draft release from verified artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE: ${{ needs.publish.outputs.image }}
+        run: |
+          stage="$RUNNER_TEMP/stage"
+          (cd "$stage" && sha256sum -c SHA256SUMS)
+          kit="$RUNNER_TEMP/kit"
+          uv run --locked python scripts/deployment.py --image "$IMAGE" --out "$kit"
+          cp "$RUNNER_TEMP/merged/"*.json deploy/README.md "$kit/"
+          (cd "$kit" && sha256sum ./* > SHA256SUMS)
+          tar -czf "$stage/deployment-kit.tar.gz" -C "$kit" .
+          cp "$kit"/{*.json,compose*.yaml,image.txt} "$stage/"
+          cd "$stage"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --notes-file CHANGELOG.md ./*

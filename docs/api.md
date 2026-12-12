@@ -1,8 +1,8 @@
 # HTTP API reference
 
-Generated for BioMathKit 1.0.0rc5 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 1.0.0rc6 from the registered methods and [OpenAPI](openapi.json).
 
-The service has 54 HTTP operations, including 41 typed calculator endpoints. Start with the [calculator index](calculators.md), [usage guide](usage.md) or [MCP guide](mcp.md).
+The service has 56 HTTP operations, including 43 typed calculator endpoints. Start with the [calculator index](calculators.md), [usage guide](usage.md) or [MCP guide](mcp.md).
 
 ## Authentication
 
@@ -249,6 +249,7 @@ Each link includes input and output types, measurement units, defaults, populati
 
 | Operation | Reference |
 |---|---|
+| `POST /v1/calculate/ada-risk` | [ada-risk](api/metabolism.md#ada-risk) |
 | `POST /v1/calculate/ankle-brachial-index` | [ankle-brachial-index](api/cardiovascular.md#ankle-brachial-index) |
 | `POST /v1/calculate/aortic-valve-area` | [aortic-valve-area](api/cardiovascular.md#aortic-valve-area) |
 | `POST /v1/calculate/blood-pressure` | [blood-pressure](api/cardiovascular.md#blood-pressure) |
@@ -263,6 +264,7 @@ Each link includes input and output types, measurement units, defaults, populati
 | `POST /v1/calculate/energy-requirement` | [energy-requirement](api/energy.md#energy-requirement) |
 | `POST /v1/calculate/estimated-average-glucose` | [estimated-average-glucose](api/metabolism.md#estimated-average-glucose) |
 | `POST /v1/calculate/fat-free-mass-index` | [fat-free-mass-index](api/anthropometry.md#fat-free-mass-index) |
+| `POST /v1/calculate/findrisc` | [findrisc](api/metabolism.md#findrisc) |
 | `POST /v1/calculate/frailty-index` | [frailty-index](api/longevity.md#frailty-index) |
 | `POST /v1/calculate/framingham-cvd` | [framingham-cvd](api/cardiovascular.md#framingham-cvd) |
 | `POST /v1/calculate/free-sugars` | [free-sugars](api/nutrition.md#free-sugars) |

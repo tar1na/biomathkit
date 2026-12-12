@@ -1,7 +1,7 @@
 name: BioMathKit checks
 on:
   push:
-    branches: ['**']
+    branches-ignore: ['dependabot/**']
     tags: ['v*']
   pull_request:
   workflow_dispatch:

@@ -119,6 +119,140 @@
         "title": "ActivityLevels",
         "type": "object"
       },
+      "Ada": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125.0,
+            "minimum": 18.0,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "gestational_diabetes": {
+            "description": "Prior gestational diabetes.",
+            "title": "Gestational Diabetes",
+            "type": "boolean"
+          },
+          "hypertension": {
+            "description": "History of high blood pressure.",
+            "title": "Hypertension",
+            "type": "boolean"
+          },
+          "parent_or_sibling_history": {
+            "description": "Diabetes in a parent or sibling.",
+            "title": "Parent Or Sibling History",
+            "type": "boolean"
+          },
+          "physically_active": {
+            "description": "Physical activity response on the ADA form.",
+            "title": "Physically Active",
+            "type": "boolean"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          },
+          "weight_chart_points": {
+            "description": "Points from item seven of the official ADA form.",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "title": "Weight Chart Points",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "age_years",
+          "sex",
+          "gestational_diabetes",
+          "parent_or_sibling_history",
+          "hypertension",
+          "physically_active",
+          "weight_chart_points"
+        ],
+        "title": "Ada",
+        "type": "object"
+      },
+      "AdaRiskResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v1/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "references": {
+            "description": "Source identifiers resolved by GET /v1/references.",
+            "items": {
+              "type": "string"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "result": {
+            "$ref": "#/components/schemas/AdaRiskResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "references"
+        ],
+        "title": "AdaRiskResponse",
+        "type": "object"
+      },
+      "AdaRiskResult": {
+        "additionalProperties": false,
+        "properties": {
+          "increased_risk": {
+            "description": "Whether the screening score reaches the instrument threshold.",
+            "title": "Increased Risk",
+            "type": "boolean"
+          },
+          "points": {
+            "description": "Total screening score.",
+            "title": "Points",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "points",
+          "increased_risk"
+        ],
+        "title": "AdaRiskResult",
+        "type": "object"
+      },
       "AdultLevels": {
         "additionalProperties": false,
         "properties": {
@@ -2157,6 +2291,163 @@
           "fat_free_mass_kg"
         ],
         "title": "FatFreeMassIndexResult",
+        "type": "object"
+      },
+      "Find": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125.0,
+            "minimum": 18.0,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "bp_medication": {
+            "description": "History of regular medication for high blood pressure.",
+            "title": "Bp Medication",
+            "type": "boolean"
+          },
+          "daily_activity_30_min": {
+            "description": "At least 30 minutes of activity per day.",
+            "title": "Daily Activity 30 Min",
+            "type": "boolean"
+          },
+          "daily_fruit_or_vegetables": {
+            "description": "Daily intake of vegetables, berries or fruit.",
+            "title": "Daily Fruit Or Vegetables",
+            "type": "boolean"
+          },
+          "family": {
+            "description": "Select first_degree for a parent, sibling or child with diabetes. Otherwise select extended for a grandparent, aunt, uncle or first cousin.",
+            "enum": [
+              "none",
+              "extended",
+              "first_degree"
+            ],
+            "title": "Family",
+            "type": "string"
+          },
+          "height_cm": {
+            "description": "Standing height in centimetres.",
+            "exclusiveMinimum": 0.0,
+            "maximum": 300.0,
+            "title": "Height Cm",
+            "type": "number"
+          },
+          "high_glucose_history": {
+            "description": "Previous elevated blood glucose reading.",
+            "title": "High Glucose History",
+            "type": "boolean"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          },
+          "waist_cm": {
+            "description": "Waist circumference in centimetres, using the specified protocol.",
+            "exclusiveMinimum": 0.0,
+            "maximum": 10000000.0,
+            "title": "Waist Cm",
+            "type": "number"
+          },
+          "weight_kg": {
+            "description": "Measured body mass in kilograms.",
+            "exclusiveMinimum": 0.0,
+            "maximum": 700.0,
+            "title": "Weight Kg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "weight_kg",
+          "height_cm",
+          "age_years",
+          "sex",
+          "waist_cm",
+          "daily_activity_30_min",
+          "daily_fruit_or_vegetables",
+          "bp_medication",
+          "high_glucose_history",
+          "family"
+        ],
+        "title": "Find",
+        "type": "object"
+      },
+      "FindriscResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v1/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "references": {
+            "description": "Source identifiers resolved by GET /v1/references.",
+            "items": {
+              "type": "string"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "result": {
+            "$ref": "#/components/schemas/FindriscResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "references"
+        ],
+        "title": "FindriscResponse",
+        "type": "object"
+      },
+      "FindriscResult": {
+        "additionalProperties": false,
+        "properties": {
+          "band": {
+            "description": "FINDRISC screening band.",
+            "title": "Band",
+            "type": "string"
+          },
+          "points": {
+            "description": "Total screening score.",
+            "title": "Points",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "points",
+          "band"
+        ],
+        "title": "FindriscResult",
         "type": "object"
       },
       "Frailty": {
@@ -6328,7 +6619,7 @@
       "name": "GNU Affero General Public License v3.0"
     },
     "title": "BioMathKit",
-    "version": "1.0.0rc5"
+    "version": "1.0.0rc6"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -7095,6 +7386,164 @@
           }
         ],
         "summary": "Batch"
+      }
+    },
+    "/v1/calculate/ada-risk": {
+      "post": {
+        "description": "Add age, sex, history, activity and weight points. Flag scores of five or more.\n\nAdults without diagnosed diabetes. Supply weight points from the ADA chart. Screening only. The original Bang model excluded gestational diabetes.\n\nReferences — ada-risk",
+        "operationId": "ada_risk",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdaRiskResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Malformed request or untrusted Host header."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Missing or invalid bearer key for this operation.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Bearer challenge",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Origin is not allowed."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Body exceeds the configured byte limit."
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Use application/json for POST requests."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Malformed JSON, unsupported inputs or invalid batch size."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Rate limit reached. Wait for Retry-After seconds.",
+            "headers": {
+              "Retry-After": {
+                "description": "Delay in seconds",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unexpected failure. Report the request ID without the input."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Concurrent request capacity exhausted or dependency unavailable. Missing reference files return dataset_unavailable."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Request exceeded the configured time limit."
+          }
+        },
+        "security": [
+          {
+            "ClientKey": []
+          }
+        ],
+        "summary": "Ada-Risk",
+        "tags": [
+          "metabolism"
+        ]
       }
     },
     "/v1/calculate/ankle-brachial-index": {
@@ -9306,6 +9755,164 @@
         "summary": "Fat-Free-Mass-Index",
         "tags": [
           "anthropometry"
+        ]
+      }
+    },
+    "/v1/calculate/findrisc": {
+      "post": {
+        "description": "Sum eight questionnaire items, bands at 7, 12, 15, 21.\n\nEight-item screening score for adults without diagnosed diabetes. The original 2003 study evaluated a different version. No individual probability is inferred.\n\nReferences — findrisc-form, findrisc-guidance, findrisc-2003",
+        "operationId": "findrisc",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Find"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FindriscResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Malformed request or untrusted Host header."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Missing or invalid bearer key for this operation.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Bearer challenge",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Origin is not allowed."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Body exceeds the configured byte limit."
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Use application/json for POST requests."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Malformed JSON, unsupported inputs or invalid batch size."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Rate limit reached. Wait for Retry-After seconds.",
+            "headers": {
+              "Retry-After": {
+                "description": "Delay in seconds",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unexpected failure. Report the request ID without the input."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Concurrent request capacity exhausted or dependency unavailable. Missing reference files return dataset_unavailable."
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Request exceeded the configured time limit."
+          }
+        },
+        "security": [
+          {
+            "ClientKey": []
+          }
+        ],
+        "summary": "Findrisc",
+        "tags": [
+          "metabolism"
         ]
       }
     },

@@ -1,6 +1,6 @@
 # Calculator index
 
-Generated for BioMathKit 1.0.0rc5 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 1.0.0rc6 from the registered methods and [OpenAPI](openapi.json).
 
 [HTTP guide](api.md) · [Scientific conventions](methods.md) · [Bibliography](references.md)
 
@@ -68,7 +68,9 @@ Generated for BioMathKit 1.0.0rc5 from the registered methods and [OpenAPI](open
 
 | Calculator | Method | Population |
 |---|---|---|
+| [ada-risk](api/metabolism.md#ada-risk) | ada-seven-item | adult |
 | [estimated-average-glucose](api/metabolism.md#estimated-average-glucose) | adag | adult |
+| [findrisc](api/metabolism.md#findrisc) | finnish-eight-item | adult |
 | [friedewald](api/metabolism.md#friedewald) | friedewald-1972 | adult |
 | [homa1](api/metabolism.md#homa1) | matthews-homa1 | adult |
 | [lipid-panel](api/metabolism.md#lipid-panel) | lipid-panel | all |

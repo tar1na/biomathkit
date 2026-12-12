@@ -84,9 +84,16 @@ BioMathKit requires explicit confirmation of fasting for Friedewald and for high
 - Framingham general CVD uses the 2008 lipid equation for a first event in adults aged 30 through 74. No surrogate heart age is derived.
 - Each equation, scientific revision, output unit and limitation is part of the public interface. Changes to reference data, coefficients or classification rules require a method revision, new reference tests, a changelog entry and a new release.
 
+## Diabetes screening scores
+
+Use the original instruments for collection and eligibility. BioMathKit accepts structured inputs and returns scores. Neither result diagnoses a condition.
+
+- [ADA](api/metabolism.md#ada-risk) uses the caller’s points from the ADA weight chart. Family history here covers parents and siblings. The current ADA test adds prior gestational diabetes to the older Bang model.
+- [FINDRISC](api/metabolism.md#findrisc) uses the eight-item version by Jaakko Tuomilehto and Jaana Lindström. Select `first_degree` for a parent, sibling or child with diabetes. In their absence, `extended` covers grandparents, aunts, uncles and first cousins. The two groups never stack. This version can reach 26 points. The 2003 development paper describes an earlier score.
+
 ## Verification record
 
-Each of the 41 contracts has a synthetic fixture with at least one asserted reference outcome in [the example set](../examples/cases.py). Transport tests compare whole responses against the Python implementation. These tests establish parity, not independent evidence for every output.
+Each of the 43 contracts has a synthetic fixture with at least one asserted reference outcome in [the example set](../examples/cases.py). Transport tests compare whole responses against the Python implementation. These tests establish parity, not independent evidence for every output.
 
 The candidate was compared to WHO AnthroPlus sample data for 924 height, 919 BMI and 258 weight z-scores within 0.006 units. Each available reference output was checked independently, including fractional ages in the last supported month. The [verification script](../scripts/compare_growth.py) accepts the public sample CSV locally. A second check compared 336 pediatric blood-pressure threshold pairs with the [boys](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-boys-by-age-and-height-measured-and-percentile) and [girls](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-girls-by-age-and-height-measured-and-percentile) tables.
 

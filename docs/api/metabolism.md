@@ -1,10 +1,98 @@
 # Metabolism calculations
 
-BioMathKit 1.0.0rc5 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 1.0.0rc6 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
-[estimated-average-glucose](#estimated-average-glucose) · [friedewald](#friedewald) · [homa1](#homa1) · [lipid-panel](#lipid-panel) · [lipid-ratios](#lipid-ratios) · [metabolic-criteria](#metabolic-criteria) · [quicki](#quicki)
+[ada-risk](#ada-risk) · [estimated-average-glucose](#estimated-average-glucose) · [findrisc](#findrisc) · [friedewald](#friedewald) · [homa1](#homa1) · [lipid-panel](#lipid-panel) · [lipid-ratios](#lipid-ratios) · [metabolic-criteria](#metabolic-criteria) · [quicki](#quicki)
+
+## ada-risk
+
+`POST /v1/calculate/ada-risk` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**ada-seven-item** · Revision 1.1.0 · 18 ≤ age < 125 years
+
+**Calculation**
+
+Add age, sex, history, activity and weight points. Flag scores of five or more.
+
+Adults without diagnosed diabetes. Supply weight points from the ADA chart. Screening only. The original Bang model excluded gestational diabetes.
+
+Use the official weight-chart points. Gestational diabetes must be false for the male questionnaire.
+
+Sources include [ada-risk](../references.md#ada-risk).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `age_years` | number | Yes | Age at measurement in years. For integer inputs use completed years. ≥ `18`, < `125` |
+| `sex` | `female`, `male` | Yes | Sex category used by the source equation or reference table. |
+| `gestational_diabetes` | boolean | Yes | Prior gestational diabetes. |
+| `parent_or_sibling_history` | boolean | Yes | Diabetes in a parent or sibling. |
+| `hypertension` | boolean | Yes | History of high blood pressure. |
+| `physically_active` | boolean | Yes | Physical activity response on the ADA form. |
+| `weight_chart_points` | `0`, `1`, `2`, `3` | Yes | Points from item seven of the official ADA form. |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | AdaRiskResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.points` | integer | Yes | Total screening score. |
+| `result.increased_risk` | boolean | Yes | Whether the screening score reaches the instrument threshold. |
+| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/ada-risk \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "age_years": 50,
+  "sex": "male",
+  "gestational_diabetes": false,
+  "parent_or_sibling_history": true,
+  "hypertension": false,
+  "physically_active": true,
+  "weight_chart_points": 1
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'age_years': 50,
+ 'gestational_diabetes': False,
+ 'hypertension': False,
+ 'parent_or_sibling_history': True,
+ 'physically_active': True,
+ 'sex': 'male',
+ 'weight_chart_points': 1}
+print(calculate("ada-risk", **inputs))
+```
+
+```json
+{
+  "calculator": "ada-risk",
+  "method": "ada-seven-item",
+  "method_version": "1.1.0",
+  "result": {
+    "points": 5,
+    "increased_risk": true
+  },
+  "warnings": [
+    "Adults without diagnosed diabetes. Supply weight points from the ADA chart. Screening only. The original Bang model excluded gestational diabetes."
+  ],
+  "references": [
+    "ada-risk"
+  ]
+}
+```
 
 ## estimated-average-glucose
 
@@ -74,6 +162,105 @@ print(calculate("estimated-average-glucose", **inputs))
   ],
   "references": [
     "adag-2008"
+  ]
+}
+```
+
+## findrisc
+
+`POST /v1/calculate/findrisc` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**finnish-eight-item** · Revision 1.1.0 · 18 ≤ age < 125 years
+
+**Calculation**
+
+Sum eight questionnaire items, bands at 7, 12, 15, 21.
+
+Eight-item screening score for adults without diagnosed diabetes. The original 2003 study evaluated a different version. No individual probability is inferred.
+
+If relatives in both groups have diabetes, use first_degree. Use the reference form for eligibility.
+
+Sources include [findrisc-form](../references.md#findrisc-form), [findrisc-guidance](../references.md#findrisc-guidance), [findrisc-2003](../references.md#findrisc-2003).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `weight_kg` | number | Yes | Measured body mass in kilograms. ≤ `700`, > `0` |
+| `height_cm` | number | Yes | Standing height in centimetres. ≤ `300`, > `0` |
+| `age_years` | number | Yes | Age at measurement in years. For integer inputs use completed years. ≥ `18`, < `125` |
+| `sex` | `female`, `male` | Yes | Sex category used by the source equation or reference table. |
+| `waist_cm` | number | Yes | Waist circumference in centimetres, using the specified protocol. ≤ `10000000.0`, > `0` |
+| `daily_activity_30_min` | boolean | Yes | At least 30 minutes of activity per day. |
+| `daily_fruit_or_vegetables` | boolean | Yes | Daily intake of vegetables, berries or fruit. |
+| `bp_medication` | boolean | Yes | History of regular medication for high blood pressure. |
+| `high_glucose_history` | boolean | Yes | Previous elevated blood glucose reading. |
+| `family` | `none`, `extended`, `first_degree` | Yes | Select first_degree for a parent, sibling or child with diabetes. Otherwise select extended for a grandparent, aunt, uncle or first cousin. |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | FindriscResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.points` | integer | Yes | Total screening score. |
+| `result.band` | string | Yes | FINDRISC screening band. |
+| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v1/calculate/findrisc \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "age_years": 50,
+  "height_cm": 180,
+  "weight_kg": 81,
+  "sex": "male",
+  "waist_cm": 90,
+  "daily_activity_30_min": true,
+  "daily_fruit_or_vegetables": true,
+  "bp_medication": false,
+  "high_glucose_history": false,
+  "family": "none"
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'age_years': 50,
+ 'bp_medication': False,
+ 'daily_activity_30_min': True,
+ 'daily_fruit_or_vegetables': True,
+ 'family': 'none',
+ 'height_cm': 180,
+ 'high_glucose_history': False,
+ 'sex': 'male',
+ 'waist_cm': 90,
+ 'weight_kg': 81}
+print(calculate("findrisc", **inputs))
+```
+
+```json
+{
+  "calculator": "findrisc",
+  "method": "finnish-eight-item",
+  "method_version": "1.1.0",
+  "result": {
+    "points": 3,
+    "band": "low"
+  },
+  "warnings": [
+    "Eight-item screening score for adults without diagnosed diabetes. The original 2003 study evaluated a different version. No individual probability is inferred."
+  ],
+  "references": [
+    "findrisc-form",
+    "findrisc-guidance",
+    "findrisc-2003"
   ]
 }
 ```

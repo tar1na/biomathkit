@@ -133,6 +133,34 @@ CASES = {
         0,
     ),
     "lipid-ratios": (dict(hdl_mg_dl=50, total_cholesterol_mg_dl=200), "ratios", {"tc_hdl": 4}, 0),
+    "ada-risk": (
+        dict(
+            age_years=50,
+            sex="male",
+            gestational_diabetes=False,
+            parent_or_sibling_history=True,
+            hypertension=False,
+            physically_active=True,
+            weight_chart_points=1,
+        ),
+        "points",
+        5,
+        0,
+    ),
+    "findrisc": (
+        dict(
+            **MALE,
+            waist_cm=90,
+            daily_activity_30_min=True,
+            daily_fruit_or_vegetables=True,
+            bp_medication=False,
+            high_glucose_history=False,
+            family="none",
+        ),
+        "points",
+        3,
+        0,
+    ),
     "metabolic-criteria": (
         dict(
             age_years=50,

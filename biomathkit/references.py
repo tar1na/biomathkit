@@ -25,6 +25,7 @@ SOURCES = {
         "liu-2018": 30596641,
         "klemera-2006": 16318865,
         "searle-2008": 18826625,
+        "findrisc-2003": 12610029,
         "metabolic-2009": 19805654,
         "abi-2012": 23159553,
         "ase-2017": 28385280,
@@ -52,6 +53,9 @@ SOURCES.update(
         "si": "https://www.amamanualofstyle.com/page/si-conversion-calculator",
         "salt": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Chloride",
         "pnn50": "https://physionet.org/physiotools/wag/pnnlis-1.htm",
+        "ada-risk": "https://professional.diabetes.org/sites/dpro/files/2023-12/type_2_diabetes_risk_test.pdf",
+        "findrisc-form": "https://media.idf.org/media/uploads/sites/2/2026/11/Finrisk-questionnaire.pdf",
+        "findrisc-guidance": "https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/",
         "karvonen": "Karvonen MJ et al. The effects of training on heart rate. Ann Med Exp Biol Fenn 1957;35:307–315.",
     }
 )

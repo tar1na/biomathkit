@@ -19,7 +19,7 @@ Here’s what BioMathKit returns for one synthetic fasting sample with total cho
 
 The sample stayed the same. Changing one argument made the difference. [Try the example](#compare-the-equations) or read the [equations and their limits](docs/api/metabolism.md#lipid-panel).
 
-BioMathKit puts 41 calculations behind a Python library, an HTTP API, a command line and an MCP server. Each answer includes the method revision, references and limitations. The scientific code and tables run offline. You can use the library without starting a server.
+BioMathKit puts 43 calculations behind a Python library, an HTTP API, a command line and an MCP server. Each answer includes the method revision, references and limitations. The scientific code and tables run offline. You can use the library without starting a server.
 
 [Quick start](#quick-start) · [HTTP reference](docs/api.md) · [Calculator index](docs/calculators.md) · [MCP](docs/mcp.md) · [Deployment](deploy/README.md)
 

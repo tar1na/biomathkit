@@ -24,6 +24,8 @@ RULES = {
     "kdm": "Use a positive residual SD for each marker and at least one nonzero slope.",
     "metabolic-criteria": "Systolic pressure must exceed diastolic. Provide the appropriate waist threshold for the population.",
     "framingham-cvd": "Requires prior_cvd=false. HDL cannot exceed total cholesterol.",
+    "ada-risk": "Use the official weight-chart points. Gestational diabetes must be false for the male questionnaire.",
+    "findrisc": "If relatives in both groups have diabetes, use first_degree. Use the reference form for eligibility.",
     "quicki": "The sum of the two logarithms must be positive.",
 }
 

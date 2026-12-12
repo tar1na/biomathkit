@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0rc5",
+  "version": "1.0.0rc6",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -31,9 +31,9 @@
       "evidence": "Code-only scope. Locally supplied dri.json. Reference tables and the example nutrient row are omitted. Only independently programmed numeric rules and energy formulas are shipped. See THIRD_PARTY.md for the basis and scope."
     },
     "ada_and_findrisc": {
-      "decision": "excluded",
+      "decision": "cleared",
       "reviewer": "Codex (automated distribution scope review)",
-      "evidence": "Both questionnaires and scoring operations excluded from all public interfaces, examples and artifacts. See THIRD_PARTY.md for the basis and scope."
+      "evidence": "Scope limited to independently programmed mathematical scoring. No questionnaires, weight chart, advice, translations or graphics. No licence to reproduce forms inferred. See THIRD_PARTY.md for the ADA terms, Finnish and IDF references and WIPO basis."
     },
     "nice_guidance": {
       "decision": "cleared",

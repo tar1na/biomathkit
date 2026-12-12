@@ -1,6 +1,6 @@
 # References
 
-Generated for BioMathKit 1.0.0rc5 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 1.0.0rc6 from the registered methods and [OpenAPI](openapi.json).
 
 Source: CDC/NCHS. The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 
@@ -23,6 +23,12 @@ Used by [ankle-brachial-index](api/cardiovascular.md#ankle-brachial-index).
 [Source record](https://doi.org/10.1161/CIR.0000000000001423)
 
 Used by [lipid-panel](api/metabolism.md#lipid-panel), [lipid-ratios](api/metabolism.md#lipid-ratios).
+
+## ada-risk
+
+[Source record](https://professional.diabetes.org/sites/dpro/files/2023-12/type_2_diabetes_risk_test.pdf)
+
+Used by [ada-risk](api/metabolism.md#ada-risk).
 
 ## adag-2008
 
@@ -113,6 +119,24 @@ Used by [six-minute-walk](api/cardiovascular.md#six-minute-walk).
 [Source record](https://www.fao.org/4/Y5686e/y5686e07.htm)
 
 Used by [tdee](api/energy.md#tdee).
+
+## findrisc-2003
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/12610029/)
+
+Used by [findrisc](api/metabolism.md#findrisc).
+
+## findrisc-form
+
+[Source record](https://media.idf.org/media/uploads/sites/2/2026/11/Finrisk-questionnaire.pdf)
+
+Used by [findrisc](api/metabolism.md#findrisc).
+
+## findrisc-guidance
+
+[Source record](https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/)
+
+Used by [findrisc](api/metabolism.md#findrisc).
 
 ## framingham-2008
 

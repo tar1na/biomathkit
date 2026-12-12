@@ -154,6 +154,186 @@ const catalog = {
   },
   "methods": [
     {
+      "category": "metabolism",
+      "conditions": "Use the official weight-chart points. Gestational diabetes must be false for the male questionnaire.",
+      "formula": "Add age, sex, history, activity and weight points. Flag scores of five or more.",
+      "id": "ada-risk",
+      "limitations": "Adults without diagnosed diabetes. Supply weight points from the ADA chart. Screening only. The original Bang model excluded gestational diabetes.",
+      "max_years_exclusive": 125,
+      "method": "ada-seven-item",
+      "method_version": "1.1.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ada-risk"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "gestational_diabetes": {
+            "description": "Prior gestational diabetes.",
+            "title": "Gestational Diabetes",
+            "type": "boolean"
+          },
+          "hypertension": {
+            "description": "History of high blood pressure.",
+            "title": "Hypertension",
+            "type": "boolean"
+          },
+          "parent_or_sibling_history": {
+            "description": "Diabetes in a parent or sibling.",
+            "title": "Parent Or Sibling History",
+            "type": "boolean"
+          },
+          "physically_active": {
+            "description": "Physical activity response on the ADA form.",
+            "title": "Physically Active",
+            "type": "boolean"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          },
+          "weight_chart_points": {
+            "description": "Points from item seven of the official ADA form.",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "title": "Weight Chart Points",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "age_years",
+          "sex",
+          "gestational_diabetes",
+          "parent_or_sibling_history",
+          "hypertension",
+          "physically_active",
+          "weight_chart_points"
+        ],
+        "title": "Ada",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "AdaRiskResult": {
+            "additionalProperties": false,
+            "properties": {
+              "increased_risk": {
+                "description": "Whether the screening score reaches the instrument threshold.",
+                "title": "Increased Risk",
+                "type": "boolean"
+              },
+              "points": {
+                "description": "Total screening score.",
+                "title": "Points",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "points",
+              "increased_risk"
+            ],
+            "title": "AdaRiskResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v1/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "references": {
+            "description": "Source identifiers resolved by GET /v1/references.",
+            "items": {
+              "type": "string"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "result": {
+            "$ref": "#/$defs/AdaRiskResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "references"
+        ],
+        "title": "AdaRiskResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v1/calculate/ada-risk \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 50,\n  \"sex\": \"male\",\n  \"gestational_diabetes\": false,\n  \"parent_or_sibling_history\": true,\n  \"hypertension\": false,\n  \"physically_active\": true,\n  \"weight_chart_points\": 1\n}'",
+            "json": "{\n  \"age_years\": 50,\n  \"sex\": \"male\",\n  \"gestational_diabetes\": false,\n  \"parent_or_sibling_history\": true,\n  \"hypertension\": false,\n  \"physically_active\": true,\n  \"weight_chart_points\": 1\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 50,\n 'gestational_diabetes': False,\n 'hypertension': False,\n 'parent_or_sibling_history': True,\n 'physically_active': True,\n 'sex': 'male',\n 'weight_chart_points': 1}\nprint(calculate(\"ada-risk\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "ada-risk",
+            "method": "ada-seven-item",
+            "method_version": "1.1.0",
+            "references": [
+              "ada-risk"
+            ],
+            "result": {
+              "increased_risk": true,
+              "points": 5
+            },
+            "warnings": [
+              "Adults without diagnosed diabetes. Supply weight points from the ADA chart. Screening only. The original Bang model excluded gestational diabetes."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "category": "cardiovascular",
       "conditions": "",
       "formula": "Higher ankle systolic pressure / higher brachial systolic pressure.",
@@ -2880,6 +3060,213 @@ const catalog = {
             },
             "warnings": [
               "Unadjusted index. Requires an independent body fat estimate."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "metabolism",
+      "conditions": "If relatives in both groups have diabetes, use first_degree. Use the reference form for eligibility.",
+      "formula": "Sum eight questionnaire items, bands at 7, 12, 15, 21.",
+      "id": "findrisc",
+      "limitations": "Eight-item screening score for adults without diagnosed diabetes. The original 2003 study evaluated a different version. No individual probability is inferred.",
+      "max_years_exclusive": 125,
+      "method": "finnish-eight-item",
+      "method_version": "1.1.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "findrisc-form",
+        "findrisc-guidance",
+        "findrisc-2003"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "bp_medication": {
+            "description": "History of regular medication for high blood pressure.",
+            "title": "Bp Medication",
+            "type": "boolean"
+          },
+          "daily_activity_30_min": {
+            "description": "At least 30 minutes of activity per day.",
+            "title": "Daily Activity 30 Min",
+            "type": "boolean"
+          },
+          "daily_fruit_or_vegetables": {
+            "description": "Daily intake of vegetables, berries or fruit.",
+            "title": "Daily Fruit Or Vegetables",
+            "type": "boolean"
+          },
+          "family": {
+            "description": "Select first_degree for a parent, sibling or child with diabetes. Otherwise select extended for a grandparent, aunt, uncle or first cousin.",
+            "enum": [
+              "none",
+              "extended",
+              "first_degree"
+            ],
+            "title": "Family",
+            "type": "string"
+          },
+          "height_cm": {
+            "description": "Standing height in centimetres.",
+            "exclusiveMinimum": 0,
+            "maximum": 300,
+            "title": "Height Cm",
+            "type": "number"
+          },
+          "high_glucose_history": {
+            "description": "Previous elevated blood glucose reading.",
+            "title": "High Glucose History",
+            "type": "boolean"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          },
+          "waist_cm": {
+            "description": "Waist circumference in centimetres, using the specified protocol.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Waist Cm",
+            "type": "number"
+          },
+          "weight_kg": {
+            "description": "Measured body mass in kilograms.",
+            "exclusiveMinimum": 0,
+            "maximum": 700,
+            "title": "Weight Kg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "weight_kg",
+          "height_cm",
+          "age_years",
+          "sex",
+          "waist_cm",
+          "daily_activity_30_min",
+          "daily_fruit_or_vegetables",
+          "bp_medication",
+          "high_glucose_history",
+          "family"
+        ],
+        "title": "Find",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "FindriscResult": {
+            "additionalProperties": false,
+            "properties": {
+              "band": {
+                "description": "FINDRISC screening band.",
+                "title": "Band",
+                "type": "string"
+              },
+              "points": {
+                "description": "Total screening score.",
+                "title": "Points",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "points",
+              "band"
+            ],
+            "title": "FindriscResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v1/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "references": {
+            "description": "Source identifiers resolved by GET /v1/references.",
+            "items": {
+              "type": "string"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "result": {
+            "$ref": "#/$defs/FindriscResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "references"
+        ],
+        "title": "FindriscResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v1/calculate/findrisc \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 50,\n  \"height_cm\": 180,\n  \"weight_kg\": 81,\n  \"sex\": \"male\",\n  \"waist_cm\": 90,\n  \"daily_activity_30_min\": true,\n  \"daily_fruit_or_vegetables\": true,\n  \"bp_medication\": false,\n  \"high_glucose_history\": false,\n  \"family\": \"none\"\n}'",
+            "json": "{\n  \"age_years\": 50,\n  \"height_cm\": 180,\n  \"weight_kg\": 81,\n  \"sex\": \"male\",\n  \"waist_cm\": 90,\n  \"daily_activity_30_min\": true,\n  \"daily_fruit_or_vegetables\": true,\n  \"bp_medication\": false,\n  \"high_glucose_history\": false,\n  \"family\": \"none\"\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 50,\n 'bp_medication': False,\n 'daily_activity_30_min': True,\n 'daily_fruit_or_vegetables': True,\n 'family': 'none',\n 'height_cm': 180,\n 'high_glucose_history': False,\n 'sex': 'male',\n 'waist_cm': 90,\n 'weight_kg': 81}\nprint(calculate(\"findrisc\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "findrisc",
+            "method": "finnish-eight-item",
+            "method_version": "1.1.0",
+            "references": [
+              "findrisc-form",
+              "findrisc-guidance",
+              "findrisc-2003"
+            ],
+            "result": {
+              "band": "low",
+              "points": 3
+            },
+            "warnings": [
+              "Eight-item screening score for adults without diagnosed diabetes. The original 2003 study evaluated a different version. No individual probability is inferred."
             ]
           }
         }
@@ -8208,6 +8595,7 @@ const catalog = {
     "aap-2017": "https://doi.org/10.1542/peds.2017-1904",
     "abi-2012": "https://pubmed.ncbi.nlm.nih.gov/23159553/",
     "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
+    "ada-risk": "https://professional.diabetes.org/sites/dpro/files/2023-12/type_2_diabetes_risk_test.pdf",
     "adag-2008": "https://pubmed.ncbi.nlm.nih.gov/18540046/",
     "aha-2025": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings",
     "ase-2017": "https://pubmed.ncbi.nlm.nih.gov/28385280/",
@@ -8223,6 +8611,9 @@ const catalog = {
     "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
     "enright-1998": "https://pubmed.ncbi.nlm.nih.gov/9817683/",
     "fao-pal": "https://www.fao.org/4/Y5686e/y5686e07.htm",
+    "findrisc-2003": "https://pubmed.ncbi.nlm.nih.gov/12610029/",
+    "findrisc-form": "https://media.idf.org/media/uploads/sites/2/2026/11/Finrisk-questionnaire.pdf",
+    "findrisc-guidance": "https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/",
     "framingham-2008": "https://pubmed.ncbi.nlm.nih.gov/18212285/",
     "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/",
     "hrv-1996": "https://pubmed.ncbi.nlm.nih.gov/8598068/",
@@ -8257,5 +8648,5 @@ const catalog = {
     "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028",
     "who-waist": "https://www.who.int/publications/i/item/9789241501491"
   },
-  "version": "1.0.0rc5"
+  "version": "1.0.0rc6"
 };

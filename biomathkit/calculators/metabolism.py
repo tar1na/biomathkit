@@ -6,6 +6,7 @@ from pydantic import Field
 
 from ..core import Adult, Contract, Data, Positive, Sex, require
 from ..registry import register
+from .anthropometry import SexBody
 
 
 class Fasting(Contract):
@@ -229,6 +230,85 @@ def ratios(x: Ratio) -> Data:
         n = _non_hdl(x.total_cholesterol_mg_dl, x.hdl_mg_dl)
         require(n >= (x.ldl_mg_dl or 0), "Invalid lipid balance")
     return dict(ratios=result, non_hdl_mg_dl=n)
+
+
+class Ada(Contract):
+    age_years: Adult
+    sex: Sex
+    gestational_diabetes: bool
+    parent_or_sibling_history: bool
+    hypertension: bool
+    physically_active: bool
+    weight_chart_points: Literal[0, 1, 2, 3]
+
+
+@register(
+    "ada-risk",
+    "ada-seven-item",
+    "ada-risk",
+    "Add age, sex, history, activity and weight points. Flag scores of five or more.",
+    "Adults without diagnosed diabetes. Supply weight points from the ADA chart. Screening only. The original Bang model excluded gestational diabetes.",
+    version="1.1.0",
+    points=int,
+    increased_risk=bool,
+)
+def ada(x: Ada) -> Data:
+    require(x.sex == "female" or not x.gestational_diabetes, "Check questionnaire")
+    points = (
+        sum(x.age_years >= i for i in [40, 50, 60])
+        + sum(
+            [
+                x.sex == "male",
+                x.gestational_diabetes,
+                x.parent_or_sibling_history,
+                x.hypertension,
+                not x.physically_active,
+            ]
+        )
+        + x.weight_chart_points
+    )
+    return dict(points=points, increased_risk=points >= 5)
+
+
+class Find(SexBody):
+    waist_cm: Positive
+    daily_activity_30_min: bool
+    daily_fruit_or_vegetables: bool
+    bp_medication: bool
+    high_glucose_history: bool
+    family: Literal["none", "extended", "first_degree"]
+
+
+@register(
+    "findrisc",
+    "finnish-eight-item",
+    "findrisc-form findrisc-guidance findrisc-2003",
+    "Sum eight questionnaire items, bands at 7, 12, 15, 21.",
+    "Eight-item screening score for adults without diagnosed diabetes. The original 2003 study evaluated a different version. No individual probability is inferred.",
+    version="1.1.0",
+    points=int,
+    band=str,
+)
+def findrisc(x: Find) -> Data:
+    low, high = (94, 102) if x.sex == "male" else (80, 88)
+    a = x.age_years
+    total = (0 if a < 45 else 2 if a < 55 else 3 if a < 65 else 4) + (
+        0 if x.index < 25 else 1 if x.index <= 30 else 3
+    )
+    total += 0 if x.waist_cm < low else 3 if x.waist_cm <= high else 4
+    total += (
+        2 * (not x.daily_activity_30_min)
+        + (not x.daily_fruit_or_vegetables)
+        + 2 * x.bp_medication
+        + 5 * x.high_glucose_history
+    )
+    total += {"none": 0, "extended": 3, "first_degree": 5}[x.family]
+    return dict(
+        points=total,
+        band=["low", "slightly_elevated", "moderate", "high", "very_high"][
+            sum(total >= v for v in (7, 12, 15, 21))
+        ],
+    )
 
 
 class Syndrome(Contract):

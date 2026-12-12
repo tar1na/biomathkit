@@ -1,3 +1,7 @@
+# BioMathKit 1.0.0rc6
+
+All 43 calculators are available. Restored structured scoring for ADA and FINDRISC with verified family-history categories and links to the official instruments. ADA now takes `parent_or_sibling_history`. FINDRISC uses `extended` in place of `second_degree` to include first cousins. No questionnaires or weight chart ship with the package.
+
 # BioMathKit 1.0.0rc5
 
 Research candidate with 41 calculations. The CDC reference ships with the package. WHO growth, pediatric blood pressure below age 13 and dietary reference values require [local data](docs/methods.md#optional-reference-files). The server exposes availability at `/v1/datasets` and returns `dataset_unavailable` for missing files. The ADA and FINDRISC scoring endpoints have been removed from the distribution.

@@ -32,8 +32,8 @@ Each row maps the old interface to a calculator ID or records why it was removed
 | `/cardiovascular/blood-pressure-classification` | blood-pressure | Separate pediatric and adult standards. Classify readings only. |
 | `/cardiovascular/heart-rate-variability` | heart-rate-variability | Keep three indices with distinct units. Remove universal categories. |
 | `/cardiovascular/six-minute-walk-test` | six-minute-walk | Apply Enright equations within reference ages. |
-| `/endocrine/diabetes-risk` | retired | Questionnaire scoring excluded from distribution pending instrument rights. |
-| `/endocrine/diabetes-risk-findrisc` | retired | Questionnaire scoring excluded from distribution pending instrument rights. |
+| `/endocrine/diabetes-risk` | ada-risk | Arithmetic scoring only, using structured inputs. See the original form for collection. |
+| `/endocrine/diabetes-risk-findrisc` | findrisc | Arithmetic scoring only, using structured inputs. See the original form for collection. |
 | `/endocrine/estimated-average-glucose` | estimated-average-glucose | ADAG, separate published regressions. |
 | `/endocrine/quicki-index` | quicki | Base 10 logarithms and fasting units. |
 | `/endocrine/homa-ir` | homa1 | Unrounded shared IR. Undefined beta below or at the denominator threshold. |
@@ -130,8 +130,8 @@ Each row maps the old interface to a calculator ID or records why it was removed
 | `calculate_aortic_valve_area` | aortic-valve-area | Continuity equation with explicit dimensions. |
 | `calculate_six_minute_walk_test` | six-minute-walk | Apply Enright equations within reference ages. |
 | `calculate_heart_age` | framingham-cvd | Primary prevention risk only. The published reference profile was verified. Vascular age remains outside this release. |
-| `calculate_diabetes_risk` | retired | Questionnaire scoring excluded from distribution pending instrument rights. |
-| `calculate_diabetes_risk_findrisc` | retired | Questionnaire scoring excluded from distribution pending instrument rights. |
+| `calculate_diabetes_risk` | ada-risk | Arithmetic scoring only, using structured inputs. See the original form for collection. |
+| `calculate_diabetes_risk_findrisc` | findrisc | Arithmetic scoring only, using structured inputs. See the original form for collection. |
 | `calculate_quicki_index` | quicki | Base 10 logarithms and fasting units. |
 | `calculate_homa_ir` | homa1 | Unrounded shared IR. Undefined beta below or at the denominator threshold. |
 | `calculate_estimated_average_glucose` | estimated-average-glucose | ADAG, separate published regressions. |

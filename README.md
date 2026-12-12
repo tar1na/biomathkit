@@ -7,34 +7,200 @@
 
 <p align="center"><strong>Health calculations you can run locally and trace back to the equation.</strong></p>
 
-Imagine you’re importing two cholesterol reports. The total cholesterol, HDL and triglycerides match, but the LDL numbers differ. Before you spend an afternoon debugging your importer, check which equation each lab used.
+[Quick start](#quick-start) · [Documentation site](https://tar1na.github.io/biomathkit/) · [43 calculators](docs/calculators.md) · [Methods](docs/methods.md) · [HTTP API](docs/api.md) · [MCP](docs/mcp.md)
 
-Here’s what BioMathKit returns for one synthetic fasting sample with total cholesterol of 250, HDL of 40 and triglycerides of 300, all in mg/dL.
+## One lipid panel, three LDL estimates
 
-| Equation | Estimated LDL in mg/dL |
+A lab reports an estimated LDL cholesterol of **150 mg/dL**. Can I reproduce that number from the rest of the report?
+
+Take one synthetic fasting sample with total cholesterol of 250, HDL of 40 and triglycerides of 300, all in mg/dL. Here’s what BioMathKit returns.
+
+| Equation | Estimated LDL (mg/dL) |
 |---|---:|
 | Martin–Hopkins | 163.85 |
 | Sampson–NIH | 154.18 |
 | Friedewald | 150.00 |
 
-The sample stayed the same. Changing one argument made the difference. [Try the example](#compare-the-equations) or read the [equations and their limits](docs/api/metabolism.md#lipid-panel).
+Friedewald reproduces the lab’s estimate. Martin–Hopkins gives me **13.85 mg/dL more** from the same three measurements. That’s why I save the equation in my spreadsheet right next to the result.
 
-BioMathKit puts 43 calculations behind a Python library, an HTTP API, a command line and an MCP server. Each answer includes the method revision, references and limitations. The scientific code and tables run offline. You can use the library without starting a server.
+If I leave out the equation, BioMathKit still calculates non-HDL cholesterol (210 mg/dL here). It leaves LDL empty until I choose a method.
 
-[Documentation site](https://tar1na.github.io/biomathkit/) · [Quick start](#quick-start) · [HTTP reference](docs/api.md) · [Calculator index](docs/calculators.md) · [MCP](docs/mcp.md) · [Deployment](deploy/README.md)
+BioMathKit is an offline Python library with 43 health calculators. Each result includes the method, its revision, reference IDs and any warnings. You can also use the command line, HTTP API or MCP.
 
-CDC BMI-for-age and the equation-based calculations work immediately. WHO growth, blood pressure below age 13 and dietary reference lookups need [optional reference files](docs/methods.md#optional-reference-files). The library never downloads them in the background.
+> **For research and education.** BioMathKit has automated tests. It hasn’t undergone independent scientific review or clinical validation. The examples use synthetic data. Results can’t diagnose a condition or recommend treatment.
 
 ## Quick start
 
-**BioMathKit 1.0.0 is for research and education.** The calculations have automated test coverage and published references. They have not undergone independent scientific review or clinical validation. Use synthetic data to explore the API. The results cannot diagnose a condition or recommend treatment.
+Use Python 3.12–3.14 on Linux or macOS. The library runs without a server. In a virtual environment, install [BioMathKit from PyPI](https://pypi.org/project/biomathkit/).
 
-### Run locally with Docker
+```sh
+python -m pip install "biomathkit==1.0.0"
+```
 
-From the repository root on Linux with Docker Compose, run
+<details>
+<summary>Install from the tagged source instead</summary>
+
+
+```sh
+git clone --depth 1 --branch v1.0.0 https://github.com/tar1na/biomathkit.git
+cd biomathkit
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+```
+
+</details>
+
+### Compare the equations
+
+```python
+from biomathkit import calculate
+
+panel = {
+    "total_cholesterol_mg_dl": 250,
+    "hdl_mg_dl": 40,
+    "triglycerides_mg_dl": 300,
+    "fasting": True,
+}
+
+for equation in ("martin-hopkins", "sampson", "friedewald"):
+    answer = calculate("lipid-panel", equation=equation, **panel)
+    result = answer["result"]
+    print(f"{result['equation']} {result['ldl_mg_dl']:.2f}")
+
+without_equation = calculate("lipid-panel", **panel)["result"]
+print(without_equation["non_hdl_mg_dl"], without_equation["ldl_mg_dl"])
+```
+
+```text
+martin-hopkins 163.85
+sampson 154.18
+friedewald 150.00
+210.0 None
+```
+
+All three estimates have `"method": "lipid-panel"`. Save **`answer["result"]["equation"]`** alongside the unrounded result and `answer["method_version"]` to tell them apart.
+
+[How the equations differ](docs/api/metabolism.md#lipid-panel) · [What to save to reproduce a result](docs/usage.md#reproduce-a-result)
+
+### Inspect a method from the command line
+
+```sh
+biomathkit describe lipid-panel
+biomathkit list --population adolescent
+biomathkit verify
+```
+
+On a fresh install of 1.0.0, `43 contracts and 1/12 datasets verified` means the check passed. The contracts describe the inputs and outputs of all 43 calculators. The one bundled dataset is the CDC BMI-for-age reference.
+
+## What can I calculate?
+
+| Area | Examples |
+|---|---|
+| [Metabolism](docs/api/metabolism.md) | LDL estimates, HOMA1, QUICKI, ADA and FINDRISC scores |
+| [Growth](docs/api/growth.md) | BMI, height, weight and head circumference for age |
+| [Cardiovascular](docs/api/cardiovascular.md) | Heart rate variability, QT correction, blood pressure categories |
+| [Longevity](docs/api/longevity.md) | Blood-based PhenoAge, Klemera–Doubal method, frailty index |
+| [Body measurements](docs/api/anthropometry.md) | BMI, body surface area, waist ratios and body composition estimates |
+| [Energy](docs/api/energy.md) | Resting energy, daily expenditure and energy requirements |
+| [Nutrition](docs/api/nutrition.md) | Meal energy, macronutrient amounts and dietary reference values |
+| [Unit conversions](docs/api/conversion.md) | Glucose and other blood markers, salt and sodium |
+
+**Which files do I need?** The examples here run with the bundled data. WHO growth, blood pressure for ages 1–12 and dietary reference values need [additional files](docs/methods.md#optional-reference-files). If a file is missing, Python raises `DatasetUnavailable`. BioMathKit never downloads a table or substitutes another reference.
+
+**Source: CDC/NCHS.** The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
+
+## More examples
+
+Expand an example to see the inputs, the Python code and the result.
+
+<details>
+<summary>BMI for age · Which growth reference did you use?</summary>
+
+This example uses the CDC 2022 reference and an age of 132 months.
+
+```python
+from biomathkit import calculate
+
+answer = calculate(
+    "bmi-for-age",
+    reference="cdc-2022",
+    sex="female",
+    age_months=132,
+    height_cm=145,
+    weight_kg=36,
+)
+print(round(answer["result"]["percentile"], 1))
+```
+
+The result is the **44.8th percentile**. Save the reference name alongside it. [Growth methods and age limits](docs/api/growth.md)
+
+</details>
+
+<details>
+<summary>PhenoAge · What unit does the equation expect for CRP?</summary>
+
+Check the unit for C-reactive protein. For this equation, 1 mg/L goes in as `crp_mg_dl=0.1`.
+
+```python
+from biomathkit import calculate
+
+answer = calculate(
+    "phenoage",
+    age_years=50,
+    albumin_g_l=43,
+    creatinine_umol_l=80,
+    glucose_mmol_l=5,
+    crp_mg_dl=0.1,
+    lymphocytes_percent=30,
+    mcv_fl=90,
+    rdw_percent=13,
+    alkaline_phosphatase_u_l=70,
+    wbc_10e9_l=6,
+)
+print(round(answer["result"]["phenoage_years"], 2))
+```
+
+The [blood chemistry model](docs/api/longevity.md#phenoage) returns **42.63 years** for these synthetic inputs. That estimate alone can’t tell you how fast someone is aging.
+
+</details>
+
+<details>
+<summary>Daily energy needs · Why save the method version too?</summary>
+
+```python
+from biomathkit import calculate
+
+answer = calculate(
+    "energy-requirement",
+    age_years=32,
+    sex="female",
+    height_cm=168,
+    weight_kg=64,
+    activity="active",
+)
+print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
+```
+
+The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 1.0.0** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+
+For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](docs/methods.md#optional-reference-files).
+
+</details>
+
+## Use the HTTP API
+
+From the repository root on Linux, start the server with Docker Compose.
 
 ```sh
 docker compose up -d --build --wait
+```
+
+For a Python server, run `python -m pip install "biomathkit[api]==1.0.0"` and then `biomathkit serve`.
+
+### Inspect a complete response
+
+```sh
 curl -fsS http://127.0.0.1:8000/v1/calculate/bmi \
   -H 'Content-Type: application/json' \
   -d '{"age_years":35,"height_cm":175,"weight_kg":70}'
@@ -51,100 +217,10 @@ curl -fsS http://127.0.0.1:8000/v1/calculate/bmi \
 }
 ```
 
-The local profile binds to loopback. Open [Swagger UI](http://127.0.0.1:8000/docs) or [ReDoc](http://127.0.0.1:8000/redoc). For shared access use the [HTTPS setup with Caddy and API keys](deploy/README.md#shared-https-with-caddy).
+The warning tells you where the method applies. The reference ID points to [the source for those categories](docs/references.md#cdc-adult).
 
-### Install from this checkout
-
-Use Python 3.12 through 3.14 on Linux or macOS. In a virtual environment, install the library and optional transports with
-
-```sh
-python -m pip install ".[api,mcp]"
-biomathkit verify
-biomathkit calculate bmi --age-years 35 --height-cm 175 --weight-kg 70
-```
-
-Use `python -m pip install .` for the library alone. To start the HTTP server without Docker, run `biomathkit serve` with the API extra installed.
-
-### Install a published version
-
-Choose one of these installation commands. The first installs the library in your current environment. The other two give the command line its own environment.
-
-```sh
-python -m pip install biomathkit
-pipx install "biomathkit[api,mcp]"
-uv tool install "biomathkit[api,mcp]"
-```
-
-## Compare the equations
-
-```python
-from biomathkit import calculate
-
-panel = dict(total_cholesterol_mg_dl=250, hdl_mg_dl=40)
-print(calculate("lipid-panel", **panel)["result"]["non_hdl_mg_dl"])
-
-for equation in ("martin-hopkins", "sampson", "friedewald"):
-    answer = calculate(
-        "lipid-panel",
-        **panel,
-        fasting=True,
-        triglycerides_mg_dl=300,
-        equation=equation,
-    )
-    print(equation, round(answer["result"]["ldl_mg_dl"], 2))
-```
-
-The first call returns 210 mg/dL for non-HDL cholesterol. It needs only two measurements. The three LDL estimates use the same input units and retain full precision until you round them for display.
-
-## More examples
-
-### Compare a measurement with a growth reference
-
-A child’s BMI needs a reference for age and sex. This example uses a synthetic 11-year-old and the CDC 2022 reference.
-
-```python
-from biomathkit import calculate
-
-answer = calculate(
-    "bmi-for-age",
-    sex="female",
-    reference="cdc-2022",
-    age_months=132,
-    weight_kg=36,
-    height_cm=145,
-)
-print(round(answer["result"]["percentile"], 1))
-```
-
-The result is the 44.8th percentile. See [growth methods](docs/api/growth.md) for age limits, supported measurements and the optional WHO references.
-
-Source: CDC/NCHS. The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
-
-### Go from energy to nutrient ranges
-
-```python
-from biomathkit import calculate
-
-energy = calculate(
-    "energy-requirement",
-    age_years=32,
-    sex="female",
-    height_cm=168,
-    weight_kg=64,
-    activity="active",
-)["result"]["kcal_day"]
-nutrients = calculate(
-    "dietary-reference",
-    age_years=32,
-    sex="female",
-    energy_kcal=energy,
-)["result"]
-print(nutrients["amdr_grams_day"]["carbohydrate"])
-```
-
-The two daily amounts are the lower and upper ends of the reference range. See the [energy equations](docs/api/energy.md) and [nutrition reference](docs/api/nutrition.md) for life-stage differences.
-
-### Request two heart-rate ranges
+<details>
+<summary>Calculate two heart rate ranges</summary>
 
 ```sh
 curl -fsS http://127.0.0.1:8000/v1/calculate/target-heart-rate \
@@ -152,32 +228,12 @@ curl -fsS http://127.0.0.1:8000/v1/calculate/target-heart-rate \
   -d '{"age_years":40,"resting_bpm":60,"measured_max_bpm":190,"basis":"reserve","zones":[{"lower_percent":50,"upper_percent":70},{"lower_percent":70,"upper_percent":85}]}'
 ```
 
-For this example the two ranges are 125–151 and 151–170.5 beats/min. The caller chooses the percentages. Read [how the basis changes the result](docs/api/cardiovascular.md#target-heart-rate).
+The two ranges are **125–151** and **151–170.5 beats/min**. The caller chooses the percentages. [How the basis changes the result](docs/api/cardiovascular.md#target-heart-rate)
 
-### Explore biological age
+</details>
 
-```python
-from biomathkit import calculate
-
-age = calculate(
-    "phenoage",
-    age_years=50,
-    albumin_g_l=43,
-    creatinine_umol_l=80,
-    glucose_mmol_l=5,
-    crp_mg_dl=0.1,
-    lymphocytes_percent=30,
-    mcv_fl=90,
-    rdw_percent=13,
-    alkaline_phosphatase_u_l=70,
-    wbc_10e9_l=6,
-)
-print(round(age["result"]["phenoage_years"], 2))
-```
-
-This blood chemistry example uses CRP in mg/dL. [PhenoAge and KDM](docs/api/longevity.md) use different inputs and assumptions.
-
-### Send a batch
+<details>
+<summary>Send two calculations in one request</summary>
 
 ```sh
 curl -fsS http://127.0.0.1:8000/v1/batch \
@@ -185,25 +241,37 @@ curl -fsS http://127.0.0.1:8000/v1/batch \
   -d '[{"calculator":"bmi","inputs":{"age_years":35,"weight_kg":70,"height_cm":175}},{"calculator":"qtc","inputs":{"qt_ms":410,"rr_ms":1000}}]'
 ```
 
-Check each result in order. A valid batch can contain a mix of answers and errors. See [batch requests](docs/usage.md#batch-requests) and the [TypeScript example](examples/client.ts).
+Results follow the input order. Check each entry for errors, even when the server returns HTTP 200. See [batch requests](docs/usage.md#batch-requests) and the [TypeScript example](examples/client.ts).
 
-### Connect an AI agent
+</details>
 
-With the MCP extra installed, point a local MCP client at the executable and pass the following arguments.
+The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://127.0.0.1:8000/docs) or [ReDoc](http://127.0.0.1:8000/redoc). For shared access, follow the [HTTPS and API key setup](deploy/README.md#shared-https-with-caddy).
+
+## Connect an AI agent
+
+Run `python -m pip install "biomathkit[mcp]==1.0.0"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
 
 ```json
-{"mcpServers":{"biomathkit":{"command":"biomathkit","args":["mcp"]}}}
+{
+  "mcpServers": {
+    "biomathkit": {"command": "biomathkit", "args": ["mcp"]}
+  }
+}
 ```
 
-Try asking the client to call `lipid_panel` with synthetic total cholesterol of 250 and HDL of 40 mg/dL. The [MCP guide](docs/mcp.md) explains tool names, the inputs object and remote authentication.
+Try this prompt with the [local MCP tools](docs/mcp.md).
+
+> Call `lipid_panel` three times with the same synthetic fasting sample. Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL. Use `martin-hopkins`, `sampson` and `friedewald` in turn. Show the estimated LDL, equation and method version for each call. Include the warnings from the tool.
+
+Local MCP tools call Python directly. Your AI client or model provider may still store prompts and tool calls. Keep personal measurements out of prompts, issues, screenshots and shell history.
 
 ## Documentation
 
-- [HTTP API](docs/api.md) · [All calculators](docs/calculators.md) · [OpenAPI](docs/openapi.json)
-- [How to use BioMathKit](docs/usage.md) · [Operations](docs/operations.md) · [Deployment](deploy/README.md)
-- [Scientific methods](docs/methods.md) · [Sources](docs/references.md) · [Migration register](docs/audit.md)
+- [Calculator index](docs/calculators.md) · [Method notes](docs/methods.md) · [Sources](docs/references.md)
+- [Usage guide](docs/usage.md) · [HTTP API](docs/api.md) · [OpenAPI](docs/openapi.json) · [MCP](docs/mcp.md)
+- [Deployment](deploy/README.md) · [Operations](docs/operations.md) · [Migration guide](docs/audit.md)
 - [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Open `docs/index.html` in a browser to explore the examples offline. The static catalog contains synthetic data. Interactive server documentation loads external UI assets. Calculations themselves make no external calls. Keep real measurements out of shell history, screenshots, issue reports and untrusted AI clients.
+Open `docs/index.html` to explore the catalog offline. Interactive API docs load external assets. The calculations make no network requests.
 
 Copyright © 2026 Teemu Arina. BioMathKit code is licensed under [AGPL-3.0-only](LICENSE). See [third-party notices](THIRD_PARTY.md) and the server’s `/source` route.

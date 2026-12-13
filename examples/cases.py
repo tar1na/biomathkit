@@ -594,3 +594,35 @@ CASES.update(
         "apolipoprotein-ratio": (dict(apob_g_l=0.75, apoa1_g_l=1.5), "ratio", 0.5, 0),
     }
 )
+
+CASES.update(
+    {
+        "measurement-trend": (
+            dict(
+                analyte="hematocrit",
+                unit="%",
+                comparable=True,
+                observations=[dict(day="2025-01-01", value=40), dict(day="2025-02-01", value=42)],
+            ),
+            "percentage_points",
+            2,
+            0,
+        ),
+        "reference-change": (
+            dict(
+                analyte="synthetic",
+                unit="mg/L",
+                baseline=50,
+                follow_up=60,
+                analytical_cv_percent=3,
+                biological_cv_percent=4,
+                analytical_source="Synthetic QC",
+                biological_source="Synthetic study",
+                comparable=True,
+            ),
+            "rcv_percent",
+            13.8592929113,
+            1e-8,
+        ),
+    }
+)

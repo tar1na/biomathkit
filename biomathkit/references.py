@@ -154,3 +154,14 @@ SOURCES.update(
         "gmi-consensus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532493/",
     }
 )
+
+SOURCES.update(
+    {
+        "variation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694803/",
+        "sample-cv": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/coefvari.htm",
+        "linregress": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html",
+        "theil-sen": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html",
+        "mad": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.median_abs_deviation.html",
+        "lab-limits": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+    }
+)

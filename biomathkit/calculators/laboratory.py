@@ -1,6 +1,7 @@
 """Normalize structured observations without guessing identity or units."""
 
 from datetime import datetime
+from math import isclose
 from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
@@ -136,6 +137,56 @@ BINDINGS = {
 }
 
 
+def audit(measurements: list[LabValue]) -> list[str]:
+    """Report inconsistencies without fixing, inferring, or replacing any measurement."""
+    issues = []
+    seen: dict[str, Normalized] = {}
+    for key in ("collected_at", "sample_id", "fasting"):
+        if len({getattr(r, key) for r in measurements} - {None}) > 1:
+            issues.append("conflicting_" + key)
+    for i, m in enumerate(measurements):
+        if m.reported and "," in m.reported:
+            issues.append(f"{i}:ambiguous_separator")
+        if m.reported and m.value is not None and "," not in m.reported:
+            try:
+                if float(m.reported) != m.value:
+                    issues.append(f"{i}:transcription_mismatch")
+            except ValueError:
+                issues.append(f"{i}:unparsed_number")
+        r = normalize(m, "conventional")
+        if m.analyte in seen:
+            old = seen[m.analyte]
+            code = "duplicate" if (r.value, r.comparator) == (old.value, old.comparator) else "conflict"
+            issues.append(code + ":" + m.analyte)
+        seen[m.analyte] = r
+        if (
+            r.value is not None
+            and r.comparator == "="
+            and m.analyte in ("hematocrit", "rdw_cv", "lymphocytes_percent")
+            and r.value > 100
+        ):
+            issues.append(f"{i}:invalid_percent")
+    if len(measurements) > 1 and not any(
+        all(getattr(r, a) for r in measurements) for a in ("sample_id", "collected_at")
+    ):
+        issues.append("unconfirmed_draw")
+    if issues:
+        return issues
+    vals = {k: v.value for k, v in seen.items() if v.value is not None and v.comparator == "="}
+    for a, b, c in (
+        ("total_cholesterol", "hdl_cholesterol", "non_hdl_cholesterol"),
+        ("total_protein", "albumin", "globulin"),
+        ("tibc", "iron", "uibc"),
+    ):
+        if a in vals and b in vals and vals[a] < vals[b]:
+            issues.append("negative_difference:" + a)
+        if {a, b, c} <= vals.keys() and not isclose(
+            vals[a] - vals[b], vals[c], rel_tol=1e-12, abs_tol=1e-12
+        ):
+            issues.append("check_rounding_or_values:" + c)
+    return issues
+
+
 class Panel(Contract):
     measurements: Annotated[list[LabValue], Field(min_length=1, max_length=128)]
     target: Target = "si"
@@ -146,7 +197,7 @@ class Panel(Contract):
 @register(
     "lab-panel",
     "panel-units",
-    LAB_REFS,
+    LAB_REFS + " lab-limits proteins cdc-iron acc-lipids-2026",
     "Normalize a panel or prepare inputs for a specific calculator. Preserve the supplied reference ranges, sample metadata and bounds.",
     "One draw per calculation. Supply collection time or shared sample ID for multi-input calculations. Pass only validated prepared inputs to a calculator.",
     ages=ALL,
@@ -164,23 +215,14 @@ def panel(x: Panel) -> Data:
         for m in x.measurements
     ]
     issues = [f"{i}:{r.issue}" for i, r in enumerate(rows) if r.issue]
+    issues.extend(audit(x.measurements))
     missing = [f"{i}:{r.original.analyte}" for i, r in enumerate(rows) if r.value is None]
     prepared: Data | None = None
     if mapping:
         args: Data = {}
         selected = [r for r in rows if r.original.analyte in mapping]
-        for attr in ("sample_id", "collected_at", "fasting"):
-            labels = {getattr(r.original, attr) for r in selected}
-            if len(labels - {None}) > 1:
-                issues.append("conflicting_" + attr)
-        if len(selected) > 1 and not any(
-            all(getattr(r.original, a) for r in selected) for a in ("sample_id", "collected_at")
-        ):
-            issues.append("unconfirmed_draw")
         for r in selected:
             field = mapping[r.original.analyte][0]
-            if field in args:
-                issues.append("duplicate:" + field)
             if r.comparator != "=":
                 issues.append("non_point:" + field)
             if r.value is not None:

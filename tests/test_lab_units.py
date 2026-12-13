@@ -78,8 +78,9 @@ def test_prepare():
     assert not panel(lipid[:2], "lipid-panel", equation="sampson")["quality"]["complete"]
     assert panel(lipid[:2], "lipid-panel")["result"]["prepared"]
     assert panel([lipid[0] | dict(value=10), lipid[1]], "lipid-panel")["result"]["issues"] == [
-        "outside_method_domain"
+        "negative_difference:total_cholesterol"
     ]
     assert panel([a | dict(unit=None)])["result"]["issues"] == ["0:missing_unit"]
     assert panel([a | dict(unit=None)], "quicki")["result"]["prepared"] is None
     assert panel([lipid[0] | dict(fasting=None)], "lipid-panel")["result"]["prepared"] is None
+    assert panel([a, b], "homa1", age_years=12)["result"]["issues"] == ["outside_method_domain"]

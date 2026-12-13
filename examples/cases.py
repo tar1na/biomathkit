@@ -520,3 +520,77 @@ CASES.update(
         ),
     }
 )
+
+CASES.update(
+    {
+        "egfr": (
+            dict(age_years=50, sex="male", creatinine_mg_dl=0.9),
+            "egfr_ml_min_1_73m2",
+            104.0490129932,
+            1e-8,
+        ),
+        "egfr-u25": (
+            dict(age_years=12, sex="female", height_cm=150, creatinine_mg_dl=0.75),
+            "egfr_ml_min_1_73m2",
+            72.2,
+            1e-8,
+        ),
+        "urine-acr": (dict(albumin_mg_l=24, creatinine_mg_dl=80), "mg_g", 30, 0),
+        "iron-panel": (dict(iron_ug_dl=80, uibc_ug_dl=240), "saturation_percent", 25, 0),
+        "protein-panel": (dict(total_protein_g_l=70, albumin_g_l=42), "albumin_globulin_ratio", 1.5, 0),
+        "red-cell-indices": (
+            dict(hemoglobin_g_dl=15, hematocrit_percent=45, rbc_10e12_l=5),
+            "mcv_fl",
+            90,
+            0,
+        ),
+        "white-cell-differential": (
+            dict(wbc_10e9_l=6, percentages=dict(neutrophils=60, lymphocytes=30)),
+            "nlr",
+            2,
+            1e-10,
+        ),
+        "anion-gap": (
+            dict(sodium_mmol_l=140, chloride_mmol_l=105, bicarbonate_mmol_l=24),
+            "gap_mmol_l",
+            11,
+            0,
+        ),
+        "serum-osmolality": (
+            dict(
+                sodium_mmol_l=140, glucose_mg_dl=90, bun_mg_dl=14, ethanol_mg_dl=0, measured_mosm_kg=293
+            ),
+            "gap_mosm_kg",
+            3,
+            0,
+        ),
+        "fib-4": (
+            dict(
+                age_years=50,
+                ast_u_l=30,
+                alt_u_l=25,
+                platelets_10e9_l=200,
+                population="masld",
+                acute_illness=False,
+            ),
+            "score",
+            1.5,
+            0,
+        ),
+        "apri": (
+            dict(
+                age_years=50, ast_u_l=40, ast_uln_u_l=40, platelets_10e9_l=200, population="chronic_hcv"
+            ),
+            "score",
+            0.5,
+            0,
+        ),
+        "glucose-management-indicator": (
+            dict(age_years=40, mean_sensor_mg_dl=150, coverage_percent=90, window_days=14),
+            "gmi_percent",
+            6.898,
+            1e-9,
+        ),
+        "apolipoprotein-ratio": (dict(apob_g_l=0.75, apoa1_g_l=1.5), "ratio", 0.5, 0),
+    }
+)

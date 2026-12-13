@@ -4,6 +4,7 @@ from .calculators import (  # noqa: F401
     anthropometry,
     assessment,
     cardiovascular,
+    chemistry,
     conversion,
     diet,
     energy,
@@ -15,6 +16,7 @@ from .calculators import (  # noqa: F401
     metabolism,
     nutrition,
     optimization,
+    renal,
 )
 from .calculators.optimization import SolverUnavailable
 from .core import DatasetUnavailable

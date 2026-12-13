@@ -134,3 +134,23 @@ SOURCES.update(
     }
 )
 SOURCES["nist-urea"] = "https://webbook.nist.gov/cgi/cbook.cgi?ID=C57136"
+
+_GFR = "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/"
+SOURCES.update(
+    {
+        "ckd-epi-2021": _GFR + "adults",
+        "ckid-u25": _GFR + "children-adolescents-young-adults",
+        "urine-acr": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd/assess-urine-albumin",
+        "proteins": "https://www.ncbi.nlm.nih.gov/books/NBK204/",
+        "cbc-indices": "https://www.ncbi.nlm.nih.gov/books/NBK611292/table/ch3.tab29/",
+        "differential": "https://www.medschool.lsuhsc.edu/pathology/docs/CBC%20Part%202%20-%20WBC%20Differential%20%26%20Morphology.pdf",
+        "nlr": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217256/",
+        "interheart": "https://pubmed.ncbi.nlm.nih.gov/18640459/",
+        "merck-anion": "https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders",
+        "ucsf-osm": "https://hospitalhandbook.ucsf.edu/appendix-formulas/appendix-formulas",
+        "uw-fibrosis": "https://cdn.hepatitisc.uw.edu/pdf/evaluation-staging-monitoring/evaluation-staging/core-concept/all",
+        "aasld-fib4": "https://www.aasld.org/liver-fellow-network/core-series/clinical-pearls/spare-me-jab-noninvasive-assessment-patients-masld",
+        "gmi-2018": "https://doi.org/10.2337/dc18-1581",
+        "gmi-consensus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532493/",
+    }
+)

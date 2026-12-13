@@ -2,7 +2,7 @@
 
 from fastmcp import FastMCP
 
-from .core import Contract, Data
+from .core import Contract
 from .registry import REGISTRY, Method
 
 
@@ -10,8 +10,8 @@ def build_mcp() -> FastMCP:
     server = FastMCP("BioMathKit", mask_error_details=True, strict_input_validation=True)
 
     def attach(spec: Method) -> None:
-        def tool(inputs: Contract) -> Data:
-            return spec.evaluate(inputs)
+        def tool(inputs: Contract) -> Contract:
+            return spec.evaluate_model(inputs)
 
         tool.__annotations__["inputs"] = spec.request
         tool.__annotations__["return"] = spec.response

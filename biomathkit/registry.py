@@ -104,6 +104,9 @@ class Method:
         )
 
     def evaluate(self, request: Contract) -> Data:
+        return self.evaluate_model(request).model_dump(mode="json")
+
+    def evaluate_model(self, request: Contract) -> Contract:
         datasets: dict[str, str] = {}
         token = USED_TABLES.set(datasets)
         try:
@@ -124,7 +127,7 @@ class Method:
                 result=result,
                 warnings=[self.limitation] if self.limitation else [],
             )
-        ).model_dump(mode="json")
+        )
 
 
 REGISTRY: dict[str, Method] = {}

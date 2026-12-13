@@ -31,7 +31,7 @@ Repository = "https://github.com/tar1na/biomathkit"
 [project.optional-dependencies]
 api = ["fastapi>=0.120,<1","uvicorn[standard]>=0.35","prometheus-client>=0.22","redis>=6"]
 optimization = ["scipy>=1.15,<2"]
-mcp = ["fastmcp>=3.2,<4"]
+mcp = ["fastmcp>=3.2,<5"]
 [project.scripts]
 biomathkit = "biomathkit.cli:main"
 [dependency-groups]

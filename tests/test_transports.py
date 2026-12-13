@@ -69,6 +69,7 @@ def test_additional_modes(api):
         assert api.post("/v2/calculate/" + slug, json=inputs, headers=AUTH).json() == expected
 
 
+@pytest.mark.filterwarnings("error:Pydantic serializer warnings:UserWarning")
 def test_mcp():
     async def verify():
         async with Client(build_mcp()) as mcp:

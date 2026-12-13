@@ -66,3 +66,24 @@ The [NHANES laboratory manual](https://wwwn.cdc.gov/nchs/data/nhanes/public/2021
 | MCHC | 0.300 g/dL | 66 |
 
 The check allows half a last place in each input and the reported output, then propagates the input interval through the ratio. In 181 of 22,779 comparisons the intervals did not overlap. The data alone cannot establish why each difference occurred. Keep the laboratory's original values. Treat recalculation as an arithmetic cross-check, never as an instruction to replace a result.
+
+### External kidney calculator comparisons
+
+The [CKiD study workbook](https://github.com/ckidstudy/CKiD_U25/tree/da0a6c3a498f39cc30262a9cc42b8616e06ba8cb) contains eight populated examples, including a fractional age. All 24 creatinine, cystatin C and combined estimates agreed with the stored spreadsheet values within 1.43 × 10⁻¹⁴ mL/min/1.73 m². The check reads cached cell values with the workbook in read-only mode.
+
+A second check uses the [NIDDK adult and pediatric calculators](https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/laboratory-evaluation/estimated-gfr-calculators/adults-pediatrics). It runs the original, hash-checked browser calculator in an offline Chromium context. The 44 synthetic profiles cover both sexes, both creatinine unit conventions, adult equation breakpoints and the U25 age bands. All 48 adult and 60 U25 estimates agreed at NIDDK's displayed whole-number precision. The comparison covers adult creatinine and combined estimates, plus all three U25 estimates. It evaluates equation agreement and does not compare any estimate to measured filtration.
+
+Run the workbook check from the checkout. The browser comparison also needs the explorer development dependencies and Playwright's Chromium.
+
+```sh
+uv run --locked --with openpyxl python -m scripts.verify_renal
+npm ci --prefix scripts/explorer
+npm exec --prefix scripts/explorer -- playwright install chromium
+uv run --locked --with openpyxl python -m scripts.verify_renal --browser
+```
+
+For offline replay pass `--inputs DIRECTORY` containing the original workbook as `u25.xlsx` and, for the browser check, the decompressed NIDDK calculator script as `gfr.js`. [The verifier](../scripts/verify_renal.py) pins both sources. Neither source file ships with BioMathKit.
+
+### Blood glucose reporting
+
+All eight paired NGSP and IFCC results in the [NGSP conversion table](https://ngsp.org/convert1.asp) agree in both directions at their displayed precision. The separate CGM-derived GMI calculation matches the nine one-decimal examples in [Bergenstal et al., Table 1](https://doi.org/10.2337/dc18-1581). The [tests](../tests/test_chemistry.py) perform these checks without network access.

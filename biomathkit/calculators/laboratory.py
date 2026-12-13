@@ -21,7 +21,9 @@ Comparator = Literal["=", "<", "<=", ">", ">=", "missing", "not_detected"]
 
 class LabValue(Contract):
     analyte: Label = Field(
-        description="Exact lab ID. Supported values include " + ", ".join(sorted(LABS)) + "."
+        description="Canonical lab ID, case-insensitive. Supported values include "
+        + ", ".join(sorted(LABS))
+        + "."
     )
     unit: Label | None = None
     value: Nonnegative | None = None
@@ -33,6 +35,10 @@ class LabValue(Contract):
     lower: Nonnegative | None = None
     upper: Nonnegative | None = None
     reported: Label | None = None
+
+    @property
+    def key(self) -> str:
+        return self.analyte.strip().lower()
 
     @model_validator(mode="after")
     def consistent(self) -> Self:
@@ -64,14 +70,14 @@ class Normalized(Contract):
 
 
 def normalize(row: LabValue, target: str) -> Normalized:
-    rule = LABS.get(row.analyte)
+    rule = LABS.get(row.key)
     base: Data = dict(
         original=row,
         comparator=row.comparator,
         source=rule.source if rule else None,
         note=rule.note if rule else "",
     )
-    conversion = scale(row.analyte, row.unit or "", target)
+    conversion = scale(row.key, row.unit or "", target)
     issue = None
     if row.unit is None:
         issue = "missing_unit"
@@ -156,15 +162,15 @@ def audit(measurements: list[LabValue]) -> list[str]:
             except ValueError:
                 issues.append(f"{i}:unparsed_number")
         r = normalize(m, "conventional")
-        if m.analyte in seen:
-            old = seen[m.analyte]
+        if m.key in seen:
+            old = seen[m.key]
             code = "duplicate" if (r.value, r.comparator) == (old.value, old.comparator) else "conflict"
-            issues.append(code + ":" + m.analyte)
-        seen[m.analyte] = r
+            issues.append(code + ":" + m.key)
+        seen[m.key] = r
         if (
             r.value is not None
             and r.comparator == "="
-            and m.analyte in ("hematocrit", "rdw_cv", "lymphocytes_percent")
+            and m.key in ("hematocrit", "rdw_cv", "lymphocytes_percent")
             and r.value > 100
         ):
             issues.append(f"{i}:invalid_percent")
@@ -215,18 +221,17 @@ def panel(x: Panel) -> Data:
     mapping = BINDINGS.get(x.target, {})
     require(x.equation is None or x.target == "lipid-panel", "Equation is only applicable to lipids")
     rows = [
-        normalize(m, mapping.get(m.analyte, ("", "si" if mapping else x.target))[1])
-        for m in x.measurements
+        normalize(m, mapping.get(m.key, ("", "si" if mapping else x.target))[1]) for m in x.measurements
     ]
     issues = [f"{i}:{r.issue}" for i, r in enumerate(rows) if r.issue]
     issues.extend(audit(x.measurements))
-    missing = [f"{i}:{r.original.analyte}" for i, r in enumerate(rows) if r.value is None]
+    missing = [f"{i}:{r.original.key}" for i, r in enumerate(rows) if r.value is None]
     prepared: Data | None = None
     if mapping:
         args: Data = {}
-        selected = [r for r in rows if r.original.analyte in mapping]
+        selected = [r for r in rows if r.original.key in mapping]
         for r in selected:
-            field = mapping[r.original.analyte][0]
+            field = mapping[r.original.key][0]
             if r.comparator != "=":
                 issues.append("non_point:" + field)
             if r.value is not None:

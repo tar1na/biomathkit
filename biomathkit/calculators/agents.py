@@ -14,7 +14,9 @@ from .laboratory import ALL, Label, LabValue, Normalized, normalize
 class Claim(Contract):
     calculator: Label
     inputs: Data
-    field: Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){0,7}$", max_length=160)]
+    field: (
+        Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){0,7}$", max_length=160)] | None
+    ) = None
     reported_value: float | None
     reported_unit: Label | None = None
     decimals: Annotated[int, Field(ge=0, le=12)] | None = None
@@ -102,6 +104,7 @@ def lookup(result: Data, path: str) -> tuple[int | float | None, str | None, str
     ages=ALL,
     kind="arithmetic",
     matches=bool,
+    resolved_field=str,
     expected=float | None,
     display_value=float | None,
     reported_value=float | None,
@@ -124,8 +127,14 @@ def verify(x: Claim) -> Data:
         "Unsupported replay",
     )
     answer = calculate(x.calculator, **x.inputs)
-    expected, unit, comp = lookup(answer["result"], x.field)
-    if x.calculator in {"apri", "fib-4"} and x.field == "score":
+    path = (x.field or "").removeprefix("result.")
+    # Only singleton conversions have a default. Never guess which result an
+    # agent intended from a panel, a ratio breakdown or an estimate and score.
+    defaults = {"lab-conversion": "observation.value", "fhir-observation": "normalized.value"}
+    if x.calculator in defaults and path in {"", "value", "result"}:
+        path = defaults[x.calculator]
+    expected, unit, comp = lookup(answer["result"], path)
+    if x.calculator in {"apri", "fib-4"} and path == "score":
         unit = "1"
     display = expected
     if expected is not None and x.decimals is not None:
@@ -151,6 +160,7 @@ def verify(x: Claim) -> Data:
         reason = "missing_value_mismatch" if diff is None else "numeric_mismatch"
     return dict(
         matches=reason == "match",
+        resolved_field=path,
         expected=expected,
         display_value=display,
         reported_value=x.reported_value,

@@ -63,7 +63,7 @@ Sources include [fhir-r4](../references.md#fhir-r4), [loinc-license](../referenc
 | `result` | FhirObservationResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.normalized` | Normalized | Yes | Result in the requested display unit and original measurement. |
 | `result.normalized.original` | LabValue | Yes | Unmodified structured source observation. |
-| `result.normalized.original.analyte` | string | Yes | Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc. |
+| `result.normalized.original.analyte` | string | Yes | Canonical lab ID, case-insensitive. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc. |
 | `result.normalized.original.unit` | string or null | No | Unit of the accompanying measurement. default `null` |
 | `result.normalized.original.value` | number or null | No | Numeric measurement in the indicated unit. ≥ `0`, ≤ `10000000.0`, default `null` |
 | `result.normalized.original.comparator` | `=`, `<`, `<=`, `>`, `>=`, `missing`, `not_detected` | No | Point, reported bound or explicit reason for an absent measurement. default `"="` |
@@ -237,7 +237,7 @@ Sources include [decimal-rounding](../references.md#decimal-rounding), [ucum](..
 |---|---|---|---|
 | `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `inputs` | Data | Yes | Input object or its JSON Schema in calculator discovery. |
-| `field` | string | Yes | Dotted numeric or nullable result path without the result prefix. List positions start at zero. pattern `^[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){0,7}$` |
+| `field` | string or null | No | Numeric result path with optional result prefix. List positions start at zero. Required except for lab-conversion and fhir-observation. pattern `^[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){0,7}$`, default `null` |
 | `reported_value` | number or null | Yes | Proposed numeric answer or explicit null. |
 | `reported_unit` | string or null | No | Proposed unit. Omission leaves units unchecked. default `null` |
 | `decimals` | integer or null | No | Decimal places for half-up display rounding. Omit for exact comparison. ≥ `0`, ≤ `12`, default `null` |
@@ -252,6 +252,7 @@ Sources include [decimal-rounding](../references.md#decimal-rounding), [ucum](..
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | VerifyAnswerResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.matches` | boolean | Yes | Reported answer agrees with the checked fields. Inspect unit_checked separately. |
+| `result.resolved_field` | string | Yes | Exact numeric path compared within the original result. |
 | `result.expected` | number or null | Yes | Recomputed result before display rounding. |
 | `result.display_value` | number or null | Yes | Expected value after requested display rounding. |
 | `result.reported_value` | number or null | Yes | Proposed numeric answer or explicit null. |
@@ -315,6 +316,7 @@ print(calculate("verify-answer", **inputs))
   "method_version": "1.0.0",
   "result": {
     "matches": false,
+    "resolved_field": "martin_factor",
     "expected": 7.0,
     "display_value": 7.0,
     "reported_value": 6.9,

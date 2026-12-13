@@ -39,6 +39,7 @@ jobs:
           export BIOMATHKIT_DATA_DIR="$RUNNER_TEMP/references"
           uv run --locked --all-extras --with pyreadr==0.5.9 --with pandas python -m scripts.prepare_data "$BIOMATHKIT_DATA_DIR" --download
           uv run --locked --all-extras --with openpyxl python -m scripts.verify_food > "$RUNNER_TEMP/verification.json"
+          uv run --locked --all-extras --with openpyxl python -m scripts.verify_renal
           uv run --locked --all-extras --with pandas python -m scripts.verify_labs
           uv run --no-sync pytest -q benchmarks/laboratory
           uv run --no-sync python -m scripts.check_skill

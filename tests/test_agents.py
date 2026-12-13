@@ -99,3 +99,39 @@ def test_unsupported_is_distinct_from_unknown_or_exact():
     )
     assert not replay(**args)["matches"]
     assert replay(**args, reported_comparator="unsupported")["matches"]
+
+
+def test_shortcuts_only_resolve_single_observations():
+    for field in [None, "value", "result", "result.value", "result.observation.value"]:
+        r = replay(
+            calculator="lab-conversion",
+            inputs=dict(analyte="HbA1c", unit="mmol/mol", target="%", value=48),
+            field=field,
+            reported_unit="%",
+            reported_value=6.54304,
+        )
+        assert r["matches"] and r["resolved_field"] == "observation.value"
+    r = calculate(
+        "verify-answer",
+        calculator="fhir-observation",
+        inputs=CASES["fhir-observation"][0],
+        reported_value=97.24,
+        reported_unit="µmol/L",
+    )["result"]
+    assert r["matches"] and r["resolved_field"] == "normalized.value"
+    with pytest.raises(ValueError):
+        replay(field=None)
+    with pytest.raises(ValueError):
+        replay(field="value")
+    assert replay(field="result.martin_factor", reported_value=7)["matches"]
+
+
+def test_case_preservation():
+    args = dict(analyte="HbA1c", unit="mmol/mol", target="%", value=48)
+    obs = calculate("lab-conversion", **args)["result"]["observation"]
+    assert obs["original"]["analyte"] == "HbA1c"
+    assert obs["value"] == 6.54304
+    assert (
+        calculate("lab-conversion", **(args | dict(unit="MMOL/MOL")))["result"]["observation"]["issue"]
+        == "incompatible_unit"
+    )

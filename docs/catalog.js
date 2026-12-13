@@ -8108,7 +8108,7 @@ const catalog = {
             "additionalProperties": false,
             "properties": {
               "analyte": {
-                "description": "Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
+                "description": "Canonical lab ID, case-insensitive. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
                 "maxLength": 64,
                 "minLength": 1,
                 "title": "Analyte",
@@ -14681,7 +14681,7 @@ const catalog = {
         "additionalProperties": false,
         "properties": {
           "analyte": {
-            "description": "Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
+            "description": "Canonical lab ID, case-insensitive. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
             "maxLength": 64,
             "minLength": 1,
             "title": "Analyte",
@@ -14913,7 +14913,7 @@ const catalog = {
             "additionalProperties": false,
             "properties": {
               "analyte": {
-                "description": "Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
+                "description": "Canonical lab ID, case-insensitive. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
                 "maxLength": 64,
                 "minLength": 1,
                 "title": "Analyte",
@@ -15387,7 +15387,7 @@ const catalog = {
             "additionalProperties": false,
             "properties": {
               "analyte": {
-                "description": "Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
+                "description": "Canonical lab ID, case-insensitive. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
                 "maxLength": 64,
                 "minLength": 1,
                 "title": "Analyte",
@@ -15714,7 +15714,7 @@ const catalog = {
             "additionalProperties": false,
             "properties": {
               "analyte": {
-                "description": "Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
+                "description": "Canonical lab ID, case-insensitive. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
                 "maxLength": 64,
                 "minLength": 1,
                 "title": "Analyte",
@@ -27634,11 +27634,19 @@ const catalog = {
             "title": "Decimals"
           },
           "field": {
-            "description": "Dotted numeric or nullable result path without the result prefix. List positions start at zero.",
-            "maxLength": 160,
-            "pattern": "^[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+){0,7}$",
-            "title": "Field",
-            "type": "string"
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "pattern": "^[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+){0,7}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Numeric result path with optional result prefix. List positions start at zero. Required except for lab-conversion and fhir-observation.",
+            "title": "Field"
           },
           "inputs": {
             "$ref": "#/$defs/Data",
@@ -27691,7 +27699,6 @@ const catalog = {
         "required": [
           "calculator",
           "inputs",
-          "field",
           "reported_value"
         ],
         "title": "Claim",
@@ -27873,6 +27880,11 @@ const catalog = {
                 "description": "Proposed numeric answer or explicit null.",
                 "title": "Reported Value"
               },
+              "resolved_field": {
+                "description": "Exact numeric path compared within the original result.",
+                "title": "Resolved Field",
+                "type": "string"
+              },
               "unit_checked": {
                 "description": "Both a reported unit and a known expected unit were available.",
                 "title": "Unit Checked",
@@ -27881,6 +27893,7 @@ const catalog = {
             },
             "required": [
               "matches",
+              "resolved_field",
               "expected",
               "display_value",
               "reported_value",
@@ -28004,6 +28017,7 @@ const catalog = {
               ],
               "reason": "numeric_mismatch",
               "reported_value": 6.9,
+              "resolved_field": "martin_factor",
               "unit_checked": false
             },
             "warnings": [

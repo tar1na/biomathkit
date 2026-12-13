@@ -92,3 +92,23 @@ def test_panels():
 def test_limits(k, changes):
     with pytest.raises(ValueError):
         result(k, **changes)
+
+
+def test_ngsp_and_bergenstal_display_agreement():
+    # https://ngsp.org/convert1.asp, NGSP from 5 through 12 percent.
+    for percent, ifcc in enumerate((31, 42, 53, 64, 75, 86, 97, 108), start=5):
+        row = calculate("lab-conversion", analyte="hba1c", value=percent, unit="%", target="mmol/mol")[
+            "result"
+        ]["observation"]
+        assert round(row["value"]) == ifcc
+        reverse = calculate("lab-conversion", analyte="hba1c", value=ifcc, unit="mmol/mol", target="%")[
+            "result"
+        ]["observation"]
+        assert round(reverse["value"], 1) == percent
+    # Bergenstal et al., Diabetes Care 2018, Table 1, DOI 10.2337/dc18-1581.
+    expected = (5.7, 6.3, 6.9, 7.5, 8.1, 8.7, 9.3, 9.9, 10.5)
+    for glucose, target in zip(range(100, 301, 25), expected, strict=True):
+        assert (
+            round(result("glucose-management-indicator", mean_sensor_mg_dl=glucose)["gmi_percent"], 1)
+            == target
+        )

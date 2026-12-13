@@ -520,7 +520,7 @@ FIELDS.update(
         "expected": "Recomputed result before display rounding.",
         "expected_comparator": "Comparator belonging to the original result.",
         "expected_unit": "Known result unit if available. 1 denotes dimensionless.",
-        "field": "Dotted numeric or nullable result path without the result prefix. List positions start at zero.",
+        "field": "Numeric result path with optional result prefix. List positions start at zero. Required except for lab-conversion and fhir-observation.",
         "follow_up": "Later measurement in the same unit.",
         "form": "Exact chemical compound and hydration state.",
         "gap_mmol_l": "Anion gap in mmol/L.",
@@ -640,3 +640,5 @@ FIELDS.update(
         "offset": "Offset added after multiplication in the registered direction.",
     }
 )
+
+FIELDS["resolved_field"] = "Exact numeric path compared within the original result."

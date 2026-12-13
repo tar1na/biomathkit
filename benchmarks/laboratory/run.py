@@ -7,6 +7,7 @@ import json
 import math
 import os
 import random
+import re
 import threading
 from collections import Counter
 from pathlib import Path
@@ -84,7 +85,10 @@ def tools():
     lines = []
     for name in ALLOWED:
         schema = REGISTRY[name].request.model_json_schema()
-        lines.append(name + " " + signature(schema, schema.get("$defs", {})))
+        outputs = REGISTRY[name].response.model_fields["result"].annotation.model_fields
+        lines.append(
+            name + " " + signature(schema, schema.get("$defs", {})) + " -> " + ", ".join(outputs)
+        )
     return (
         """You can call BioMathKit up to twice. To call it, return only {"calculator":"tool-id","inputs":{...},"field":"result field path without result prefix"}. After a call you receive the actual tool response. For the last call select the field to report. Use observation.value for a lab conversion, observations.0.value for the first panel row, issue_count for inconsistencies. Supply your own inputs. ? means optional.\n"""
         + "\n".join(lines)
@@ -92,6 +96,19 @@ def tools():
 
 
 TOOLS = tools()
+
+
+def sample_cases():
+    # Keep every pilot prefix stable when extending the run, including all groups early.
+    rng = random.Random(250)
+    buckets = {k: [c for c in CASES if c["group"] == k] for k in sorted({c["group"] for c in CASES})}
+    for group in buckets.values():
+        rng.shuffle(group)
+    result = []
+    while remaining := [group for group in buckets.values() if group]:
+        rng.shuffle(remaining)
+        result.extend(group.pop() for group in remaining)
+    return result
 
 
 def protocol():
@@ -105,11 +122,35 @@ def protocol():
         version=__version__,
         max_tokens=4096,
         seed=250,
+        order=[c["id"] for c in sample_cases()],
+        parsing="Single JSON object, optionally wrapped in one Markdown code fence.",
+        verification="Replay the chosen path, using the single measurement for a lab conversion when omitted.",
+        absolute_tolerance=1e-8,
+        relative_tolerance=1e-5,
     )
 
 
+def unique_object(items):
+    result = dict(items)
+    if len(result) != len(items):
+        raise ValueError("ambiguous duplicate JSON property")
+    return result
+
+
+def finite(token):
+    number = float(token)
+    if not math.isfinite(number):
+        raise ValueError("nonfinite model output")
+    return int(token) if token.lstrip("-").isdecimal() else number
+
+
 def parse(raw):
-    obj = json.loads(raw)
+    fenced = re.fullmatch(r"\s*```(?:json)?[ \t]*\r?\n(.*?)\r?\n```\s*", raw, re.DOTALL | re.IGNORECASE)
+    if fenced:
+        raw = fenced[1]
+    obj = json.loads(
+        raw, object_pairs_hook=unique_object, parse_constant=finite, parse_float=finite, parse_int=finite
+    )
     if type(obj) is not dict:
         raise ValueError("object required")
     return obj
@@ -161,7 +202,7 @@ def trial(ask, model, arm, c):
                     "verify-answer",
                     calculator=call["calculator"],
                     inputs=call["inputs"],
-                    field=call["field"],
+                    field=call.get("field"),
                     reported_value=draft["answer"],
                     reported_unit=draft["unit"],
                     reported_comparator=draft["comparator"],
@@ -180,7 +221,7 @@ def trial(ask, model, arm, c):
                 ]
             )
             answer = parse(ask(model, messages))
-    except (ValueError, TypeError, OverflowError, KeyError):
+    except (ValueError, TypeError, OverflowError, KeyError, RecursionError):
         error = "invalid_output"
     # Measure reporting fidelity separately from correctness of the selected inputs.
     faithful = None
@@ -195,7 +236,7 @@ def trial(ask, model, arm, c):
                     "verify-answer",
                     calculator=call["calculator"],
                     inputs=call["inputs"],
-                    field=call["field"],
+                    field=call.get("field"),
                     reported_value=None,
                 )["result"]
                 target = dict(
@@ -222,6 +263,10 @@ def trial(ask, model, arm, c):
     )
 
 
+class RouteFailure(RuntimeError):
+    """Infrastructure or routing problem, excluded from model accuracy."""
+
+
 class Router:
     def __init__(self, cap):
         base = os.environ["BMK_BENCH_URL"].rstrip("/")
@@ -242,17 +287,35 @@ class Router:
     def __call__(self, model, messages):
         with self.lock:
             if self.cost >= self.cap:
-                raise RuntimeError("cost threshold reached")
+                raise RouteFailure("cost_threshold")
         res = self.client.post(
             "chat/completions", json=dict(model=model, messages=messages, max_tokens=4096)
         )
-        res.raise_for_status()
         with self.lock:
-            self.cost += float(res.headers.get("x-litellm-response-cost") or 0)
-        data = res.json()
-        if data.get("model", "").split("/")[-1] != model:
-            raise RuntimeError("route mismatch")
-        return data["choices"][0]["message"]["content"]
+            try:
+                cost = float(res.headers.get("x-litellm-response-cost") or 0)
+                if not math.isfinite(cost) or cost < 0:
+                    raise ValueError
+            except ValueError as exc:
+                self.cost = self.cap
+                raise RouteFailure("invalid_cost") from exc
+            self.cost += cost
+        if not res.is_success:
+            raise RouteFailure(f"http_{res.status_code}")
+        try:
+            data = res.json()
+            if data["model"].split("/")[-1] != model:
+                raise RouteFailure("model_mismatch")
+            choice = data["choices"][0]
+            text = choice["message"].get("content")
+            if choice.get("finish_reason") == "length":
+                # A token limit ends the trial as a model failure.
+                return ""
+            if not isinstance(text, str):
+                raise TypeError
+            return text
+        except (ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
+            raise RouteFailure("malformed_response") from exc
 
 
 def report(rows):
@@ -301,25 +364,40 @@ def run():
     path = args.out / "protocol.json"
     if path.exists() and path.read_text() != manifest:
         raise ValueError("Protocol changed. Use a new directory.")
-    path.write_text(manifest)
     prior = sorted(args.out.glob("trial-*.json"))
+    if prior and not path.exists():
+        raise ValueError("Cannot resume trials without their protocol")
+    if not path.exists():
+        path.write_text(manifest)
     rows = [json.loads(p.read_text()) for p in prior]
     seen = {(r["model"], r["arm"], r["id"]) for r in rows}
+    if len(seen) != len(rows):
+        raise ValueError("Duplicate trial in saved results")
+    cases = {c["id"]: c for c in CASES}
+    for r in rows:
+        if r["model"] not in MODELS or r["arm"] not in ARMS or r["id"] not in cases:
+            raise ValueError("Saved trial outside protocol")
+        case = cases[r["id"]]
+        recomputed = score(case["expected"], r["answer"])
+        if r["group"] != case["group"] or any(r[k] != v for k, v in recomputed.items()):
+            raise ValueError("Saved score does not match the final answer")
     client = Router(args.cap)
-    sample = random.Random(250).sample(CASES, args.count)
+    sample = sample_cases()[: args.count]
     jobs = [(m, a, c) for c in sample for m in args.models for a in ARMS if (m, a, c["id"]) not in seen]
     failures = Counter()
+    unavailable = []
 
     def task(job):
         try:
             return trial(client, *job)
-        except (httpx.HTTPError, RuntimeError) as e:
+        except (httpx.HTTPError, RouteFailure) as e:
             return str(e) if isinstance(e, RuntimeError) else type(e).__name__
 
     with concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
-        for row in pool.map(task, jobs):
+        for (model, arm, case), row in zip(jobs, pool.map(task, jobs), strict=True):
             if isinstance(row, str):
                 failures[row] += 1
+                unavailable.append(dict(model=model, arm=arm, id=case["id"], reason=row))
                 continue
             key = "-".join(row[k] for k in ("model", "arm", "id"))
             dest = args.out / ("trial-" + key + ".json")
@@ -327,10 +405,12 @@ def run():
             tmp.write_text(json.dumps(row, allow_nan=False) + "\n")
             tmp.replace(dest)
             rows.append(row)
+    client.client.close()
     summary = dict(
         protocol_sha256=hashlib.sha256(manifest.encode()).hexdigest(),
         completed=len(rows),
         unavailable=failures,
+        unavailable_trials=unavailable,
         reported_cost_this_run=client.cost,
         results=report(rows),
     )

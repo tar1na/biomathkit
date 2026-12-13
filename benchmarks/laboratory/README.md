@@ -34,3 +34,17 @@ python -m benchmarks.laboratory.run --out tmp/lab-trials --cap 5 --models qwen4-
 ```
 
 Omit the model and count options for 7,200 trials over the twelve historical routes. Reuse an output directory to resume an unchanged protocol. The output includes a frozen protocol, individual trials, model-generated arguments and aggregate results. Inspect routing and failures before publishing. Repeated templates test arithmetic and reporting across input variations. They are correlated and do not estimate clinical performance.
+
+The summary lists each unavailable trial by model, condition and question ID. HTTP failures, a wrong serving route and malformed provider responses can be retried by resuming. Invalid model output, ambiguous JSON and token-limit failures count as incorrect answers. The runner checks stored scores against the independent targets before resuming. Its offline tests simulate transport errors and a successful retry without accessing a provider.
+
+## Audit a run
+
+```sh
+python -m benchmarks.laboratory.report tmp/lab-trials
+```
+
+The report command verifies the protocol, replays saved tool arguments, recomputes draft checks and scores, then writes `results.md` alongside the trials. The table shows how many replies could be compared with the model's chosen tool output. An invalid reply has no comparable numeric claim. The audit can reproduce an invalid-output classification from an absent answer, but the runner does not retain invalid response text.
+
+The protocol accepts a single JSON object, either plain or enclosed in one Markdown code fence. It rejects duplicate keys, nonfinite numbers and extra text. Question order is fixed by seed and interleaves groups. Increasing the count continues the same question order. Exploratory trials used to develop the format and the single-observation verifier are excluded from the frozen run.
+
+The offline suite also compares nine published 95% reference-change values from [Table 3 of a laboratory delta-check study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7755783/). Each estimate agrees within the interval implied by the two-decimal CV inputs and published result. The largest absolute difference using the displayed CVs is 0.01034 percentage points. These coefficients are test fixtures and provide no default for another laboratory.

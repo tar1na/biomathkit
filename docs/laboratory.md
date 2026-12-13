@@ -4,7 +4,7 @@ A serum creatinine of 1.1 mg/dL and a result of 97.24 µmol/L can be the same me
 
 ## Convert a measurement
 
-Use [lab-conversion](api/laboratory.md#lab-conversion) with a canonical analyte ID. Supply the original unit exactly. The target can be `si`, `conventional` or one of the units registered for that measurement. For unit discovery read `GET /v2/units` or inspect the catalog below.
+Use [lab-conversion](api/laboratory.md#lab-conversion) with a canonical analyte ID. The identifier accepts case variations such as `HbA1c`. Supply the original unit exactly. The target can be `si`, `conventional` or one of the units registered for that measurement. For unit discovery read `GET /v2/units` or inspect the catalog below.
 
 ```python
 from biomathkit import calculate
@@ -56,7 +56,7 @@ Inspect `issues` before using `prepared`. An ambiguity, duplicate, inconsistent 
 
 [fhir-observation](api/agents.md#fhir-observation) accepts a de-identified numeric subset of FHIR R4. It requires a final, amended or corrected observation, a single LOINC coding, one UCUM quantity and at most one simple interval. Use a binding from a trusted local catalog. The adapter checks agreement with that binding and does not authenticate its contents or perform terminology lookup. Keep the original coding attached to the original measurement. Changing mass to amount of substance may require a different code in a downstream system. Do not send full patient records.
 
-[verify-answer](api/agents.md#verify-answer) recomputes a numeric result path from the original inputs. Use exact comparison or explicitly request decimal half-up rounding. Include the reported comparator and unit. A successful numeric comparison with `unit_checked=false` leaves the unit unchecked. Inspect the original warnings and quality. A match cannot establish that the model selected the right data, test or equation.
+[verify-answer](api/agents.md#verify-answer) recomputes a numeric result path from the original inputs. For a single `lab-conversion` or `fhir-observation` measurement the field can be omitted or supplied as `value` or `result`. Read `resolved_field` to confirm the path. Multi-result methods require an explicit numeric path. Use exact comparison or explicitly request decimal half-up rounding. Include the reported comparator and unit. A successful numeric comparison with `unit_checked=false` leaves the unit unchecked. Inspect the original warnings and quality. A match cannot establish that the model selected the right data, test or equation.
 
 ## Unit catalog
 

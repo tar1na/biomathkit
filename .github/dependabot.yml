@@ -16,6 +16,11 @@ updates:
     directory: /scripts/sdk-smoke
     schedule:
       interval: weekly
+    # openapi-typescript 7.13 requires TypeScript 5. The typescript7 alias
+    # already checks the same generated SDK with the native compiler.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /scripts/explorer
     schedule:

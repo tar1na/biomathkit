@@ -1,4 +1,191 @@
-# MCP integration
+# Connect BioMathKit to an AI agent
+
+BioMathKit is a local [Model Context Protocol](https://modelcontextprotocol.io/) server. Your agent starts `biomathkit mcp`, sends structured requests over stdio and reads the returned values. It does not need a listening port, a BioMathKit account or an API key. The AI client may have its own account requirements.
+
+[Mac](#mac) · [Windows](#windows) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude Desktop](#claude-desktop) · [Grok Build](#grok-build) · [Test the connection](#test-the-connection) · [Troubleshooting](#troubleshooting)
+
+## Install once
+
+Choose one operating system and one client below. The commands use [uv](https://docs.astral.sh/uv/getting-started/installation/) to manage Python and a separate environment for BioMathKit. Installation requires a network connection. The installed calculator runs offline with the data available on your machine.
+
+### Mac
+
+In Terminal, check `uv --version`. If you need uv and have Homebrew, run `brew install uv`. Alternatively use the official installer.
+
+```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Start a new Terminal window and run the following. On Intel Macs, see [Troubleshooting](#troubleshooting) if the first install takes several minutes.
+
+```sh
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.0.1"
+biomathkit verify
+command -v biomathkit
+```
+
+The last command prints the executable path for desktop clients. The same commands work on Linux with uv installed.
+
+### Windows
+
+In PowerShell, check `uv --version`. If needed, install uv via WinGet.
+
+```powershell
+winget install --id astral-sh.uv -e
+```
+
+Reopen PowerShell before continuing. Use the quotes around the package name.
+
+```powershell
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.0.1"
+biomathkit verify
+(Get-Command biomathkit).Source
+```
+
+The final line prints the full path to `biomathkit.exe`. Keep `tzdata` in the command for 2.0.1 so [Python can resolve named time zones](https://docs.python.org/3/library/zoneinfo.html#data-sources) such as Europe/Tallinn. If your client runs inside WSL, install BioMathKit in that Linux environment and use its Linux executable path.
+
+### Check the installation
+
+Expect **74 calculation contracts** and **2/2 bundled datasets**. The other eleven files are optional. To try the same synthetic calculation outside an agent, run
+
+```sh
+biomathkit calculate bmi --age-years 35 --height-cm 175 --weight-kg 70
+```
+
+The BMI is about 22.86 kg/m². To run a local HTTP server separately, use `biomathkit serve` and visit [the local API documentation](http://127.0.0.1:8000/docs). Press Ctrl+C to stop it. See [local setup](../README.md#quick-start) for the Python library and notebook.
+
+## Codex
+
+In Terminal or PowerShell, register the server with the [Codex CLI](https://developers.openai.com/codex/mcp/).
+
+```sh
+codex mcp add biomathkit -- biomathkit mcp
+codex mcp get biomathkit
+```
+
+For manual configuration, add the following to `~/.codex/config.toml`, or `%USERPROFILE%\.codex\config.toml` on Windows. Do not duplicate the entry if you used the CLI.
+
+```toml
+[mcp_servers.biomathkit]
+command = "biomathkit"
+args = ["mcp"]
+```
+
+If the app cannot resolve the command, use the full executable path. TOML single quotes preserve Windows backslashes, for example `command = 'C:\Users\you\.local\bin\biomathkit.exe'`. Start a new session and check the MCP tools. In the CLI, `/mcp` shows server status. Remove the entry with `codex mcp remove biomathkit`.
+
+## Claude Code
+
+[Claude Code](https://code.claude.com/docs/en/mcp) supports local stdio servers. This command makes BioMathKit available to your user across projects. Use `--scope local` instead for the current project only.
+
+```sh
+claude mcp add --scope user --transport stdio biomathkit -- biomathkit mcp
+claude mcp get biomathkit
+```
+
+Open a trusted project, enter `/mcp` and check the server. Review any permission request. To remove the user entry, run `claude mcp remove --scope user biomathkit`.
+
+### Claude Code plugin alternative
+
+With uv installed, you can instead install the [project’s plugin](https://github.com/tar1na/biomathkit/tree/main/plugin) from its own [marketplace](https://code.claude.com/docs/en/plugin-marketplaces). Enter these commands inside Claude Code.
+
+```text
+/plugin marketplace add tar1na/biomathkit
+/plugin install biomathkit@biomathkit
+```
+
+The plugin runs the pinned server through `uvx`. Reload plugins or start a new session. Use either the plugin or the direct server to avoid duplicate tools. This is a repository-hosted installation.
+
+## Claude Desktop
+
+Open Settings → Developer → Edit Config in [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers). The usual configuration locations are
+
+- Mac — `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows — `%APPDATA%\Claude\claude_desktop_config.json`
+
+Merge the `biomathkit` entry into the existing `mcpServers` object. Keep other servers. Replace the example path with the path printed during installation.
+
+Mac example
+
+```json
+{
+  "mcpServers": {
+    "biomathkit": {
+      "command": "/Users/you/.local/bin/biomathkit",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Windows example with escaped backslashes
+
+```json
+{
+  "mcpServers": {
+    "biomathkit": {
+      "command": "C:\\Users\\you\\.local\\bin\\biomathkit.exe",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+Fully quit and reopen the app, then start a new conversation and check the tools menu. Remove only this entry and restart the app to disconnect.
+
+## Grok Build
+
+### Terminal
+
+The [Grok Build Terminal UI](https://docs.grok.com/build/features/mcp-servers) accepts a command and its arguments.
+
+```sh
+grok mcp add biomathkit -- biomathkit mcp
+grok mcp doctor biomathkit
+```
+
+Look for a successful handshake and **74 tools discovered**. Use `grok mcp list` to check for duplicates or `grok mcp remove biomathkit` to remove the entry. Manual configuration in `~/.grok/config.toml` uses the same TOML block as Codex.
+
+### Agents Window and Cursor
+
+The [Grok Build Agents Window](https://docs.grok.com/build/agents-window/mcp) uses the Cursor-compatible `mcp.json` format. Use `.cursor/mcp.json` in the project or `~/.cursor/mcp.json` for your user. On Windows the user file is `%USERPROFILE%\.cursor\mcp.json`. Paste the corresponding [desktop JSON example](#claude-desktop) with your actual path and enable the server in the client.
+
+The terminal can also read Cursor settings. Check for an existing entry before adding another one. A hosted agent cannot launch a process on your own computer.
+
+## Test the connection
+
+Try this in a fresh conversation. The values are synthetic.
+
+> Use the BioMathKit bmi tool for a 35-year-old adult, 175 cm tall and weighing 70 kg. Show the original JSON result, the method version and any warnings.
+
+Look for a real tool invocation. Compare `result.bmi_kg_m2` with the terminal example. If the agent only gives prose, check the tool log before relying on the answer. A tool can run successfully and the model can still [report a different number](https://biomathkit.com/articles/when-claude-reported-6-9).
+
+## Run with uvx
+
+For an isolated launch without a persistent tool installation, use this command in an MCP client. It also works as a first-run test in a terminal. The process waits for input until the client disconnects or you press Ctrl+C.
+
+```sh
+uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==2.0.1 mcp
+```
+
+The base package leaves the MCP dependency optional. Keep the `--with` argument. The first launch downloads dependencies and may exceed the client timeout. To prepare the environment, run the same command with `verify` in place of `mcp` first.
+
+## Troubleshooting
+
+| Symptom | What to check |
+|---|---|
+| Command not found | Run `uv tool update-shell` and open a new terminal. Check `uv tool dir --bin`. Use an absolute executable path in a desktop app. |
+| macOS builds a dependency | On Intel Macs, a dependency such as [cryptography](https://cryptography.io/en/latest/installation/) may need a source build. Install Apple’s command line tools with `xcode-select --install` if missing. With Homebrew install `brew install rust openssl@3 pkgconf`. Set `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and retry. |
+| A blank terminal after starting MCP | Stdio is waiting for a client. Stop it with Ctrl+C and let the client start its own process. |
+| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==2.0.1"`. Restart the client. |
+| A method needs a reference file | Follow the [optional data guide](methods.md#optional-reference-files). Set `BIOMATHKIT_DATA_DIR` to the verified folder in the MCP client’s server environment. A desktop app may not inherit shell variables. |
+| A client shows only some tools | Check its tool limits, permissions and server selection. Try the BMI tool first. |
+| The Python import fails | uv tools live outside your notebook’s Python environment. Install BioMathKit in the interpreter that runs your code. |
+
+To uninstall the persistent tool, remove the client entry and run `uv tool uninstall biomathkit`. This does not remove any separately installed Python library.
+
+## Privacy and interpretation
+
+The local calculator needs no remote service. A cloud model or AI client may still transmit prompts, arguments and results or retain a history. Check inference, logging, telemetry and cloud fallback settings. Keep personal measurements out of shared prompts, command histories and issue reports. BioMathKit is for research and education and has not undergone independent clinical validation.
 
 ## Optional agent skill
 
@@ -29,16 +216,6 @@ $skill-installer install https://github.com/tar1na/biomathkit/tree/main/skills/b
 Try the [synthetic meal example](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/nutrition.md) with the skill enabled. Confirm that the fiber total remains null and that the known subtotal stays separate.
 
 If your client can render a structured response directly, show that object alongside the explanation. The agent can choose the right method and still misreport the answer. In [one benchmark case](https://github.com/tar1na/biomathkit/blob/v2.0.1/benchmarks/calculations/results.md#q48--laboratory), the tool returned a divisor of 7.0 and the model wrote 6.9. The benchmark predates this skill and did not measure its effect.
-
-## Local stdio
-
-Install the MCP extra with `python -m pip install ".[mcp]"` from the checkout. Configure the client with an absolute path to the installed executable when its PATH differs from your terminal.
-
-```json
-{"mcpServers":{"biomathkit":{"command":"biomathkit","args":["mcp"]}}}
-```
-
-The client starts the process. Local tools call the library directly and need no web server or API key. After publication, an alternative is `uvx --from "biomathkit[mcp]" biomathkit mcp`. Use a pinned package version in automated environments.
 
 ## Tool requests
 

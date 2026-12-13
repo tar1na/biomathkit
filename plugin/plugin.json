@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "biomathkit",
+  "version": "2.0.1",
+  "description": "Run local health, nutrition and sleep calculations with evidence and warnings. For research and education.",
+  "author": {"name": "Teemu Arina"},
+  "homepage": "https://biomathkit.com/",
+  "repository": "https://github.com/tar1na/biomathkit",
+  "license": "AGPL-3.0-only",
+  "keywords": ["health", "nutrition", "calculators", "sleep", "mcp"]
+}

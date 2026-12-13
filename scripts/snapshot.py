@@ -6,6 +6,9 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 files = """.gitignore .dockerignore .env.example README.md LICENSE THIRD_PARTY.md CONTRIBUTING.md
+server.json glama.json .claude-plugin/marketplace.json plugin/plugin.json plugin/mcp.json
+plugin/.claude-plugin/plugin.json plugin/.claude-plugin/icon.png plugin/README.md
+.github/workflows/mcp-registry.yml
 CHANGELOG.md SECURITY.md Dockerfile Makefile compose.yaml pyproject.toml uv.lock release-review.json
 .github/dependabot.yml .github/PULL_REQUEST_TEMPLATE.md .github/ISSUE_TEMPLATE/bug.md
 .github/ISSUE_TEMPLATE/calculation.md .github/workflows/check.yml .github/workflows/pypi.yml

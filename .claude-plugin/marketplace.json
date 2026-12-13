@@ -1,0 +1,14 @@
+{
+  "name": "biomathkit",
+  "owner": {
+    "name": "Teemu Arina"
+  },
+  "plugins": [
+    {
+      "name": "biomathkit",
+      "source": "./plugin",
+      "description": "Use BioMathKit's 74 local calculation tools from Claude Code. Requires uv."
+    }
+  ],
+  "description": "Local calculator tools for BioMathKit, maintained by Teemu Arina."
+}

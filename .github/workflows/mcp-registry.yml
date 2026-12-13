@@ -1,0 +1,85 @@
+name: MCP Registry
+on:
+  push:
+    branches: [main]
+    paths:
+      - server.json
+      - glama.json
+      - .claude-plugin/**
+      - plugin/**
+      - scripts/mcp_registry.py
+      - .github/workflows/mcp-registry.yml
+  pull_request:
+    paths:
+      - server.json
+      - glama.json
+      - .claude-plugin/**
+      - plugin/**
+      - scripts/mcp_registry.py
+      - .github/workflows/mcp-registry.yml
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable tag to verify before publication
+        required: true
+      publish:
+        type: boolean
+        description: Publish to the official MCP Registry after validation
+        default: false
+permissions:
+  contents: read
+env:
+  PUBLISHER: v1.8.27
+  PUBLISHER_SHA256: a3cf5c66cc4c3fedaff7734482a6b3d043c8a420c5fa2726768e5c6d71fdd48b
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate manifest and launch command
+        run: |
+          python3 scripts/mcp_registry.py
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER/mcp-publisher_linux_amd64.tar.gz" -o publisher.tar.gz
+          echo "$PUBLISHER_SHA256  publisher.tar.gz" | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json
+      - name: Verify the exact released server and its PyPI ownership marker
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$TAG" = "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
+          python3 scripts/release_gate.py "$TAG"
+          gh api "repos/$GITHUB_REPOSITORY/contents/server.json?ref=$TAG" --jq .content | base64 --decode > released.json
+          cmp server.json released.json
+          python3 scripts/mcp_registry.py --tag "$TAG" --pypi
+  publish:
+    needs: validate
+    if: github.repository == 'tar1na/biomathkit' && github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Publish the verified manifest with GitHub OIDC
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER/mcp-publisher_linux_amd64.tar.gz" -o publisher.tar.gz
+          echo "$PUBLISHER_SHA256  publisher.tar.gz" | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+          for i in {1..10}; do
+            python3 scripts/mcp_registry.py --tag "$TAG" --registry && exit 0
+            sleep 10
+          done
+          exit 1

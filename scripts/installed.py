@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 
 from biomathkit import __version__, calculate
 
-exe = Path(sys.executable).with_name("biomathkit")
+exe = Path(sys.executable).with_name("biomathkit.exe" if os.name == "nt" else "biomathkit")
 example = {"age_years": 35, "height_cm": 175, "weight_kg": 70}
 reference = calculate("bmi", **example)
 assert reference["result"]["category"] == "normal"
@@ -73,6 +73,20 @@ async def stdio():
     from fastmcp.client.transports import StdioTransport
 
     async with Client(StdioTransport(command=str(exe), args=["mcp"])) as client:
+        assert len(await client.list_tools()) == 74
+        sleep = await client.call_tool(
+            "sleep_variability",
+            {
+                "inputs": {
+                    "timezone": "Europe/Tallinn",
+                    "episodes": [
+                        {"start": "2026-12-01T23:50:00+02:00", "end": "2026-12-02T07:50:00+02:00"},
+                        {"start": "2026-12-03T00:10:00+02:00", "end": "2026-12-03T08:10:00+02:00"},
+                    ],
+                }
+            },
+        )
+        assert sleep.structured_content["result"]["mean_hours"] == 8
         response = await client.call_tool("bmi", {"inputs": example})
         assert response.structured_content == reference
 

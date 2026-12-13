@@ -41,6 +41,7 @@ with zipfile.ZipFile(wheel) as z, tarfile.open(sdist) as t:
         assert set(meta.get_all("Provides-Extra")) == {"api", "mcp", "optimization"}
         assert meta["License-Expression"] == "AGPL-3.0-only"
         desc = meta.get_payload(decode=True).decode("utf-8")
+        assert "<!-- mcp-name: io.github.tar1na/biomathkit -->" in desc.splitlines()
         assert "raw.githubusercontent.com/tar1na/biomathkit/" in desc
         assert "https://github.com/tar1na/biomathkit/blob/main/docs/api.md" in desc
         assert not re.search(r"\]\((?!https?://|#)", desc)

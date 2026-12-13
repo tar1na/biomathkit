@@ -4,6 +4,10 @@
 
 Explore [three worked examples in the notebook](../examples/biomathkit-tour.ipynb) or go straight to [LDL estimates](api/metabolism.md#lipid-panel), [meal totals](api/food.md#meal-nutrients) or [bedtimes across midnight](api/lifestyle.md#sleep-variability). All three run with the base installation.
 
+## Local tools on Windows and Mac
+
+Follow [the installation guide](mcp.md#install-once) for PowerShell and Terminal commands, including time-zone support. The same setup works for the CLI, a local HTTP API and [AI agent connections](mcp.md#codex). Use the [Python library instructions](../README.md#python-library) to import BioMathKit in an existing project.
+
 ## Choose an interface
 
 Python calls run in your own process. Install the base wheel to call `calculate` and inspect `REGISTRY`. Use the API extra for a long-running HTTP service. Use the MCP extra to run an agent tool process. The [README](../README.md) shows how to install each option.

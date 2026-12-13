@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "biomathkit": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--python", "3.13", "--with", "biomathkit[mcp],tzdata", "biomathkit==2.0.1", "mcp"]
+    }
+  }
+}

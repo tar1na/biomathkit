@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tar1na/biomathkit",
+  "title": "BioMathKit",
+  "description": "Run 74 local health, nutrition, growth and sleep calculations with sources, units and warnings.",
+  "repository": {
+    "url": "https://github.com/tar1na/biomathkit",
+    "source": "github"
+  },
+  "websiteUrl": "https://biomathkit.com/",
+  "version": "2.0.1",
+  "icons": [
+    {"src": "https://biomathkit.com/assets/brand/symbol-light.svg", "mimeType": "image/svg+xml", "theme": "light", "sizes": ["any"]},
+    {"src": "https://biomathkit.com/assets/brand/symbol-dark.svg", "mimeType": "image/svg+xml", "theme": "dark", "sizes": ["any"]}
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "biomathkit",
+      "version": "2.0.1",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {"type": "named", "name": "--python", "value": "3.13"},
+        {"type": "named", "name": "--with", "value": "biomathkit[mcp],tzdata"}
+      ],
+      "packageArguments": [{"type": "positional", "value": "mcp"}],
+      "transport": {"type": "stdio"},
+      "environmentVariables": [
+        {
+          "name": "BIOMATHKIT_DATA_DIR",
+          "description": "Optional absolute directory containing verified reference files for additional lookups.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

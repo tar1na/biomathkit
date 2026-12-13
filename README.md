@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://biomathkit.com/"><strong>Website</strong></a> ·
   <a href="https://github.com/tar1na/biomathkit/blob/main/examples/biomathkit-tour.ipynb">Open the notebook</a> ·
-  <a href="#quick-start">Install with Python</a> ·
+  <a href="#quick-start">Install locally</a> ·
   <a href="#connect-an-ai-agent">Connect an AI agent</a> ·
   <a href="https://tar1na.github.io/biomathkit/">Explore 74 calculators</a>
 </p>
@@ -81,10 +81,52 @@ Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL.
 
 ## Quick start
 
-Use Python 3.12–3.14 on Linux or macOS in a virtual environment. The [Python package](https://pypi.org/project/biomathkit/) includes everything needed for the three [notebook examples](examples/biomathkit-tour.ipynb).
+**Want to use BioMathKit with an AI agent?** Install it once on your computer, then [connect your client](#connect-an-ai-agent). The same installation gives you a terminal command and an optional local HTTP server. No Docker or API key is needed for local MCP.
+
+### Mac and Linux
+
+In Terminal, install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don’t already have it. On a Mac with Homebrew, run `brew install uv`. For macOS or Linux without Homebrew, use the [standalone installer](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer). Open a new terminal, then run
 
 ```sh
-python -m pip install "biomathkit==2.0.1"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.0.1"
+biomathkit verify
+```
+
+On Intel Macs, see the [build prerequisites](docs/mcp.md#troubleshooting) if a dependency needs compiling.
+
+### Windows
+
+In PowerShell, install uv with [WinGet](https://docs.astral.sh/uv/getting-started/installation/#winget). Skip this first step if `uv --version` already works.
+
+```powershell
+winget install --id astral-sh.uv -e
+```
+
+Reopen PowerShell, then run
+
+```powershell
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.0.1"
+biomathkit verify
+```
+
+uv can install Python for you. If the command isn’t found, run `uv tool update-shell` and reopen your terminal. The extra `tzdata` supplies the time zones used in sleep calculations.
+
+### Check the installation
+
+Try this synthetic example in either terminal. The result should contain a BMI of about **22.86 kg/m²**.
+
+```sh
+biomathkit calculate bmi --age-years 35 --height-cm 175 --weight-kg 70
+```
+
+To explore the HTTP API, run `biomathkit serve` and open [the interactive documentation](http://127.0.0.1:8000/docs). Press Ctrl+C to stop the server. Your AI client can use MCP while the HTTP server is stopped.
+
+### Python library
+
+For Python code or the [notebook examples](examples/biomathkit-tour.ipynb), install the [package](https://pypi.org/project/biomathkit/) in your project’s own Python 3.12–3.14 environment. The isolated uv tool installation does not make the library importable in a notebook.
+
+```sh
+python -m pip install "biomathkit==2.0.1" tzdata
 biomathkit verify
 ```
 
@@ -445,7 +487,30 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 ### Local MCP server
 
-Run `python -m pip install "biomathkit[mcp]==2.0.1"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
+After [installing BioMathKit](#quick-start), choose **one** option for your client. The client starts `biomathkit mcp` over standard input and output (stdio). You don’t need to start it yourself.
+
+**Codex** — register the local tool and check the saved command.
+
+```sh
+codex mcp add biomathkit -- biomathkit mcp
+codex mcp get biomathkit
+```
+
+**Claude Code** — make it available across your projects.
+
+```sh
+claude mcp add --scope user --transport stdio biomathkit -- biomathkit mcp
+claude mcp get biomathkit
+```
+
+**Grok Build Terminal** — register the tool and test the connection.
+
+```sh
+grok mcp add biomathkit -- biomathkit mcp
+grok mcp doctor biomathkit
+```
+
+**Claude Desktop or Grok Build Agents Window (formerly Cursor)** — add this entry to your client’s MCP configuration. Use the full path to the executable if the app can’t find it.
 
 ```json
 {
@@ -454,6 +519,8 @@ Run `python -m pip install "biomathkit[mcp]==2.0.1"` in your virtual environment
   }
 }
 ```
+
+See the [step-by-step MCP guide](docs/mcp.md) for Windows and Mac file locations, Claude Code plugin installation, the `uvx` option, and troubleshooting. Start a fresh session and try the example below. BioMathKit exposes 74 tools. Some need [optional reference files](docs/methods.md#optional-reference-files) or the [optimization extra](docs/audit.md#optimization).
 
 **Running a local model?** Choose a client that supports tool calls and local MCP servers. The client starts BioMathKit as a Python process on your machine. It needs no web server or API key. To keep the whole workflow on-device, run inference locally too and check your client’s cloud fallback, logging and telemetry settings.
 
@@ -503,3 +570,5 @@ The [worked example](https://github.com/tar1na/biomathkit/blob/main/skills/bioma
 Open `docs/index.html` to explore the catalog offline. Interactive API docs load external assets. The calculations make no network requests.
 
 Copyright © 2026 Teemu Arina. BioMathKit code is licensed under [AGPL-3.0-only](LICENSE). See [third-party notices](THIRD_PARTY.md) and the server’s `/source` route.
+
+<!-- mcp-name: io.github.tar1na/biomathkit -->

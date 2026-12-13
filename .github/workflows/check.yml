@@ -108,6 +108,25 @@ jobs:
           (cd scripts/sdk-smoke && npm ci --ignore-scripts && npm run generate && npm run check)
           (cd "$RUNNER_TEMP/stage" && shasum -c -a 256 SHA256SUMS)
           SDK_DIR="$PWD/scripts/sdk-smoke" bash scripts/check_packages.sh "$RUNNER_TEMP/stage" ${{ matrix.python }}
+  desktop:
+    needs: package
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: '3.13'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: staged-release
+          path: ${{ runner.temp }}/stage
+      - name: Install uv tool and test CLI, loopback HTTP, MCP and time zones
+        run: python -I scripts/desktop_smoke.py "${{ runner.temp }}/stage"
   native:
     strategy:
       fail-fast: false
@@ -153,7 +172,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
   publish:
-    needs: [tests,merge]
+    needs: [tests,desktop,merge]
     if: github.repository == 'tar1na/biomathkit' && !github.event.repository.private && startsWith(github.ref, 'refs/tags/v')
     environment: release
     runs-on: ubuntu-latest

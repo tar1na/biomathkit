@@ -14,6 +14,10 @@
   <a href="https://tar1na.github.io/biomathkit/">Explore 74 calculators</a>
 </p>
 
+People use AI to make sense of lab results, food logs and wearable data. But an AI can hallucinate a formula, mix up units or make an arithmetic error and still sound confident.
+
+For health and bioinformatics questions that depend on a calculation, [giving an AI access to a dedicated calculator can improve accuracy](https://pubmed.ncbi.nlm.nih.gov/40097720/). [Connect your AI to BioMathKit](#connect-an-ai-agent) and ask it to run the numbers, show the inputs and units, and name the equation it used. You can then reproduce the result yourself.
+
 BioMathKit 2.0.0 brings 74 calculations to Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
 
 ## Can you reproduce the number?

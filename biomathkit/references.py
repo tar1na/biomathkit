@@ -165,3 +165,16 @@ SOURCES.update(
         "lab-limits": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
     }
 )
+
+SOURCES.update(
+    {
+        "ods-e": "https://ods.od.nih.gov/factsheets/vitaminE-consumer/",
+        "efsa-re": "https://doi.org/10.2903/j.efsa.2015.4028",
+        "ciaaw": "https://ciaaw.org/abridged-atomic-weights.htm",
+        "pubchem-mgo": "https://pubchem.ncbi.nlm.nih.gov/compound/14792",
+        "pubchem-caco3": "https://pubchem.ncbi.nlm.nih.gov/compound/10112",
+        "pubchem-ferrous": "https://pubchem.ncbi.nlm.nih.gov/compound/62662",
+        "ods-k": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+        "nist-energy": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    }
+)

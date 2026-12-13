@@ -626,3 +626,27 @@ CASES.update(
         ),
     }
 )
+
+CASES.update(
+    {
+        "mineral-equivalents": (
+            dict(form="magnesium_oxide", basis="compound_mg", amount=403.04),
+            "elemental_mg",
+            243.05,
+            1e-8,
+        ),
+        "daily-intake": (
+            dict(
+                nutrient="magnesium",
+                weight_kg=80,
+                sources=[
+                    dict(id="food", amount=200, basis="mg_day"),
+                    dict(id="supplement", amount=1.5, basis="mg_kg_day"),
+                ],
+            ),
+            "mg_kg_day",
+            4,
+            0,
+        ),
+    }
+)

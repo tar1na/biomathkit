@@ -17,6 +17,7 @@ from .calculators import (  # noqa: F401
     nutrition,
     optimization,
     renal,
+    supplements,
     trends,
 )
 from .calculators.optimization import SolverUnavailable

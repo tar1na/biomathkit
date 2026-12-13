@@ -58,12 +58,20 @@ The BMI is about 22.86 kg/m². To run a local HTTP server separately, use `bioma
 
 ## Codex
 
-In Terminal or PowerShell, register the server with the [Codex CLI](https://developers.openai.com/codex/mcp/).
+If you use Node.js, install the [Codex CLI](https://developers.openai.com/codex/cli/) with npm.
+
+```sh
+npm install -g @openai/codex
+```
+
+Register the server in Terminal or PowerShell.
 
 ```sh
 codex mcp add biomathkit -- biomathkit mcp
 codex mcp get biomathkit
 ```
+
+Start `codex`, sign in if prompted and enter `/mcp`. The app, CLI and IDE extension share [MCP settings](https://developers.openai.com/codex/mcp/). If you prefer the desktop interface, choose **Settings → MCP servers → Add server**, select **STDIO**, use `biomathkit` as both name and command and add the argument `mcp`. Save and restart.
 
 For manual configuration, add the following to `~/.codex/config.toml`, or `%USERPROFILE%\.codex\config.toml` on Windows. Do not duplicate the entry if you used the CLI.
 
@@ -77,6 +85,20 @@ If the app cannot resolve the command, use the full executable path. TOML single
 
 ## Claude Code
 
+[Install Claude Code](https://code.claude.com/docs/en/setup) if needed. Choose the command for your system and open a fresh terminal afterward.
+
+macOS with Homebrew
+
+```sh
+brew install --cask claude-code
+```
+
+Windows PowerShell
+
+```powershell
+winget install Anthropic.ClaudeCode
+```
+
 [Claude Code](https://code.claude.com/docs/en/mcp) supports local stdio servers. This command makes BioMathKit available to your user across projects. Use `--scope local` instead for the current project only.
 
 ```sh
@@ -84,7 +106,7 @@ claude mcp add --scope user --transport stdio biomathkit -- biomathkit mcp
 claude mcp get biomathkit
 ```
 
-Open a trusted project, enter `/mcp` and check the server. Review any permission request. To remove the user entry, run `claude mcp remove --scope user biomathkit`.
+Run `claude` in a project you trust. If the status says the folder is untrusted, review the folder before granting access. Enter `/mcp` to check the server. Review any permission request. To remove the user entry, run `claude mcp remove --scope user biomathkit`.
 
 ### Claude Code plugin alternative
 
@@ -99,7 +121,7 @@ The plugin runs the pinned server through `uvx`. Reload plugins or start a new s
 
 ## Claude Desktop
 
-Open Settings → Developer → Edit Config in [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers). The usual configuration locations are
+Install [Claude Desktop](https://claude.ai/download) if needed. Open Settings → Developer → Edit Config in [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers). The usual configuration locations are
 
 - Mac — `~/Library/Application Support/Claude/claude_desktop_config.json`
 - Windows — `%APPDATA%\Claude\claude_desktop_config.json`
@@ -136,9 +158,23 @@ Fully quit and reopen the app, then start a new conversation and check the tools
 
 ## Grok Build
 
+[Install the Agents Window or terminal app](https://docs.grok.com/build/agents-window/help/getting-started/install) and sign in. The Agents Window (formerly Cursor) and terminal install separately. If you have configured the Agents Window, check `grok mcp list` before adding the same server in Terminal.
+
 ### Terminal
 
-The [Grok Build Terminal UI](https://docs.grok.com/build/features/mcp-servers) accepts a command and its arguments.
+For macOS, Linux or WSL, the official installer is available with this command.
+
+```sh
+curl -fsSL https://x.ai/cli/unified/install.sh | bash
+```
+
+For Windows, use PowerShell.
+
+```powershell
+irm https://x.ai/cli/unified/install.ps1 | iex
+```
+
+Open a new terminal. The [Grok Build Terminal UI](https://docs.grok.com/build/features/mcp-servers) accepts a command and its arguments.
 
 ```sh
 grok mcp add biomathkit -- biomathkit mcp
@@ -149,7 +185,18 @@ Look for a successful handshake and **95 tools discovered**. Use `grok mcp list`
 
 ### Agents Window and Cursor
 
-The [Grok Build Agents Window](https://docs.grok.com/build/agents-window/mcp) uses the Cursor-compatible `mcp.json` format. Use `.cursor/mcp.json` in the project or `~/.cursor/mcp.json` for your user. On Windows the user file is `%USERPROFILE%\.cursor\mcp.json`. Paste the corresponding [desktop JSON example](#claude-desktop) with your actual path and enable the server in the client.
+The [Grok Build Agents Window](https://docs.grok.com/build/agents-window/mcp) uses the Cursor-compatible `mcp.json` format. Use `.cursor/mcp.json` in the project or `~/.cursor/mcp.json` for your user. On Windows the user file is `%USERPROFILE%\.cursor\mcp.json`. Merge the following entry into your existing server configuration. If needed, use the full path from the [desktop JSON examples](#claude-desktop). Reload the window, enable BioMathKit and start a fresh conversation.
+
+```json
+{
+  "mcpServers": {
+    "biomathkit": {
+      "command": "biomathkit",
+      "args": ["mcp"]
+    }
+  }
+}
+```
 
 The terminal can also read Cursor settings. Check for an existing entry before adding another one. A hosted agent cannot launch a process on your own computer.
 

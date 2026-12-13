@@ -34,8 +34,9 @@ def test_pypi_proof_checks_the_released_readme(monkeypatch):
 def test_desktop_json_and_agent_config():
     guide = (registry.ROOT / "docs/mcp.md").read_text(encoding="utf-8")
     blocks = [json.loads(b.split("```", 1)[0]) for b in guide.split("```json\n")[1:]]
-    mac, windows = [v["mcpServers"]["biomathkit"] for v in blocks if "mcpServers" in v]
+    mac, windows, grok = [v["mcpServers"]["biomathkit"] for v in blocks if "mcpServers" in v]
     assert mac["args"] == windows["args"] == ["mcp"]
+    assert grok == {"command": "biomathkit", "args": ["mcp"]}
     assert mac["command"].endswith("/biomathkit")
     assert windows["command"].endswith(r"\biomathkit.exe")
     assert registry.read(".claude-plugin/marketplace.json")["name"] == "biomathkit"

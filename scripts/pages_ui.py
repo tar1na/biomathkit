@@ -11,6 +11,12 @@ CONTROLS = ["controls.js", "controls.css", "controls-licenses.txt"]
 WEBSITE = '<a class="website" href="https://biomathkit.com/">Website ↗</a>'
 
 
+def guide_controls(text, base):
+    if 'class="guide"' in text and 'src="' + base + 'clipboard.js"' not in text:
+        return text.replace("</head>", f'<script src="{base}clipboard.js" defer></script></head>')
+    return text
+
+
 def write_explorer(dest):
     index = (
         (DOC / "index.html")
@@ -30,15 +36,16 @@ def refresh(dest, tag):
         if (dest / name).read_bytes() != (DOC / name).read_bytes():
             raise ValueError(f"Released reference differs: {name}")
     for page in [*dest.glob("*.html"), *dest.glob("api/*.html")]:
-        if page.name == "index.html":
+        if page.name in {"index.html", "benchmark-explorer.html"}:
             continue
         text = page.read_text()
         if WEBSITE not in text:
             marker = "<nav><a href="
             if text.count(marker) != 1:
                 raise ValueError(f"Unrecognized guide header in {page}")
-            page.write_text(text.replace(marker, "<nav>" + WEBSITE + "<a href="))
-    for name in ["app.js", "style.css", *CONTROLS]:
+            text = text.replace(marker, "<nav>" + WEBSITE + "<a href=")
+        page.write_text(guide_controls(text, "./" if page.parent == dest else "../"))
+    for name in ["app.js", "clipboard.js", "style.css", *CONTROLS]:
         shutil.copyfile(DOC / name, dest / name)
     write_explorer(dest)
 

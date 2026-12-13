@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 import markdown
 from bs4 import BeautifulSoup
 
-from scripts.pages_ui import CONTROLS, WEBSITE, write_explorer
+from scripts.pages_ui import CONTROLS, WEBSITE, guide_controls, write_explorer
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs"
@@ -43,6 +43,7 @@ EXTERNAL = {
 ASSETS = [
     *CONTROLS,
     "app.js",
+    "clipboard.js",
     "style.css",
     "catalog.js",
     "benchmark-explorer.html",
@@ -126,12 +127,17 @@ def render(dest):
             anchor.attrs.pop("target", None)
         title = html.escape(body.h1.get_text(strip=True) if body.h1 else "Getting started")
         menu = "".join(f'<a href="{base}{name}.html">{caption}</a>' for name, caption in MENU.items())
-        page.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+        page.write_text(
+            guide_controls(
+                f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · BioMathKit</title>
 <link rel="icon" href="{base}favicon.svg"><link rel="stylesheet" href="{base}style.css"></head>
 <body><a class="skip" href="#guide">Skip navigation</a><header><a href="{base}index.html"><img src="{base}wordmark.svg" width="209" alt="BioMathKit"></a>
 <nav>{WEBSITE}<a href="{base}openapi.json">OpenAPI</a><a href="{REPO}">GitHub</a></nav></header>
-<main id="guide" class="guide"><nav class="menu">{menu}</nav>{body}</main></body></html>''')
+<main id="guide" class="guide"><nav class="menu">{menu}</nav>{body}</main></body></html>''',
+                base,
+            )
+        )
     write_explorer(dest)
     (dest / ".nojekyll").touch()
     validate(dest)

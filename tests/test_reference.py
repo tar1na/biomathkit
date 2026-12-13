@@ -143,8 +143,17 @@ def test_pages_interface_refresh(tmp_path):
     guide = tmp_path / "api.html"
     body = '<nav><a href="openapi.json">OpenAPI</a></nav><main>Original text</main>'
     guide.write_text(body)
+    mcp = tmp_path / "mcp.html"
+    mcp.write_text(
+        '<head></head><nav><a href="openapi.json">OpenAPI</a></nav><main class="guide"><pre><code>command</code></pre></main>'
+    )
+    standalone = tmp_path / "benchmark-explorer.html"
+    standalone.write_text("Standalone interactive report")
     refresh(tmp_path, tag)
     refresh(tmp_path, tag)
+    assert mcp.read_text().count('src="./clipboard.js"') == 1
+    assert (tmp_path / "clipboard.js").read_bytes() == (DOC / "clipboard.js").read_bytes()
+    assert standalone.read_text() == "Standalone interactive report"
     assert guide.read_text().count(WEBSITE) == 1
     assert guide.read_text().replace(WEBSITE, "") == body
     assert (tmp_path / "controls.js").is_file()

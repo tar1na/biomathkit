@@ -519,42 +519,80 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 ## Connect an AI agent
 
-### Local MCP server
+[Install BioMathKit](#install-biomathkit-for-mcp) · [Codex](#codex) · [Claude](#claude) · [Grok Build](#grok-build) · [Test a calculation](#mcp-examples)
 
-After [installing BioMathKit](#quick-start), choose **one** option for your client. The client starts `biomathkit mcp` over standard input and output (stdio). You don’t need to start it yourself.
+### Install BioMathKit for MCP
 
-**Codex** — register the local tool and check the saved command.
+The Model Context Protocol (MCP) lets an AI client call BioMathKit’s 95 tools. The client starts a local process when it needs one. You don’t need Docker, a web server or a BioMathKit API key.
+
+**Already installed with the MCP extra?** Skip to [Codex](#codex), [Claude](#claude) or [Grok Build](#grok-build). Otherwise, install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. On macOS with Homebrew run `brew install uv`. In Windows PowerShell run `winget install --id astral-sh.uv -e`. Open a new terminal and run these commands on either platform or Linux.
+
+```sh
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.5.0"
+biomathkit verify
+```
+
+Look for **95 calculation contracts verified** and **2/2 bundled datasets verified**. The first example below needs no optional datasets. If the command isn’t found, run `uv tool update-shell` and reopen your terminal. Choose **one connection method** for each client.
+
+### Codex
+
+Install the [Codex CLI](https://developers.openai.com/codex/cli/) with Node.js if needed.
+
+```sh
+npm install -g @openai/codex
+```
+
+In Terminal or PowerShell, register the server and inspect the saved command.
 
 ```sh
 codex mcp add biomathkit -- biomathkit mcp
 codex mcp get biomathkit
 ```
 
-**Claude Code** — make it available across your projects.
+Start `codex`, sign in if prompted and enter `/mcp`. Check that BioMathKit is enabled. The app, CLI and IDE extension share [MCP configuration](https://developers.openai.com/codex/mcp/). If you prefer the app, open **Settings → MCP servers → Add server**, select **STDIO**, set the name and command to `biomathkit`, and enter `mcp` as the argument. Save and restart. For manual setup, see the [TOML example](docs/mcp.md#codex).
+
+### Claude
+
+**Claude Code**. Follow the [installation guide](https://code.claude.com/docs/en/setup) or use `brew install --cask claude-code` on macOS or `winget install Anthropic.ClaudeCode` on Windows. Reopen your terminal, then register BioMathKit across your projects.
 
 ```sh
 claude mcp add --scope user --transport stdio biomathkit -- biomathkit mcp
 claude mcp get biomathkit
 ```
 
-**Grok Build Terminal** — register the tool and test the connection.
+Start `claude` in a project you trust. Sign in, review the permission prompts and enter `/mcp` to check the connection. If the status says the folder is untrusted, open the project in Claude Code before checking again. A [Claude Code plugin](docs/mcp.md#claude-code-plugin-alternative) is also available.
+
+**Claude Desktop**. Install [Claude Desktop](https://claude.ai/download), then open **Settings → Developer → Edit Config**. Use the [desktop JSON](#desktop-json) below and fully quit and reopen Claude. Check the tools menu in a new chat.
+
+### Grok Build
+
+**Agents Window (formerly Cursor)**. [Install Grok Build](https://docs.grok.com/build/agents-window/help/getting-started/install) and sign in. Add the [desktop JSON](#desktop-json) to `.cursor/mcp.json` in your project or `~/.cursor/mcp.json` for all projects. On Windows the user file is `%USERPROFILE%\.cursor\mcp.json`. Reload the window and enable BioMathKit in the [MCP settings](https://docs.grok.com/build/agents-window/mcp).
+
+**Terminal**. The [Grok Build terminal app](https://docs.grok.com/build/agents-window/help/getting-started/install) installs separately. The terminal can also read Cursor settings. Check `grok mcp list` first. If BioMathKit is already listed, run only the second command.
 
 ```sh
 grok mcp add biomathkit -- biomathkit mcp
 grok mcp doctor biomathkit
 ```
 
-**Claude Desktop or Grok Build Agents Window (formerly Cursor)** — add this entry to your client’s MCP configuration. Use the full path to the executable if the app can’t find it.
+Look for **handshake OK** and **95 tools discovered**. Start a new `grok` session and try the example below.
+
+### Desktop JSON
+
+For Claude Desktop or the Grok Build Agents Window, merge the `biomathkit` entry into your existing `mcpServers` object. Keep other servers. If your app can’t find the command, use the absolute path from `command -v biomathkit` on macOS or `(Get-Command biomathkit).Source` in PowerShell. Double the backslashes in Windows JSON paths.
 
 ```json
 {
   "mcpServers": {
-    "biomathkit": {"command": "biomathkit", "args": ["mcp"]}
+    "biomathkit": {
+      "command": "biomathkit",
+      "args": ["mcp"]
+    }
   }
 }
 ```
 
-See the [step-by-step MCP guide](docs/mcp.md) for Windows and Mac file locations, Claude Code plugin installation, the `uvx` option, and troubleshooting. Start a fresh session and try the example below. BioMathKit exposes 95 tools. Some need [optional reference files](docs/methods.md#optional-reference-files) or the [optimization extra](docs/audit.md#optimization).
+[Copy the macOS and Windows path examples](https://tar1na.github.io/biomathkit/mcp.html#claude-desktop) or read the [complete MCP guide](docs/mcp.md).
 
 **Running a local model?** Choose a client that supports tool calls and local MCP servers. The client starts BioMathKit as a Python process on your machine. It needs no web server or API key. To keep the whole workflow on-device, run inference locally too and check your client’s cloud fallback, logging and telemetry settings.
 
@@ -564,7 +602,9 @@ Your AI client or model provider may still store prompts and tool calls. Keep pe
 
 > Use `lab_conversion` to convert a synthetic creatinine result of 1.1 mg/dL to µmol/L. Use `verify_answer` on the original inputs and your proposed number. Include the unit, method revision and warnings.
 
-Try this prompt with the [local MCP tools](docs/mcp.md).
+Look for a real tool call in the client. The synthetic input should return **97.24 µmol/L** in `result.observation.value` and `result.observation.unit`. If you only see a text answer, inspect the tool log.
+
+Try a second example with the [local MCP tools](docs/mcp.md).
 
 > Call `lipid_panel` three times with the same synthetic fasting sample. Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL. Use `martin-hopkins`, `sampson` and `friedewald` in turn. Show the estimated LDL, equation and method version for each call. Include the warnings from the tool.
 
@@ -586,7 +626,7 @@ Choose your agent and select **Project** for this repository or **Global** for a
 $skill-installer install https://github.com/tar1na/biomathkit/tree/main/skills/biomathkit
 ```
 
-The skill provides instructions and examples. Give your agent access to the [local MCP server](#local-mcp-server) or the [installed CLI](#quick-start) to run calculations.
+The skill provides instructions and examples. Give your agent access to the [local MCP server](#install-biomathkit-for-mcp) or the [installed CLI](#quick-start) to run calculations.
 
 Try this prompt with the skill enabled.
 

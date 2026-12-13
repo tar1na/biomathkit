@@ -148,6 +148,7 @@ basis.onchange=group.onchange=model.onchange=refresh;filter.onchange=search.onin
 function jump(){
  const id=location.hash.slice(1);
  if(questions.some(q=>q.id===id)){
+  if(id==="L010" && models["gpt-6.2-sol"])model.value="gpt-6.2-sol";
   group.value="";filter.value="all";search.value=id;refresh();
   const entry=byId("items").firstElementChild;
   entry.open=true;entry.scrollIntoView({block:"start"});

@@ -4,6 +4,10 @@
 
 [Inspect the questions and model replies](benchmark-explorer.html) · [Laboratory guide](laboratory.md) · [Reproduce the comparison](https://github.com/tar1na/biomathkit/tree/v2.5.0/benchmarks/laboratory)
 
+## Why six decimal places?
+
+We asked GPT‑6.2 Sol to convert a synthetic 25-hydroxyvitamin D result of **80 nmol/L** to ng/mL. It answered **32.051282 ng/mL** on its own and **32 ng/mL** after calling BioMathKit. Under the [NIH convention](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/), divide by 2.5. The difference is small, but the extra digits suggest a precision absent from the source measurement. [Inspect trial L010](benchmark-explorer.html#L010).
+
 ## Same question, nearly a tenfold difference
 
 We asked Gemma 4 to convert a synthetic creatinine result of **1.25 mg/dL** to µmol/L. In trial L007 the model reported **1,104.38 µmol/L** on its own. In a separate conversation it called `lab-conversion` with the correct analyte and units, then reported **110.5 µmol/L**.

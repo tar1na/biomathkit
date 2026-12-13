@@ -11,3 +11,27 @@ def test_released_cohort():
         (599, 118, 182, 177),
         (599, 37, 80, 90),
     ]
+
+
+def test_readme_and_illustrations():
+    from .published import ROOT
+
+    rows, summary = replay()
+    readme = (ROOT / "README.md").read_text().replace("‑", "-").replace("**", "")
+    for model in summary:
+        scores = [f"{100 * model[a] / model['n']:.1f}%" for a in ("direct", "assisted", "verified")]
+        assert (
+            "| " + " | ".join([model["name"], *scores, f"{100 * model['completed'] / 600:.1f}%"]) + " |"
+            in readme
+        )
+    for name, q, before, after in [
+        ("gpt-6.2-sol", "L010", 32.051282, 32),
+        ("gemma27-3-27b", "L007", 1104.38, 110.5),
+    ]:
+        answers = {r["arm"]: r for r in rows if r["id"] == q and r["model"] == name}
+        assert answers["direct"]["answer"]["answer"] == before
+        assert answers["assisted"]["answer"]["answer"] == after
+        assert (
+            answers["assisted"]["faithful"]
+            and answers["assisted"]["calls"][0]["calculator"] == "lab-conversion"
+        )

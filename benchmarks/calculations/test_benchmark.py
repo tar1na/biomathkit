@@ -53,6 +53,18 @@ def test_model_must_report_the_number():
     assert router.request.call_args.args[-1] is None
 
 
+def archived_summary(report):
+    """The root README tracks the latest study. Check the original percentages in its archive."""
+    rows = []
+    for line in report.split("## By domain")[0].splitlines():
+        if line.startswith("| ") and not line.startswith("| Router model"):
+            name, before, after, change, *_ = map(str.strip, line.strip("|").split("|"))
+            rows.append(
+                (name, before.split("(")[1].rstrip(")"), after.split("(")[1].rstrip(")"), change + " pp")
+            )
+    return readme_table(rows)
+
+
 def test_published_tables():
     spec = json.loads((ROOT / "protocol.json").read_text())
     records = list(map(json.loads, (ROOT / "trials.jsonl").read_text().splitlines()))
@@ -62,7 +74,7 @@ def test_published_tables():
     assert results == (ROOT / "results.md").read_text()
     # Compute the change before rounding the two displayed percentages.
     assert ("Claude Opus 5.5", "98.3%", "96.7%", "-1.7 pp") in table
-    assert readme_table(table) in (ROOT.parents[1] / "README.md").read_text()
+    assert readme_table(table) == archived_summary(results)
     with pytest.raises(ValueError, match="Incomplete"):
         audit(spec, records[:-1])
     with pytest.raises(ValueError, match="Duplicate"):
@@ -91,8 +103,7 @@ def test_additional_tables():
         audit(spec, records, tuple(LABELS), [*unavailable, unavailable[0]])
     results, table = build(rows, LABELS, "additional.jsonl")
     assert results == (ROOT / "additional.md").read_text()
-    readme = (ROOT.parents[1] / "README.md").read_text()
-    assert "\n".join(readme_table(table).splitlines()[2:]) in readme
+    assert readme_table(table) == archived_summary(results)
     assert all(f"`{m}`" in (ROOT / "README.md").read_text() for m in LABELS)
     with pytest.raises(ValueError, match="identity"):
         audit(spec, [dict(records[0], served=["different"]), *records[1:]], tuple(LABELS), unavailable)

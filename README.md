@@ -35,7 +35,7 @@ BioMathKit 2.5.0 provides 95 tools for Python, the command line, HTTP and MCP. T
 | Claude Opus 5.5 | 59.6% | **91.9%** | 89.4% | 99.8% |
 | Gemma 4 26B A4B IT (AWQ) | 18.7% | 40.4% | **45.5%** | 99.8% |
 
-**One example from Gemma 4.** When asked to convert creatinine from 1.25 mg/dL, the model reported 1,104.38 µmol/L on its own and **110.5 µmol/L** after calling BioMathKit. You can [inspect both responses](https://tar1na.github.io/biomathkit/benchmark-explorer.html#L007) and check the arithmetic using the [CDC factor](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm). Multiplying 1.25 by 88.4 gives 110.5.
+**Why six extra decimals?** We asked GPT‑6.2 Sol to convert a 25-hydroxyvitamin D result of 80 nmol/L into ng/mL. [GPT reported 32.051282 on its own and 32 with BioMathKit](https://tar1na.github.io/biomathkit/benchmark-explorer.html#L010). The [NIH conversion convention](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/) gives 80 ÷ 2.5 = 32. The difference is small, but the original result doesn’t support six decimal places.
 
 For unit conversions, accuracy across the three models rose from **30.8% to 76.1%** with tools. For requests that could not be converted safely, accuracy fell from **66.7% to 63.3%**. The scorer checked the number, unit and qualifier together. A reply that lost the less-than sign in a lab result failed. Differences in conversion factors and rounding can also affect scores.
 

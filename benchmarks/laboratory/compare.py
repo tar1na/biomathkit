@@ -52,7 +52,7 @@ def comparisons(rows):
     lines = [
         "# How accurately did the models report laboratory results?",
         "",
-        f"Each model faced {len(QUESTIONS)} synthetic questions in three conditions. A pass requires the correct number, unit and qualifier together. A missing measurement, a measured zero and a detection limit have different answers.",
+        f"The suite contains {len(QUESTIONS)} synthetic questions in three conditions. Model coverage varies. A pass requires the correct number, unit and qualifier together. A missing measurement, a measured zero and a detection limit have different answers.",
         "",
         f"## Shared questions across every model ({len(common)})",
         "",

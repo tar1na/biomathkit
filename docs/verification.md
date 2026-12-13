@@ -1,6 +1,6 @@
-# Scientific verification for 2.0.1
+# Scientific verification for 2.0.2
 
-This version includes 74 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. The [release record](../release-review.json) documents the owner’s decision to publish 2.0.1 without independent scientific review. These software tests do not establish clinical validity.
+This version includes 74 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. The [release record](../release-review.json) documents the owner’s decision to publish 2.0.2 without independent scientific review. These software tests do not establish clinical validity.
 
 ## Comparisons
 

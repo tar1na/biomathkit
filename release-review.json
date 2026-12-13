@@ -1,5 +1,5 @@
 {
-  "version": "2.0.1",
+  "version": "2.0.2",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -9,8 +9,8 @@
     "scientific_review": {
       "decision": "waived",
       "reviewer": "Teemu Arina",
-      "version": "2.0.1",
-      "evidence": "On 2026-12-13 the project owner expressly authorized publication of 2.0.1 without independent scientific review. This dependency and integration update leaves the numerical methods and reference files unchanged. See docs/verification.md for software checks. No clinical validation is claimed."
+      "version": "2.0.2",
+      "evidence": "On 2026-12-13 the project owner expressly authorized publication of 2.0.2 without independent scientific review. This release adds Windows time-zone support, documentation and registry metadata. The calculation methods and reference files are unchanged. See docs/verification.md for software checks. No clinical validation is claimed."
     },
     "who_growth": {
       "decision": "cleared",

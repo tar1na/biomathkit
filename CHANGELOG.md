@@ -1,3 +1,14 @@
+# BioMathKit 2.0.2
+
+[Install locally on Windows or Mac](https://tar1na.github.io/biomathkit/mcp.html) with `uv tool install --python 3.13 "biomathkit[api,mcp]==2.0.2"`. For an existing Python project use `python -m pip install --upgrade "biomathkit==2.0.2"`.
+
+- Windows installs now include time-zone data for sleep and lifestyle calculations.
+- Connect the local FastMCP server to Codex, Claude or Grok Build over stdio. The [Claude Code plugin](https://github.com/tar1na/biomathkit/tree/v2.0.2/plugin) starts the pinned package with uvx.
+- Add MCP Registry ownership metadata, plugin manifests and validation checks for the exact release.
+- Search the offline explorer and select worked examples with keyboard-accessible shadcn controls.
+
+The 74 calculator methods, numerical rules, reference files and HTTP endpoints are unchanged from 2.0.1. This software is for research and education. It has not undergone independent scientific review or clinical validation.
+
 # BioMathKit 2.0.1
 
 Install with `python -m pip install --upgrade "biomathkit==2.0.1"`. For a local MCP server use `python -m pip install --upgrade "biomathkit[mcp]==2.0.1"`.

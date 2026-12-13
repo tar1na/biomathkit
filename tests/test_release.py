@@ -94,7 +94,7 @@ def test_science_waiver_is_scoped_to_the_owner_and_first_release():
 
 
 def test_preview_policy():
-    v = "2.0.0rc1"
+    v = "2.0.0rc2"
     reviews = {k: dict(reviewer="test", evidence="fixture", decision="cleared") for k in CHECKS}
     reviews["scientific_review"] = dict(decision="pending", evidence="Under review")
     record = dict(version=v, channel="prerelease", review=reviews)

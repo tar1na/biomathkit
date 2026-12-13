@@ -9,7 +9,7 @@
 
 [Quick start](#quick-start) · [2.0 documentation](https://tar1na.github.io/biomathkit/v2/) · [74 calculators](docs/calculators.md) · [Methods](docs/methods.md) · [HTTP API](docs/api.md) · [MCP](docs/mcp.md)
 
-**2.0.0rc1 · Research preview.** The HTTP API uses `/v2`. This checkout includes nutrient, recipe, diet quality, wearable and meal planning calculations. Start with the [input guide](docs/audit.md) or [reference checks](docs/verification.md).
+**2.0.0rc2 · Research preview.** The HTTP API uses `/v2`. This checkout includes nutrient, recipe, diet quality, wearable and meal planning calculations. Start with the [input guide](docs/audit.md) or [reference checks](docs/verification.md).
 
 ## One lipid panel, three LDL estimates
 
@@ -36,11 +36,11 @@ BioMathKit is an offline Python library with 74 health calculators. Each result 
 Use Python 3.12–3.14 on Linux or macOS. In a virtual environment, explicitly select the preview to use this guide. Unpinned stable installs use the 1.x API.
 
 ```sh
-python -m pip install "biomathkit==2.0.0rc1"
+python -m pip install "biomathkit==2.0.0rc2"
 biomathkit verify
 ```
 
-For meal planning, install `python -m pip install "biomathkit[optimization]==2.0.0rc1"`. The [published package](https://pypi.org/project/biomathkit/) and [documentation site](https://tar1na.github.io/biomathkit/) track stable releases.
+For meal planning, install `python -m pip install "biomathkit[optimization]==2.0.0rc2"`. The [published package](https://pypi.org/project/biomathkit/) and [documentation site](https://tar1na.github.io/biomathkit/) track stable releases.
 
 ### Sum a meal even when some values are unknown
 
@@ -105,7 +105,7 @@ biomathkit list --population adolescent
 biomathkit verify
 ```
 
-On a fresh install of 2.0.0rc1, `74 contracts and 2/13 datasets verified` means the check passed. The contracts describe the inputs and outputs of all 74 calculators. The package includes the CDC BMI-for-age reference and USDA cooking retention factors.
+On a fresh install of 2.0.0rc2, `74 contracts and 2/13 datasets verified` means the check passed. The contracts describe the inputs and outputs of all 74 calculators. The package includes the CDC BMI-for-age reference and USDA cooking retention factors.
 
 ## What can I calculate?
 
@@ -201,7 +201,7 @@ answer = calculate(
 print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
 ```
 
-The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.0.0rc1** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.0.0rc2** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
 
 For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](docs/methods.md#optional-reference-files).
 
@@ -209,13 +209,13 @@ For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nut
 
 ## Use the HTTP API
 
-From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.0.0rc1) includes the tested deployment kit for AMD64 and ARM64.
+From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.0.0rc2) includes the tested deployment kit for AMD64 and ARM64.
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install "biomathkit[api]==2.0.0rc1"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install "biomathkit[api]==2.0.0rc2"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 
@@ -284,7 +284,7 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 ## Connect an AI agent
 
-Run `python -m pip install "biomathkit[mcp]==2.0.0rc1"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
+Run `python -m pip install "biomathkit[mcp]==2.0.0rc2"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
 
 ```json
 {

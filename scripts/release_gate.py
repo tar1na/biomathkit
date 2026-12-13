@@ -60,7 +60,7 @@ def distribution_issues():
 def blockers(tag, version, record, *, preview=False):
     reasons = distribution_issues()
     if preview:
-        if tag != "v2.0.0rc1" or version != tag[1:] or record.get("channel") != "prerelease":
+        if tag != "v2.0.0rc2" or version != tag[1:] or record.get("channel") != "prerelease":
             reasons.append("Preview publication is restricted to the reviewed candidate")
     elif tag != "v" + version or not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
         reasons.append("A stable vX.Y.Z tag must match the package")

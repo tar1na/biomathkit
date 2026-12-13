@@ -47,7 +47,7 @@ Before publication resolve each entry in release-review.json. Record the version
 
 Run Python builds, tests and documentation checks directly on macOS. Leave Docker to the native Linux CI jobs or use a disposable Linux VM for a local rehearsal. Disable shared folders, SSH agent forwarding and forwarding of guest application ports. Transfer only the clean review snapshot. Run Docker, Compose and the smoke tests inside the guest, using throwaway keys. Stop the VM after testing. The CI jobs repeat the rehearsal on AMD64 and ARM64 and check the merged image by digest.
 
-The v2.0.0rc1 research prerelease has a dedicated review path. The stable policy stays in force for all stable versions. The preview tag must match the prerelease record, all distribution decisions must be complete, and the documentation must disclose the pending scientific review. GitHub must mark the release as a prerelease. Pages serves it under `/v2/` while retaining the latest stable site at the root.
+The v2.0.0rc2 research prerelease has a dedicated review path. The stable policy stays in force for all stable versions. The preview tag must match the prerelease record, all distribution decisions must be complete, and the documentation must disclose the pending scientific review. GitHub must mark the release as a prerelease. Pages serves it under `/v2/` while retaining the latest stable site at the root.
 
 Both Pages and PyPI check the review record at the selected tag against the default branch release policy before publication, including manual retries.
 

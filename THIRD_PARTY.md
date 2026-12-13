@@ -57,3 +57,7 @@ Food composition, food identity, prices, portions, yield, retention and GI value
 - [SciPy](https://scipy.org/) supplies the optional mathematical solver. The wheel declares a dependency. See the [milp documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html) for HiGHS status semantics.
 
 The dietary comparisons cite the relevant EFSA, Nordic, WHO and US/Canada source editions. See the [method bibliography](docs/references.md) for calculation-specific citations. No source organization endorses this project.
+
+### Distribution check for version 2
+
+The [USDA catalog record](https://catalog.data.gov/dataset/usda-table-of-nutrient-retention-factors-release-6-2007) identifies Release 6 under CC0. The normalized file contains 6,994 populated nutrient fractions for 270 preparation codes. Its digest and sources are recorded in the dataset manifest. The source and package inventories were checked against this scope on 2026-12-13. Dietary scoring, sleep statistics and optimization use independently written code. The [NCI reuse guidance](https://www.cancer.gov/policies/copyright-reuse) applies separately to its published materials. No upstream scoring software or study observations are included.

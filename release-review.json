@@ -46,8 +46,9 @@
       "evidence": "Independent standard equation implementation, including its numerical factors. Johns Hopkins states the equations have no IP restrictions. No publisher figure, workbook or software reproduced. See THIRD_PARTY.md for the basis and scope."
     },
     "nutrition_and_lifestyle": {
-      "decision": "pending",
-      "evidence": "Review the 2.0 source list, independently implemented numeric coefficients and distribution inventory in THIRD_PARTY.md. Verification downloads and food records are outside the package."
+      "decision": "cleared",
+      "reviewer": "Codex (automated distribution scope review)",
+      "evidence": "2026-12-13. Rebuilt 270 USDA Release 6 cooking records from the pinned source. Data.gov lists CC0. retention.json SHA-256 8a0065f113782f9648125854aa974b2d04edfe3349f6c5bbaa826731c49eee9e. Source and package inventories contain independently written calculations, numeric parameters and source links. No validation datasets, NCI software, third-party forms, food catalog or personal records are included. See THIRD_PARTY.md and docs/verification.md."
     }
   }
 }

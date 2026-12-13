@@ -440,18 +440,6 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 ## Connect an AI agent
 
-### Optional BioMathKit skill
-
-The [BioMathKit agent skill](https://github.com/tar1na/biomathkit/tree/main/skills/biomathkit) guides an AI through unit checks, equation selection and missing values. It asks the agent to display the structured result and check every number in its explanation against that result. This matters even after a successful tool call, as [the benchmark](#how-often-did-calculator-access-improve-the-answer) illustrates.
-
-Copy the entire `skills/biomathkit` folder into your agent’s skills directory. For Codex, use `~/.codex/skills/biomathkit/` and start a new session. Give the agent access to the [installed CLI](#quick-start) or the MCP server below. The skill contains instructions and examples. The calculator runs separately.
-
-Try this synthetic request.
-
-> Use $biomathkit to calculate the energy and fiber in 150 g of food A (160 kcal and 4 g fiber per 100 g) and 50 g of food B (60 kcal for my portion, fiber unreported). Show the full result and explain what is missing.
-
-The [worked example](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/nutrition.md) shows **300 kcal**, **6 g of known fiber** and a **null fiber total**. You can also try [a lipid divisor](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/lipid-panel.md) or [bedtimes across midnight](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/sleep.md).
-
 ### Local MCP server
 
 Run `python -m pip install "biomathkit[mcp]==2.0.1"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
@@ -464,13 +452,27 @@ Run `python -m pip install "biomathkit[mcp]==2.0.1"` in your virtual environment
 }
 ```
 
+**Running a local model?** Choose a client that supports tool calls and local MCP servers. The client starts BioMathKit as a Python process on your machine. It needs no web server or API key. To keep the whole workflow on-device, run inference locally too and check your client’s cloud fallback, logging and telemetry settings.
+
+Your AI client or model provider may still store prompts and tool calls. Keep personal measurements out of prompts, issues, screenshots and shell history.
+
+### MCP examples
+
 Try this prompt with the [local MCP tools](docs/mcp.md).
 
 > Call `lipid_panel` three times with the same synthetic fasting sample. Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL. Use `martin-hopkins`, `sampson` and `friedewald` in turn. Show the estimated LDL, equation and method version for each call. Include the warnings from the tool.
 
-**Running a local model?** Choose a client that supports tool calls and local MCP servers. The client starts BioMathKit as a Python process on your machine. It needs no web server or API key. To keep the whole workflow on-device, run inference locally too and check your client’s cloud fallback, logging and telemetry settings.
+#### Add the optional BioMathKit skill
 
-Your AI client or model provider may still store prompts and tool calls. Keep personal measurements out of prompts, issues, screenshots and shell history.
+The [BioMathKit agent skill](https://github.com/tar1na/biomathkit/tree/main/skills/biomathkit) guides an AI through unit checks, equation selection and missing values. It asks the agent to display the structured result and check every number in its explanation against that result. This matters even after a successful tool call, as [the benchmark](#how-often-did-calculator-access-improve-the-answer) illustrates.
+
+Copy the entire `skills/biomathkit` folder into your agent’s skills directory. For Codex, use `~/.codex/skills/biomathkit/` and start a new session. Give the agent access to the MCP server above or the [installed CLI](#quick-start). The skill contains instructions and examples. The calculator runs separately.
+
+Try this prompt with the skill enabled.
+
+> Use $biomathkit to calculate the energy and fiber in 150 g of food A (160 kcal and 4 g fiber per 100 g) and 50 g of food B (60 kcal for my portion, fiber unreported). Show the full result and explain what is missing.
+
+The [worked example](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/nutrition.md) shows **300 kcal**, **6 g of known fiber** and a **null fiber total**. You can also try [a lipid divisor](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/lipid-panel.md) or [bedtimes across midnight](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/sleep.md).
 
 ## Documentation
 

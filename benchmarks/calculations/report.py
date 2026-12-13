@@ -142,7 +142,7 @@ def build(rows, names=NAMES, data_file="trials.jsonl"):
         lines.append(
             f"| {names[m]} | {pct(left, n)} | {pct(right, n)} | {change:+.1f} | {gains} | {losses} | {ci} |"
         )
-        totals.append((names[m], pct(left, n), pct(right, n), f"{change:+.1f} pp"))
+        totals.append((names[m], f"{left / n:.1%}", f"{right / n:.1%}", f"{change:+.1f} pp"))
     lines += [
         "",
         "## By domain",

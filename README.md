@@ -24,7 +24,11 @@ BioMathKit 2.0.0 brings 74 calculations to Python, the command line, HTTP and MC
 
 ## How often did calculator access improve the answer?
 
-**11 of 12 models answered more questions correctly with BioMathKit.** We gave each model the same 60 synthetic questions twice, once without tools and once with access to BioMathKit 2.0.0. We scored the model’s final answer, even when it ignored the tool or reported a different number.
+**11 of 12 models answered more questions correctly with BioMathKit.**
+
+> **AI can still hallucinate after using a tool correctly.** Claude Opus 5.5 was the only model whose score fell, from 59/60 to 58/60. On [the LDL divisor question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md#q48--laboratory), Claude answered **7.0** on its own. It then supplied the correct inputs to BioMathKit in a separate trial. BioMathKit returned **7.0**, but Claude reported **6.9**. That reporting error accounts for the entire one-question drop.
+
+We gave each model the same 60 synthetic questions twice, once without tools and once with access to BioMathKit 2.0.0. We scored the model’s final answer, even when it ignored the tool or reported a different number.
 
 | Model | Without tools | With BioMathKit | Change |
 |---|---:|---:|---:|
@@ -44,8 +48,6 @@ BioMathKit 2.0.0 brings 74 calculations to Python, the command line, HTTP and MC
 We compared only questions with responses in both conditions. One direct request timed out for Qwen3.8 Omni Flash and three for Grok 4.6. [See which questions timed out](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/timeouts.json).
 
 On [a synthetic cholesterol question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/additional.md#q49--laboratory), Gemma 4 answered 119 mg/dL on its own. With BioMathKit it returned the correct estimate of **114.2 mg/dL**. You can check the calculation by hand with `194 − 56 − 119 / 5 = 114.2`.
-
-Tool access didn’t help every time. Claude had one fewer correct answer overall. On [the LDL divisor question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md#q48--laboratory), BioMathKit returned 7 and Claude answered 6.9.
 
 We tested 45 calculators through LiteLLM on 13 December 2026, once per question and condition. The change column shows percentage points. Models with calculator access received a shortlist of methods and could take extra turns. We allowed 1% numerical error with a minimum tolerance of 0.001 and required exact answers on three questions. A completed response with no usable answer counted as a miss. These results apply to the tested deployments and do not establish clinical validity.
 

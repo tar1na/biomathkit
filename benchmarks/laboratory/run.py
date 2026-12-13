@@ -19,6 +19,7 @@ from biomathkit.core import DatasetUnavailable
 
 from .cases import CASES
 from .replay import check, score
+from .routes import pin
 
 MODELS = (
     "gpt-6.2-sol",
@@ -283,13 +284,18 @@ class Router:
         self.lock = threading.Lock()
         self.cost = 0.0
         self.cap = cap
+        self.deployment = None
+        self.suspended = threading.Event()
 
     def __call__(self, model, messages):
         with self.lock:
             if self.cost >= self.cap:
                 raise RouteFailure("cost_threshold")
+        if self.suspended.is_set() or (self.deployment and self.deployment.model != model):
+            raise RouteFailure("route_suspended")
+        route = self.deployment.route if self.deployment else model
         res = self.client.post(
-            "chat/completions", json=dict(model=model, messages=messages, max_tokens=4096)
+            "chat/completions", json=dict(model=route, messages=messages, max_tokens=4096)
         )
         with self.lock:
             try:
@@ -301,9 +307,14 @@ class Router:
                 raise RouteFailure("invalid_cost") from exc
             self.cost += cost
         if not res.is_success:
+            if res.status_code in {401, 402, 403}:
+                self.suspended.set()
             raise RouteFailure(f"http_{res.status_code}")
         try:
             data = res.json()
+            if self.deployment and not self.deployment.verify(res.headers, data.get("model")):
+                self.suspended.set()
+                raise RouteFailure("deployment_mismatch")
             if data["model"].split("/")[-1] != model:
                 raise RouteFailure("model_mismatch")
             choice = data["choices"][0]
@@ -351,11 +362,20 @@ def report(rows):
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--models", nargs="+", choices=MODELS, default=MODELS)
+    parser.add_argument(
+        "--pin-litellm",
+        action="store_true",
+        help="Pin one model to the LiteLLM provider, route and deployment ID. Use a separate output directory per model.",
+    )
+    parser.add_argument("--models", nargs="+", choices=MODELS, required=True)
     parser.add_argument("--count", type=int, default=200, choices=range(1, 201))
     parser.add_argument("--workers", type=int, default=3, choices=range(1, 13))
     parser.add_argument("--cap", type=float, required=True)
     args = parser.parse_args()
+    if args.pin_litellm and len(args.models) != 1:
+        parser.error("--pin-litellm requires exactly one model")
+    if not args.pin_litellm and (args.out / "route.json").exists():
+        parser.error("Use --pin-litellm to resume a pinned run")
     check()
     if not math.isfinite(args.cap) or args.cap <= 0 or len(set(args.models)) != len(args.models):
         raise ValueError("Invalid threshold or repeated model")
@@ -382,6 +402,12 @@ def run():
         if r["group"] != case["group"] or any(r[k] != v for k, v in recomputed.items()):
             raise ValueError("Saved score does not match the final answer")
     client = Router(args.cap)
+    if args.pin_litellm:
+        try:
+            client.deployment = pin(client.client, args.out, args.models[0], bool(rows))
+        except Exception:
+            client.client.close()
+            raise
     sample = sample_cases()[: args.count]
     jobs = [(m, a, c) for c in sample for m in args.models for a in ARMS if (m, a, c["id"]) not in seen]
     failures = Counter()
@@ -394,7 +420,10 @@ def run():
             return str(e) if isinstance(e, RuntimeError) else type(e).__name__
 
     with concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
-        for (model, arm, case), row in zip(jobs, pool.map(task, jobs), strict=True):
+        futures = {pool.submit(task, job): job for job in jobs}
+        for future in concurrent.futures.as_completed(futures):
+            model, arm, case = futures[future]
+            row = future.result()
             if isinstance(row, str):
                 failures[row] += 1
                 unavailable.append(dict(model=model, arm=arm, id=case["id"], reason=row))

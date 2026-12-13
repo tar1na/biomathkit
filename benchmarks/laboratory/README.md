@@ -33,7 +33,7 @@ For a real run supply an HTTPS OpenAI-compatible base URL ending in the appropri
 python -m benchmarks.laboratory.run --out tmp/lab-trials --cap 5 --models qwen4-35b-a3b --count 10
 ```
 
-Omit the model and count options for 7,200 trials over the twelve historical routes. Reuse an output directory to resume an unchanged protocol. The output includes a frozen protocol, individual trials, model-generated arguments and aggregate results. Inspect routing and failures before publishing. Repeated templates test arithmetic and reporting across input variations. They are correlated and do not estimate clinical performance.
+Select model IDs explicitly. The frozen protocol lists historical routes for replay compatibility. It does not activate them. The default count is 200 questions per selected model in each of the three conditions. HTTP 401, 402 or 403 suspends further requests from that runner, including when a provider exhausts its free quota. Reuse an output directory to resume an unchanged protocol. The output includes a frozen protocol, individual trials, model-generated arguments and aggregate results. Inspect routing and failures before publishing. Repeated templates test arithmetic and reporting across input variations. They are correlated and do not estimate clinical performance.
 
 The summary lists each unavailable trial by model, condition and question ID. HTTP failures, a wrong serving route and malformed provider responses can be retried by resuming. Invalid model output, ambiguous JSON and token-limit failures count as incorrect answers. The runner checks stored scores against the independent targets before resuming. Its offline tests simulate transport errors and a successful retry without accessing a provider.
 
@@ -48,3 +48,31 @@ The report command verifies the protocol, replays saved tool arguments, recomput
 The protocol accepts a single JSON object, either plain or enclosed in one Markdown code fence. It rejects duplicate keys, nonfinite numbers and extra text. Question order is fixed by seed and interleaves groups. Increasing the count continues the same question order. Exploratory trials used to develop the format and the single-observation verifier are excluded from the frozen run.
 
 The offline suite also compares nine published 95% reference-change values from [Table 3 of a laboratory delta-check study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7755783/). Each estimate agrees within the interval implied by the two-decimal CV inputs and published result. The largest absolute difference using the displayed CVs is 0.01034 percentage points. These coefficients are test fixtures and provide no default for another laboratory.
+
+### Compare matched questions across models
+
+When the same frozen suite runs in separate directories, pass each directory once. The comparison checks the saved protocol and replays the structured records before scoring.
+
+```sh
+python -m benchmarks.laboratory.compare tmp/model-a tmp/model-b --out tmp/comparison.md
+```
+
+The main table uses only questions with three recorded conditions for every model. The report also shows per-model paired results, a sensitivity analysis treating missing responses as incorrect, and changes between verified drafts and final answers. A model can supply the wrong arguments and still repeat the result faithfully.
+
+### Check the deployment in LiteLLM
+
+Use `--pin-litellm` with a single model and one directory per deployment. The runner resolves the model through `model/info`, records a fingerprint of the deployment ID and checks that ID and the model name on each response. A mismatch suspends the route. An existing pinned directory cannot be resumed on a different deployment. Credentials stay in the environment.
+
+```sh
+python -m benchmarks.laboratory.run --pin-litellm --models gpt-6.2-sol --out tmp/openai-sol --count 10 --cap 5
+```
+
+With this flag GPT‑6.2 Sol requests use only `openai/gpt-6.2-sol`. The OpenAI provider and underlying model have to match before inference. Bare aliases, Azure deployments, missing route metadata and duplicate routes fail the check. Review the intended provider for each additional model before running it.
+
+### Inspect answers offline
+
+```sh
+python -m benchmarks.laboratory.view tmp/model-a tmp/model-b --out tmp/answers.html
+```
+
+Open the HTML file locally to compare shared questions, switch to all available pairs per model, and inspect individual answers and calls. The report embeds the synthetic questions and parsed model outputs. Review model-generated content before sharing.

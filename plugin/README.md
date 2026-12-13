@@ -1,6 +1,6 @@
 # BioMathKit for AI agents
 
-Run BioMathKit’s local calculation tools over MCP. The server exposes 74 tools for research and education. It cannot diagnose a condition. Clients may send prompts and results to a model provider even when calculations run locally.
+Run BioMathKit’s local calculation tools over MCP. The server exposes 95 tools for research and education. It cannot diagnose a condition. Clients may send prompts and results to a model provider even when calculations run locally.
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. To install this repository’s plugin from Claude Code, enter
 

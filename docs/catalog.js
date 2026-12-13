@@ -411,6 +411,230 @@ const catalog = {
       ]
     },
     {
+      "category": "chemistry",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Na − (Cl + HCO₃), in mmol/L.",
+      "id": "anion-gap",
+      "limitations": "Same serum draw, excludes potassium. No albumin correction or interpretation.",
+      "max_years_exclusive": 125,
+      "method": "sodium-only",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "merck-anion"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "bicarbonate_mmol_l": {
+            "description": "Serum bicarbonate in mmol/L.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Bicarbonate Mmol L",
+            "type": "number"
+          },
+          "chloride_mmol_l": {
+            "description": "Serum chloride in mmol/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Chloride Mmol L",
+            "type": "number"
+          },
+          "sodium_mmol_l": {
+            "description": "Serum sodium in mmol/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Sodium Mmol L",
+            "type": "number"
+          }
+        },
+        "required": [
+          "sodium_mmol_l",
+          "chloride_mmol_l",
+          "bicarbonate_mmol_l"
+        ],
+        "title": "Anion",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "AnionGapResult": {
+            "additionalProperties": false,
+            "properties": {
+              "gap_mmol_l": {
+                "description": "Anion gap in mmol/L.",
+                "title": "Gap Mmol L",
+                "type": "number"
+              }
+            },
+            "required": [
+              "gap_mmol_l"
+            ],
+            "title": "AnionGapResult",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/AnionGapResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "AnionGapResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/anion-gap \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"sodium_mmol_l\": 140,\n  \"chloride_mmol_l\": 105,\n  \"bicarbonate_mmol_l\": 24\n}'",
+            "json": "{\n  \"sodium_mmol_l\": 140,\n  \"chloride_mmol_l\": 105,\n  \"bicarbonate_mmol_l\": 24\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'bicarbonate_mmol_l': 24,\n 'chloride_mmol_l': 105,\n 'sodium_mmol_l': 140}\nprint(calculate(\"anion-gap\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "anion-gap",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "merck-anion"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "sodium-only",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "gap_mmol_l": 11.0
+            },
+            "warnings": [
+              "Same serum draw, excludes potassium. No albumin correction or interpretation."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "category": "cardiovascular",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -861,6 +1085,457 @@ const catalog = {
             },
             "warnings": [
               "Assumes a circular LVOT and valid Doppler measurements."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "chemistry",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Apolipoprotein B divided by apolipoprotein A1 in the same mass units.",
+      "id": "apolipoprotein-ratio",
+      "limitations": "Descriptive ratio only. No risk threshold or probability.",
+      "max_years_exclusive": 125,
+      "method": "apo-b-a1",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "interheart"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "apoa1_g_l": {
+            "description": "Apolipoprotein A1 in g/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Apoa1 G L",
+            "type": "number"
+          },
+          "apob_g_l": {
+            "description": "Apolipoprotein B in g/L.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Apob G L",
+            "type": "number"
+          }
+        },
+        "required": [
+          "apob_g_l",
+          "apoa1_g_l"
+        ],
+        "title": "Apo",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "ApolipoproteinRatioResult": {
+            "additionalProperties": false,
+            "properties": {
+              "ratio": {
+                "description": "Ankle-to-brachial pressure ratio.",
+                "title": "Ratio",
+                "type": "number"
+              }
+            },
+            "required": [
+              "ratio"
+            ],
+            "title": "ApolipoproteinRatioResult",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/ApolipoproteinRatioResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "ApolipoproteinRatioResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/apolipoprotein-ratio \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"apob_g_l\": 0.75,\n  \"apoa1_g_l\": 1.5\n}'",
+            "json": "{\n  \"apob_g_l\": 0.75,\n  \"apoa1_g_l\": 1.5\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'apoa1_g_l': 1.5, 'apob_g_l': 0.75}\nprint(calculate(\"apolipoprotein-ratio\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "apolipoprotein-ratio",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "interheart"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "apo-b-a1",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "ratio": 0.5
+            },
+            "warnings": [
+              "Descriptive ratio only. No risk threshold or probability."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "chemistry",
+      "conditions": "",
+      "evidence_type": "published_score",
+      "formula": "100 × (AST / local AST upper limit) / platelets.",
+      "id": "apri",
+      "limitations": "Adults with chronic HCV. Use the reporting laboratory's AST upper limit. No fibrosis classification.",
+      "max_years_exclusive": 125,
+      "method": "ast-platelet-ratio",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "uw-fibrosis"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "ast_u_l": {
+            "description": "Aspartate aminotransferase activity in U/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Ast U L",
+            "type": "number"
+          },
+          "ast_uln_u_l": {
+            "description": "Upper reference limit for AST supplied by this laboratory in U/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Ast Uln U L",
+            "type": "number"
+          },
+          "platelets_10e9_l": {
+            "description": "Platelet count in billions per liter.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Platelets 10E9 L",
+            "type": "number"
+          },
+          "population": {
+            "const": "chronic_hcv",
+            "description": "Broadest applicable population group.",
+            "title": "Population",
+            "type": "string"
+          }
+        },
+        "required": [
+          "age_years",
+          "population",
+          "ast_u_l",
+          "ast_uln_u_l",
+          "platelets_10e9_l"
+        ],
+        "title": "Apri",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "ApriResult": {
+            "additionalProperties": false,
+            "properties": {
+              "score": {
+                "description": "Unrounded score in the specified method.",
+                "title": "Score",
+                "type": "number"
+              }
+            },
+            "required": [
+              "score"
+            ],
+            "title": "ApriResult",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/ApriResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "ApriResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/apri \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 50,\n  \"ast_u_l\": 40,\n  \"ast_uln_u_l\": 40,\n  \"platelets_10e9_l\": 200,\n  \"population\": \"chronic_hcv\"\n}'",
+            "json": "{\n  \"age_years\": 50,\n  \"ast_u_l\": 40,\n  \"ast_uln_u_l\": 40,\n  \"platelets_10e9_l\": 200,\n  \"population\": \"chronic_hcv\"\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 50,\n 'ast_u_l': 40,\n 'ast_uln_u_l': 40,\n 'platelets_10e9_l': 200,\n 'population': 'chronic_hcv'}\nprint(calculate(\"apri\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "apri",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "uw-fibrosis"
+              ],
+              "type": "published_score"
+            },
+            "method": "ast-platelet-ratio",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "score": 0.5
+            },
+            "warnings": [
+              "Adults with chronic HCV. Use the reporting laboratory's AST upper limit. No fibrosis classification."
             ]
           }
         }
@@ -3753,6 +4428,310 @@ const catalog = {
       ]
     },
     {
+      "category": "supplements",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Sum daily masses of one nutrient across distinct sources. Convert mg/kg/day using measured weight in kg.",
+      "id": "daily-intake",
+      "limitations": "Use one chemical form and mass basis. A missing amount makes both totals unknown. No dosing recommendations.",
+      "max_years_exclusive": 125,
+      "method": "mass-per-body-weight",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ucum"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "Intake": {
+            "additionalProperties": false,
+            "properties": {
+              "amount": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Quantity in the source unit defined by the selected rule.",
+                "title": "Amount"
+              },
+              "basis": {
+                "description": "Absolute daily mass or daily mass per kilogram.",
+                "enum": [
+                  "mg_day",
+                  "mg_kg_day"
+                ],
+                "title": "Basis",
+                "type": "string"
+              },
+              "id": {
+                "description": "Stable calculator ID.",
+                "pattern": "^[a-zA-Z0-9._-]{1,64}$",
+                "title": "Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "amount",
+              "basis"
+            ],
+            "title": "Intake",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "nutrient": {
+            "description": "Canonical nutrient ID including chemical form and unit.",
+            "pattern": "^[a-zA-Z0-9._-]{1,64}$",
+            "title": "Nutrient",
+            "type": "string"
+          },
+          "sources": {
+            "description": "Distinct food or supplement sources of one nutrient.",
+            "items": {
+              "$ref": "#/$defs/Intake"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Sources",
+            "type": "array"
+          },
+          "weight_kg": {
+            "description": "Measured body mass in kilograms.",
+            "exclusiveMinimum": 0,
+            "maximum": 700,
+            "title": "Weight Kg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "nutrient",
+          "weight_kg",
+          "sources"
+        ],
+        "title": "Daily",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "DailyIntakeResult": {
+            "additionalProperties": false,
+            "properties": {
+              "known_mg_day": {
+                "description": "Sum of supplied masses in mg/day.",
+                "title": "Known Mg Day",
+                "type": "number"
+              },
+              "mg_day": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Total mass per day in milligrams.",
+                "title": "Mg Day"
+              },
+              "mg_kg_day": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Daily milligrams per kilogram body weight.",
+                "title": "Mg Kg Day"
+              },
+              "nutrient": {
+                "description": "Canonical nutrient ID including chemical form and unit.",
+                "title": "Nutrient",
+                "type": "string"
+              }
+            },
+            "required": [
+              "nutrient",
+              "known_mg_day",
+              "mg_day",
+              "mg_kg_day"
+            ],
+            "title": "DailyIntakeResult",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/DailyIntakeResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "DailyIntakeResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/daily-intake \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"nutrient\": \"magnesium\",\n  \"weight_kg\": 80,\n  \"sources\": [\n    {\n      \"id\": \"food\",\n      \"amount\": 200,\n      \"basis\": \"mg_day\"\n    },\n    {\n      \"id\": \"supplement\",\n      \"amount\": 1.5,\n      \"basis\": \"mg_kg_day\"\n    }\n  ]\n}'",
+            "json": "{\n  \"nutrient\": \"magnesium\",\n  \"weight_kg\": 80,\n  \"sources\": [\n    {\n      \"id\": \"food\",\n      \"amount\": 200,\n      \"basis\": \"mg_day\"\n    },\n    {\n      \"id\": \"supplement\",\n      \"amount\": 1.5,\n      \"basis\": \"mg_kg_day\"\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'nutrient': 'magnesium',\n 'sources': [{'amount': 200, 'basis': 'mg_day', 'id': 'food'},\n             {'amount': 1.5,\n              'basis': 'mg_kg_day',\n              'id': 'supplement'}],\n 'weight_kg': 80}\nprint(calculate(\"daily-intake\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "daily-intake",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "ucum"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "mass-per-body-weight",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "known_mg_day": 320.0,
+              "mg_day": 320.0,
+              "mg_kg_day": 4.0,
+              "nutrient": "magnesium"
+            },
+            "warnings": [
+              "Use one chemical form and mass basis. A missing amount makes both totals unknown. No dosing recommendations."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "category": "optimization",
       "conditions": "",
       "evidence_type": "optimization",
@@ -5284,6 +6263,539 @@ const catalog = {
       ]
     },
     {
+      "category": "renal",
+      "conditions": "",
+      "evidence_type": "published_equation",
+      "formula": "2021 CKD-EPI creatinine, or combined creatinine and cystatin C when both are supplied. Indexed mL/min/1.73 m².",
+      "id": "egfr",
+      "limitations": "Adults with stable kidney function. Use IDMS-traceable serum creatinine and standardized cystatin C. For ages 18–25 consider the separate U25 estimate. No staging or dosing.",
+      "max_years_exclusive": 125,
+      "method": "ckd-epi-2021",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ckd-epi-2021"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "creatinine_mg_dl": {
+            "description": "Creatinine in mg/dL in the required specimen.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Creatinine Mg Dl",
+            "type": "number"
+          },
+          "cystatin_c_mg_l": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 10000000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Standardized serum cystatin C in mg/L.",
+            "title": "Cystatin C Mg L"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          }
+        },
+        "required": [
+          "age_years",
+          "sex",
+          "creatinine_mg_dl"
+        ],
+        "title": "Kidney",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "EgfrResult": {
+            "additionalProperties": false,
+            "properties": {
+              "egfr_ml_min_1_73m2": {
+                "description": "Estimated filtration rate indexed to 1.73 m² in mL/min/1.73 m².",
+                "title": "Egfr Ml Min 1 73M2",
+                "type": "number"
+              },
+              "equation": {
+                "description": "Creatinine-only or combined 2021 CKD-EPI equation.",
+                "title": "Equation",
+                "type": "string"
+              }
+            },
+            "required": [
+              "egfr_ml_min_1_73m2",
+              "equation"
+            ],
+            "title": "EgfrResult",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/EgfrResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "EgfrResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/egfr \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 50,\n  \"sex\": \"male\",\n  \"creatinine_mg_dl\": 0.9\n}'",
+            "json": "{\n  \"age_years\": 50,\n  \"sex\": \"male\",\n  \"creatinine_mg_dl\": 0.9\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 50, 'creatinine_mg_dl': 0.9, 'sex': 'male'}\nprint(calculate(\"egfr\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "egfr",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "ckd-epi-2021"
+              ],
+              "type": "published_equation"
+            },
+            "method": "ckd-epi-2021",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "egfr_ml_min_1_73m2": 104.0490129932253,
+              "equation": "ckd-epi-2021-cr"
+            },
+            "warnings": [
+              "Adults with stable kidney function. Use IDMS-traceable serum creatinine and standardized cystatin C. For ages 18–25 consider the separate U25 estimate. No staging or dosing."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "renal",
+      "conditions": "",
+      "evidence_type": "published_equation",
+      "formula": "CKiD U25 κ × height (m) / creatinine and κ / cystatin C. Average when both are available. Indexed mL/min/1.73 m².",
+      "id": "egfr-u25",
+      "limitations": "Ages 1 through 25 with mild to moderate CKD. Standardized assays. Cystatin C alone may underestimate GFR in healthy people. Compare adult CKD-EPI at 18–25.",
+      "max_years_exclusive": 25.000000000000004,
+      "method": "ckid-u25",
+      "method_version": "1.0.0",
+      "min_years": 1,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult"
+      ],
+      "references": [
+        "ckid-u25"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "maximum": 25,
+            "minimum": 1,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "creatinine_mg_dl": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 10000000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Creatinine in mg/dL in the required specimen.",
+            "title": "Creatinine Mg Dl"
+          },
+          "cystatin_c_mg_l": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 10000000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Standardized serum cystatin C in mg/L.",
+            "title": "Cystatin C Mg L"
+          },
+          "height_cm": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 300,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Standing height in centimetres.",
+            "title": "Height Cm"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          }
+        },
+        "required": [
+          "age_years",
+          "sex"
+        ],
+        "title": "YoungKidney",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "EgfrU25Result": {
+            "additionalProperties": false,
+            "properties": {
+              "creatinine_estimate": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Creatinine-based eGFR in mL/min/1.73 m².",
+                "title": "Creatinine Estimate"
+              },
+              "cystatin_estimate": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Cystatin C estimate in mL/min/1.73 m².",
+                "title": "Cystatin Estimate"
+              },
+              "egfr_ml_min_1_73m2": {
+                "description": "Estimated filtration rate indexed to 1.73 m² in mL/min/1.73 m².",
+                "title": "Egfr Ml Min 1 73M2",
+                "type": "number"
+              }
+            },
+            "required": [
+              "egfr_ml_min_1_73m2",
+              "creatinine_estimate",
+              "cystatin_estimate"
+            ],
+            "title": "EgfrU25Result",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/EgfrU25Result",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "EgfrU25Response",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/egfr-u25 \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 12,\n  \"sex\": \"female\",\n  \"height_cm\": 150,\n  \"creatinine_mg_dl\": 0.75\n}'",
+            "json": "{\n  \"age_years\": 12,\n  \"sex\": \"female\",\n  \"height_cm\": 150,\n  \"creatinine_mg_dl\": 0.75\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 12,\n 'creatinine_mg_dl': 0.75,\n 'height_cm': 150,\n 'sex': 'female'}\nprint(calculate(\"egfr-u25\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "egfr-u25",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "ckid-u25"
+              ],
+              "type": "published_equation"
+            },
+            "method": "ckid-u25",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "creatinine_estimate": 72.2,
+              "cystatin_estimate": null,
+              "egfr_ml_min_1_73m2": 72.2
+            },
+            "warnings": [
+              "Ages 1 through 25 with mild to moderate CKD. Standardized assays. Cystatin C alone may underestimate GFR in healthy people. Compare adult CKD-EPI at 18–25."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "category": "energy",
       "conditions": "Supply one age field or both ISO dates, never both forms. Before age three omit PAL and activity. From age three supply exactly one. From gestational week 14 include pre_pregnancy_bmi. Pregnancy and lactation are mutually exclusive and require the female reference from ages 14 through 50.",
       "evidence_type": "published_equation",
@@ -6166,6 +7678,1122 @@ const catalog = {
             },
             "warnings": [
               "Unadjusted index. Requires an independent body fat estimate."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "agents",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Normalize one de-identified, final FHIR R4 Observation with a LOINC identifier, UCUM quantity and optional single reference interval.",
+      "id": "fhir-observation",
+      "limitations": "Use a verified local binding for the LOINC identifier, analyte, specimen and source UCUM code. No terminology lookup. Original coding describes only the original quantity.",
+      "max_years_exclusive": 125,
+      "method": "r4-lab-import",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "fhir-r4",
+        "loinc-license",
+        "cdc-b",
+        "cdc-chemistry",
+        "cdc-iron",
+        "cdc-lipids",
+        "eas-lpa",
+        "fhir-lab",
+        "mayo-si",
+        "ngsp-ifcc",
+        "nist-urea",
+        "ods-vitd",
+        "quest-si",
+        "ucum"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "Binding": {
+            "additionalProperties": false,
+            "properties": {
+              "analyte": {
+                "description": "Substance whose conversion factor to use.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Analyte",
+                "type": "string"
+              },
+              "code": {
+                "description": "Expected LOINC identifier from a trusted local catalog.",
+                "pattern": "^[0-9]{1,8}-[0-9]$",
+                "title": "Code",
+                "type": "string"
+              },
+              "specimen": {
+                "description": "Specimen type from the report.",
+                "enum": [
+                  "serum",
+                  "plasma",
+                  "blood",
+                  "urine"
+                ],
+                "title": "Specimen",
+                "type": "string"
+              },
+              "ucum": {
+                "description": "Source UCUM code expected by the local mapping.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Ucum",
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "analyte",
+              "specimen",
+              "ucum"
+            ],
+            "title": "Binding",
+            "type": "object"
+          },
+          "Coding": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "description": "LOINC identifier in the source message.",
+                "pattern": "^[0-9]{1,8}-[0-9]$",
+                "title": "Code",
+                "type": "string"
+              },
+              "display": {
+                "anyOf": [
+                  {
+                    "maxLength": 256,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Original coding display if supplied.",
+                "title": "Display"
+              },
+              "system": {
+                "const": "http://loinc.org",
+                "description": "Identifier of the coding system.",
+                "title": "System",
+                "type": "string"
+              }
+            },
+            "required": [
+              "system",
+              "code"
+            ],
+            "title": "Coding",
+            "type": "object"
+          },
+          "Interval": {
+            "additionalProperties": false,
+            "properties": {
+              "high": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Quantity"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Upper limit of the original reference range."
+              },
+              "low": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Quantity"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Lower limit of the original reference range."
+              }
+            },
+            "title": "Interval",
+            "type": "object"
+          },
+          "Observation": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "$ref": "#/$defs/TestCode",
+                "description": "Codeable concept with one laboratory coding."
+              },
+              "effectiveDateTime": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Collection date or date and time in the source observation.",
+                "title": "Effectivedatetime"
+              },
+              "referenceRange": {
+                "description": "At most one source reference interval in the same unit.",
+                "items": {
+                  "$ref": "#/$defs/Interval"
+                },
+                "maxItems": 1,
+                "title": "Referencerange",
+                "type": "array"
+              },
+              "resourceType": {
+                "const": "Observation",
+                "description": "FHIR resource type.",
+                "title": "Resourcetype",
+                "type": "string"
+              },
+              "status": {
+                "description": "Final, amended or corrected laboratory result.",
+                "enum": [
+                  "final",
+                  "amended",
+                  "corrected"
+                ],
+                "title": "Status",
+                "type": "string"
+              },
+              "valueQuantity": {
+                "$ref": "#/$defs/Quantity",
+                "description": "Numeric FHIR quantity with a UCUM code."
+              }
+            },
+            "required": [
+              "resourceType",
+              "status",
+              "code",
+              "valueQuantity"
+            ],
+            "title": "Observation",
+            "type": "object"
+          },
+          "Quantity": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "description": "Case-sensitive UCUM code in the original message.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Code",
+                "type": "string"
+              },
+              "comparator": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "<",
+                      "<=",
+                      ">",
+                      ">="
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Point, reported bound or explicit reason for an absent measurement.",
+                "title": "Comparator"
+              },
+              "system": {
+                "const": "http://unitsofmeasure.org",
+                "description": "Identifier of the coding system.",
+                "title": "System",
+                "type": "string"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Unit of the accompanying measurement.",
+                "title": "Unit"
+              },
+              "value": {
+                "description": "Numeric measurement in the indicated unit.",
+                "maximum": 10000000.0,
+                "minimum": 0,
+                "title": "Value",
+                "type": "number"
+              }
+            },
+            "required": [
+              "system",
+              "code",
+              "value"
+            ],
+            "title": "Quantity",
+            "type": "object"
+          },
+          "TestCode": {
+            "additionalProperties": false,
+            "properties": {
+              "coding": {
+                "description": "One original LOINC coding.",
+                "items": {
+                  "$ref": "#/$defs/Coding"
+                },
+                "maxItems": 1,
+                "minItems": 1,
+                "title": "Coding",
+                "type": "array"
+              }
+            },
+            "required": [
+              "coding"
+            ],
+            "title": "TestCode",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "binding": {
+            "$ref": "#/$defs/Binding",
+            "description": "Verified local mapping of the source LOINC identifier to the measured quantity."
+          },
+          "observation": {
+            "$ref": "#/$defs/Observation",
+            "description": "De-identified structured R4 observation without patient identifiers."
+          },
+          "target": {
+            "default": "si",
+            "description": "Destination unit, convention or supported calculator ID.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "observation",
+          "binding"
+        ],
+        "title": "Import",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Coding": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "description": "LOINC identifier in the source message.",
+                "pattern": "^[0-9]{1,8}-[0-9]$",
+                "title": "Code",
+                "type": "string"
+              },
+              "display": {
+                "anyOf": [
+                  {
+                    "maxLength": 256,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Original coding display if supplied.",
+                "title": "Display"
+              },
+              "system": {
+                "const": "http://loinc.org",
+                "description": "Identifier of the coding system.",
+                "title": "System",
+                "type": "string"
+              }
+            },
+            "required": [
+              "system",
+              "code"
+            ],
+            "title": "Coding",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "FhirObservationResult": {
+            "additionalProperties": false,
+            "properties": {
+              "convertible": {
+                "description": "Whether the requested mapping was supported. A value may still be missing.",
+                "title": "Convertible",
+                "type": "boolean"
+              },
+              "normalized": {
+                "$ref": "#/$defs/Normalized",
+                "description": "Result in the requested display unit and original measurement."
+              },
+              "original_code": {
+                "$ref": "#/$defs/Coding",
+                "description": "Original coding before unit conversion."
+              }
+            },
+            "required": [
+              "normalized",
+              "original_code",
+              "convertible"
+            ],
+            "title": "FhirObservationResult",
+            "type": "object"
+          },
+          "LabValue": {
+            "additionalProperties": false,
+            "properties": {
+              "analyte": {
+                "description": "Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Analyte",
+                "type": "string"
+              },
+              "collected_at": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "ISO 8601 collection date or timestamp. Include an offset for times.",
+                "title": "Collected At"
+              },
+              "comparator": {
+                "default": "=",
+                "description": "Point, reported bound or explicit reason for an absent measurement.",
+                "enum": [
+                  "=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">=",
+                  "missing",
+                  "not_detected"
+                ],
+                "title": "Comparator",
+                "type": "string"
+              },
+              "fasting": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether the sample was taken fasting.",
+                "title": "Fasting"
+              },
+              "lower": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Lower laboratory reference limit in the accompanying unit.",
+                "title": "Lower"
+              },
+              "reported": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional verbatim numeric token for transcription checks. Exclude identifiers.",
+                "title": "Reported"
+              },
+              "sample_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Opaque draw identifier shared only within the sample.",
+                "title": "Sample Id"
+              },
+              "specimen": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "serum",
+                      "plasma",
+                      "blood",
+                      "urine"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Specimen type from the report.",
+                "title": "Specimen"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Unit of the accompanying measurement.",
+                "title": "Unit"
+              },
+              "upper": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Upper laboratory reference limit in the accompanying unit.",
+                "title": "Upper"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Numeric measurement in the indicated unit.",
+                "title": "Value"
+              }
+            },
+            "required": [
+              "analyte"
+            ],
+            "title": "LabValue",
+            "type": "object"
+          },
+          "Normalized": {
+            "additionalProperties": false,
+            "properties": {
+              "comparator": {
+                "description": "Point, reported bound or explicit reason for an absent measurement.",
+                "enum": [
+                  "=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">=",
+                  "missing",
+                  "not_detected"
+                ],
+                "title": "Comparator",
+                "type": "string"
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Reason a conversion could not be completed.",
+                "title": "Issue"
+              },
+              "lower": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Lower laboratory reference limit in the accompanying unit.",
+                "title": "Lower"
+              },
+              "note": {
+                "description": "Measurement convention for this conversion.",
+                "title": "Note",
+                "type": "string"
+              },
+              "original": {
+                "$ref": "#/$defs/LabValue",
+                "description": "Unmodified structured source observation."
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Reference for the selected conversion.",
+                "title": "Source"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Unit of the accompanying measurement.",
+                "title": "Unit"
+              },
+              "upper": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Upper laboratory reference limit in the accompanying unit.",
+                "title": "Upper"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Numeric measurement in the indicated unit.",
+                "title": "Value"
+              }
+            },
+            "required": [
+              "original",
+              "value",
+              "unit",
+              "comparator",
+              "lower",
+              "upper",
+              "issue",
+              "source",
+              "note"
+            ],
+            "title": "Normalized",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/FhirObservationResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "FhirObservationResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/fhir-observation \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"observation\": {\n    \"resourceType\": \"Observation\",\n    \"status\": \"final\",\n    \"code\": {\n      \"coding\": [\n        {\n          \"system\": \"http://loinc.org\",\n          \"code\": \"2160-0\"\n        }\n      ]\n    },\n    \"valueQuantity\": {\n      \"system\": \"http://unitsofmeasure.org\",\n      \"code\": \"mg/dL\",\n      \"value\": 1.1\n    }\n  },\n  \"binding\": {\n    \"code\": \"2160-0\",\n    \"analyte\": \"creatinine\",\n    \"specimen\": \"serum\",\n    \"ucum\": \"mg/dL\"\n  }\n}'",
+            "json": "{\n  \"observation\": {\n    \"resourceType\": \"Observation\",\n    \"status\": \"final\",\n    \"code\": {\n      \"coding\": [\n        {\n          \"system\": \"http://loinc.org\",\n          \"code\": \"2160-0\"\n        }\n      ]\n    },\n    \"valueQuantity\": {\n      \"system\": \"http://unitsofmeasure.org\",\n      \"code\": \"mg/dL\",\n      \"value\": 1.1\n    }\n  },\n  \"binding\": {\n    \"code\": \"2160-0\",\n    \"analyte\": \"creatinine\",\n    \"specimen\": \"serum\",\n    \"ucum\": \"mg/dL\"\n  }\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'binding': {'analyte': 'creatinine',\n             'code': '2160-0',\n             'specimen': 'serum',\n             'ucum': 'mg/dL'},\n 'observation': {'code': {'coding': [{'code': '2160-0',\n                                      'system': 'http://loinc.org'}]},\n                 'resourceType': 'Observation',\n                 'status': 'final',\n                 'valueQuantity': {'code': 'mg/dL',\n                                   'system': 'http://unitsofmeasure.org',\n                                   'value': 1.1}}}\nprint(calculate(\"fhir-observation\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "fhir-observation",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "fhir-r4",
+                "loinc-license",
+                "cdc-b",
+                "cdc-chemistry",
+                "cdc-iron",
+                "cdc-lipids",
+                "eas-lpa",
+                "fhir-lab",
+                "mayo-si",
+                "ngsp-ifcc",
+                "nist-urea",
+                "ods-vitd",
+                "quest-si",
+                "ucum"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "r4-lab-import",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "convertible": true,
+              "normalized": {
+                "comparator": "=",
+                "issue": null,
+                "lower": null,
+                "note": "",
+                "original": {
+                  "analyte": "creatinine",
+                  "collected_at": null,
+                  "comparator": "=",
+                  "fasting": null,
+                  "lower": null,
+                  "reported": null,
+                  "sample_id": null,
+                  "specimen": "serum",
+                  "unit": "mg/dL",
+                  "upper": null,
+                  "value": 1.1
+                },
+                "source": "cdc-chemistry",
+                "unit": "µmol/L",
+                "upper": null,
+                "value": 97.24
+              },
+              "original_code": {
+                "code": "2160-0",
+                "display": null,
+                "system": "http://loinc.org"
+              }
+            },
+            "warnings": [
+              "Use a verified local binding for the LOINC identifier, analyte, specimen and source UCUM code. No terminology lookup. Original coding describes only the original quantity."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "chemistry",
+      "conditions": "",
+      "evidence_type": "published_score",
+      "formula": "Age × AST / (platelets × √ALT).",
+      "id": "fib-4",
+      "limitations": "Stable adults with chronic HCV or MASLD. Less reliable below 35 and above 65. No fibrosis stage or clinical cutoffs.",
+      "max_years_exclusive": 125,
+      "method": "fibrosis-4",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "uw-fibrosis",
+        "aasld-fib4"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "acute_illness": {
+            "const": false,
+            "description": "Must be false for a stable outpatient estimate.",
+            "title": "Acute Illness",
+            "type": "boolean"
+          },
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "alt_u_l": {
+            "description": "Alanine aminotransferase activity in U/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Alt U L",
+            "type": "number"
+          },
+          "ast_u_l": {
+            "description": "Aspartate aminotransferase activity in U/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Ast U L",
+            "type": "number"
+          },
+          "platelets_10e9_l": {
+            "description": "Platelet count in billions per liter.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Platelets 10E9 L",
+            "type": "number"
+          },
+          "population": {
+            "description": "Broadest applicable population group.",
+            "enum": [
+              "chronic_hcv",
+              "masld"
+            ],
+            "title": "Population",
+            "type": "string"
+          }
+        },
+        "required": [
+          "age_years",
+          "ast_u_l",
+          "platelets_10e9_l",
+          "population",
+          "acute_illness",
+          "alt_u_l"
+        ],
+        "title": "Fibrosis",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Fib4Result": {
+            "additionalProperties": false,
+            "properties": {
+              "age_caution": {
+                "description": "True below age 35 or above 65.",
+                "title": "Age Caution",
+                "type": "boolean"
+              },
+              "score": {
+                "description": "Unrounded score in the specified method.",
+                "title": "Score",
+                "type": "number"
+              }
+            },
+            "required": [
+              "score",
+              "age_caution"
+            ],
+            "title": "Fib4Result",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/Fib4Result",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "Fib4Response",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/fib-4 \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 50,\n  \"ast_u_l\": 30,\n  \"alt_u_l\": 25,\n  \"platelets_10e9_l\": 200,\n  \"population\": \"masld\",\n  \"acute_illness\": false\n}'",
+            "json": "{\n  \"age_years\": 50,\n  \"ast_u_l\": 30,\n  \"alt_u_l\": 25,\n  \"platelets_10e9_l\": 200,\n  \"population\": \"masld\",\n  \"acute_illness\": false\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'acute_illness': False,\n 'age_years': 50,\n 'alt_u_l': 25,\n 'ast_u_l': 30,\n 'platelets_10e9_l': 200,\n 'population': 'masld'}\nprint(calculate(\"fib-4\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "fib-4",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "uw-fibrosis",
+                "aasld-fib4"
+              ],
+              "type": "published_score"
+            },
+            "method": "fibrosis-4",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "age_caution": false,
+              "score": 1.5
+            },
+            "warnings": [
+              "Stable adults with chronic HCV or MASLD. Less reliable below 35 and above 65. No fibrosis stage or clinical cutoffs."
             ]
           }
         }
@@ -7407,7 +10035,7 @@ const catalog = {
           },
           "original": {
             "$ref": "#/$defs/Item",
-            "description": "Baseline edible portion."
+            "description": "Unmodified structured source observation."
           }
         },
         "required": [
@@ -8828,6 +11456,238 @@ const catalog = {
             },
             "warnings": [
               "Exclude starchy roots and juice. Record edible amounts."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "chemistry",
+      "conditions": "",
+      "evidence_type": "published_equation",
+      "formula": "GMI (%) = 3.31 + 0.02392 × mean sensor glucose (mg/dL).",
+      "id": "glucose-management-indicator",
+      "limitations": "Adults using CGM. Require at least 70% coverage and a 14–90 day reporting window. GMI can differ substantially from laboratory HbA1c.",
+      "max_years_exclusive": 125,
+      "method": "bergenstal-2018",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "gmi-2018",
+        "gmi-consensus",
+        "cgm-consensus"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "coverage_percent": {
+            "description": "Percentage of the reporting period with observed sensor measurements.",
+            "maximum": 100,
+            "minimum": 70,
+            "title": "Coverage Percent",
+            "type": "number"
+          },
+          "mean_sensor_mg_dl": {
+            "description": "Mean sensor glucose over this period in mg/dL.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Mean Sensor Mg Dl",
+            "type": "number"
+          },
+          "window_days": {
+            "description": "Number of days in the CGM reporting period.",
+            "maximum": 90,
+            "minimum": 14,
+            "title": "Window Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "age_years",
+          "mean_sensor_mg_dl",
+          "coverage_percent",
+          "window_days"
+        ],
+        "title": "Gmi",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "GlucoseManagementIndicatorResult": {
+            "additionalProperties": false,
+            "properties": {
+              "gmi_percent": {
+                "description": "CGM-derived indicator in percent, distinct from measured HbA1c.",
+                "title": "Gmi Percent",
+                "type": "number"
+              }
+            },
+            "required": [
+              "gmi_percent"
+            ],
+            "title": "GlucoseManagementIndicatorResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/GlucoseManagementIndicatorResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "GlucoseManagementIndicatorResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/glucose-management-indicator \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 40,\n  \"mean_sensor_mg_dl\": 150,\n  \"coverage_percent\": 90,\n  \"window_days\": 14\n}'",
+            "json": "{\n  \"age_years\": 40,\n  \"mean_sensor_mg_dl\": 150,\n  \"coverage_percent\": 90,\n  \"window_days\": 14\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 40,\n 'coverage_percent': 90,\n 'mean_sensor_mg_dl': 150,\n 'window_days': 14}\nprint(calculate(\"glucose-management-indicator\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "glucose-management-indicator",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "gmi-2018",
+                "gmi-consensus",
+                "cgm-consensus"
+              ],
+              "type": "published_equation"
+            },
+            "method": "bergenstal-2018",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "gmi_percent": 6.898
+            },
+            "warnings": [
+              "Adults using CGM. Require at least 70% coverage and a 14–90 day reporting window. GMI can differ substantially from laboratory HbA1c."
             ]
           }
         }
@@ -11272,6 +14132,251 @@ const catalog = {
       ]
     },
     {
+      "category": "chemistry",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "TIBC = serum iron + UIBC. Transferrin saturation (%) = 100 × iron / TIBC.",
+      "id": "iron-panel",
+      "limitations": "Supply serum iron and exactly one binding capacity from the same draw in µg/dL. Do not substitute ferritin.",
+      "max_years_exclusive": 125,
+      "method": "transferrin-saturation",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cdc-iron"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "iron_ug_dl": {
+            "description": "Serum iron in µg/dL.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Iron Ug Dl",
+            "type": "number"
+          },
+          "tibc_ug_dl": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 10000000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total iron binding capacity in µg/dL.",
+            "title": "Tibc Ug Dl"
+          },
+          "uibc_ug_dl": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Unsaturated iron binding capacity in µg/dL.",
+            "title": "Uibc Ug Dl"
+          }
+        },
+        "required": [
+          "iron_ug_dl"
+        ],
+        "title": "Iron",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "IronPanelResult": {
+            "additionalProperties": false,
+            "properties": {
+              "saturation_percent": {
+                "description": "Transferrin saturation in percent.",
+                "title": "Saturation Percent",
+                "type": "number"
+              },
+              "tibc_ug_dl": {
+                "description": "Total iron binding capacity in µg/dL.",
+                "title": "Tibc Ug Dl",
+                "type": "number"
+              }
+            },
+            "required": [
+              "tibc_ug_dl",
+              "saturation_percent"
+            ],
+            "title": "IronPanelResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/IronPanelResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "IronPanelResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/iron-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"iron_ug_dl\": 80,\n  \"uibc_ug_dl\": 240\n}'",
+            "json": "{\n  \"iron_ug_dl\": 80,\n  \"uibc_ug_dl\": 240\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'iron_ug_dl': 80, 'uibc_ug_dl': 240}\nprint(calculate(\"iron-panel\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "iron-panel",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "cdc-iron"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "transferrin-saturation",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "saturation_percent": 25.0,
+              "tibc_ug_dl": 320.0
+            },
+            "warnings": [
+              "Supply serum iron and exactly one binding capacity from the same draw in µg/dL. Do not substitute ferritin."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "category": "longevity",
       "conditions": "Use a positive residual SD for each marker and at least one nonzero slope.",
       "evidence_type": "published_equation",
@@ -11533,6 +14638,1539 @@ const catalog = {
             },
             "warnings": [
               "Requires externally fitted cohort parameters in matching units. No default calibration."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "laboratory",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Convert one laboratory observation and its reference interval. Target is si, conventional or a specific unit. HbA1c uses the NGSP master equation.",
+      "id": "lab-conversion",
+      "limitations": "Keep inequalities and unavailable results. Check issue before using a number. No universal Lp(a) mass-to-particle conversion.",
+      "max_years_exclusive": 125,
+      "method": "analyte-units",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cdc-b",
+        "cdc-chemistry",
+        "cdc-iron",
+        "cdc-lipids",
+        "eas-lpa",
+        "fhir-lab",
+        "mayo-si",
+        "ngsp-ifcc",
+        "nist-urea",
+        "ods-vitd",
+        "quest-si",
+        "ucum"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "analyte": {
+            "description": "Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Analyte",
+            "type": "string"
+          },
+          "collected_at": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO 8601 collection date or timestamp. Include an offset for times.",
+            "title": "Collected At"
+          },
+          "comparator": {
+            "default": "=",
+            "description": "Point, reported bound or explicit reason for an absent measurement.",
+            "enum": [
+              "=",
+              "<",
+              "<=",
+              ">",
+              ">=",
+              "missing",
+              "not_detected"
+            ],
+            "title": "Comparator",
+            "type": "string"
+          },
+          "fasting": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Whether the sample was taken fasting.",
+            "title": "Fasting"
+          },
+          "lower": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Lower laboratory reference limit in the accompanying unit.",
+            "title": "Lower"
+          },
+          "reported": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional verbatim numeric token for transcription checks. Exclude identifiers.",
+            "title": "Reported"
+          },
+          "sample_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Opaque draw identifier shared only within the sample.",
+            "title": "Sample Id"
+          },
+          "specimen": {
+            "anyOf": [
+              {
+                "enum": [
+                  "serum",
+                  "plasma",
+                  "blood",
+                  "urine"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Specimen type from the report.",
+            "title": "Specimen"
+          },
+          "target": {
+            "description": "Destination unit, convention or supported calculator ID.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Target",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Unit of the accompanying measurement.",
+            "title": "Unit"
+          },
+          "upper": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Upper laboratory reference limit in the accompanying unit.",
+            "title": "Upper"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Numeric measurement in the indicated unit.",
+            "title": "Value"
+          }
+        },
+        "required": [
+          "analyte",
+          "target"
+        ],
+        "title": "Conversion",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "LabConversionResult": {
+            "additionalProperties": false,
+            "properties": {
+              "convertible": {
+                "description": "Whether the requested mapping was supported. A value may still be missing.",
+                "title": "Convertible",
+                "type": "boolean"
+              },
+              "observation": {
+                "$ref": "#/$defs/Normalized",
+                "description": "Original and normalized observation with conversion status."
+              }
+            },
+            "required": [
+              "observation",
+              "convertible"
+            ],
+            "title": "LabConversionResult",
+            "type": "object"
+          },
+          "LabValue": {
+            "additionalProperties": false,
+            "properties": {
+              "analyte": {
+                "description": "Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Analyte",
+                "type": "string"
+              },
+              "collected_at": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "ISO 8601 collection date or timestamp. Include an offset for times.",
+                "title": "Collected At"
+              },
+              "comparator": {
+                "default": "=",
+                "description": "Point, reported bound or explicit reason for an absent measurement.",
+                "enum": [
+                  "=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">=",
+                  "missing",
+                  "not_detected"
+                ],
+                "title": "Comparator",
+                "type": "string"
+              },
+              "fasting": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether the sample was taken fasting.",
+                "title": "Fasting"
+              },
+              "lower": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Lower laboratory reference limit in the accompanying unit.",
+                "title": "Lower"
+              },
+              "reported": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional verbatim numeric token for transcription checks. Exclude identifiers.",
+                "title": "Reported"
+              },
+              "sample_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Opaque draw identifier shared only within the sample.",
+                "title": "Sample Id"
+              },
+              "specimen": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "serum",
+                      "plasma",
+                      "blood",
+                      "urine"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Specimen type from the report.",
+                "title": "Specimen"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Unit of the accompanying measurement.",
+                "title": "Unit"
+              },
+              "upper": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Upper laboratory reference limit in the accompanying unit.",
+                "title": "Upper"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Numeric measurement in the indicated unit.",
+                "title": "Value"
+              }
+            },
+            "required": [
+              "analyte"
+            ],
+            "title": "LabValue",
+            "type": "object"
+          },
+          "Normalized": {
+            "additionalProperties": false,
+            "properties": {
+              "comparator": {
+                "description": "Point, reported bound or explicit reason for an absent measurement.",
+                "enum": [
+                  "=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">=",
+                  "missing",
+                  "not_detected"
+                ],
+                "title": "Comparator",
+                "type": "string"
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Reason a conversion could not be completed.",
+                "title": "Issue"
+              },
+              "lower": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Lower laboratory reference limit in the accompanying unit.",
+                "title": "Lower"
+              },
+              "note": {
+                "description": "Measurement convention for this conversion.",
+                "title": "Note",
+                "type": "string"
+              },
+              "original": {
+                "$ref": "#/$defs/LabValue",
+                "description": "Unmodified structured source observation."
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Reference for the selected conversion.",
+                "title": "Source"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Unit of the accompanying measurement.",
+                "title": "Unit"
+              },
+              "upper": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Upper laboratory reference limit in the accompanying unit.",
+                "title": "Upper"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Numeric measurement in the indicated unit.",
+                "title": "Value"
+              }
+            },
+            "required": [
+              "original",
+              "value",
+              "unit",
+              "comparator",
+              "lower",
+              "upper",
+              "issue",
+              "source",
+              "note"
+            ],
+            "title": "Normalized",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/LabConversionResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "LabConversionResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/lab-conversion \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"analyte\": \"creatinine\",\n  \"value\": 1.1,\n  \"unit\": \"mg/dL\",\n  \"target\": \"\\u00b5mol/L\"\n}'",
+            "json": "{\n  \"analyte\": \"creatinine\",\n  \"value\": 1.1,\n  \"unit\": \"mg/dL\",\n  \"target\": \"\\u00b5mol/L\"\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'analyte': 'creatinine',\n 'target': 'µmol/L',\n 'unit': 'mg/dL',\n 'value': 1.1}\nprint(calculate(\"lab-conversion\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "lab-conversion",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "cdc-b",
+                "cdc-chemistry",
+                "cdc-iron",
+                "cdc-lipids",
+                "eas-lpa",
+                "fhir-lab",
+                "mayo-si",
+                "ngsp-ifcc",
+                "nist-urea",
+                "ods-vitd",
+                "quest-si",
+                "ucum"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "analyte-units",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "convertible": true,
+              "observation": {
+                "comparator": "=",
+                "issue": null,
+                "lower": null,
+                "note": "",
+                "original": {
+                  "analyte": "creatinine",
+                  "collected_at": null,
+                  "comparator": "=",
+                  "fasting": null,
+                  "lower": null,
+                  "reported": null,
+                  "sample_id": null,
+                  "specimen": null,
+                  "unit": "mg/dL",
+                  "upper": null,
+                  "value": 1.1
+                },
+                "source": "cdc-chemistry",
+                "unit": "µmol/L",
+                "upper": null,
+                "value": 97.24
+              }
+            },
+            "warnings": [
+              "Keep inequalities and unavailable results. Check issue before using a number. No universal Lp(a) mass-to-particle conversion."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "laboratory",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Normalize a panel or prepare inputs for a specific calculator. Preserve the supplied reference ranges, sample metadata and bounds.",
+      "id": "lab-panel",
+      "limitations": "One draw per calculation. Supply collection time or shared sample ID for multi-input calculations. Pass only validated prepared inputs to a calculator.",
+      "max_years_exclusive": 125,
+      "method": "panel-units",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cdc-b",
+        "cdc-chemistry",
+        "cdc-iron",
+        "cdc-lipids",
+        "eas-lpa",
+        "fhir-lab",
+        "mayo-si",
+        "ngsp-ifcc",
+        "nist-urea",
+        "ods-vitd",
+        "quest-si",
+        "ucum",
+        "lab-limits",
+        "proteins",
+        "cdc-iron",
+        "acc-lipids-2026"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "LabValue": {
+            "additionalProperties": false,
+            "properties": {
+              "analyte": {
+                "description": "Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Analyte",
+                "type": "string"
+              },
+              "collected_at": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "ISO 8601 collection date or timestamp. Include an offset for times.",
+                "title": "Collected At"
+              },
+              "comparator": {
+                "default": "=",
+                "description": "Point, reported bound or explicit reason for an absent measurement.",
+                "enum": [
+                  "=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">=",
+                  "missing",
+                  "not_detected"
+                ],
+                "title": "Comparator",
+                "type": "string"
+              },
+              "fasting": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether the sample was taken fasting.",
+                "title": "Fasting"
+              },
+              "lower": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Lower laboratory reference limit in the accompanying unit.",
+                "title": "Lower"
+              },
+              "reported": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional verbatim numeric token for transcription checks. Exclude identifiers.",
+                "title": "Reported"
+              },
+              "sample_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Opaque draw identifier shared only within the sample.",
+                "title": "Sample Id"
+              },
+              "specimen": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "serum",
+                      "plasma",
+                      "blood",
+                      "urine"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Specimen type from the report.",
+                "title": "Specimen"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Unit of the accompanying measurement.",
+                "title": "Unit"
+              },
+              "upper": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Upper laboratory reference limit in the accompanying unit.",
+                "title": "Upper"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Numeric measurement in the indicated unit.",
+                "title": "Value"
+              }
+            },
+            "required": [
+              "analyte"
+            ],
+            "title": "LabValue",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 125,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "title": "Age Years"
+          },
+          "equation": {
+            "anyOf": [
+              {
+                "enum": [
+                  "friedewald",
+                  "martin-hopkins",
+                  "sampson"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Selected equation. Omit for a lipid panel without an LDL estimate.",
+            "title": "Equation"
+          },
+          "measurements": {
+            "description": "Structured observations with original units and specimen information.",
+            "items": {
+              "$ref": "#/$defs/LabValue"
+            },
+            "maxItems": 128,
+            "minItems": 1,
+            "title": "Measurements",
+            "type": "array"
+          },
+          "target": {
+            "default": "si",
+            "description": "Destination unit, convention or supported calculator ID.",
+            "enum": [
+              "si",
+              "conventional",
+              "lipid-panel",
+              "homa1",
+              "quicki",
+              "phenoage",
+              "estimated-average-glucose"
+            ],
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "measurements"
+        ],
+        "title": "Panel",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Data": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "LabPanelResult": {
+            "additionalProperties": false,
+            "properties": {
+              "converted_count": {
+                "description": "Number of numeric results or bounds successfully normalized.",
+                "title": "Converted Count",
+                "type": "integer"
+              },
+              "issue_count": {
+                "description": "Number of consistency and conversion issues in the panel.",
+                "title": "Issue Count",
+                "type": "integer"
+              },
+              "issues": {
+                "description": "Input conflicts or arithmetic consistency checks. Row indices start at zero.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Issues",
+                "type": "array"
+              },
+              "observations": {
+                "description": "Ordered observations. Preserve nulls and original qualifiers.",
+                "items": {
+                  "$ref": "#/$defs/Normalized"
+                },
+                "title": "Observations",
+                "type": "array"
+              },
+              "prepared": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Data"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Validated calculator inputs or null when unavailable."
+              }
+            },
+            "required": [
+              "observations",
+              "issues",
+              "issue_count",
+              "prepared",
+              "converted_count"
+            ],
+            "title": "LabPanelResult",
+            "type": "object"
+          },
+          "LabValue": {
+            "additionalProperties": false,
+            "properties": {
+              "analyte": {
+                "description": "Exact lab ID. Supported values include albumin, alkaline_phosphatase, alt, apoa1, apob, ast, bicarbonate, bun, calcium, chloride, cholesterol, cortisol, creatinine, crp, cystatin_c, enzyme_activity, estradiol, ferritin, folate, free_t3, free_t4, globulin, glucose, hba1c, hdl_cholesterol, hematocrit, hemoglobin, hs_crp, insulin, iron, ldl_cholesterol, lymphocytes, lymphocytes_percent, magnesium, mcv, neutrophils, non_hdl_cholesterol, phosphorus, platelets, potassium, rbc, rdw_cv, sodium, testosterone, tibc, total_bilirubin, total_cholesterol, total_protein, triglycerides, tsh, uibc, urea, uric_acid, urine_albumin, urine_creatinine, vitamin_b12, vitamin_d_25oh, wbc.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Analyte",
+                "type": "string"
+              },
+              "collected_at": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "ISO 8601 collection date or timestamp. Include an offset for times.",
+                "title": "Collected At"
+              },
+              "comparator": {
+                "default": "=",
+                "description": "Point, reported bound or explicit reason for an absent measurement.",
+                "enum": [
+                  "=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">=",
+                  "missing",
+                  "not_detected"
+                ],
+                "title": "Comparator",
+                "type": "string"
+              },
+              "fasting": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether the sample was taken fasting.",
+                "title": "Fasting"
+              },
+              "lower": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Lower laboratory reference limit in the accompanying unit.",
+                "title": "Lower"
+              },
+              "reported": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional verbatim numeric token for transcription checks. Exclude identifiers.",
+                "title": "Reported"
+              },
+              "sample_id": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Opaque draw identifier shared only within the sample.",
+                "title": "Sample Id"
+              },
+              "specimen": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "serum",
+                      "plasma",
+                      "blood",
+                      "urine"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Specimen type from the report.",
+                "title": "Specimen"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Unit of the accompanying measurement.",
+                "title": "Unit"
+              },
+              "upper": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Upper laboratory reference limit in the accompanying unit.",
+                "title": "Upper"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Numeric measurement in the indicated unit.",
+                "title": "Value"
+              }
+            },
+            "required": [
+              "analyte"
+            ],
+            "title": "LabValue",
+            "type": "object"
+          },
+          "Normalized": {
+            "additionalProperties": false,
+            "properties": {
+              "comparator": {
+                "description": "Point, reported bound or explicit reason for an absent measurement.",
+                "enum": [
+                  "=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">=",
+                  "missing",
+                  "not_detected"
+                ],
+                "title": "Comparator",
+                "type": "string"
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Reason a conversion could not be completed.",
+                "title": "Issue"
+              },
+              "lower": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Lower laboratory reference limit in the accompanying unit.",
+                "title": "Lower"
+              },
+              "note": {
+                "description": "Measurement convention for this conversion.",
+                "title": "Note",
+                "type": "string"
+              },
+              "original": {
+                "$ref": "#/$defs/LabValue",
+                "description": "Unmodified structured source observation."
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Reference for the selected conversion.",
+                "title": "Source"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Unit of the accompanying measurement.",
+                "title": "Unit"
+              },
+              "upper": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Upper laboratory reference limit in the accompanying unit.",
+                "title": "Upper"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Numeric measurement in the indicated unit.",
+                "title": "Value"
+              }
+            },
+            "required": [
+              "original",
+              "value",
+              "unit",
+              "comparator",
+              "lower",
+              "upper",
+              "issue",
+              "source",
+              "note"
+            ],
+            "title": "Normalized",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/LabPanelResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "LabPanelResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/lab-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"measurements\": [\n    {\n      \"analyte\": \"albumin\",\n      \"value\": 4.5,\n      \"unit\": \"g/dL\",\n      \"sample_id\": \"A\"\n    },\n    {\n      \"analyte\": \"vitamin_d_25oh\",\n      \"value\": 32,\n      \"unit\": \"ng/mL\",\n      \"sample_id\": \"A\"\n    }\n  ]\n}'",
+            "json": "{\n  \"measurements\": [\n    {\n      \"analyte\": \"albumin\",\n      \"value\": 4.5,\n      \"unit\": \"g/dL\",\n      \"sample_id\": \"A\"\n    },\n    {\n      \"analyte\": \"vitamin_d_25oh\",\n      \"value\": 32,\n      \"unit\": \"ng/mL\",\n      \"sample_id\": \"A\"\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'measurements': [{'analyte': 'albumin',\n                   'sample_id': 'A',\n                   'unit': 'g/dL',\n                   'value': 4.5},\n                  {'analyte': 'vitamin_d_25oh',\n                   'sample_id': 'A',\n                   'unit': 'ng/mL',\n                   'value': 32}]}\nprint(calculate(\"lab-panel\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "lab-panel",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "cdc-b",
+                "cdc-chemistry",
+                "cdc-iron",
+                "cdc-lipids",
+                "eas-lpa",
+                "fhir-lab",
+                "mayo-si",
+                "ngsp-ifcc",
+                "nist-urea",
+                "ods-vitd",
+                "quest-si",
+                "ucum",
+                "lab-limits",
+                "proteins",
+                "cdc-iron",
+                "acc-lipids-2026"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "panel-units",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "converted_count": 2,
+              "issue_count": 0,
+              "issues": [],
+              "observations": [
+                {
+                  "comparator": "=",
+                  "issue": null,
+                  "lower": null,
+                  "note": "",
+                  "original": {
+                    "analyte": "albumin",
+                    "collected_at": null,
+                    "comparator": "=",
+                    "fasting": null,
+                    "lower": null,
+                    "reported": null,
+                    "sample_id": "A",
+                    "specimen": null,
+                    "unit": "g/dL",
+                    "upper": null,
+                    "value": 4.5
+                  },
+                  "source": "cdc-chemistry",
+                  "unit": "g/L",
+                  "upper": null,
+                  "value": 45.0
+                },
+                {
+                  "comparator": "=",
+                  "issue": null,
+                  "lower": null,
+                  "note": "Total 25-hydroxyvitamin D.",
+                  "original": {
+                    "analyte": "vitamin_d_25oh",
+                    "collected_at": null,
+                    "comparator": "=",
+                    "fasting": null,
+                    "lower": null,
+                    "reported": null,
+                    "sample_id": "A",
+                    "specimen": null,
+                    "unit": "ng/mL",
+                    "upper": null,
+                    "value": 32.0
+                  },
+                  "source": "ods-vitd",
+                  "unit": "nmol/L",
+                  "upper": null,
+                  "value": 80.0
+                }
+              ],
+              "prepared": null
+            },
+            "warnings": [
+              "One draw per calculation. Supply collection time or shared sample ID for multi-input calculations. Pass only validated prepared inputs to a calculator."
             ]
           }
         }
@@ -14021,6 +18659,458 @@ const catalog = {
       ]
     },
     {
+      "category": "trends",
+      "conditions": "",
+      "evidence_type": "descriptive_statistic",
+      "formula": "Endpoint change, daily, monthly and yearly rates, least squares and Theil–Sen daily slopes, sample CV, raw MAD and trailing summaries.",
+      "id": "measurement-trend",
+      "limitations": "Confirm same analyte, units, specimen and comparable assays. One point per day. Use ratio scales for relative changes and CV. Nulls invalidate affected windows. No clinical significance inferred.",
+      "max_years_exclusive": 125,
+      "method": "dated-observations",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "sample-cv",
+        "linregress",
+        "theil-sen",
+        "mad",
+        "lab-limits"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "Point": {
+            "additionalProperties": false,
+            "properties": {
+              "day": {
+                "description": "ISO calendar date, YYYY-MM-DD.",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "title": "Day",
+                "type": "string"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Numeric measurement in the indicated unit.",
+                "title": "Value"
+              }
+            },
+            "required": [
+              "day",
+              "value"
+            ],
+            "title": "Point",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "analyte": {
+            "description": "Quantity shared by all observations.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Analyte",
+            "type": "string"
+          },
+          "comparable": {
+            "const": true,
+            "description": "Confirm matching specimen, assay, unit and measurement conventions.",
+            "title": "Comparable",
+            "type": "boolean"
+          },
+          "observations": {
+            "description": "Ordered observations. Preserve nulls and original qualifiers.",
+            "items": {
+              "$ref": "#/$defs/Point"
+            },
+            "maxItems": 256,
+            "minItems": 2,
+            "title": "Observations",
+            "type": "array"
+          },
+          "unit": {
+            "description": "Unit of the accompanying measurement.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          },
+          "window": {
+            "default": 2,
+            "description": "Trailing number of records including missing values.",
+            "maximum": 256,
+            "minimum": 2,
+            "title": "Window",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "analyte",
+          "unit",
+          "comparable",
+          "observations"
+        ],
+        "title": "Trend",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "MeasurementTrendResult": {
+            "additionalProperties": false,
+            "properties": {
+              "analyte": {
+                "description": "Substance whose conversion factor to use.",
+                "title": "Analyte",
+                "type": "string"
+              },
+              "change": {
+                "description": "Last minus first in the original unit.",
+                "title": "Change",
+                "type": "number"
+              },
+              "cv_percent": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Population standard deviation divided by the mean times 100.",
+                "title": "Cv Percent"
+              },
+              "elapsed_days": {
+                "description": "Calendar days between endpoints.",
+                "title": "Elapsed Days",
+                "type": "integer"
+              },
+              "mad": {
+                "description": "Median absolute deviation from the median, unscaled.",
+                "title": "Mad",
+                "type": "number"
+              },
+              "observed_count": {
+                "description": "Number of numeric observations.",
+                "title": "Observed Count",
+                "type": "integer"
+              },
+              "ols_per_day": {
+                "description": "Ordinary least squares slope in measurement units per day.",
+                "title": "Ols Per Day",
+                "type": "number"
+              },
+              "per_day": {
+                "description": "Endpoint change divided by elapsed calendar days.",
+                "title": "Per Day",
+                "type": "number"
+              },
+              "per_month": {
+                "description": "Daily rate multiplied by 365.2425/12.",
+                "title": "Per Month",
+                "type": "number"
+              },
+              "per_year": {
+                "description": "Daily rate multiplied by 365.2425.",
+                "title": "Per Year",
+                "type": "number"
+              },
+              "percentage_points": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Difference in points for measurements in percent only.",
+                "title": "Percentage Points"
+              },
+              "relative_percent": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Relative change from a nonzero baseline in percent.",
+                "title": "Relative Percent"
+              },
+              "rolling": {
+                "description": "Trailing windows. Incomplete windows have null summaries.",
+                "items": {
+                  "$ref": "#/$defs/Window"
+                },
+                "title": "Rolling",
+                "type": "array"
+              },
+              "theil_sen_per_day": {
+                "description": "Median of pairwise slopes per day.",
+                "title": "Theil Sen Per Day",
+                "type": "number"
+              },
+              "unit": {
+                "description": "Unit of the accompanying measurement.",
+                "title": "Unit",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analyte",
+              "unit",
+              "change",
+              "relative_percent",
+              "percentage_points",
+              "elapsed_days",
+              "per_day",
+              "per_month",
+              "per_year",
+              "ols_per_day",
+              "theil_sen_per_day",
+              "cv_percent",
+              "mad",
+              "rolling",
+              "observed_count"
+            ],
+            "title": "MeasurementTrendResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "Window": {
+            "additionalProperties": false,
+            "properties": {
+              "day": {
+                "description": "ISO calendar date, YYYY-MM-DD.",
+                "title": "Day",
+                "type": "string"
+              },
+              "mean": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Arithmetic mean for a complete window.",
+                "title": "Mean"
+              },
+              "median": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Median of a complete trailing window.",
+                "title": "Median"
+              }
+            },
+            "required": [
+              "day",
+              "mean",
+              "median"
+            ],
+            "title": "Window",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/MeasurementTrendResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "MeasurementTrendResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/measurement-trend \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"analyte\": \"hematocrit\",\n  \"unit\": \"%\",\n  \"comparable\": true,\n  \"observations\": [\n    {\n      \"day\": \"2025-01-01\",\n      \"value\": 40\n    },\n    {\n      \"day\": \"2025-02-01\",\n      \"value\": 42\n    }\n  ]\n}'",
+            "json": "{\n  \"analyte\": \"hematocrit\",\n  \"unit\": \"%\",\n  \"comparable\": true,\n  \"observations\": [\n    {\n      \"day\": \"2025-01-01\",\n      \"value\": 40\n    },\n    {\n      \"day\": \"2025-02-01\",\n      \"value\": 42\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'analyte': 'hematocrit',\n 'comparable': True,\n 'observations': [{'day': '2025-01-01', 'value': 40},\n                  {'day': '2025-02-01', 'value': 42}],\n 'unit': '%'}\nprint(calculate(\"measurement-trend\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "measurement-trend",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "sample-cv",
+                "linregress",
+                "theil-sen",
+                "mad",
+                "lab-limits"
+              ],
+              "type": "descriptive_statistic"
+            },
+            "method": "dated-observations",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "analyte": "hematocrit",
+              "change": 2.0,
+              "cv_percent": 3.4493013716416954,
+              "elapsed_days": 31,
+              "mad": 1.0,
+              "observed_count": 2,
+              "ols_per_day": 0.06451612903225806,
+              "per_day": 0.06451612903225806,
+              "per_month": 1.9636693548387096,
+              "per_year": 23.564032258064515,
+              "percentage_points": 2.0,
+              "relative_percent": 5.0,
+              "rolling": [
+                {
+                  "day": "2025-02-01",
+                  "mean": 41.0,
+                  "median": 41.0
+                }
+              ],
+              "theil_sen_per_day": 0.06451612903225806,
+              "unit": "%"
+            },
+            "warnings": [
+              "Confirm same analyte, units, specimen and comparable assays. One point per day. Use ratio scales for relative changes and CV. Nulls invalidate affected windows. No clinical significance inferred."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "category": "metabolism",
       "conditions": "Systolic pressure must exceed diastolic. Provide the appropriate waist threshold for the population.",
       "evidence_type": "guideline_comparison",
@@ -14325,6 +19415,278 @@ const catalog = {
             },
             "warnings": [
               "Provide the population- and sex-specific waist threshold from your guideline. Criteria count only."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "supplements",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Formula mass and elemental atomic weight in mg/mmol. Ionic mEq = mmol × absolute charge.",
+      "id": "mineral-equivalents",
+      "limitations": "Pure compounds in the stated hydration state. Supply the actual label basis. Stoichiometric equivalents do not estimate absorption or dosing.",
+      "max_years_exclusive": 125,
+      "method": "stoichiometric-mass",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ciaaw",
+        "pubchem-mgo",
+        "pubchem-caco3",
+        "pubchem-ferrous",
+        "ods-k",
+        "ucum"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Quantity in the source unit defined by the selected rule.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Amount",
+            "type": "number"
+          },
+          "basis": {
+            "description": "Unit and mass basis of the supplied quantity.",
+            "enum": [
+              "compound_mg",
+              "elemental_mg",
+              "elemental_mmol",
+              "elemental_meq"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "form": {
+            "description": "Exact chemical compound and hydration state.",
+            "enum": [
+              "sodium_chloride",
+              "potassium_chloride",
+              "magnesium_oxide",
+              "calcium_carbonate",
+              "ferrous_sulfate_anhydrous",
+              "ferrous_sulfate_heptahydrate"
+            ],
+            "title": "Form",
+            "type": "string"
+          }
+        },
+        "required": [
+          "form",
+          "basis",
+          "amount"
+        ],
+        "title": "Mineral",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "MineralEquivalentsResult": {
+            "additionalProperties": false,
+            "properties": {
+              "compound_mg": {
+                "description": "Mass of pure compound in mg.",
+                "title": "Compound Mg",
+                "type": "number"
+              },
+              "element": {
+                "description": "Element represented by the mineral amount.",
+                "title": "Element",
+                "type": "string"
+              },
+              "elemental_meq": {
+                "description": "Milliequivalents for the specified ionic charge.",
+                "title": "Elemental Meq",
+                "type": "number"
+              },
+              "elemental_mg": {
+                "description": "Elemental mass in milligrams.",
+                "title": "Elemental Mg",
+                "type": "number"
+              },
+              "elemental_mmol": {
+                "description": "Element amount in millimoles.",
+                "title": "Elemental Mmol",
+                "type": "number"
+              }
+            },
+            "required": [
+              "element",
+              "compound_mg",
+              "elemental_mg",
+              "elemental_mmol",
+              "elemental_meq"
+            ],
+            "title": "MineralEquivalentsResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/MineralEquivalentsResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "MineralEquivalentsResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/mineral-equivalents \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"form\": \"magnesium_oxide\",\n  \"basis\": \"compound_mg\",\n  \"amount\": 403.04\n}'",
+            "json": "{\n  \"form\": \"magnesium_oxide\",\n  \"basis\": \"compound_mg\",\n  \"amount\": 403.04\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'amount': 403.04,\n 'basis': 'compound_mg',\n 'form': 'magnesium_oxide'}\nprint(calculate(\"mineral-equivalents\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "mineral-equivalents",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "ciaaw",
+                "pubchem-mgo",
+                "pubchem-caco3",
+                "pubchem-ferrous",
+                "ods-k",
+                "ucum"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "stoichiometric-mass",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "compound_mg": 403.04,
+              "element": "magnesium",
+              "elemental_meq": 20.0,
+              "elemental_mg": 243.05,
+              "elemental_mmol": 10.0
+            },
+            "warnings": [
+              "Pure compounds in the stated hydration state. Supply the actual label basis. Stoichiometric equivalents do not estimate absorption or dosing."
             ]
           }
         }
@@ -14969,10 +20331,10 @@ const catalog = {
       "evidence_type": "arithmetic",
       "formula": "Multiply a single form by its conversion factor. EU label salt = sodium × 2.5 by mass.",
       "id": "nutrient-conversion",
-      "limitations": "Use mcg for folate and vitamin A forms, mg for niacin, tryptophan and sodium, g for salt. Do not add a converted value to its source.",
+      "limitations": "Use the form and unit in the rule. Default masses are mcg for folate and carotenoids, mg for niacin, tryptophan and sodium, g for salt. Thermochemical kcal. Never add equivalents to the source.",
       "max_years_exclusive": 125,
       "method": "nutrient-equivalents",
-      "method_version": "1.0.0",
+      "method_version": "1.1.0",
       "min_years": 0,
       "population": "all",
       "populations": [
@@ -14988,7 +20350,10 @@ const catalog = {
         "ods-retinol",
         "ods-folate",
         "ods-niacin",
-        "ods-vitd"
+        "ods-vitd",
+        "ods-e",
+        "efsa-re",
+        "nist-energy"
       ],
       "requestSchema": {
         "additionalProperties": false,
@@ -15003,6 +20368,24 @@ const catalog = {
           "conversion": {
             "description": "Conversion rule, including form and direction.",
             "enum": [
+              "retinol_to_re",
+              "beta_carotene_to_re",
+              "other_provitamin_a_carotenoids_to_re",
+              "retinol_iu_to_rae",
+              "supplement_beta_carotene_iu_to_rae",
+              "food_beta_carotene_iu_to_rae",
+              "food_alpha_carotene_iu_to_rae",
+              "food_beta_cryptoxanthin_iu_to_rae",
+              "natural_vitamin_e_iu_to_mg",
+              "synthetic_vitamin_e_iu_to_mg",
+              "natural_vitamin_e_mg_to_iu",
+              "synthetic_vitamin_e_mg_to_iu",
+              "kcal_to_kj",
+              "kj_to_kcal",
+              "mj_to_kcal",
+              "kcal_to_mj",
+              "mj_to_kj",
+              "kj_to_mj",
               "salt_to_sodium",
               "sodium_to_salt",
               "vitamin_d_iu_to_mcg",
@@ -15190,12 +20573,15 @@ const catalog = {
                 "ods-retinol",
                 "ods-folate",
                 "ods-niacin",
-                "ods-vitd"
+                "ods-vitd",
+                "ods-e",
+                "efsa-re",
+                "nist-energy"
               ],
               "type": "arithmetic"
             },
             "method": "nutrient-equivalents",
-            "method_version": "1.0.0",
+            "method_version": "1.1.0",
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -15206,7 +20592,7 @@ const catalog = {
               "value": 20.0
             },
             "warnings": [
-              "Use mcg for folate and vitamin A forms, mg for niacin, tryptophan and sodium, g for salt. Do not add a converted value to its source."
+              "Use the form and unit in the rule. Default masses are mcg for folate and carotenoids, mg for niacin, tryptophan and sodium, g for salt. Thermochemical kcal. Never add equivalents to the source."
             ]
           }
         }
@@ -17077,6 +22463,229 @@ const catalog = {
       ]
     },
     {
+      "category": "chemistry",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Calculated globulin = total protein − albumin. A/G = albumin / globulin.",
+      "id": "protein-panel",
+      "limitations": "Same serum specimen. Calculated globulin includes multiple protein fractions.",
+      "max_years_exclusive": 125,
+      "method": "albumin-globulin",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "proteins"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "albumin_g_l": {
+            "description": "Serum albumin in g/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Albumin G L",
+            "type": "number"
+          },
+          "total_protein_g_l": {
+            "description": "Serum total protein in g/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Total Protein G L",
+            "type": "number"
+          }
+        },
+        "required": [
+          "albumin_g_l",
+          "total_protein_g_l"
+        ],
+        "title": "Proteins",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "ProteinPanelResult": {
+            "additionalProperties": false,
+            "properties": {
+              "albumin_globulin_ratio": {
+                "description": "Serum albumin divided by calculated globulin.",
+                "title": "Albumin Globulin Ratio",
+                "type": "number"
+              },
+              "globulin_g_l": {
+                "description": "Calculated serum globulin in g/L.",
+                "title": "Globulin G L",
+                "type": "number"
+              }
+            },
+            "required": [
+              "globulin_g_l",
+              "albumin_globulin_ratio"
+            ],
+            "title": "ProteinPanelResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/ProteinPanelResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "ProteinPanelResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/protein-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"total_protein_g_l\": 70,\n  \"albumin_g_l\": 42\n}'",
+            "json": "{\n  \"total_protein_g_l\": 70,\n  \"albumin_g_l\": 42\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'albumin_g_l': 42, 'total_protein_g_l': 70}\nprint(calculate(\"protein-panel\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "protein-panel",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "proteins"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "albumin-globulin",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "albumin_globulin_ratio": 1.5,
+              "globulin_g_l": 28.0
+            },
+            "warnings": [
+              "Same serum specimen. Calculated globulin includes multiple protein fractions."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "category": "diet",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "guideline_comparison",
@@ -18278,6 +23887,625 @@ const catalog = {
       ]
     },
     {
+      "category": "chemistry",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "MCV = 10 Hct / RBC, MCH = 10 Hb / RBC, MCHC = 100 Hb / Hct.",
+      "id": "red-cell-indices",
+      "limitations": "Use hematocrit in percent, hemoglobin in g/dL and RBC in trillions per liter. Computed and instrument values can differ.",
+      "max_years_exclusive": 125,
+      "method": "wintrobe-indices",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cbc-indices"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "hematocrit_percent": {
+            "description": "Hematocrit in percent.",
+            "exclusiveMinimum": 0,
+            "maximum": 100,
+            "title": "Hematocrit Percent",
+            "type": "number"
+          },
+          "hemoglobin_g_dl": {
+            "description": "Hemoglobin in g/dL.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Hemoglobin G Dl",
+            "type": "number"
+          },
+          "rbc_10e12_l": {
+            "description": "Red blood cells in trillions per liter.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Rbc 10E12 L",
+            "type": "number"
+          }
+        },
+        "required": [
+          "rbc_10e12_l",
+          "hemoglobin_g_dl",
+          "hematocrit_percent"
+        ],
+        "title": "RedCells",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "RedCellIndicesResult": {
+            "additionalProperties": false,
+            "properties": {
+              "mch_pg": {
+                "description": "Mean corpuscular hemoglobin in pg.",
+                "title": "Mch Pg",
+                "type": "number"
+              },
+              "mchc_g_dl": {
+                "description": "Mean corpuscular hemoglobin concentration in g/dL.",
+                "title": "Mchc G Dl",
+                "type": "number"
+              },
+              "mcv_fl": {
+                "description": "Mean corpuscular volume in fL.",
+                "title": "Mcv Fl",
+                "type": "number"
+              }
+            },
+            "required": [
+              "mcv_fl",
+              "mch_pg",
+              "mchc_g_dl"
+            ],
+            "title": "RedCellIndicesResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/RedCellIndicesResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "RedCellIndicesResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/red-cell-indices \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"hemoglobin_g_dl\": 15,\n  \"hematocrit_percent\": 45,\n  \"rbc_10e12_l\": 5\n}'",
+            "json": "{\n  \"hemoglobin_g_dl\": 15,\n  \"hematocrit_percent\": 45,\n  \"rbc_10e12_l\": 5\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'hematocrit_percent': 45,\n 'hemoglobin_g_dl': 15,\n 'rbc_10e12_l': 5}\nprint(calculate(\"red-cell-indices\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "red-cell-indices",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "cbc-indices"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "wintrobe-indices",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "mch_pg": 30.0,
+              "mchc_g_dl": 33.333333333333336,
+              "mcv_fl": 90.0
+            },
+            "warnings": [
+              "Use hematocrit in percent, hemoglobin in g/dL and RBC in trillions per liter. Computed and instrument values can differ."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "trends",
+      "conditions": "",
+      "evidence_type": "descriptive_statistic",
+      "formula": "Two-sided 95% RCV (%) = 1.96 × √2 × hypot(CVa, CVi). Compare absolute relative change with the threshold.",
+      "id": "reference-change",
+      "limitations": "Two single, independent, comparable measurements with stable analytical variation and symmetric normally distributed variation. Caller must verify coefficients and suitability. No inference of disease.",
+      "max_years_exclusive": 125,
+      "method": "symmetric-rcv-95",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "variation"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "analyte": {
+            "description": "Quantity shared by both measurements.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Analyte",
+            "type": "string"
+          },
+          "analytical_cv_percent": {
+            "description": "Analytical coefficient of variation in percent for the assay.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Analytical Cv Percent",
+            "type": "number"
+          },
+          "analytical_source": {
+            "description": "Source of the laboratory precision estimate.",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Analytical Source",
+            "type": "string"
+          },
+          "baseline": {
+            "description": "Earlier point measurement in the specified unit.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Baseline",
+            "type": "number"
+          },
+          "biological_cv_percent": {
+            "description": "Within-person biological CV in percent.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Biological Cv Percent",
+            "type": "number"
+          },
+          "biological_source": {
+            "description": "Publication or other evidence for the biological CV.",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Biological Source",
+            "type": "string"
+          },
+          "comparable": {
+            "const": true,
+            "description": "Confirm matching specimen, assay, unit and measurement conventions.",
+            "title": "Comparable",
+            "type": "boolean"
+          },
+          "follow_up": {
+            "description": "Later measurement in the same unit.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Follow Up",
+            "type": "number"
+          },
+          "unit": {
+            "description": "Unit of the accompanying measurement.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analyte",
+          "unit",
+          "baseline",
+          "follow_up",
+          "analytical_cv_percent",
+          "biological_cv_percent",
+          "analytical_source",
+          "biological_source",
+          "comparable"
+        ],
+        "title": "Variation",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "ReferenceChangeResult": {
+            "additionalProperties": false,
+            "properties": {
+              "assumptions": {
+                "$ref": "#/$defs/Variation",
+                "description": "Caller-provided measurements, coefficients and provenance."
+              },
+              "exceeds": {
+                "description": "Absolute relative change exceeds the symmetric RCV.",
+                "title": "Exceeds",
+                "type": "boolean"
+              },
+              "rcv_percent": {
+                "description": "Symmetric reference change value in percent.",
+                "title": "Rcv Percent",
+                "type": "number"
+              },
+              "relative_percent": {
+                "description": "Relative change from a nonzero baseline in percent.",
+                "title": "Relative Percent",
+                "type": "number"
+              }
+            },
+            "required": [
+              "rcv_percent",
+              "relative_percent",
+              "exceeds",
+              "assumptions"
+            ],
+            "title": "ReferenceChangeResult",
+            "type": "object"
+          },
+          "Variation": {
+            "additionalProperties": false,
+            "properties": {
+              "analyte": {
+                "description": "Quantity shared by both measurements.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Analyte",
+                "type": "string"
+              },
+              "analytical_cv_percent": {
+                "description": "Analytical coefficient of variation in percent for the assay.",
+                "exclusiveMinimum": 0,
+                "maximum": 10000000.0,
+                "title": "Analytical Cv Percent",
+                "type": "number"
+              },
+              "analytical_source": {
+                "description": "Source of the laboratory precision estimate.",
+                "maxLength": 240,
+                "minLength": 1,
+                "title": "Analytical Source",
+                "type": "string"
+              },
+              "baseline": {
+                "description": "Earlier point measurement in the specified unit.",
+                "exclusiveMinimum": 0,
+                "maximum": 10000000.0,
+                "title": "Baseline",
+                "type": "number"
+              },
+              "biological_cv_percent": {
+                "description": "Within-person biological CV in percent.",
+                "exclusiveMinimum": 0,
+                "maximum": 10000000.0,
+                "title": "Biological Cv Percent",
+                "type": "number"
+              },
+              "biological_source": {
+                "description": "Publication or other evidence for the biological CV.",
+                "maxLength": 240,
+                "minLength": 1,
+                "title": "Biological Source",
+                "type": "string"
+              },
+              "comparable": {
+                "const": true,
+                "description": "Confirm matching specimen, assay, unit and measurement conventions.",
+                "title": "Comparable",
+                "type": "boolean"
+              },
+              "follow_up": {
+                "description": "Later measurement in the same unit.",
+                "maximum": 10000000.0,
+                "minimum": 0,
+                "title": "Follow Up",
+                "type": "number"
+              },
+              "unit": {
+                "description": "Unit of the accompanying measurement.",
+                "maxLength": 64,
+                "minLength": 1,
+                "title": "Unit",
+                "type": "string"
+              }
+            },
+            "required": [
+              "analyte",
+              "unit",
+              "baseline",
+              "follow_up",
+              "analytical_cv_percent",
+              "biological_cv_percent",
+              "analytical_source",
+              "biological_source",
+              "comparable"
+            ],
+            "title": "Variation",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/ReferenceChangeResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "ReferenceChangeResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/reference-change \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"analyte\": \"synthetic\",\n  \"unit\": \"mg/L\",\n  \"baseline\": 50,\n  \"follow_up\": 60,\n  \"analytical_cv_percent\": 3,\n  \"biological_cv_percent\": 4,\n  \"analytical_source\": \"Synthetic QC\",\n  \"biological_source\": \"Synthetic study\",\n  \"comparable\": true\n}'",
+            "json": "{\n  \"analyte\": \"synthetic\",\n  \"unit\": \"mg/L\",\n  \"baseline\": 50,\n  \"follow_up\": 60,\n  \"analytical_cv_percent\": 3,\n  \"biological_cv_percent\": 4,\n  \"analytical_source\": \"Synthetic QC\",\n  \"biological_source\": \"Synthetic study\",\n  \"comparable\": true\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'analyte': 'synthetic',\n 'analytical_cv_percent': 3,\n 'analytical_source': 'Synthetic QC',\n 'baseline': 50,\n 'biological_cv_percent': 4,\n 'biological_source': 'Synthetic study',\n 'comparable': True,\n 'follow_up': 60,\n 'unit': 'mg/L'}\nprint(calculate(\"reference-change\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "reference-change",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "variation"
+              ],
+              "type": "descriptive_statistic"
+            },
+            "method": "symmetric-rcv-95",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "assumptions": {
+                "analyte": "synthetic",
+                "analytical_cv_percent": 3.0,
+                "analytical_source": "Synthetic QC",
+                "baseline": 50.0,
+                "biological_cv_percent": 4.0,
+                "biological_source": "Synthetic study",
+                "comparable": true,
+                "follow_up": 60.0,
+                "unit": "mg/L"
+              },
+              "exceeds": true,
+              "rcv_percent": 13.85929291125633,
+              "relative_percent": 20.0
+            },
+            "warnings": [
+              "Two single, independent, comparable measurements with stable analytical variation and symmetric normally distributed variation. Caller must verify coefficients and suitability. No inference of disease."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "category": "anthropometry",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -18968,6 +25196,267 @@ const catalog = {
             },
             "warnings": [
               "Pure sodium chloride only."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "chemistry",
+      "conditions": "",
+      "evidence_type": "published_equation",
+      "formula": "2 Na + glucose/18 + BUN/2.8 + ethanol/4.6. Gap = measured − calculated.",
+      "id": "serum-osmolality",
+      "limitations": "Explicit ethanol required. Zero denotes confirmed absence. Same draw. Formula-specific estimate in mOsm/kg.",
+      "max_years_exclusive": 125,
+      "method": "ucsf-osmolality",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ucsf-osm"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "bun_mg_dl": {
+            "description": "Blood urea nitrogen in mg/dL, expressed as nitrogen.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Bun Mg Dl",
+            "type": "number"
+          },
+          "ethanol_mg_dl": {
+            "description": "Serum ethanol in mg/dL. Zero only if confirmed.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Ethanol Mg Dl",
+            "type": "number"
+          },
+          "glucose_mg_dl": {
+            "description": "Glucose in mg/dL.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Glucose Mg Dl",
+            "type": "number"
+          },
+          "measured_mosm_kg": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 10000000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Measured serum osmolality in mOsm/kg.",
+            "title": "Measured Mosm Kg"
+          },
+          "sodium_mmol_l": {
+            "description": "Serum sodium in mmol/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Sodium Mmol L",
+            "type": "number"
+          }
+        },
+        "required": [
+          "sodium_mmol_l",
+          "glucose_mg_dl",
+          "bun_mg_dl",
+          "ethanol_mg_dl"
+        ],
+        "title": "Osmolality",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "SerumOsmolalityResult": {
+            "additionalProperties": false,
+            "properties": {
+              "calculated_mosm_kg": {
+                "description": "Estimated serum osmolality in mOsm/kg.",
+                "title": "Calculated Mosm Kg",
+                "type": "number"
+              },
+              "gap_mosm_kg": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Measured minus calculated osmolality in mOsm/kg.",
+                "title": "Gap Mosm Kg"
+              }
+            },
+            "required": [
+              "calculated_mosm_kg",
+              "gap_mosm_kg"
+            ],
+            "title": "SerumOsmolalityResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/SerumOsmolalityResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "SerumOsmolalityResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/serum-osmolality \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"sodium_mmol_l\": 140,\n  \"glucose_mg_dl\": 90,\n  \"bun_mg_dl\": 14,\n  \"ethanol_mg_dl\": 0,\n  \"measured_mosm_kg\": 293\n}'",
+            "json": "{\n  \"sodium_mmol_l\": 140,\n  \"glucose_mg_dl\": 90,\n  \"bun_mg_dl\": 14,\n  \"ethanol_mg_dl\": 0,\n  \"measured_mosm_kg\": 293\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'bun_mg_dl': 14,\n 'ethanol_mg_dl': 0,\n 'glucose_mg_dl': 90,\n 'measured_mosm_kg': 293,\n 'sodium_mmol_l': 140}\nprint(calculate(\"serum-osmolality\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "serum-osmolality",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "ucsf-osm"
+              ],
+              "type": "published_equation"
+            },
+            "method": "ucsf-osmolality",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "calculated_mosm_kg": 290.0,
+              "gap_mosm_kg": 3.0
+            },
+            "warnings": [
+              "Explicit ethanol required. Zero denotes confirmed absence. Same draw. Formula-specific estimate in mOsm/kg."
             ]
           }
         }
@@ -20863,6 +27352,668 @@ const catalog = {
       ]
     },
     {
+      "category": "renal",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Spot urine albumin (mg/L) × 100 / urine creatinine (mg/dL). Also report mg/mmol.",
+      "id": "urine-acr",
+      "limitations": "Use the same spot urine sample for both measurements. No serum inputs or 24-hour excretion estimate.",
+      "max_years_exclusive": 125,
+      "method": "spot-uacr",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "urine-acr",
+        "cdc-urine",
+        "mayo-si"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "albumin_mg_l": {
+            "description": "Spot urine albumin in mg/L.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Albumin Mg L",
+            "type": "number"
+          },
+          "creatinine_mg_dl": {
+            "description": "Spot urine creatinine in mg/dL.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Creatinine Mg Dl",
+            "type": "number"
+          }
+        },
+        "required": [
+          "albumin_mg_l",
+          "creatinine_mg_dl"
+        ],
+        "title": "Urine",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "UrineAcrResult": {
+            "additionalProperties": false,
+            "properties": {
+              "mg_g": {
+                "description": "Urine albumin in mg per gram of creatinine.",
+                "title": "Mg G",
+                "type": "number"
+              },
+              "mg_mmol": {
+                "description": "Urine albumin in mg per mmol creatinine.",
+                "title": "Mg Mmol",
+                "type": "number"
+              }
+            },
+            "required": [
+              "mg_g",
+              "mg_mmol"
+            ],
+            "title": "UrineAcrResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/UrineAcrResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "UrineAcrResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/urine-acr \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"albumin_mg_l\": 24,\n  \"creatinine_mg_dl\": 80\n}'",
+            "json": "{\n  \"albumin_mg_l\": 24,\n  \"creatinine_mg_dl\": 80\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'albumin_mg_l': 24, 'creatinine_mg_dl': 80}\nprint(calculate(\"urine-acr\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "urine-acr",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "urine-acr",
+                "cdc-urine",
+                "mayo-si"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "spot-uacr",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "mg_g": 30.0,
+              "mg_mmol": 3.39366515837104
+            },
+            "warnings": [
+              "Use the same spot urine sample for both measurements. No serum inputs or 24-hour excretion estimate."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "category": "agents",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Rerun the original calculator with inputs and compare a numeric result path to a reported value. Exact by default. Optional decimal places use half-up rounding.",
+      "id": "verify-answer",
+      "limitations": "Checks reporting against the same equation only. Review original inputs, source warnings and unit_checked. Optimization and recursive verification are excluded.",
+      "max_years_exclusive": 125,
+      "method": "numeric-replay",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "decimal-rounding",
+        "ucum"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "Data": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Calculator",
+            "type": "string"
+          },
+          "decimals": {
+            "anyOf": [
+              {
+                "maximum": 12,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Decimal places for half-up display rounding. Omit for exact comparison.",
+            "title": "Decimals"
+          },
+          "field": {
+            "description": "Dotted numeric or nullable result path without the result prefix. List positions start at zero.",
+            "maxLength": 160,
+            "pattern": "^[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+){0,7}$",
+            "title": "Field",
+            "type": "string"
+          },
+          "inputs": {
+            "$ref": "#/$defs/Data",
+            "description": "Input object or its JSON Schema in calculator discovery."
+          },
+          "reported_comparator": {
+            "default": "=",
+            "description": "Comparator used in the proposed answer.",
+            "enum": [
+              "=",
+              "<",
+              "<=",
+              ">",
+              ">=",
+              "missing",
+              "not_detected",
+              "unsupported"
+            ],
+            "title": "Reported Comparator",
+            "type": "string"
+          },
+          "reported_unit": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Proposed unit. Omission leaves units unchecked.",
+            "title": "Reported Unit"
+          },
+          "reported_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Proposed numeric answer or explicit null.",
+            "title": "Reported Value"
+          }
+        },
+        "required": [
+          "calculator",
+          "inputs",
+          "field",
+          "reported_value"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Data": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "VerifyAnswerResult": {
+            "additionalProperties": false,
+            "properties": {
+              "absolute_difference": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Absolute distance from the unrounded calculation, if both numbers exist.",
+                "title": "Absolute Difference"
+              },
+              "display_value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Expected value after requested display rounding.",
+                "title": "Display Value"
+              },
+              "expected": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Recomputed result before display rounding.",
+                "title": "Expected"
+              },
+              "expected_comparator": {
+                "description": "Comparator belonging to the original result.",
+                "title": "Expected Comparator",
+                "type": "string"
+              },
+              "expected_unit": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Known result unit if available. 1 denotes dimensionless.",
+                "title": "Expected Unit"
+              },
+              "matches": {
+                "description": "Reported answer agrees with the checked fields. Inspect unit_checked separately.",
+                "title": "Matches",
+                "type": "boolean"
+              },
+              "original_evidence": {
+                "$ref": "#/$defs/Data",
+                "description": "Evidence accompanying the recomputed result."
+              },
+              "original_method": {
+                "description": "Recomputed method ID.",
+                "title": "Original Method",
+                "type": "string"
+              },
+              "original_quality": {
+                "$ref": "#/$defs/Data",
+                "description": "Quality record from the original calculation."
+              },
+              "original_version": {
+                "description": "Revision of the recomputed method.",
+                "title": "Original Version",
+                "type": "string"
+              },
+              "original_warnings": {
+                "description": "Warnings carried forward from the calculation.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Original Warnings",
+                "type": "array"
+              },
+              "reason": {
+                "description": "Structured reason for the comparison outcome.",
+                "title": "Reason",
+                "type": "string"
+              },
+              "reported_value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Proposed numeric answer or explicit null.",
+                "title": "Reported Value"
+              },
+              "unit_checked": {
+                "description": "Both a reported unit and a known expected unit were available.",
+                "title": "Unit Checked",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "matches",
+              "expected",
+              "display_value",
+              "reported_value",
+              "absolute_difference",
+              "expected_unit",
+              "expected_comparator",
+              "unit_checked",
+              "reason",
+              "original_method",
+              "original_version",
+              "original_warnings",
+              "original_evidence",
+              "original_quality"
+            ],
+            "title": "VerifyAnswerResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/VerifyAnswerResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "VerifyAnswerResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/verify-answer \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"calculator\": \"lipid-panel\",\n  \"inputs\": {\n    \"equation\": \"martin-hopkins\",\n    \"fasting\": true,\n    \"hdl_mg_dl\": 67,\n    \"total_cholesterol_mg_dl\": 241,\n    \"triglycerides_mg_dl\": 359\n  },\n  \"field\": \"martin_factor\",\n  \"reported_value\": 6.9\n}'",
+            "json": "{\n  \"calculator\": \"lipid-panel\",\n  \"inputs\": {\n    \"equation\": \"martin-hopkins\",\n    \"fasting\": true,\n    \"hdl_mg_dl\": 67,\n    \"total_cholesterol_mg_dl\": 241,\n    \"triglycerides_mg_dl\": 359\n  },\n  \"field\": \"martin_factor\",\n  \"reported_value\": 6.9\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'calculator': 'lipid-panel',\n 'field': 'martin_factor',\n 'inputs': {'equation': 'martin-hopkins',\n            'fasting': True,\n            'hdl_mg_dl': 67,\n            'total_cholesterol_mg_dl': 241,\n            'triglycerides_mg_dl': 359},\n 'reported_value': 6.9}\nprint(calculate(\"verify-answer\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "verify-answer",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "decimal-rounding",
+                "ucum"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "numeric-replay",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "absolute_difference": 0.1,
+              "display_value": 7.0,
+              "expected": 7.0,
+              "expected_comparator": "=",
+              "expected_unit": "1",
+              "matches": false,
+              "original_evidence": {
+                "datasets": {},
+                "references": [
+                  "acc-lipids-2026",
+                  "sampson-2020",
+                  "martin-2013",
+                  "friedewald-1972",
+                  "lipid-ratios"
+                ],
+                "type": "published_equation"
+              },
+              "original_method": "lipid-panel",
+              "original_quality": {
+                "complete": true,
+                "estimated_inputs": [],
+                "missing_inputs": []
+              },
+              "original_version": "1.0.0",
+              "original_warnings": [
+                "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
+              ],
+              "reason": "numeric_mismatch",
+              "reported_value": 6.9,
+              "unit_checked": false
+            },
+            "warnings": [
+              "Checks reporting against the same equation only. Review original inputs, source warnings and unit_checked. Optimization and recursive verification are excluded."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "category": "anthropometry",
       "conditions": "Include hip_cm or height_cm, or both. For adults supply weight_kg to enable the BMI eligibility check.",
       "evidence_type": "guideline_comparison",
@@ -21869,6 +29020,267 @@ const catalog = {
       ]
     },
     {
+      "category": "chemistry",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Absolute count = WBC × percent / 100. NLR = neutrophils / lymphocytes where available.",
+      "id": "white-cell-differential",
+      "limitations": "Use disjoint cell classes. No added bands in NLR. Absent percentages stay absent. No disease cutoffs.",
+      "max_years_exclusive": 125,
+      "method": "absolute-differential",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "differential",
+        "nlr"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "percentages": {
+            "additionalProperties": {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            "description": "Disjoint cell classes and reported percentages.",
+            "minProperties": 1,
+            "propertyNames": {
+              "enum": [
+                "neutrophils",
+                "lymphocytes",
+                "monocytes",
+                "eosinophils",
+                "basophils",
+                "bands",
+                "immature_granulocytes",
+                "other"
+              ]
+            },
+            "title": "Percentages",
+            "type": "object"
+          },
+          "wbc_10e9_l": {
+            "description": "White blood cell count in 10⁹/L.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Wbc 10E9 L",
+            "type": "number"
+          }
+        },
+        "required": [
+          "wbc_10e9_l",
+          "percentages"
+        ],
+        "title": "Differential",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "WhiteCellDifferentialResult": {
+            "additionalProperties": false,
+            "properties": {
+              "absolute_10e9_l": {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "description": "Absolute counts in billions per liter for reported cell classes.",
+                "title": "Absolute 10E9 L",
+                "type": "object"
+              },
+              "nlr": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Neutrophil-to-lymphocyte ratio when calculable.",
+                "title": "Nlr"
+              },
+              "reported_percent": {
+                "description": "Sum of supplied differential percentages.",
+                "title": "Reported Percent",
+                "type": "number"
+              }
+            },
+            "required": [
+              "absolute_10e9_l",
+              "nlr",
+              "reported_percent"
+            ],
+            "title": "WhiteCellDifferentialResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/WhiteCellDifferentialResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "WhiteCellDifferentialResponse",
+        "type": "object"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/white-cell-differential \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"wbc_10e9_l\": 6,\n  \"percentages\": {\n    \"neutrophils\": 60,\n    \"lymphocytes\": 30\n  }\n}'",
+            "json": "{\n  \"wbc_10e9_l\": 6,\n  \"percentages\": {\n    \"neutrophils\": 60,\n    \"lymphocytes\": 30\n  }\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'percentages': {'lymphocytes': 30, 'neutrophils': 60},\n 'wbc_10e9_l': 6}\nprint(calculate(\"white-cell-differential\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "white-cell-differential",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "differential",
+                "nlr"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "absolute-differential",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "absolute_10e9_l": {
+                "lymphocytes": 1.8,
+                "neutrophils": 3.6
+              },
+              "nlr": 2.0,
+              "reported_percent": 90.0
+            },
+            "warnings": [
+              "Use disjoint cell classes. No added bands in NLR. Absent percentages stay absent. No disease cutoffs."
+            ]
+          }
+        }
+      ]
+    },
+    {
       "category": "diet",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "guideline_comparison",
@@ -22233,6 +29645,7 @@ const catalog = {
   ],
   "sources": {
     "aap-2017": "https://doi.org/10.1542/peds.2017-1904",
+    "aasld-fib4": "https://www.aasld.org/liver-fellow-network/core-series/clinical-pearls/spare-me-jab-noninvasive-assessment-patients-masld",
     "abi-2012": "https://pubmed.ncbi.nlm.nih.gov/23159553/",
     "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
     "ada-risk": "https://professional.diabetes.org/sites/dpro/files/2023-12/type_2_diabetes_risk_test.pdf",
@@ -22244,23 +29657,38 @@ const catalog = {
     "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm",
     "bergman-2011": "https://pubmed.ncbi.nlm.nih.gov/21372804/",
     "boer-1984": "https://pubmed.ncbi.nlm.nih.gov/6496691/",
+    "cbc-indices": "https://www.ncbi.nlm.nih.gov/books/NBK611292/table/ch3.tab29/",
     "cdc-2022": "https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm",
     "cdc-adult": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+    "cdc-b": "https://www.cdc.gov/nutrition-report/media/pdfs/2026/06/Water-Soluble-B-Vitamins-508.pdf",
+    "cdc-chemistry": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm",
+    "cdc-iron": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FETIB_J.htm",
+    "cdc-lipids": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TRIGLY_E.htm",
+    "cdc-urine": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/ALB_CR_L.htm",
     "cgm-consensus": "https://doi.org/10.2337/dci19-0028",
+    "ciaaw": "https://ciaaw.org/abridged-atomic-weights.htm",
+    "ckd-epi-2021": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults",
+    "ckid-u25": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/children-adolescents-young-adults",
     "cost-diet": "https://pubmed.ncbi.nlm.nih.gov/32153808/",
+    "decimal-rounding": "https://docs.python.org/3/library/decimal.html#rounding-modes",
     "devine-1974": "Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650–655.",
+    "differential": "https://www.medschool.lsuhsc.edu/pathology/docs/CBC%20Part%202%20-%20WBC%20Differential%20%26%20Morphology.pdf",
     "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/",
     "dri-energy-2023": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html",
     "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
+    "eas-lpa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/",
     "efsa-caffeine": "https://www.efsa.europa.eu/en/topics/topic/caffeine",
     "efsa-d": "https://doi.org/10.2903/j.efsa.2016.4547",
     "efsa-mg": "https://doi.org/10.2903/j.efsa.2015.4186",
     "efsa-protein": "https://doi.org/10.2903/j.efsa.2012.2557",
+    "efsa-re": "https://doi.org/10.2903/j.efsa.2015.4028",
     "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
     "enright-1998": "https://pubmed.ncbi.nlm.nih.gov/9817683/",
     "eu-1169": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20250401",
     "fao-pal": "https://www.fao.org/4/Y5686e/y5686e07.htm",
     "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm",
+    "fhir-lab": "https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab-definitions.html",
+    "fhir-r4": "https://hl7.org/fhir/R4/observation.html",
     "findrisc-2003": "https://pubmed.ncbi.nlm.nih.gov/12610029/",
     "findrisc-form": "https://media.idf.org/media/uploads/sites/2/2026/11/Finrisk-questionnaire.pdf",
     "findrisc-guidance": "https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/",
@@ -22268,46 +29696,73 @@ const catalog = {
     "framingham-2008": "https://pubmed.ncbi.nlm.nih.gov/18212285/",
     "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/",
     "glycemic-load": "https://glycemicindex.com/2021/11/glycemic-load-and-diabetes/",
+    "gmi-2018": "https://doi.org/10.2337/dc18-1581",
+    "gmi-consensus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532493/",
     "hei-2020": "https://epi.grants.cancer.gov/hei/hei-2020-table1.html",
     "hei-macro": "https://epi.grants.cancer.gov/hei/sas-code.html",
     "highs": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
     "hrv-1996": "https://pubmed.ncbi.nlm.nih.gov/8598068/",
+    "interheart": "https://pubmed.ncbi.nlm.nih.gov/18640459/",
     "karvonen": "Karvonen MJ et al. The effects of training on heart rate. Ann Med Exp Biol Fenn 1957;35:307–315.",
     "katz-2000": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
     "klemera-2006": "https://pubmed.ncbi.nlm.nih.gov/16318865/",
     "kouri-1995": "https://pubmed.ncbi.nlm.nih.gov/7496846/",
     "krakauer-2012": "https://pubmed.ncbi.nlm.nih.gov/22815707/",
+    "lab-limits": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
     "linear-diet": "https://pubmed.ncbi.nlm.nih.gov/34870073/",
+    "linregress": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html",
     "lipid-ratios": "https://doi.org/10.2147/VHRM.S6269",
     "liu-2018": "https://pubmed.ncbi.nlm.nih.gov/30596641/",
+    "loinc-license": "https://loinc.org/kb/license",
+    "mad": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.median_abs_deviation.html",
     "martin-2013": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/#F2",
     "matthews-1985": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
+    "mayo-si": "https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html",
+    "merck-anion": "https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders",
     "metabolic-2009": "https://pubmed.ncbi.nlm.nih.gov/19805654/",
     "mifflin-1990": "https://pubmed.ncbi.nlm.nih.gov/2305711/",
     "mosteller-1987": "https://pubmed.ncbi.nlm.nih.gov/3657876/",
     "navy-1984": "Hodgdon & Beckett, Naval Health Research Center reports 84-11 and 84-29 (1984), Siri density conversion",
+    "ngsp-ifcc": "https://ngsp.org/ifcc.asp",
     "nice-ng246": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+    "nist-energy": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+    "nist-urea": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C57136",
+    "nlr": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217256/",
     "nnr-2023": "https://pub.norden.org/nord2023-003/recommendations.html",
     "nnr-fibre": "https://pub.norden.org/nord2023-003/dietary-fibre.html",
+    "ods-e": "https://ods.od.nih.gov/factsheets/vitaminE-consumer/",
     "ods-folate": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+    "ods-k": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
     "ods-niacin": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
     "ods-retinol": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
     "ods-vitd": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
     "phenoage-coefficients": "https://doi.org/10.3389/fendo.2026.1995443",
     "pnn50": "https://physionet.org/physiotools/wag/pnnlis-1.htm",
+    "proteins": "https://www.ncbi.nlm.nih.gov/books/NBK204/",
+    "pubchem-caco3": "https://pubchem.ncbi.nlm.nih.gov/compound/10112",
+    "pubchem-ferrous": "https://pubchem.ncbi.nlm.nih.gov/compound/62662",
+    "pubchem-mgo": "https://pubchem.ncbi.nlm.nih.gov/compound/14792",
     "qtc-comparison": "https://pubmed.ncbi.nlm.nih.gov/39009079/",
+    "quest-si": "https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf",
     "roza-1984": "https://pubmed.ncbi.nlm.nih.gov/6741850/",
     "salt": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Chloride",
+    "sample-cv": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/coefvari.htm",
     "sampson-2020": "https://pubmed.ncbi.nlm.nih.gov/32101259/",
     "searle-2008": "https://pubmed.ncbi.nlm.nih.gov/18826625/",
     "si": "https://www.amamanualofstyle.com/page/si-conversion-calculator",
     "sleep-variability": "https://doi.org/10.1093/sleep/zsab103",
     "sri-2017": "https://doi.org/10.1038/s41598-017-03171-4",
     "tanaka-2001": "https://pubmed.ncbi.nlm.nih.gov/11153730/",
+    "theil-sen": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html",
     "thomas-2013": "https://pubmed.ncbi.nlm.nih.gov/23519954/",
+    "ucsf-osm": "https://hospitalhandbook.ucsf.edu/appendix-formulas/appendix-formulas",
+    "ucum": "https://ucum.org/ucum",
+    "urine-acr": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd/assess-urine-albumin",
     "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/",
     "usda-retention": "https://www.ars.usda.gov/northeast-area/beltsville-md-bhnrc/beltsville-human-nutrition-research-center/methods-and-application-of-food-composition-laboratory/mafcl-site-pages/nutrient-retention-factors/",
+    "uw-fibrosis": "https://cdn.hepatitisc.uw.edu/pdf/evaluation-staging-monitoring/evaluation-staging/core-concept/all",
     "valdez-1993": "https://pubmed.ncbi.nlm.nih.gov/8384168/",
+    "variation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694803/",
     "who-2006": "https://www.who.int/tools/child-growth-standards/standards",
     "who-2007": "https://www.who.int/toolkits/growth-reference-data-for-5to19-years",
     "who-activity": "https://www.who.int/publications/i/item/9789240015128",
@@ -22317,5 +29772,5 @@ const catalog = {
     "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028",
     "who-waist": "https://www.who.int/publications/i/item/9789241501491"
   },
-  "version": "2.0.2"
+  "version": "2.5.0"
 };

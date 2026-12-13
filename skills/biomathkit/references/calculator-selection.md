@@ -14,3 +14,9 @@ Check the installed calculator with `biomathkit describe <id>`. Read the method,
 | Sleep Regularity Index | `sleep-regularity-index` | Requires an equally spaced sleep/wake state series. Bedtimes alone cannot establish the index. |
 
 For a different task, search the installed catalog by population or consult the [method catalog](https://tar1na.github.io/biomathkit/calculators.html). Check the revision that actually ran. Use its evidence IDs to locate [source publications](https://tar1na.github.io/biomathkit/references.html). Describe an arithmetic sum as arithmetic even if an equation was used in a prior step.
+
+## Laboratory and longitudinal methods
+
+For kidney estimates, confirm assay, specimen and age. Use `egfr` for the adult CKD-EPI 2021 equation or `egfr-u25` for the appropriate CKiD population. Explain the overlap at ages 18 through 25. Never substitute serum creatinine for urine creatinine in `urine-acr`.
+
+Use `measurement-trend` only after confirming measurements are comparable. Use `reference-change` only with documented analytical and within-person variation coefficients and appropriate distribution assumptions. Use `mineral-equivalents` only when the exact compound, hydration state and elemental or compound basis are known. Check method warnings and never infer treatment from a score.

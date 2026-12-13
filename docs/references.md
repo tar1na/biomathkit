@@ -1,6 +1,6 @@
 # References
 
-Generated for BioMathKit 2.0.2 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 2.5.0 from the registered methods and [OpenAPI](openapi.json).
 
 Source: CDC/NCHS. The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 
@@ -12,6 +12,12 @@ Reference IDs match the identifiers returned in the response envelope. See [data
 
 Used by [blood-pressure](api/cardiovascular.md#blood-pressure).
 
+## aasld-fib4
+
+[Source record](https://www.aasld.org/liver-fellow-network/core-series/clinical-pearls/spare-me-jab-noninvasive-assessment-patients-masld)
+
+Used by [fib-4](api/chemistry.md#fib-4).
+
 ## abi-2012
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/23159553/)
@@ -22,7 +28,7 @@ Used by [ankle-brachial-index](api/cardiovascular.md#ankle-brachial-index).
 
 [Source record](https://doi.org/10.1161/CIR.0000000000001423)
 
-Used by [lipid-panel](api/metabolism.md#lipid-panel), [lipid-ratios](api/metabolism.md#lipid-ratios).
+Used by [lab-panel](api/laboratory.md#lab-panel), [lipid-panel](api/metabolism.md#lipid-panel), [lipid-ratios](api/metabolism.md#lipid-ratios).
 
 ## ada-risk
 
@@ -78,6 +84,12 @@ Used by [body-adiposity-index](api/anthropometry.md#body-adiposity-index).
 
 Used by [lean-body-mass](api/anthropometry.md#lean-body-mass).
 
+## cbc-indices
+
+[Source record](https://www.ncbi.nlm.nih.gov/books/NBK611292/table/ch3.tab29/)
+
+Used by [red-cell-indices](api/chemistry.md#red-cell-indices).
+
 ## cdc-2022
 
 [Source record](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm)
@@ -90,11 +102,59 @@ Used by [bmi-for-age](api/growth.md#bmi-for-age).
 
 Used by [bmi](api/anthropometry.md#bmi).
 
+## cdc-b
+
+[Source record](https://www.cdc.gov/nutrition-report/media/pdfs/2026/06/Water-Soluble-B-Vitamins-508.pdf)
+
+Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
+
+## cdc-chemistry
+
+[Source record](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm)
+
+Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
+
+## cdc-iron
+
+[Source record](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FETIB_J.htm)
+
+Used by [fhir-observation](api/agents.md#fhir-observation), [iron-panel](api/chemistry.md#iron-panel), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
+
+## cdc-lipids
+
+[Source record](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TRIGLY_E.htm)
+
+Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
+
+## cdc-urine
+
+[Source record](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/ALB_CR_L.htm)
+
+Used by [urine-acr](api/renal.md#urine-acr).
+
 ## cgm-consensus
 
 [Source record](https://doi.org/10.2337/dci19-0028)
 
-Used by [glucose-monitoring](api/lifestyle.md#glucose-monitoring).
+Used by [glucose-management-indicator](api/chemistry.md#glucose-management-indicator), [glucose-monitoring](api/lifestyle.md#glucose-monitoring).
+
+## ciaaw
+
+[Source record](https://ciaaw.org/abridged-atomic-weights.htm)
+
+Used by [mineral-equivalents](api/supplements.md#mineral-equivalents).
+
+## ckd-epi-2021
+
+[Source record](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults)
+
+Used by [egfr](api/renal.md#egfr).
+
+## ckid-u25
+
+[Source record](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/children-adolescents-young-adults)
+
+Used by [egfr-u25](api/renal.md#egfr-u25).
 
 ## cost-diet
 
@@ -102,11 +162,23 @@ Used by [glucose-monitoring](api/lifestyle.md#glucose-monitoring).
 
 Used by [diet-optimization](api/optimization.md#diet-optimization), [meal-plan-optimization](api/optimization.md#meal-plan-optimization).
 
+## decimal-rounding
+
+[Source record](https://docs.python.org/3/library/decimal.html#rounding-modes)
+
+Used by [verify-answer](api/agents.md#verify-answer).
+
 ## devine-1974
 
 Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650–655.
 
 Used by [reference-weight](api/anthropometry.md#reference-weight).
+
+## differential
+
+[Source record](https://www.medschool.lsuhsc.edu/pathology/docs/CBC%20Part%202%20-%20WBC%20Differential%20%26%20Morphology.pdf)
+
+Used by [white-cell-differential](api/chemistry.md#white-cell-differential).
 
 ## dri-assessment
 
@@ -125,6 +197,12 @@ Used by [energy-requirement](api/energy.md#energy-requirement).
 [Source record](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html)
 
 Used by [dietary-reference](api/nutrition.md#dietary-reference), [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [supplement-exposure](api/assessment.md#supplement-exposure).
+
+## eas-lpa
+
+[Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/)
+
+Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
 
 ## efsa-caffeine
 
@@ -149,6 +227,12 @@ Used by [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [supplement-ex
 [Source record](https://doi.org/10.2903/j.efsa.2012.2557)
 
 Used by [protein-requirement](api/diet.md#protein-requirement).
+
+## efsa-re
+
+[Source record](https://doi.org/10.2903/j.efsa.2015.4028)
+
+Used by [nutrient-conversion](api/food.md#nutrient-conversion).
 
 ## efsa-ul
 
@@ -179,6 +263,18 @@ Used by [tdee](api/energy.md#tdee).
 [Source record](https://www.fao.org/4/y4705e/y4705e23.htm)
 
 Used by [cooking-yield](api/food.md#cooking-yield), [meal-nutrients](api/food.md#meal-nutrients), [nutrient-retention](api/food.md#nutrient-retention), [recipe-nutrients](api/food.md#recipe-nutrients).
+
+## fhir-lab
+
+[Source record](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab-definitions.html)
+
+Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
+
+## fhir-r4
+
+[Source record](https://hl7.org/fhir/R4/observation.html)
+
+Used by [fhir-observation](api/agents.md#fhir-observation).
 
 ## findrisc-2003
 
@@ -222,6 +318,18 @@ Used by [friedewald](api/metabolism.md#friedewald), [lipid-panel](api/metabolism
 
 Used by [glycemic-load](api/diet.md#glycemic-load).
 
+## gmi-2018
+
+[Source record](https://doi.org/10.2337/dc18-1581)
+
+Used by [glucose-management-indicator](api/chemistry.md#glucose-management-indicator).
+
+## gmi-consensus
+
+[Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC12532493/)
+
+Used by [glucose-management-indicator](api/chemistry.md#glucose-management-indicator).
+
 ## hei-2020
 
 [Source record](https://epi.grants.cancer.gov/hei/hei-2020-table1.html)
@@ -245,6 +353,12 @@ Used by [diet-optimization](api/optimization.md#diet-optimization), [meal-plan-o
 [Source record](https://pubmed.ncbi.nlm.nih.gov/8598068/)
 
 Used by [heart-rate-variability](api/cardiovascular.md#heart-rate-variability).
+
+## interheart
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/18640459/)
+
+Used by [apolipoprotein-ratio](api/chemistry.md#apolipoprotein-ratio).
 
 ## karvonen
 
@@ -276,11 +390,23 @@ Used by [fat-free-mass-index](api/anthropometry.md#fat-free-mass-index).
 
 Used by [body-shape](api/anthropometry.md#body-shape).
 
+## lab-limits
+
+[Source record](https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/)
+
+Used by [lab-panel](api/laboratory.md#lab-panel), [measurement-trend](api/trends.md#measurement-trend).
+
 ## linear-diet
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/34870073/)
 
 Used by [diet-optimization](api/optimization.md#diet-optimization), [meal-plan-optimization](api/optimization.md#meal-plan-optimization).
+
+## linregress
+
+[Source record](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html)
+
+Used by [measurement-trend](api/trends.md#measurement-trend).
 
 ## lipid-ratios
 
@@ -294,6 +420,18 @@ Used by [lipid-panel](api/metabolism.md#lipid-panel), [lipid-ratios](api/metabol
 
 Used by [phenoage](api/longevity.md#phenoage).
 
+## loinc-license
+
+[Source record](https://loinc.org/kb/license)
+
+Used by [fhir-observation](api/agents.md#fhir-observation).
+
+## mad
+
+[Source record](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.median_abs_deviation.html)
+
+Used by [measurement-trend](api/trends.md#measurement-trend).
+
 ## martin-2013
 
 [Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/#F2)
@@ -305,6 +443,18 @@ Used by [lipid-panel](api/metabolism.md#lipid-panel).
 [Source record](https://pubmed.ncbi.nlm.nih.gov/3899825/)
 
 Used by [homa1](api/metabolism.md#homa1).
+
+## mayo-si
+
+[Source record](https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html)
+
+Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel), [urine-acr](api/renal.md#urine-acr).
+
+## merck-anion
+
+[Source record](https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders)
+
+Used by [anion-gap](api/chemistry.md#anion-gap).
 
 ## metabolic-2009
 
@@ -330,11 +480,35 @@ Hodgdon & Beckett, Naval Health Research Center reports 84-11 and 84-29 (1984), 
 
 Used by [body-fat](api/anthropometry.md#body-fat).
 
+## ngsp-ifcc
+
+[Source record](https://ngsp.org/ifcc.asp)
+
+Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
+
 ## nice-ng246
 
 [Source record](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity)
 
 Used by [waist-ratios](api/anthropometry.md#waist-ratios).
+
+## nist-energy
+
+[Source record](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8)
+
+Used by [nutrient-conversion](api/food.md#nutrient-conversion).
+
+## nist-urea
+
+[Source record](https://webbook.nist.gov/cgi/cbook.cgi?ID=C57136)
+
+Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
+
+## nlr
+
+[Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC5217256/)
+
+Used by [white-cell-differential](api/chemistry.md#white-cell-differential).
 
 ## nnr-2023
 
@@ -348,11 +522,23 @@ Used by [nordic-diet-adherence](api/diet.md#nordic-diet-adherence).
 
 Used by [fiber-density](api/diet.md#fiber-density), [nutrient-density](api/food.md#nutrient-density).
 
+## ods-e
+
+[Source record](https://ods.od.nih.gov/factsheets/vitaminE-consumer/)
+
+Used by [nutrient-conversion](api/food.md#nutrient-conversion).
+
 ## ods-folate
 
 [Source record](https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/)
 
 Used by [nutrient-conversion](api/food.md#nutrient-conversion).
+
+## ods-k
+
+[Source record](https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/)
+
+Used by [mineral-equivalents](api/supplements.md#mineral-equivalents).
 
 ## ods-niacin
 
@@ -370,7 +556,7 @@ Used by [nutrient-conversion](api/food.md#nutrient-conversion).
 
 [Source record](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/)
 
-Used by [nutrient-conversion](api/food.md#nutrient-conversion).
+Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel), [nutrient-conversion](api/food.md#nutrient-conversion).
 
 ## phenoage-coefficients
 
@@ -384,11 +570,41 @@ Used by [phenoage](api/longevity.md#phenoage).
 
 Used by [heart-rate-variability](api/cardiovascular.md#heart-rate-variability).
 
+## proteins
+
+[Source record](https://www.ncbi.nlm.nih.gov/books/NBK204/)
+
+Used by [lab-panel](api/laboratory.md#lab-panel), [protein-panel](api/chemistry.md#protein-panel).
+
+## pubchem-caco3
+
+[Source record](https://pubchem.ncbi.nlm.nih.gov/compound/10112)
+
+Used by [mineral-equivalents](api/supplements.md#mineral-equivalents).
+
+## pubchem-ferrous
+
+[Source record](https://pubchem.ncbi.nlm.nih.gov/compound/62662)
+
+Used by [mineral-equivalents](api/supplements.md#mineral-equivalents).
+
+## pubchem-mgo
+
+[Source record](https://pubchem.ncbi.nlm.nih.gov/compound/14792)
+
+Used by [mineral-equivalents](api/supplements.md#mineral-equivalents).
+
 ## qtc-comparison
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/39009079/)
 
 Used by [qtc](api/cardiovascular.md#qtc).
+
+## quest-si
+
+[Source record](https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf)
+
+Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
 
 ## roza-1984
 
@@ -401,6 +617,12 @@ Used by [resting-energy](api/energy.md#resting-energy).
 [Source record](https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Chloride)
 
 Used by [salt-sodium](api/conversion.md#salt-sodium).
+
+## sample-cv
+
+[Source record](https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/coefvari.htm)
+
+Used by [measurement-trend](api/trends.md#measurement-trend).
 
 ## sampson-2020
 
@@ -438,11 +660,35 @@ Used by [sleep-regularity-index](api/lifestyle.md#sleep-regularity-index).
 
 Used by [target-heart-rate](api/cardiovascular.md#target-heart-rate).
 
+## theil-sen
+
+[Source record](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html)
+
+Used by [measurement-trend](api/trends.md#measurement-trend).
+
 ## thomas-2013
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/23519954/)
 
 Used by [body-shape](api/anthropometry.md#body-shape).
+
+## ucsf-osm
+
+[Source record](https://hospitalhandbook.ucsf.edu/appendix-formulas/appendix-formulas)
+
+Used by [serum-osmolality](api/chemistry.md#serum-osmolality).
+
+## ucum
+
+[Source record](https://ucum.org/ucum)
+
+Used by [daily-intake](api/supplements.md#daily-intake), [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel), [mineral-equivalents](api/supplements.md#mineral-equivalents), [verify-answer](api/agents.md#verify-answer).
+
+## urine-acr
+
+[Source record](https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd/assess-urine-albumin)
+
+Used by [urine-acr](api/renal.md#urine-acr).
 
 ## usda-portion
 
@@ -456,11 +702,23 @@ Used by [edible-portion](api/food.md#edible-portion), [food-portion](api/food.md
 
 Used by [nutrient-retention](api/food.md#nutrient-retention), [recipe-nutrients](api/food.md#recipe-nutrients).
 
+## uw-fibrosis
+
+[Source record](https://cdn.hepatitisc.uw.edu/pdf/evaluation-staging-monitoring/evaluation-staging/core-concept/all)
+
+Used by [apri](api/chemistry.md#apri), [fib-4](api/chemistry.md#fib-4).
+
 ## valdez-1993
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/8384168/)
 
 Used by [body-shape](api/anthropometry.md#body-shape).
+
+## variation
+
+[Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC7694803/)
+
+Used by [reference-change](api/trends.md#reference-change).
 
 ## who-2006
 

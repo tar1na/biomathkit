@@ -73,7 +73,7 @@ async def stdio():
     from fastmcp.client.transports import StdioTransport
 
     async with Client(StdioTransport(command=str(exe), args=["mcp"])) as client:
-        assert len(await client.list_tools()) == 74
+        assert len(await client.list_tools()) == 95
         sleep = await client.call_tool(
             "sleep_variability",
             {

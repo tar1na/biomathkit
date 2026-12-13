@@ -180,6 +180,38 @@
       },
       "verification": "synthetic_example"
     },
+    "anion-gap": {
+      "category": "chemistry",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 11,
+        "field": "gap_mmol_l"
+      },
+      "formula": "Na − (Cl + HCO₃), in mmol/L.",
+      "id": "anion-gap",
+      "limitations": "Same serum draw, excludes potassium. No albumin correction or interpretation.",
+      "max_years_exclusive": 125,
+      "method": "sodium-only",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "merck-anion"
+      ],
+      "sources": {
+        "merck-anion": "https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders"
+      },
+      "verification": "synthetic_example"
+    },
     "ankle-brachial-index": {
       "category": "cardiovascular",
       "evidence_type": "arithmetic",
@@ -241,6 +273,66 @@
       ],
       "sources": {
         "ase-2017": "https://pubmed.ncbi.nlm.nih.gov/28385280/"
+      },
+      "verification": "synthetic_example"
+    },
+    "apolipoprotein-ratio": {
+      "category": "chemistry",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 0.5,
+        "field": "ratio"
+      },
+      "formula": "Apolipoprotein B divided by apolipoprotein A1 in the same mass units.",
+      "id": "apolipoprotein-ratio",
+      "limitations": "Descriptive ratio only. No risk threshold or probability.",
+      "max_years_exclusive": 125,
+      "method": "apo-b-a1",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "interheart"
+      ],
+      "sources": {
+        "interheart": "https://pubmed.ncbi.nlm.nih.gov/18640459/"
+      },
+      "verification": "synthetic_example"
+    },
+    "apri": {
+      "category": "chemistry",
+      "evidence_type": "published_score",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 0.5,
+        "field": "score"
+      },
+      "formula": "100 × (AST / local AST upper limit) / platelets.",
+      "id": "apri",
+      "limitations": "Adults with chronic HCV. Use the reporting laboratory's AST upper limit. No fibrosis classification.",
+      "max_years_exclusive": 125,
+      "method": "ast-platelet-ratio",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "uw-fibrosis"
+      ],
+      "sources": {
+        "uw-fibrosis": "https://cdn.hepatitisc.uw.edu/pdf/evaluation-staging-monitoring/evaluation-staging/core-concept/all"
       },
       "verification": "synthetic_example"
     },
@@ -587,6 +679,38 @@
       },
       "verification": "synthetic_example"
     },
+    "daily-intake": {
+      "category": "supplements",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 4,
+        "field": "mg_kg_day"
+      },
+      "formula": "Sum daily masses of one nutrient across distinct sources. Convert mg/kg/day using measured weight in kg.",
+      "id": "daily-intake",
+      "limitations": "Use one chemical form and mass basis. A missing amount makes both totals unknown. No dosing recommendations.",
+      "max_years_exclusive": 125,
+      "method": "mass-per-body-weight",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ucum"
+      ],
+      "sources": {
+        "ucum": "https://ucum.org/ucum"
+      },
+      "verification": "synthetic_example"
+    },
     "diet-optimization": {
       "category": "optimization",
       "evidence_type": "optimization",
@@ -723,6 +847,64 @@
       },
       "verification": "synthetic_example"
     },
+    "egfr": {
+      "category": "renal",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 104.0490129932,
+        "field": "egfr_ml_min_1_73m2"
+      },
+      "formula": "2021 CKD-EPI creatinine, or combined creatinine and cystatin C when both are supplied. Indexed mL/min/1.73 m².",
+      "id": "egfr",
+      "limitations": "Adults with stable kidney function. Use IDMS-traceable serum creatinine and standardized cystatin C. For ages 18–25 consider the separate U25 estimate. No staging or dosing.",
+      "max_years_exclusive": 125,
+      "method": "ckd-epi-2021",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ckd-epi-2021"
+      ],
+      "sources": {
+        "ckd-epi-2021": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"
+      },
+      "verification": "synthetic_example"
+    },
+    "egfr-u25": {
+      "category": "renal",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 72.2,
+        "field": "egfr_ml_min_1_73m2"
+      },
+      "formula": "CKiD U25 κ × height (m) / creatinine and κ / cystatin C. Average when both are available. Indexed mL/min/1.73 m².",
+      "id": "egfr-u25",
+      "limitations": "Ages 1 through 25 with mild to moderate CKD. Standardized assays. Cystatin C alone may underestimate GFR in healthy people. Compare adult CKD-EPI at 18–25.",
+      "max_years_exclusive": 25.000000000000004,
+      "method": "ckid-u25",
+      "method_version": "1.0.0",
+      "min_years": 1,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult"
+      ],
+      "references": [
+        "ckid-u25"
+      ],
+      "sources": {
+        "ckid-u25": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/children-adolescents-young-adults"
+      },
+      "verification": "synthetic_example"
+    },
     "energy-requirement": {
       "category": "energy",
       "evidence_type": "published_equation",
@@ -808,6 +990,94 @@
       ],
       "sources": {
         "kouri-1995": "https://pubmed.ncbi.nlm.nih.gov/7496846/"
+      },
+      "verification": "synthetic_example"
+    },
+    "fhir-observation": {
+      "category": "agents",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": true,
+        "field": "convertible"
+      },
+      "formula": "Normalize one de-identified, final FHIR R4 Observation with a LOINC identifier, UCUM quantity and optional single reference interval.",
+      "id": "fhir-observation",
+      "limitations": "Use a verified local binding for the LOINC identifier, analyte, specimen and source UCUM code. No terminology lookup. Original coding describes only the original quantity.",
+      "max_years_exclusive": 125,
+      "method": "r4-lab-import",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "fhir-r4",
+        "loinc-license",
+        "cdc-b",
+        "cdc-chemistry",
+        "cdc-iron",
+        "cdc-lipids",
+        "eas-lpa",
+        "fhir-lab",
+        "mayo-si",
+        "ngsp-ifcc",
+        "nist-urea",
+        "ods-vitd",
+        "quest-si",
+        "ucum"
+      ],
+      "sources": {
+        "cdc-b": "https://www.cdc.gov/nutrition-report/media/pdfs/2026/06/Water-Soluble-B-Vitamins-508.pdf",
+        "cdc-chemistry": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm",
+        "cdc-iron": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FETIB_J.htm",
+        "cdc-lipids": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TRIGLY_E.htm",
+        "eas-lpa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/",
+        "fhir-lab": "https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab-definitions.html",
+        "fhir-r4": "https://hl7.org/fhir/R4/observation.html",
+        "loinc-license": "https://loinc.org/kb/license",
+        "mayo-si": "https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html",
+        "ngsp-ifcc": "https://ngsp.org/ifcc.asp",
+        "nist-urea": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C57136",
+        "ods-vitd": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+        "quest-si": "https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf",
+        "ucum": "https://ucum.org/ucum"
+      },
+      "verification": "synthetic_example"
+    },
+    "fib-4": {
+      "category": "chemistry",
+      "evidence_type": "published_score",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 1.5,
+        "field": "score"
+      },
+      "formula": "Age × AST / (platelets × √ALT).",
+      "id": "fib-4",
+      "limitations": "Stable adults with chronic HCV or MASLD. Less reliable below 35 and above 65. No fibrosis stage or clinical cutoffs.",
+      "max_years_exclusive": 125,
+      "method": "fibrosis-4",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "uw-fibrosis",
+        "aasld-fib4"
+      ],
+      "sources": {
+        "aasld-fib4": "https://www.aasld.org/liver-fellow-network/core-series/clinical-pearls/spare-me-jab-noninvasive-assessment-patients-masld",
+        "uw-fibrosis": "https://cdn.hepatitisc.uw.edu/pdf/evaluation-staging-monitoring/evaluation-staging/core-concept/all"
       },
       "verification": "synthetic_example"
     },
@@ -1121,6 +1391,38 @@
       },
       "verification": "synthetic_example"
     },
+    "glucose-management-indicator": {
+      "category": "chemistry",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 6.898,
+        "field": "gmi_percent"
+      },
+      "formula": "GMI (%) = 3.31 + 0.02392 × mean sensor glucose (mg/dL).",
+      "id": "glucose-management-indicator",
+      "limitations": "Adults using CGM. Require at least 70% coverage and a 14–90 day reporting window. GMI can differ substantially from laboratory HbA1c.",
+      "max_years_exclusive": 125,
+      "method": "bergenstal-2018",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "gmi-2018",
+        "gmi-consensus",
+        "cgm-consensus"
+      ],
+      "sources": {
+        "cgm-consensus": "https://doi.org/10.2337/dci19-0028",
+        "gmi-2018": "https://doi.org/10.2337/dc18-1581",
+        "gmi-consensus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532493/"
+      },
+      "verification": "synthetic_example"
+    },
     "glucose-monitoring": {
       "category": "lifestyle",
       "evidence_type": "descriptive_statistic",
@@ -1370,6 +1672,38 @@
       },
       "verification": "synthetic_example"
     },
+    "iron-panel": {
+      "category": "chemistry",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 25,
+        "field": "saturation_percent"
+      },
+      "formula": "TIBC = serum iron + UIBC. Transferrin saturation (%) = 100 × iron / TIBC.",
+      "id": "iron-panel",
+      "limitations": "Supply serum iron and exactly one binding capacity from the same draw in µg/dL. Do not substitute ferritin.",
+      "max_years_exclusive": 125,
+      "method": "transferrin-saturation",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cdc-iron"
+      ],
+      "sources": {
+        "cdc-iron": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FETIB_J.htm"
+      },
+      "verification": "synthetic_example"
+    },
     "kdm": {
       "category": "longevity",
       "evidence_type": "published_equation",
@@ -1395,6 +1729,121 @@
       ],
       "sources": {
         "klemera-2006": "https://pubmed.ncbi.nlm.nih.gov/16318865/"
+      },
+      "verification": "synthetic_example"
+    },
+    "lab-conversion": {
+      "category": "laboratory",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": true,
+        "field": "convertible"
+      },
+      "formula": "Convert one laboratory observation and its reference interval. Target is si, conventional or a specific unit. HbA1c uses the NGSP master equation.",
+      "id": "lab-conversion",
+      "limitations": "Keep inequalities and unavailable results. Check issue before using a number. No universal Lp(a) mass-to-particle conversion.",
+      "max_years_exclusive": 125,
+      "method": "analyte-units",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cdc-b",
+        "cdc-chemistry",
+        "cdc-iron",
+        "cdc-lipids",
+        "eas-lpa",
+        "fhir-lab",
+        "mayo-si",
+        "ngsp-ifcc",
+        "nist-urea",
+        "ods-vitd",
+        "quest-si",
+        "ucum"
+      ],
+      "sources": {
+        "cdc-b": "https://www.cdc.gov/nutrition-report/media/pdfs/2026/06/Water-Soluble-B-Vitamins-508.pdf",
+        "cdc-chemistry": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm",
+        "cdc-iron": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FETIB_J.htm",
+        "cdc-lipids": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TRIGLY_E.htm",
+        "eas-lpa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/",
+        "fhir-lab": "https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab-definitions.html",
+        "mayo-si": "https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html",
+        "ngsp-ifcc": "https://ngsp.org/ifcc.asp",
+        "nist-urea": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C57136",
+        "ods-vitd": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+        "quest-si": "https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf",
+        "ucum": "https://ucum.org/ucum"
+      },
+      "verification": "synthetic_example"
+    },
+    "lab-panel": {
+      "category": "laboratory",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 2,
+        "field": "converted_count"
+      },
+      "formula": "Normalize a panel or prepare inputs for a specific calculator. Preserve the supplied reference ranges, sample metadata and bounds.",
+      "id": "lab-panel",
+      "limitations": "One draw per calculation. Supply collection time or shared sample ID for multi-input calculations. Pass only validated prepared inputs to a calculator.",
+      "max_years_exclusive": 125,
+      "method": "panel-units",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cdc-b",
+        "cdc-chemistry",
+        "cdc-iron",
+        "cdc-lipids",
+        "eas-lpa",
+        "fhir-lab",
+        "mayo-si",
+        "ngsp-ifcc",
+        "nist-urea",
+        "ods-vitd",
+        "quest-si",
+        "ucum",
+        "lab-limits",
+        "proteins",
+        "cdc-iron",
+        "acc-lipids-2026"
+      ],
+      "sources": {
+        "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
+        "cdc-b": "https://www.cdc.gov/nutrition-report/media/pdfs/2026/06/Water-Soluble-B-Vitamins-508.pdf",
+        "cdc-chemistry": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm",
+        "cdc-iron": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FETIB_J.htm",
+        "cdc-lipids": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TRIGLY_E.htm",
+        "eas-lpa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/",
+        "fhir-lab": "https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab-definitions.html",
+        "lab-limits": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+        "mayo-si": "https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html",
+        "ngsp-ifcc": "https://ngsp.org/ifcc.asp",
+        "nist-urea": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C57136",
+        "ods-vitd": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+        "proteins": "https://www.ncbi.nlm.nih.gov/books/NBK204/",
+        "quest-si": "https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf",
+        "ucum": "https://ucum.org/ucum"
       },
       "verification": "synthetic_example"
     },
@@ -1636,6 +2085,46 @@
       },
       "verification": "synthetic_example"
     },
+    "measurement-trend": {
+      "category": "trends",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 2,
+        "field": "percentage_points"
+      },
+      "formula": "Endpoint change, daily, monthly and yearly rates, least squares and Theil–Sen daily slopes, sample CV, raw MAD and trailing summaries.",
+      "id": "measurement-trend",
+      "limitations": "Confirm same analyte, units, specimen and comparable assays. One point per day. Use ratio scales for relative changes and CV. Nulls invalidate affected windows. No clinical significance inferred.",
+      "max_years_exclusive": 125,
+      "method": "dated-observations",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "sample-cv",
+        "linregress",
+        "theil-sen",
+        "mad",
+        "lab-limits"
+      ],
+      "sources": {
+        "lab-limits": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+        "linregress": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html",
+        "mad": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.median_abs_deviation.html",
+        "sample-cv": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/coefvari.htm",
+        "theil-sen": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html"
+      },
+      "verification": "synthetic_example"
+    },
     "metabolic-criteria": {
       "category": "metabolism",
       "evidence_type": "guideline_comparison",
@@ -1661,6 +2150,48 @@
       ],
       "sources": {
         "metabolic-2009": "https://pubmed.ncbi.nlm.nih.gov/19805654/"
+      },
+      "verification": "synthetic_example"
+    },
+    "mineral-equivalents": {
+      "category": "supplements",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 243.05,
+        "field": "elemental_mg"
+      },
+      "formula": "Formula mass and elemental atomic weight in mg/mmol. Ionic mEq = mmol × absolute charge.",
+      "id": "mineral-equivalents",
+      "limitations": "Pure compounds in the stated hydration state. Supply the actual label basis. Stoichiometric equivalents do not estimate absorption or dosing.",
+      "max_years_exclusive": 125,
+      "method": "stoichiometric-mass",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ciaaw",
+        "pubchem-mgo",
+        "pubchem-caco3",
+        "pubchem-ferrous",
+        "ods-k",
+        "ucum"
+      ],
+      "sources": {
+        "ciaaw": "https://ciaaw.org/abridged-atomic-weights.htm",
+        "ods-k": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+        "pubchem-caco3": "https://pubchem.ncbi.nlm.nih.gov/compound/10112",
+        "pubchem-ferrous": "https://pubchem.ncbi.nlm.nih.gov/compound/62662",
+        "pubchem-mgo": "https://pubchem.ncbi.nlm.nih.gov/compound/14792",
+        "ucum": "https://ucum.org/ucum"
       },
       "verification": "synthetic_example"
     },
@@ -1748,10 +2279,10 @@
       },
       "formula": "Multiply a single form by its conversion factor. EU label salt = sodium × 2.5 by mass.",
       "id": "nutrient-conversion",
-      "limitations": "Use mcg for folate and vitamin A forms, mg for niacin, tryptophan and sodium, g for salt. Do not add a converted value to its source.",
+      "limitations": "Use the form and unit in the rule. Default masses are mcg for folate and carotenoids, mg for niacin, tryptophan and sodium, g for salt. Thermochemical kcal. Never add equivalents to the source.",
       "max_years_exclusive": 125,
       "method": "nutrient-equivalents",
-      "method_version": "1.0.0",
+      "method_version": "1.1.0",
       "min_years": 0,
       "population": "all",
       "populations": [
@@ -1767,10 +2298,16 @@
         "ods-retinol",
         "ods-folate",
         "ods-niacin",
-        "ods-vitd"
+        "ods-vitd",
+        "ods-e",
+        "efsa-re",
+        "nist-energy"
       ],
       "sources": {
+        "efsa-re": "https://doi.org/10.2903/j.efsa.2015.4028",
         "eu-1169": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20250401",
+        "nist-energy": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+        "ods-e": "https://ods.od.nih.gov/factsheets/vitaminE-consumer/",
         "ods-folate": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
         "ods-niacin": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
         "ods-retinol": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
@@ -1978,6 +2515,38 @@
       },
       "verification": "synthetic_example"
     },
+    "protein-panel": {
+      "category": "chemistry",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 1.5,
+        "field": "albumin_globulin_ratio"
+      },
+      "formula": "Calculated globulin = total protein − albumin. A/G = albumin / globulin.",
+      "id": "protein-panel",
+      "limitations": "Same serum specimen. Calculated globulin includes multiple protein fractions.",
+      "max_years_exclusive": 125,
+      "method": "albumin-globulin",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "proteins"
+      ],
+      "sources": {
+        "proteins": "https://www.ncbi.nlm.nih.gov/books/NBK204/"
+      },
+      "verification": "synthetic_example"
+    },
     "protein-requirement": {
       "category": "diet",
       "evidence_type": "guideline_comparison",
@@ -2106,6 +2675,70 @@
       },
       "verification": "synthetic_example"
     },
+    "red-cell-indices": {
+      "category": "chemistry",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 90,
+        "field": "mcv_fl"
+      },
+      "formula": "MCV = 10 Hct / RBC, MCH = 10 Hb / RBC, MCHC = 100 Hb / Hct.",
+      "id": "red-cell-indices",
+      "limitations": "Use hematocrit in percent, hemoglobin in g/dL and RBC in trillions per liter. Computed and instrument values can differ.",
+      "max_years_exclusive": 125,
+      "method": "wintrobe-indices",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cbc-indices"
+      ],
+      "sources": {
+        "cbc-indices": "https://www.ncbi.nlm.nih.gov/books/NBK611292/table/ch3.tab29/"
+      },
+      "verification": "synthetic_example"
+    },
+    "reference-change": {
+      "category": "trends",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 13.8592929113,
+        "field": "rcv_percent"
+      },
+      "formula": "Two-sided 95% RCV (%) = 1.96 × √2 × hypot(CVa, CVi). Compare absolute relative change with the threshold.",
+      "id": "reference-change",
+      "limitations": "Two single, independent, comparable measurements with stable analytical variation and symmetric normally distributed variation. Caller must verify coefficients and suitability. No inference of disease.",
+      "max_years_exclusive": 125,
+      "method": "symmetric-rcv-95",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "variation"
+      ],
+      "sources": {
+        "variation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694803/"
+      },
+      "verification": "synthetic_example"
+    },
     "reference-weight": {
       "category": "anthropometry",
       "evidence_type": "published_equation",
@@ -2193,6 +2826,38 @@
       ],
       "sources": {
         "salt": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Chloride"
+      },
+      "verification": "synthetic_example"
+    },
+    "serum-osmolality": {
+      "category": "chemistry",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 3,
+        "field": "gap_mosm_kg"
+      },
+      "formula": "2 Na + glucose/18 + BUN/2.8 + ethanol/4.6. Gap = measured − calculated.",
+      "id": "serum-osmolality",
+      "limitations": "Explicit ethanol required. Zero denotes confirmed absence. Same draw. Formula-specific estimate in mOsm/kg.",
+      "max_years_exclusive": 125,
+      "method": "ucsf-osmolality",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ucsf-osm"
+      ],
+      "sources": {
+        "ucsf-osm": "https://hospitalhandbook.ucsf.edu/appendix-formulas/appendix-formulas"
       },
       "verification": "synthetic_example"
     },
@@ -2388,6 +3053,76 @@
       },
       "verification": "synthetic_example"
     },
+    "urine-acr": {
+      "category": "renal",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 30,
+        "field": "mg_g"
+      },
+      "formula": "Spot urine albumin (mg/L) × 100 / urine creatinine (mg/dL). Also report mg/mmol.",
+      "id": "urine-acr",
+      "limitations": "Use the same spot urine sample for both measurements. No serum inputs or 24-hour excretion estimate.",
+      "max_years_exclusive": 125,
+      "method": "spot-uacr",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "urine-acr",
+        "cdc-urine",
+        "mayo-si"
+      ],
+      "sources": {
+        "cdc-urine": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/ALB_CR_L.htm",
+        "mayo-si": "https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html",
+        "urine-acr": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd/assess-urine-albumin"
+      },
+      "verification": "synthetic_example"
+    },
+    "verify-answer": {
+      "category": "agents",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 7,
+        "field": "expected"
+      },
+      "formula": "Rerun the original calculator with inputs and compare a numeric result path to a reported value. Exact by default. Optional decimal places use half-up rounding.",
+      "id": "verify-answer",
+      "limitations": "Checks reporting against the same equation only. Review original inputs, source warnings and unit_checked. Optimization and recursive verification are excluded.",
+      "max_years_exclusive": 125,
+      "method": "numeric-replay",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "decimal-rounding",
+        "ucum"
+      ],
+      "sources": {
+        "decimal-rounding": "https://docs.python.org/3/library/decimal.html#rounding-modes",
+        "ucum": "https://ucum.org/ucum"
+      },
+      "verification": "synthetic_example"
+    },
     "waist-ratios": {
       "category": "anthropometry",
       "evidence_type": "guideline_comparison",
@@ -2485,6 +3220,40 @@
       },
       "verification": "synthetic_example"
     },
+    "white-cell-differential": {
+      "category": "chemistry",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 2,
+        "field": "nlr"
+      },
+      "formula": "Absolute count = WBC × percent / 100. NLR = neutrophils / lymphocytes where available.",
+      "id": "white-cell-differential",
+      "limitations": "Use disjoint cell classes. No added bands in NLR. Absent percentages stay absent. No disease cutoffs.",
+      "max_years_exclusive": 125,
+      "method": "absolute-differential",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "differential",
+        "nlr"
+      ],
+      "sources": {
+        "differential": "https://www.medschool.lsuhsc.edu/pathology/docs/CBC%20Part%202%20-%20WBC%20Differential%20%26%20Morphology.pdf",
+        "nlr": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217256/"
+      },
+      "verification": "synthetic_example"
+    },
     "who-diet-adherence": {
       "category": "diet",
       "evidence_type": "guideline_comparison",
@@ -2529,5 +3298,5 @@
       "verification": "synthetic_example"
     }
   },
-  "package_version": "2.0.2"
+  "package_version": "2.5.0"
 }

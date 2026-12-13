@@ -1,5 +1,5 @@
 {
-  "version": "2.0.2",
+  "version": "2.5.0",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -7,10 +7,10 @@
       "evidence": "On 2026-12-12 Teemu Arina confirmed control of the original code rights and requested author credit. The owner selected AGPL-3.0-only for BioMathKit. Scope excludes third-party material."
     },
     "scientific_review": {
-      "decision": "waived",
-      "reviewer": "Teemu Arina",
-      "version": "2.0.2",
-      "evidence": "On 2026-12-13 the project owner expressly authorized publication of 2.0.2 without independent scientific review. This release adds Windows time-zone support, documentation and registry metadata. The calculation methods and reference files are unchanged. See docs/verification.md for software checks. No clinical validation is claimed."
+      "decision": "pending",
+      "reviewer": "",
+      "version": "2.5.0",
+      "evidence": "Source comparisons and automated numerical checks are documented in docs/verification.md. Independent scientific review of the 2.5.0 methods is pending."
     },
     "who_growth": {
       "decision": "cleared",

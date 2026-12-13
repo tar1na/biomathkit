@@ -61,3 +61,9 @@ The dietary comparisons cite the relevant EFSA, Nordic, WHO and US/Canada source
 ### Distribution check for version 2
 
 The [USDA catalog record](https://catalog.data.gov/dataset/usda-table-of-nutrient-retention-factors-release-6-2007) identifies Release 6 under CC0. The normalized file contains 6,994 populated nutrient fractions for 270 preparation codes. Its digest and sources are recorded in the dataset manifest. The source and package inventories were checked against this scope on 2026-12-13. Dietary scoring, sleep statistics and optimization use independently written code. The [NCI reuse guidance](https://www.cancer.gov/policies/copyright-reuse) applies separately to its published materials. No upstream scoring software or study observations are included.
+
+## Laboratory methods in 2.5
+
+The conversion catalog contains independently encoded numerical rules with source links in [the laboratory guide](docs/laboratory.md). The optional verification script reads CDC/NCHS NHANES public-use files for 2007–08, 2017–18 and August 2021–August 2023. It reports aggregate comparisons. No survey records, full laboratory tables, LOINC terminology database or biological variation database are distributed.
+
+The FHIR adapter processes a caller-supplied LOINC identifier on a laboratory observation. The synthetic creatinine observation uses a code documented by [Regenstrief](https://loinc.org/2160-0). The caller must supply its local verified binding and comply with the applicable [LOINC license](https://loinc.org/kb/license). The adapter supports a limited numeric message shape and makes no claim of FHIR certification.

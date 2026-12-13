@@ -1,5 +1,7 @@
 # Releases and migration
 
+This 2.5.0 development checkout adds 21 tools across five [implementation stages](../CHANGELOG.md). See the [laboratory guide](laboratory.md) and [source checks](verification.md). No new reference database is needed. The v2 API preserves existing calculation IDs and adds a laboratory catalog to `GET /v2/units`.
+
 [BioMathKit 2.0.2](https://github.com/tar1na/biomathkit/releases/tag/v2.0.2) is the stable software release. Install with `python -m pip install "biomathkit==2.0.2"`. It has not undergone independent scientific review or clinical validation. See [the input guide](audit.md), [verification results](verification.md) and [maintainer checklist](../CONTRIBUTING.md).
 
 Version 2.0.2 adds Windows time-zone data, a [local installation guide](mcp.md), the Claude Code plugin and metadata for MCP directories. The calculator explorer has searchable, keyboard-accessible controls. The 74 calculations and reference files are unchanged.

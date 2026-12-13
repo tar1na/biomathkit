@@ -1,6 +1,6 @@
-# Scientific verification for 2.0.2
+# Scientific verification for 2.5.0
 
-This version includes 74 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. The [release record](../release-review.json) documents the owner’s decision to publish 2.0.2 without independent scientific review. These software tests do not establish clinical validity.
+This version includes 95 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. The [release record](../release-review.json) marks independent scientific review as pending. These software tests do not establish clinical validity.
 
 ## Comparisons
 
@@ -29,3 +29,40 @@ uv run --locked --all-extras --with openpyxl python -m scripts.verify_food
 For offline checks pass `--inputs DIRECTORY` with the exact files listed in [the verification script](../scripts/verify_food.py). See [source comparisons](../THIRD_PARTY.md#reproduce-the-comparisons) for the growth, energy and cardiovascular checks. The production library performs no downloads.
 
 The [tests](../tests) check units, method applicability, missing data, clock transitions and transport equivalence. Numeric test tolerances are distinct from measurement uncertainty.
+
+## Laboratory and agent checks
+
+The [laboratory guide](laboratory.md) lists the measurement conventions. These tests check implementations and reporting. They do not measure clinical sensitivity, specificity or patient outcomes.
+
+| Stage | External comparison | Check |
+|---|---|---|
+| 2.1 | [NHANES chemistry](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm) and [lipids](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TRIGLY_E.htm) | 75,807 paired results across 13 conversions within half a last reported place |
+| 2.2 | [NHANES urine](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/ALB_CR_L.htm) | 8,153 UACR pairs within 0.005 mg/g |
+| 2.2 | [NHANES iron](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FETIB_J.htm) | 5,893 exact binding capacities and 5,893 saturation results within 0.5 percentage points |
+| 2.2 | [NHANES complete blood count](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/CBC_L.htm) | 37,910 differential counts within 0.05 billion cells/L. See the separate red cell comparison below. |
+| 2.2 | [NIDDK adults](references.md#ckd-epi-2021) and [young people](references.md#ckid-u25) | Piecewise adult equations on both sides of the knots and U25 coefficients through ages 1, 12, 15, 18 and 25 |
+| 2.3 | [SciPy](https://docs.scipy.org/doc/scipy/reference/stats.html) and the [variation review](references.md#variation) | Compare least squares, median pairwise slope, sample CV and raw MAD. Check a synthetic 3% analytical and 4% biological CV against the two-sided formula |
+| 2.4 | [CIAAW weights](references.md#ciaaw), [NIH vitamin E](references.md#ods-e), [EFSA equivalents](references.md#efsa-re) and [NIST energy](references.md#nist-energy) | Formula masses, ionic charge, hydration and nutrient forms tested using fixed arithmetic examples |
+| 2.5 | [HL7 observation](references.md#fhir-r4) and [the earlier reporting discrepancy](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md#q48--laboratory) | Check supported messages, reject conflicts, replay the 7.0 versus 6.9 error and verify 200 synthetic answers offline |
+
+NHANES 2021–23 uses rounded lipid multipliers. For those two analytes the script uses the 2007–08 lipid file, which specifies 0.02586 and 0.01129. The comparison covers matched non-null rows and checks fixed file hashes. These datasets contain derived columns, so agreement checks arithmetic and reporting conventions. Other conversions have source-based examples and inverse checks, without a population-level comparison. The 200 benchmark targets are separate from the older live model results.
+
+```sh
+uv run --locked --all-extras --with pandas python -m scripts.verify_labs
+uv run --locked --all-extras python -m benchmarks.laboratory.replay
+uv run --locked --all-extras pytest -q benchmarks/laboratory
+```
+
+The first command downloads five public XPT files to temporary storage. For offline runs supply `--inputs DIRECTORY` containing the five original files named in [the comparison script](../scripts/verify_labs.py). The benchmark commands require the repository checkout. Simulated responses check protocol handling only.
+
+### Red cell indices
+
+The [NHANES laboratory manual](https://wwwn.cdc.gov/nchs/data/nhanes/public/2021/labmethods/CBC-L-MET-508.pdf) describes the analyzer's histogram-based cell volume and calculated hematocrit. BioMathKit works in the other direction, estimating indices from the published hematocrit, hemoglobin and red cell count. For 7,593 complete rows, all three algebraic identities hold at relative tolerance 1e-12.
+
+| Index | Largest absolute difference from reported value | Outside the rounding check |
+|---|---:|---:|
+| MCV | 0.711 fL | 53 |
+| MCH | 0.407 pg | 62 |
+| MCHC | 0.300 g/dL | 66 |
+
+The check allows half a last place in each input and the reported output, then propagates the input interval through the ratio. In 181 of 22,779 comparisons the intervals did not overlap. The data alone cannot establish why each difference occurred. Keep the laboratory's original values. Treat recalculation as an arithmetic cross-check, never as an instruction to replace a result.

@@ -55,8 +55,12 @@ def test_scales():
 
 
 def test_prepare():
-    a = dict(analyte="glucose", unit="mmol/L", value=4.995, fasting=True, collected_at="2023-02-01")
-    b = dict(analyte="insulin", unit="mIU/L", value=10, fasting=True, collected_at="2023-02-01")
+    a = dict(
+        analyte="glucose", unit="mmol/L", value=4.995, fasting=True, collected_at="2023-02-01T10:00:00Z"
+    )
+    b = dict(
+        analyte="insulin", unit="mIU/L", value=10, fasting=True, collected_at="2023-02-01T10:00:00Z"
+    )
     args = panel([a, b], "homa1", age_years=45)["result"]["prepared"]
     assert calculate("homa1", **args)["result"]["ir"] == pytest.approx(900 / 405)
     for extra in [
@@ -84,3 +88,61 @@ def test_prepare():
     assert panel([a | dict(unit=None)], "quicki")["result"]["prepared"] is None
     assert panel([lipid[0] | dict(fasting=None)], "lipid-panel")["result"]["prepared"] is None
     assert panel([a, b], "homa1", age_years=12)["result"]["issues"] == ["outside_method_domain"]
+
+
+def test_affine_boundary_and_discovery():
+    ngsp = LABS["hba1c"]
+    assert ngsp.direction == "si_to_conventional" and ngsp.offset == 2.152
+    assert convert("hba1c", 2.152, "%")["value"] == 0
+    assert convert("hba1c", 0, "mmol/mol", "%")["value"] == 2.152
+    assert convert("creatinine", 88.4, "umol/L", "mg/dL")["value"] == 1
+    assert convert("crp", 0.3, "mg/dl")["issue"] == "incompatible_unit"
+
+
+def test_prepare_longitudinal_and_lipids():
+    paired = [
+        dict(analyte=k, unit=u, value=v, sample_id="A")
+        for k, u, v in [
+            ("albumin", "g/dL", 4.4),
+            ("glucose", "mg/dL", 100),
+            ("creatinine", "mg/dL", 1),
+            ("crp", "mg/L", 2),
+            ("lymphocytes_percent", "%", 32),
+            ("mcv", "fL", 90),
+            ("rdw_cv", "%", 12),
+            ("alkaline_phosphatase", "U/L", 65),
+            ("wbc", "cells/µL", 5300),
+        ]
+    ]
+    args = panel(paired, "phenoage", age_years=50)["result"]["prepared"]
+    assert args == dict(
+        age_years=50,
+        albumin_g_l=44,
+        glucose_mmol_l=5.55,
+        creatinine_umol_l=88.4,
+        crp_mg_dl=0.2,
+        lymphocytes_percent=32,
+        mcv_fl=90,
+        rdw_percent=12,
+        alkaline_phosphatase_u_l=65,
+        wbc_10e9_l=5.3,
+    )
+    paired[3].update(comparator="<")
+    assert panel(paired, "phenoage", age_years=50)["result"]["prepared"] is None
+    hba = panel(
+        [dict(analyte="hba1c", value=48, unit="mmol/mol")], "estimated-average-glucose", age_years=44
+    )
+    assert hba["result"]["prepared"]["hba1c_percent"] == 6.54304
+    lipids = [
+        dict(analyte=k, value=v, unit=u, fasting=True, sample_id="A")
+        for k, v, u in [
+            ("total_cholesterol", 5.172, "mmol/L"),
+            ("hdl_cholesterol", 50, "mg/dL"),
+            ("triglycerides", 1.129, "mmol/L"),
+        ]
+    ]
+    request = panel(lipids, "lipid-panel", equation="friedewald")["result"]["prepared"]
+    assert calculate("lipid-panel", **request)["result"]["ldl_mg_dl"] == 130
+    assert panel([r | dict(sample_id=None, collected_at="2025-01-01") for r in lipids], "lipid-panel")[
+        "result"
+    ]["issues"] == ["unconfirmed_draw"]

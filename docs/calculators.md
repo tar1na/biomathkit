@@ -1,8 +1,15 @@
 # Calculator index
 
-Generated for BioMathKit 2.0.2 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 2.5.0 from the registered methods and [OpenAPI](openapi.json).
 
 [HTTP guide](api.md) · [Scientific conventions](methods.md) · [Bibliography](references.md)
+
+## Agents
+
+| Calculator | Method | Population |
+|---|---|---|
+| [fhir-observation](api/agents.md#fhir-observation) | r4-lab-import | all |
+| [verify-answer](api/agents.md#verify-answer) | numeric-replay | all |
 
 ## Anthropometry
 
@@ -37,6 +44,21 @@ Generated for BioMathKit 2.0.2 from the registered methods and [OpenAPI](openapi
 | [qtc](api/cardiovascular.md#qtc) | qt-correction | all |
 | [six-minute-walk](api/cardiovascular.md#six-minute-walk) | enright-sherrill | adult |
 | [target-heart-rate](api/cardiovascular.md#target-heart-rate) | heart-rate-intensity | adult |
+
+## Chemistry
+
+| Calculator | Method | Population |
+|---|---|---|
+| [anion-gap](api/chemistry.md#anion-gap) | sodium-only | all |
+| [apolipoprotein-ratio](api/chemistry.md#apolipoprotein-ratio) | apo-b-a1 | all |
+| [apri](api/chemistry.md#apri) | ast-platelet-ratio | adult |
+| [fib-4](api/chemistry.md#fib-4) | fibrosis-4 | adult |
+| [glucose-management-indicator](api/chemistry.md#glucose-management-indicator) | bergenstal-2018 | adult |
+| [iron-panel](api/chemistry.md#iron-panel) | transferrin-saturation | all |
+| [protein-panel](api/chemistry.md#protein-panel) | albumin-globulin | all |
+| [red-cell-indices](api/chemistry.md#red-cell-indices) | wintrobe-indices | all |
+| [serum-osmolality](api/chemistry.md#serum-osmolality) | ucsf-osmolality | all |
+| [white-cell-differential](api/chemistry.md#white-cell-differential) | absolute-differential | all |
 
 ## Conversion
 
@@ -94,6 +116,13 @@ Generated for BioMathKit 2.0.2 from the registered methods and [OpenAPI](openapi
 | [weight-for-age](api/growth.md#weight-for-age) | who-lms | pediatric |
 | [weight-for-length-height](api/growth.md#weight-for-length-height) | who-lms | pediatric |
 
+## Laboratory
+
+| Calculator | Method | Population |
+|---|---|---|
+| [lab-conversion](api/laboratory.md#lab-conversion) | analyte-units | all |
+| [lab-panel](api/laboratory.md#lab-panel) | panel-units | all |
+
 ## Lifestyle
 
 | Calculator | Method | Population |
@@ -142,3 +171,25 @@ Generated for BioMathKit 2.0.2 from the registered methods and [OpenAPI](openapi
 |---|---|---|
 | [diet-optimization](api/optimization.md#diet-optimization) | bounded-diet | all |
 | [meal-plan-optimization](api/optimization.md#meal-plan-optimization) | bounded-meals | all |
+
+## Renal
+
+| Calculator | Method | Population |
+|---|---|---|
+| [egfr](api/renal.md#egfr) | ckd-epi-2021 | adult |
+| [egfr-u25](api/renal.md#egfr-u25) | ckid-u25 | all |
+| [urine-acr](api/renal.md#urine-acr) | spot-uacr | all |
+
+## Supplements
+
+| Calculator | Method | Population |
+|---|---|---|
+| [daily-intake](api/supplements.md#daily-intake) | mass-per-body-weight | all |
+| [mineral-equivalents](api/supplements.md#mineral-equivalents) | stoichiometric-mass | all |
+
+## Trends
+
+| Calculator | Method | Population |
+|---|---|---|
+| [measurement-trend](api/trends.md#measurement-trend) | dated-observations | all |
+| [reference-change](api/trends.md#reference-change) | symmetric-rcv-95 | all |

@@ -3,7 +3,7 @@ setup:
 	uv sync --locked --all-extras
 test:
 	uv run --no-sync pytest -q --cov=biomathkit --cov-report=term-missing
-	uv run --no-sync coverage report --include='biomathkit/core.py,biomathkit/registry.py,biomathkit/calculators/*' --fail-under=100
+	uv run --no-sync coverage report --include='biomathkit/core.py,biomathkit/registry.py,biomathkit/lab_units.py,biomathkit/calculators/*' --fail-under=100
 check:
 	uv run --no-sync ruff check .
 	uv run --no-sync ruff format --check .

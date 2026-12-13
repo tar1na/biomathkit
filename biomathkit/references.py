@@ -178,3 +178,11 @@ SOURCES.update(
         "nist-energy": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
     }
 )
+
+SOURCES.update(
+    {
+        "decimal-rounding": "https://docs.python.org/3/library/decimal.html#rounding-modes",
+        "fhir-r4": "https://hl7.org/fhir/R4/observation.html",
+        "loinc-license": "https://loinc.org/kb/license",
+    }
+)

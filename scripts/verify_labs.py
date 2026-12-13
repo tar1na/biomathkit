@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+from math import isclose
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
@@ -12,6 +13,7 @@ from biomathkit import calculate
 from biomathkit.lab_units import LABS, Scale, scale
 
 FILES = {
+    "CBC_L": (2021, "4405da2a5899dcd11e3ef4dbec0b4d2fca6d736a3efa7a85afee668baa95923f"),
     "BIOPRO_L": (2021, "912b345aad6b71d53a3bc299a7f3bb0d5530e9fa5b6e76d2d00103979861a476"),
     "TRIGLY_E": (2007, "59b5e7d9d15e003c6892893052a1820851c744fffa091f637c3b8881bab1e85e"),
     "ALB_CR_L": (2021, "6f34b5fec046488bea4d4fd1af3b0ce79be47c69bfb5ad251f4206ec9146815f"),
@@ -72,6 +74,54 @@ def run(root, download, units_only):
     print("Conversion pairs", total)
     if units_only:
         return
+    cbc = read("CBC_L", root, download)
+    count = 0
+    for name, pct, num in [
+        ("neutrophils", "NE", "NE"),
+        ("lymphocytes", "LY", "LYM"),
+        ("monocytes", "MO", "MO"),
+        ("eosinophils", "EO", "EO"),
+        ("basophils", "BA", "BA"),
+    ]:
+        count += compare(
+            name,
+            cbc,
+            ("LBXWBCSI", "LBX" + pct + "PCT", "LBD" + num + "NO"),
+            lambda n, p, key=name: calculate(
+                "white-cell-differential", wbc_10e9_l=n, percentages={key: p}
+            )["result"]["absolute_10e9_l"][key],
+            0.05,
+        )
+    print("White cell comparisons", count)
+    # Instrument indices can use more precise inputs. Report raw differences and
+    # compare the intervals implied by the published resolutions independently.
+    columns = ["LBXRBCSI", "LBXHGB", "LBXHCT", "LBXMCVSI", "LBXMCHSI", "LBXMC"]
+    residuals = {"mcv_fl": [], "mch_pg": [], "mchc_g_dl": []}
+    outside = dict.fromkeys(residuals, 0)
+    for rbc, hb, hct, mcv, mch, mchc in cbc[columns].dropna().itertuples(index=False, name=None):
+        indices = calculate(
+            "red-cell-indices", rbc_10e12_l=rbc, hemoglobin_g_dl=hb, hematocrit_percent=hct
+        )["result"]
+        for key, reported, n, d, s, precision in [
+            ("mcv_fl", mcv, hct, rbc, 10, 0.005),
+            ("mch_pg", mch, hb, rbc, 10, 0.005),
+            ("mchc_g_dl", mchc, hb, hct, 100, 0.05),
+        ]:
+            if not isclose(indices[key] / s * d, n, rel_tol=1e-12):
+                raise ValueError(f"{key} does not reproduce the source identity")
+            residuals[key].append(abs(indices[key] - reported))
+            if not (
+                s * (n - 0.05) / (d + precision) - 0.05
+                <= reported
+                <= s * (n + 0.05) / (d - precision) + 0.05
+            ):
+                outside[key] += 1
+    print(
+        "Red cell index differences",
+        {k: (len(v), max(v)) for k, v in residuals.items()},
+        "outside rounding intervals",
+        outside,
+    )
     urine = read("ALB_CR_L", root, download)
     iron = read("FETIB_J", root, download)
     compare(

@@ -53,6 +53,8 @@ def typename(s):
         return s["$ref"].split("/")[-1]
     if "anyOf" in s:
         return " or ".join(typename(k) for k in s["anyOf"])
+    if "const" in s:
+        return f"`{json.dumps(s['const'])}`"
     if "enum" in s:
         return ", ".join(f"`{x}`" for x in s["enum"])
     if "prefixItems" in s:

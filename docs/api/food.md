@@ -1,6 +1,6 @@
 # Food calculations
 
-BioMathKit 2.0.2 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 2.5.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -409,7 +409,7 @@ Sources include [usda-portion](../references.md#usda-portion).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `original` | Item | Yes | Baseline edible portion. |
+| `original` | Item | Yes | Unmodified structured source observation. |
 | `original.weight_g` | number | Yes | Edible weight in grams. ≤ `10000000.0`, > `0` |
 | `original.basis` | `per_100g`, `consumed` | Yes | Per 100 edible grams or absolute consumed amounts. |
 | `original.nutrients` | Amounts | Yes | Amounts keyed by /v2/nutrients identifiers. Null or absent entries are unknown. |
@@ -831,7 +831,7 @@ print(calculate("meal-nutrients", **inputs))
 
 `POST /v2/calculate/nutrient-conversion` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
-**nutrient-equivalents** · Revision 1.0.0 · No age parameter
+**nutrient-equivalents** · Revision 1.1.0 · No age parameter
 
 **Calculation**
 
@@ -839,18 +839,18 @@ Evidence type `arithmetic`
 
 Multiply a single form by its conversion factor. EU label salt = sodium × 2.5 by mass.
 
-Use mcg for folate and vitamin A forms, mg for niacin, tryptophan and sodium, g for salt. Do not add a converted value to its source.
+Use the form and unit in the rule. Default masses are mcg for folate and carotenoids, mg for niacin, tryptophan and sodium, g for salt. Thermochemical kcal. Never add equivalents to the source.
 
 
 
-Sources include [eu-1169](../references.md#eu-1169), [ods-retinol](../references.md#ods-retinol), [ods-folate](../references.md#ods-folate), [ods-niacin](../references.md#ods-niacin), [ods-vitd](../references.md#ods-vitd).
+Sources include [eu-1169](../references.md#eu-1169), [ods-retinol](../references.md#ods-retinol), [ods-folate](../references.md#ods-folate), [ods-niacin](../references.md#ods-niacin), [ods-vitd](../references.md#ods-vitd), [ods-e](../references.md#ods-e), [efsa-re](../references.md#efsa-re), [nist-energy](../references.md#nist-energy).
 
 ### Inputs
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
 | `amount` | number | Yes | Quantity in the source unit defined by the selected rule. ≥ `0`, ≤ `10000000.0` |
-| `conversion` | `salt_to_sodium`, `sodium_to_salt`, `vitamin_d_iu_to_mcg`, `vitamin_d_mcg_to_iu`, `retinol_to_rae`, `food_beta_carotene_to_rae`, `supplement_beta_carotene_to_rae`, `alpha_carotene_to_rae`, `beta_cryptoxanthin_to_rae`, `food_folate_to_dfe`, `folic_acid_with_food_to_dfe`, `folic_acid_fasting_to_dfe`, `tryptophan_to_ne`, `niacin_to_ne`, `g_to_mg`, `mg_to_g`, `mg_to_mcg`, `mcg_to_mg` | Yes | Conversion rule, including form and direction. |
+| `conversion` | `retinol_to_re`, `beta_carotene_to_re`, `other_provitamin_a_carotenoids_to_re`, `retinol_iu_to_rae`, `supplement_beta_carotene_iu_to_rae`, `food_beta_carotene_iu_to_rae`, `food_alpha_carotene_iu_to_rae`, `food_beta_cryptoxanthin_iu_to_rae`, `natural_vitamin_e_iu_to_mg`, `synthetic_vitamin_e_iu_to_mg`, `natural_vitamin_e_mg_to_iu`, `synthetic_vitamin_e_mg_to_iu`, `kcal_to_kj`, `kj_to_kcal`, `mj_to_kcal`, `kcal_to_mj`, `mj_to_kj`, `kj_to_mj`, `salt_to_sodium`, `sodium_to_salt`, `vitamin_d_iu_to_mcg`, `vitamin_d_mcg_to_iu`, `retinol_to_rae`, `food_beta_carotene_to_rae`, `supplement_beta_carotene_to_rae`, `alpha_carotene_to_rae`, `beta_cryptoxanthin_to_rae`, `food_folate_to_dfe`, `folic_acid_with_food_to_dfe`, `folic_acid_fasting_to_dfe`, `tryptophan_to_ne`, `niacin_to_ne`, `g_to_mg`, `mg_to_g`, `mg_to_mcg`, `mcg_to_mg` | Yes | Conversion rule, including form and direction. |
 
 ### Response
 
@@ -894,13 +894,13 @@ print(calculate("nutrient-conversion", **inputs))
 {
   "calculator": "nutrient-conversion",
   "method": "nutrient-equivalents",
-  "method_version": "1.0.0",
+  "method_version": "1.1.0",
   "result": {
     "value": 20.0,
     "unit": "mcg"
   },
   "warnings": [
-    "Use mcg for folate and vitamin A forms, mg for niacin, tryptophan and sodium, g for salt. Do not add a converted value to its source."
+    "Use the form and unit in the rule. Default masses are mcg for folate and carotenoids, mg for niacin, tryptophan and sodium, g for salt. Thermochemical kcal. Never add equivalents to the source."
   ],
   "evidence": {
     "type": "arithmetic",
@@ -909,7 +909,10 @@ print(calculate("nutrient-conversion", **inputs))
       "ods-retinol",
       "ods-folate",
       "ods-niacin",
-      "ods-vitd"
+      "ods-vitd",
+      "ods-e",
+      "efsa-re",
+      "nist-energy"
     ],
     "datasets": {}
   },

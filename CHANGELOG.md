@@ -1,3 +1,15 @@
+# BioMathKit 2.5.0 · Unreleased
+
+This checkout contains 95 registered tools. The additional work was implemented in five stages.
+
+- **2.1** converts laboratory units and prepares mixed-unit panels for specific equations.
+- **2.2** adds CKD-EPI and CKiD U25 estimates, UACR, iron studies, blood counts, liver scores, chemistry calculations, GMI and ApoB/ApoA1.
+- **2.3** checks panel consistency and computes dated trends and symmetric reference change.
+- **2.4** adds defined mineral forms, body-weight-normalized daily intake and nutrient equivalents.
+- **2.5** imports a structured FHIR R4 subset, verifies proposed answers by recomputation and adds an offline 200-question laboratory benchmark.
+
+Read the [laboratory guide](docs/laboratory.md) and [verification record](docs/verification.md). Independent scientific review remains pending.
+
 # BioMathKit 2.0.2
 
 [Install locally on Windows or Mac](https://tar1na.github.io/biomathkit/mcp.html) with `uv tool install --python 3.13 "biomathkit[api,mcp]==2.0.2"`. For an existing Python project use `python -m pip install --upgrade "biomathkit==2.0.2"`.

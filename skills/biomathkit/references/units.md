@@ -15,3 +15,39 @@ Read the input schema, the quantity being measured and the original source label
 For cholesterol, triglycerides or glucose in mg/dL or mmol/L, inspect `concentration` and supply its `analyte`, `unit` and `value`. Select the cholesterol conversion for total cholesterol and HDL. Triglycerides have their own conversion. Keep the original value alongside the converted value and pass the unrounded conversion into the next calculation. Do not use a generic factor across analytes.
 
 If the user says “my cholesterol is 5.2,” first ask which cholesterol measurement and which unit the report lists. If the task is LDL estimation, ask for the other measurements needed by the selected equation in the same turn.
+
+## Laboratory observations in 2.5
+
+Use `lab-conversion` for one observation and `lab-panel` for a draw. Supply the original analyte, unit, value and comparator. Preserve the printed number as a string in `reported` when precision matters. For a result such as <0.5 mg/L, submit a value of 0.5 and comparator `<`. For an unavailable result use null and the comparator `missing` or `not_detected`. Never insert a bound as an exact measurement.
+
+For a specific equation, set the panel target to `lipid-panel`, `phenoage`, `homa1`, `quicki` or `estimated-average-glucose`. Confirm a shared draw, sample type and any fasting requirements. Check each observation for an issue, inspect the panel issues and quality, then pass only a non-null `prepared` object to the target method. A missing unit, unconfirmed fasting, incompatible specimen or inconsistent values require clarification. Never manufacture a sample ID to make a panel pass.
+
+Do not convert Lp(a) mass to particle concentration with a universal factor. Keep total and free hormones separate. Distinguish blood urea nitrogen from urea mass. Use the reporting laboratory's own reference intervals. Use `fhir-observation` only with a de-identified supported subset and a trusted source mapping.
+
+### Check a reported bound
+
+Suppose an agent is about to write “CRP was 0.05 mg/dL” from a synthetic report of “<0.5 mg/L”. This MCP request checks the proposed wording.
+
+```json
+{
+  "name": "verify_answer",
+  "arguments": {
+    "inputs": {
+      "calculator": "lab-conversion",
+      "inputs": {
+        "analyte": "crp",
+        "value": 0.5,
+        "unit": "mg/L",
+        "comparator": "<",
+        "target": "mg/dL"
+      },
+      "field": "observation.value",
+      "reported_value": 0.05,
+      "reported_unit": "mg/dL",
+      "reported_comparator": "="
+    }
+  }
+}
+```
+
+The check returns `comparator_mismatch`. The converted result is **<0.05 mg/dL**. Preserve that inequality and repeat verification with the corrected comparator. If the task requires an exact number, explain that the source provides only a bound.

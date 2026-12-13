@@ -1,8 +1,8 @@
 # HTTP API reference
 
-Generated for BioMathKit 2.0.2 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 2.5.0 from the registered methods and [OpenAPI](openapi.json).
 
-The service has 89 HTTP operations, including 74 typed calculator endpoints. Start with the [calculator index](calculators.md), [usage guide](usage.md) or [MCP guide](mcp.md).
+The service has 110 HTTP operations, including 95 typed calculator endpoints. Start with the [calculator index](calculators.md), [usage guide](usage.md) or [MCP guide](mcp.md).
 
 ## Authentication
 
@@ -185,7 +185,7 @@ HTTP 200 · `application/json` · ActivityLevels
 | `fao.bands` | array of ActivityBand | Yes | Ordered activity levels. |
 | `fao.bands[].category` | string | Yes | Activity label accepted by this method. |
 | `fao.bands[].lower_inclusive` | number | Yes | Inclusive lower PAL bound. |
-| `fao.bands[].upper` | number | Yes | Upper PAL bound. |
+| `fao.bands[].upper` | number | Yes | Upper laboratory reference limit in the accompanying unit. |
 | `fao.bands[].upper_inclusive` | boolean | Yes | Whether the upper PAL bound is included. |
 | `dri` | DriLevels | Yes | Dietary reference intake activity levels. |
 | `dri.calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
@@ -196,7 +196,7 @@ HTTP 200 · `application/json` · ActivityLevels
 | `dri.age_groups[].bands` | array of ActivityBand | Yes | Ordered activity levels. |
 | `dri.age_groups[].bands[].category` | string | Yes | Activity label accepted by this method. |
 | `dri.age_groups[].bands[].lower_inclusive` | number | Yes | Inclusive lower PAL bound. |
-| `dri.age_groups[].bands[].upper` | number | Yes | Upper PAL bound. |
+| `dri.age_groups[].bands[].upper` | number | Yes | Upper laboratory reference limit in the accompanying unit. |
 | `dri.age_groups[].bands[].upper_inclusive` | boolean | Yes | Whether the upper PAL bound is included. |
 
 ### GET `/v2/nutrients`
@@ -226,6 +226,15 @@ HTTP 200 · `application/json` · Units
 | `pressure` | array of string | Yes | Unit labels for pressure. |
 | `interval` | array of string | Yes | Unit labels for interval. |
 | `mg_dl_to_mmol_l` | map of number | Yes | Multiply by the analyte-specific factor for mmol/L. |
+| `laboratory` | map of LabRule | Yes | Supported analyte IDs and unit conventions. |
+| `laboratory{}.conventional` | string | Yes | Conventional display unit. |
+| `laboratory{}.si` | string | Yes | SI or standard international display unit. |
+| `laboratory{}.factor` | number | Yes | Multiplier for the registered forward direction. |
+| `laboratory{}.offset` | number | No | Offset added after multiplication in the registered direction. default `0` |
+| `laboratory{}.direction` | `conventional_to_si`, `si_to_conventional` | No | Apply the factor and offset in this direction. For the inverse, subtract offset before dividing. default `"conventional_to_si"` |
+| `laboratory{}.source` | string | Yes | Source ID for this conversion. |
+| `laboratory{}.note` | string | No | Measurement convention for this conversion. default `""` |
+| `laboratory{}.specimen` | string | No | Specimen type from the report. default `"serum"` |
 
 ### GET `/metrics`
 
@@ -267,8 +276,11 @@ Each link includes input and output types, measurement units, defaults, populati
 | Operation | Reference |
 |---|---|
 | `POST /v2/calculate/ada-risk` | [ada-risk](api/metabolism.md#ada-risk) |
+| `POST /v2/calculate/anion-gap` | [anion-gap](api/chemistry.md#anion-gap) |
 | `POST /v2/calculate/ankle-brachial-index` | [ankle-brachial-index](api/cardiovascular.md#ankle-brachial-index) |
 | `POST /v2/calculate/aortic-valve-area` | [aortic-valve-area](api/cardiovascular.md#aortic-valve-area) |
+| `POST /v2/calculate/apolipoprotein-ratio` | [apolipoprotein-ratio](api/chemistry.md#apolipoprotein-ratio) |
+| `POST /v2/calculate/apri` | [apri](api/chemistry.md#apri) |
 | `POST /v2/calculate/blood-pressure` | [blood-pressure](api/cardiovascular.md#blood-pressure) |
 | `POST /v2/calculate/bmi` | [bmi](api/anthropometry.md#bmi) |
 | `POST /v2/calculate/bmi-for-age` | [bmi-for-age](api/growth.md#bmi-for-age) |
@@ -280,13 +292,18 @@ Each link includes input and output types, measurement units, defaults, populati
 | `POST /v2/calculate/caffeine-timing` | [caffeine-timing](api/lifestyle.md#caffeine-timing) |
 | `POST /v2/calculate/concentration` | [concentration](api/conversion.md#concentration) |
 | `POST /v2/calculate/cooking-yield` | [cooking-yield](api/food.md#cooking-yield) |
+| `POST /v2/calculate/daily-intake` | [daily-intake](api/supplements.md#daily-intake) |
 | `POST /v2/calculate/diet-optimization` | [diet-optimization](api/optimization.md#diet-optimization) |
 | `POST /v2/calculate/dietary-intake-summary` | [dietary-intake-summary](api/lifestyle.md#dietary-intake-summary) |
 | `POST /v2/calculate/dietary-reference` | [dietary-reference](api/nutrition.md#dietary-reference) |
 | `POST /v2/calculate/edible-portion` | [edible-portion](api/food.md#edible-portion) |
+| `POST /v2/calculate/egfr` | [egfr](api/renal.md#egfr) |
+| `POST /v2/calculate/egfr-u25` | [egfr-u25](api/renal.md#egfr-u25) |
 | `POST /v2/calculate/energy-requirement` | [energy-requirement](api/energy.md#energy-requirement) |
 | `POST /v2/calculate/estimated-average-glucose` | [estimated-average-glucose](api/metabolism.md#estimated-average-glucose) |
 | `POST /v2/calculate/fat-free-mass-index` | [fat-free-mass-index](api/anthropometry.md#fat-free-mass-index) |
+| `POST /v2/calculate/fhir-observation` | [fhir-observation](api/agents.md#fhir-observation) |
+| `POST /v2/calculate/fib-4` | [fib-4](api/chemistry.md#fib-4) |
 | `POST /v2/calculate/fiber-density` | [fiber-density](api/diet.md#fiber-density) |
 | `POST /v2/calculate/findrisc` | [findrisc](api/metabolism.md#findrisc) |
 | `POST /v2/calculate/food-label-energy` | [food-label-energy](api/food.md#food-label-energy) |
@@ -297,6 +314,7 @@ Each link includes input and output types, measurement units, defaults, populati
 | `POST /v2/calculate/free-sugars` | [free-sugars](api/nutrition.md#free-sugars) |
 | `POST /v2/calculate/friedewald` | [friedewald](api/metabolism.md#friedewald) |
 | `POST /v2/calculate/fruit-vegetable-intake` | [fruit-vegetable-intake](api/diet.md#fruit-vegetable-intake) |
+| `POST /v2/calculate/glucose-management-indicator` | [glucose-management-indicator](api/chemistry.md#glucose-management-indicator) |
 | `POST /v2/calculate/glucose-monitoring` | [glucose-monitoring](api/lifestyle.md#glucose-monitoring) |
 | `POST /v2/calculate/glycemic-load` | [glycemic-load](api/diet.md#glycemic-load) |
 | `POST /v2/calculate/head-circumference-for-age` | [head-circumference-for-age](api/growth.md#head-circumference-for-age) |
@@ -305,7 +323,10 @@ Each link includes input and output types, measurement units, defaults, populati
 | `POST /v2/calculate/heart-rate-variability` | [heart-rate-variability](api/cardiovascular.md#heart-rate-variability) |
 | `POST /v2/calculate/height-for-age` | [height-for-age](api/growth.md#height-for-age) |
 | `POST /v2/calculate/homa1` | [homa1](api/metabolism.md#homa1) |
+| `POST /v2/calculate/iron-panel` | [iron-panel](api/chemistry.md#iron-panel) |
 | `POST /v2/calculate/kdm` | [kdm](api/longevity.md#kdm) |
+| `POST /v2/calculate/lab-conversion` | [lab-conversion](api/laboratory.md#lab-conversion) |
+| `POST /v2/calculate/lab-panel` | [lab-panel](api/laboratory.md#lab-panel) |
 | `POST /v2/calculate/lean-body-mass` | [lean-body-mass](api/anthropometry.md#lean-body-mass) |
 | `POST /v2/calculate/lipid-panel` | [lipid-panel](api/metabolism.md#lipid-panel) |
 | `POST /v2/calculate/lipid-ratios` | [lipid-ratios](api/metabolism.md#lipid-ratios) |
@@ -313,7 +334,9 @@ Each link includes input and output types, measurement units, defaults, populati
 | `POST /v2/calculate/meal-energy` | [meal-energy](api/nutrition.md#meal-energy) |
 | `POST /v2/calculate/meal-nutrients` | [meal-nutrients](api/food.md#meal-nutrients) |
 | `POST /v2/calculate/meal-plan-optimization` | [meal-plan-optimization](api/optimization.md#meal-plan-optimization) |
+| `POST /v2/calculate/measurement-trend` | [measurement-trend](api/trends.md#measurement-trend) |
 | `POST /v2/calculate/metabolic-criteria` | [metabolic-criteria](api/metabolism.md#metabolic-criteria) |
+| `POST /v2/calculate/mineral-equivalents` | [mineral-equivalents](api/supplements.md#mineral-equivalents) |
 | `POST /v2/calculate/nordic-diet-adherence` | [nordic-diet-adherence](api/diet.md#nordic-diet-adherence) |
 | `POST /v2/calculate/nutrient-adequacy` | [nutrient-adequacy](api/assessment.md#nutrient-adequacy) |
 | `POST /v2/calculate/nutrient-conversion` | [nutrient-conversion](api/food.md#nutrient-conversion) |
@@ -323,20 +346,27 @@ Each link includes input and output types, measurement units, defaults, populati
 | `POST /v2/calculate/phenoage` | [phenoage](api/longevity.md#phenoage) |
 | `POST /v2/calculate/physical-activity-adherence` | [physical-activity-adherence](api/lifestyle.md#physical-activity-adherence) |
 | `POST /v2/calculate/portion-conversion` | [portion-conversion](api/food.md#portion-conversion) |
+| `POST /v2/calculate/protein-panel` | [protein-panel](api/chemistry.md#protein-panel) |
 | `POST /v2/calculate/protein-requirement` | [protein-requirement](api/diet.md#protein-requirement) |
 | `POST /v2/calculate/qtc` | [qtc](api/cardiovascular.md#qtc) |
 | `POST /v2/calculate/quicki` | [quicki](api/metabolism.md#quicki) |
 | `POST /v2/calculate/recipe-nutrients` | [recipe-nutrients](api/food.md#recipe-nutrients) |
+| `POST /v2/calculate/red-cell-indices` | [red-cell-indices](api/chemistry.md#red-cell-indices) |
+| `POST /v2/calculate/reference-change` | [reference-change](api/trends.md#reference-change) |
 | `POST /v2/calculate/reference-weight` | [reference-weight](api/anthropometry.md#reference-weight) |
 | `POST /v2/calculate/resting-energy` | [resting-energy](api/energy.md#resting-energy) |
 | `POST /v2/calculate/salt-sodium` | [salt-sodium](api/conversion.md#salt-sodium) |
+| `POST /v2/calculate/serum-osmolality` | [serum-osmolality](api/chemistry.md#serum-osmolality) |
 | `POST /v2/calculate/six-minute-walk` | [six-minute-walk](api/cardiovascular.md#six-minute-walk) |
 | `POST /v2/calculate/sleep-regularity-index` | [sleep-regularity-index](api/lifestyle.md#sleep-regularity-index) |
 | `POST /v2/calculate/sleep-variability` | [sleep-variability](api/lifestyle.md#sleep-variability) |
 | `POST /v2/calculate/supplement-exposure` | [supplement-exposure](api/assessment.md#supplement-exposure) |
 | `POST /v2/calculate/target-heart-rate` | [target-heart-rate](api/cardiovascular.md#target-heart-rate) |
 | `POST /v2/calculate/tdee` | [tdee](api/energy.md#tdee) |
+| `POST /v2/calculate/urine-acr` | [urine-acr](api/renal.md#urine-acr) |
+| `POST /v2/calculate/verify-answer` | [verify-answer](api/agents.md#verify-answer) |
 | `POST /v2/calculate/waist-ratios` | [waist-ratios](api/anthropometry.md#waist-ratios) |
 | `POST /v2/calculate/weight-for-age` | [weight-for-age](api/growth.md#weight-for-age) |
 | `POST /v2/calculate/weight-for-length-height` | [weight-for-length-height](api/growth.md#weight-for-length-height) |
+| `POST /v2/calculate/white-cell-differential` | [white-cell-differential](api/chemistry.md#white-cell-differential) |
 | `POST /v2/calculate/who-diet-adherence` | [who-diet-adherence](api/diet.md#who-diet-adherence) |

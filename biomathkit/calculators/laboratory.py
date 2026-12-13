@@ -20,7 +20,9 @@ Comparator = Literal["=", "<", "<=", ">", ">=", "missing", "not_detected"]
 
 
 class LabValue(Contract):
-    analyte: Label
+    analyte: Label = Field(
+        description="Exact lab ID. Supported values include " + ", ".join(sorted(LABS)) + "."
+    )
     unit: Label | None = None
     value: Nonnegative | None = None
     comparator: Comparator = "="
@@ -166,8 +168,9 @@ def audit(measurements: list[LabValue]) -> list[str]:
             and r.value > 100
         ):
             issues.append(f"{i}:invalid_percent")
-    if len(measurements) > 1 and not any(
-        all(getattr(r, a) for r in measurements) for a in ("sample_id", "collected_at")
+    if len(measurements) > 1 and not (
+        all(r.sample_id for r in measurements)
+        or all(r.collected_at and len(r.collected_at) > 10 for r in measurements)
     ):
         issues.append("unconfirmed_draw")
     if issues:
@@ -204,6 +207,7 @@ class Panel(Contract):
     kind=MATH,
     observations=list[Normalized],
     issues=list[str],
+    issue_count=int,
     prepared=Data | None,
     converted_count=int,
 )
@@ -253,6 +257,7 @@ def panel(x: Panel) -> Data:
     return dict(
         observations=rows,
         issues=issues,
+        issue_count=len(issues),
         prepared=prepared,
         converted_count=sum(r.value is not None for r in rows),
         _missing=missing + issues,

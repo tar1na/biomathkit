@@ -510,8 +510,8 @@ CASES.update(
         "lab-panel": (
             dict(
                 measurements=[
-                    dict(analyte="albumin", value=4.5, unit="g/dL"),
-                    dict(analyte="vitamin_d_25oh", value=32, unit="ng/mL"),
+                    dict(analyte="albumin", value=4.5, unit="g/dL", sample_id="A"),
+                    dict(analyte="vitamin_d_25oh", value=32, unit="ng/mL", sample_id="A"),
                 ]
             ),
             "converted_count",
@@ -646,6 +646,42 @@ CASES.update(
             ),
             "mg_kg_day",
             4,
+            0,
+        ),
+    }
+)
+
+CASES.update(
+    {
+        "verify-answer": (
+            dict(
+                calculator="lipid-panel",
+                inputs=dict(
+                    equation="martin-hopkins",
+                    fasting=True,
+                    hdl_mg_dl=67,
+                    total_cholesterol_mg_dl=241,
+                    triglycerides_mg_dl=359,
+                ),
+                field="martin_factor",
+                reported_value=6.9,
+            ),
+            "expected",
+            7,
+            0,
+        ),
+        "fhir-observation": (
+            dict(
+                observation=dict(
+                    resourceType="Observation",
+                    status="final",
+                    code=dict(coding=[dict(system="http://loinc.org", code="2160-0")]),
+                    valueQuantity=dict(system="http://unitsofmeasure.org", code="mg/dL", value=1.1),
+                ),
+                binding=dict(code="2160-0", analyte="creatinine", specimen="serum", ucum="mg/dL"),
+            ),
+            "convertible",
+            True,
             0,
         ),
     }

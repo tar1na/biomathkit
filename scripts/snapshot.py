@@ -52,6 +52,9 @@ if (root / "skills/biomathkit").is_dir():
         )
     )
 patterns = [
+    "benchmarks/__init__.py",
+    "benchmarks/laboratory/*.py",
+    "benchmarks/laboratory/README.md",
     "biomathkit/*.py",
     "biomathkit/calculators/*.py",
     "tests/test_*.py",

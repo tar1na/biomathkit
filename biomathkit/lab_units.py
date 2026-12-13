@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Final
+from typing import Final, Literal
 
 from .calculators.conversion import FACTORS
 from .core import Contract
@@ -12,6 +12,8 @@ class LabRule(Contract):
     conventional: str
     si: str
     factor: float
+    offset: float = 0
+    direction: Literal["conventional_to_si", "si_to_conventional"] = "conventional_to_si"
     source: str
     note: str = ""
     specimen: str = "serum"
@@ -28,10 +30,19 @@ def _add(
     source: str = "ucum",
     note: str = "",
     specimen: str = "serum",
+    *,
+    ngsp: bool = False,
 ) -> None:
     for name in names.split():
         LABS[name] = LabRule(
-            conventional=conventional, si=si, factor=factor, source=source, note=note, specimen=specimen
+            conventional=conventional,
+            si=si,
+            factor=factor,
+            offset=2.152 if ngsp else 0,
+            direction="si_to_conventional" if ngsp else "conventional_to_si",
+            source=source,
+            note=note,
+            specimen=specimen,
         )
 
 
@@ -81,6 +92,7 @@ _add(
     "ngsp-ifcc",
     "NGSP percent = IFCC mmol/mol × 0.09148 + 2.152.",
     "blood",
+    ngsp=True,
 )
 _add("lymphocytes_percent rdw_cv", "%", "%", 1, specimen="blood")
 _add("mcv", "fL", "fL", 1, specimen="blood")
@@ -89,6 +101,7 @@ _add("cystatin_c", "mg/L", "mg/L", 1)
 
 LAB_REFS = " ".join(sorted({r.source for r in LABS.values()} | {"eas-lpa", "fhir-lab"}))
 ALIASES = {
+    "meq/L": "mEq/L",
     "10*9/L": "10^9/L",
     "10*12/L": "10^12/L",
     "/µL": "cells/µL",
@@ -100,7 +113,10 @@ ALIASES = {
 
 
 def canonical(unit: str) -> str:
-    u = unit.strip().replace("μ", "µ").replace("mcg", "µg").replace("u", "µ")
+    u = unit.strip().replace("μ", "µ").replace("mcg", "µg")
+    if u.startswith("u"):
+        u = "µ" + u[1:]
+    u = u.replace("/uL", "/µL")
     return ALIASES.get(u, u)
 
 
@@ -109,9 +125,13 @@ class Scale:
     unit: str
     multiplier: Decimal
     offset: Decimal = Decimal(0)
+    reverse: bool = False
 
     def apply(self, value: float) -> float:
-        return float(Decimal(str(value)) * self.multiplier + self.offset)
+        x = Decimal(str(value))
+        return float(
+            (x - self.offset) / self.multiplier if self.reverse else x * self.multiplier + self.offset
+        )
 
 
 def scale(name: str, unit: str, target: str) -> Scale | str:
@@ -124,8 +144,5 @@ def scale(name: str, unit: str, target: str) -> Scale | str:
         return "incompatible_unit"
     if src == dest:
         return Scale(dest, Decimal(1))
-    f = Decimal(str(rule.factor))
-    if name == "hba1c":
-        b = Decimal("2.152")
-        return Scale(dest, f, b) if src == rule.si else Scale(dest, 1 / f, -b / f)
-    return Scale(dest, f if src == rule.conventional else 1 / f)
+    forward_source = rule.si if rule.direction == "si_to_conventional" else rule.conventional
+    return Scale(dest, Decimal(str(rule.factor)), Decimal(str(rule.offset)), src != forward_source)

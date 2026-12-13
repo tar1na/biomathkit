@@ -9,6 +9,7 @@ from biomathkit.api import create_app
 from biomathkit.calculators.energy import activity_levels
 from biomathkit.config import Settings
 from biomathkit.core import dataset_info, table
+from biomathkit.lab_units import LABS
 from biomathkit.references import SOURCES
 from examples.cases import CASES, MODES
 from scripts.charts import generate_charts
@@ -137,3 +138,18 @@ for slug, specification in sorted(REGISTRY.items()):
 )
 
 generate_charts(methods)
+
+# Keep the human guide and machine-readable discovery aligned.
+guide = out / "laboratory.md"
+body = guide.read_text().split("<!-- laboratory units -->")[0].rstrip()
+lines = [
+    "<!-- laboratory units -->",
+    "| ID | Specimen | Conventional | SI | Conversion | Source |",
+    "|---|---|---|---|---|---|",
+]
+for name, rule in sorted(LABS.items()):
+    conversion = rule.note if name == "hba1c" else f"× {rule.factor:.10g} {rule.note}".strip()
+    lines.append(
+        f"| `{name}` | {rule.specimen} | {rule.conventional} | {rule.si} | {conversion} | [{rule.source}](references.md#{rule.source}) |"
+    )
+guide.write_text(body + "\n\n" + "\n".join(lines) + "\n")

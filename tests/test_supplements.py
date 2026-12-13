@@ -1,4 +1,5 @@
 import pytest
+
 from biomathkit import calculate
 from examples.cases import CASES
 

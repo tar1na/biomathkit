@@ -12,14 +12,14 @@
   <a href="https://github.com/tar1na/biomathkit/blob/main/examples/biomathkit-tour.ipynb">Open the notebook</a> ·
   <a href="#quick-start">Install locally</a> ·
   <a href="#connect-an-ai-agent">Connect an AI agent</a> ·
-  <a href="https://tar1na.github.io/biomathkit/">Explore 74 calculators</a>
+  <a href="https://tar1na.github.io/biomathkit/">Explore calculators</a>
 </p>
 
 People use AI to make sense of lab results, food logs and wearable data. But an AI can hallucinate a formula, mix up units or make an arithmetic error and still sound confident.
 
 For health and bioinformatics questions that depend on a calculation, [giving an AI access to a dedicated calculator can improve accuracy](https://pubmed.ncbi.nlm.nih.gov/40097720/). [Connect your AI to BioMathKit](#connect-an-ai-agent) and ask it to run the numbers, show the inputs and units, and name the equation it used. You can then reproduce the result yourself.
 
-BioMathKit 2.0.2 provides 74 calculations to Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
+This BioMathKit 2.5.0 checkout provides 95 tools to Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
 
 **BioMathKit is especially useful with local AI models.** A model running on your own machine can hand the arithmetic and table lookups to [a local calculator](#connect-an-ai-agent). In our benchmark, a quantized Gemma 4 model’s accuracy rose from **28.3%** on its own to **90.0%** with BioMathKit.
 
@@ -79,7 +79,50 @@ Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL.
 
 > **For research and education.** The examples use synthetic data. BioMathKit has automated tests and has not undergone independent scientific review or clinical validation.
 
+## Check a lab report before the AI explains it
+
+A report says CRP is below 0.5 mg/L. What should the AI say in mg/dL?
+
+```python
+from biomathkit import calculate
+
+answer = calculate(
+    "lab-conversion", analyte="crp", value=0.5, comparator="<", unit="mg/L", target="mg/dL"
+)
+row = answer["result"]["observation"]
+print(row["comparator"], row["value"], row["unit"])
+# < 0.05 mg/dL
+```
+
+The less-than sign matters. The lab reported a bound. Treating 0.05 as a measured value would change the meaning of the result.
+
+The [lab guide](docs/laboratory.md) covers 58 measurement identifiers, mixed-unit panels, age-specific kidney equations and how to preserve missing values. Use `verify-answer` to check a number before an agent sends it.
+
+```python
+inputs = dict(
+    total_cholesterol_mg_dl=241,
+    hdl_mg_dl=67,
+    triglycerides_mg_dl=359,
+    fasting=True,
+    equation="martin-hopkins",
+)
+check = calculate(
+    "verify-answer",
+    calculator="lipid-panel",
+    inputs=inputs,
+    field="martin_factor",
+    reported_value=6.9,
+    reported_unit="1",
+)
+print(check["result"]["expected"], check["result"]["reason"])
+# 7.0 numeric_mismatch
+```
+
+The verifier recomputes the original equation. It can catch a reporting mistake even when the agent made a successful tool call. Always check the source measurements and choice of method too. The [200-question laboratory benchmark](https://github.com/tar1na/biomathkit/tree/main/benchmarks/laboratory) has an offline replay. The model results above belong to the earlier 60-question study.
+
 ## Quick start
+
+**2.5.0 is a local development build.** Run these installation commands from the repository root. The [published 2.0.2 release](https://github.com/tar1na/biomathkit/releases/tag/v2.0.2) has 74 tools.
 
 **Want to use BioMathKit with an AI agent?** Install it once on your computer, then [connect your client](#connect-an-ai-agent). The same installation gives you a terminal command and an optional local HTTP server. No Docker or API key is needed for local MCP.
 
@@ -88,7 +131,7 @@ Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL.
 In Terminal, install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don’t already have it. On a Mac with Homebrew, run `brew install uv`. For macOS or Linux without Homebrew, use the [standalone installer](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer). Open a new terminal, then run
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.0.2"
+uv tool install --python 3.13 --with tzdata ".[api,mcp]"
 biomathkit verify
 ```
 
@@ -105,7 +148,7 @@ winget install --id astral-sh.uv -e
 Reopen PowerShell, then run
 
 ```powershell
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.0.2"
+uv tool install --python 3.13 --with tzdata ".[api,mcp]"
 biomathkit verify
 ```
 
@@ -126,14 +169,14 @@ To explore the HTTP API, run `biomathkit serve` and open [the interactive docume
 For Python code or the [notebook examples](examples/biomathkit-tour.ipynb), install the [package](https://pypi.org/project/biomathkit/) in your project’s own Python 3.12–3.14 environment. The isolated uv tool installation does not make the library importable in a notebook.
 
 ```sh
-python -m pip install "biomathkit==2.0.2" tzdata
+python -m pip install "." tzdata
 biomathkit verify
 ```
 
 On a fresh install you’ll see
 
 ```text
-74 calculation contracts verified
+95 calculation contracts verified
 2/2 bundled datasets verified
 11 optional datasets available for installation
 ```
@@ -250,6 +293,12 @@ biomathkit verify
 
 | Area | Examples |
 |---|---|
+| [Laboratory](docs/laboratory.md) | Unit conversion, reference intervals and preparing panels for equations |
+| [Kidney](docs/api/renal.md) | Adult and U25 estimates, urine albumin-to-creatinine ratio |
+| [Chemistry](docs/api/chemistry.md) | Iron, liver, blood count and CGM calculations |
+| [Trends](docs/api/trends.md) | Rolling statistics, robust slopes and reference change |
+| [Supplements](docs/api/supplements.md) | Elemental mass and daily exposure per kg |
+| [Agents](docs/api/agents.md) | FHIR observation import and numeric answer verification |
 | [Food](docs/api/food.md) | Portions, cooking yield, recipes, missing nutrients and food swaps |
 | [Assessment](docs/api/assessment.md) | Intake comparisons and supplement exposure |
 | [Diet](docs/api/diet.md) | HEI, regional comparisons, caffeine and protein |
@@ -400,13 +449,13 @@ answer = calculate(
 print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
 ```
 
-The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.0.2** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.5.0** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
 
 For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](docs/methods.md#optional-reference-files).
 
 </details>
 
-For constrained planning, install `python -m pip install "biomathkit[optimization]==2.0.2"` and try the [minimum-cost example](docs/audit.md#optimization).
+For constrained planning, install `python -m pip install ".[optimization]"` and try the [minimum-cost example](docs/audit.md#optimization).
 
 ## Use the HTTP API
 
@@ -416,7 +465,7 @@ From the v2 checkout on Linux, start the server with Docker Compose. The [releas
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install "biomathkit[api]==2.0.2"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install ".[api]"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 
@@ -520,13 +569,15 @@ grok mcp doctor biomathkit
 }
 ```
 
-See the [step-by-step MCP guide](docs/mcp.md) for Windows and Mac file locations, Claude Code plugin installation, the `uvx` option, and troubleshooting. Start a fresh session and try the example below. BioMathKit exposes 74 tools. Some need [optional reference files](docs/methods.md#optional-reference-files) or the [optimization extra](docs/audit.md#optimization).
+See the [step-by-step MCP guide](docs/mcp.md) for Windows and Mac file locations, Claude Code plugin installation, the `uvx` option, and troubleshooting. Start a fresh session and try the example below. BioMathKit exposes 95 tools. Some need [optional reference files](docs/methods.md#optional-reference-files) or the [optimization extra](docs/audit.md#optimization).
 
 **Running a local model?** Choose a client that supports tool calls and local MCP servers. The client starts BioMathKit as a Python process on your machine. It needs no web server or API key. To keep the whole workflow on-device, run inference locally too and check your client’s cloud fallback, logging and telemetry settings.
 
 Your AI client or model provider may still store prompts and tool calls. Keep personal measurements out of prompts, issues, screenshots and shell history.
 
 ### MCP examples
+
+> Use `lab_conversion` to convert a synthetic creatinine result of 1.1 mg/dL to µmol/L. Use `verify_answer` on the original inputs and your proposed number. Include the unit, method revision and warnings.
 
 Try this prompt with the [local MCP tools](docs/mcp.md).
 

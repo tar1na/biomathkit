@@ -26,3 +26,9 @@ const { data: meal } = await client.POST("/v2/calculate/meal-nutrients", {
 assert.equal(meal?.result.amounts.energy_kcal, 300);
 assert.equal(meal?.result.amounts.fiber_g, null);
 assert.equal(meal?.quality.complete, false);
+
+const { data: lab } = await client.POST("/v2/calculate/lab-conversion", {
+  body: { analyte: "creatinine", unit: "mg/dL", target: "si", value: 1.1 },
+});
+assert.equal(lab?.result.observation.value, 97.24);
+assert.equal(lab?.result.observation.unit, "µmol/L");

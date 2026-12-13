@@ -1,6 +1,7 @@
 from importlib.metadata import version
 
 from .calculators import (  # noqa: F401
+    agents,
     anthropometry,
     assessment,
     cardiovascular,

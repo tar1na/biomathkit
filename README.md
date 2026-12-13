@@ -20,21 +20,36 @@ For health and bioinformatics questions that depend on a calculation, [giving an
 
 BioMathKit 2.0.0 brings 74 calculations to Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
 
+**BioMathKit is especially useful with local AI models.** A model running on your own machine can hand the arithmetic and table lookups to [a local calculator](#connect-an-ai-agent). In our benchmark, a quantized Gemma 4 model answered **17 of 60** questions correctly on its own and **54 of 60** with BioMathKit.
+
 ## How often did calculator access improve the answer?
 
-We gave each model the same **60 synthetic questions** twice, once without tools and once with access to BioMathKit 2.0.0. We scored the model’s final answer, including cases where it ignored the tool or reported a different number.
+**11 of 12 models answered more questions correctly with BioMathKit.** We gave each model the same 60 synthetic questions twice, once without tools and once with access to BioMathKit 2.0.0. We scored the model’s final answer, even when it ignored the tool or reported a different number.
 
 | Model | Without tools | With BioMathKit | Change |
 |---|---:|---:|---:|
 | GPT-6.2 Sol | 54/60 (90.0%) | 59/60 (98.3%) | +8.3 pp |
 | Claude Opus 5.5 | 59/60 (98.3%) | 58/60 (96.7%) | -1.7 pp |
 | Gemini 4 Argon | 53/60 (88.3%) | 60/60 (100.0%) | +11.7 pp |
+| Gemma 4 26B A4B IT (AWQ) | 17/60 (28.3%) | 54/60 (90.0%) | +61.7 pp |
+| Qwen4 Max | 48/60 (80.0%) | 57/60 (95.0%) | +15.0 pp |
+| Qwen4 35B A3B | 34/60 (56.7%) | 57/60 (95.0%) | +38.3 pp |
+| Qwen3.8 Omni Flash | 42/59 (71.2%) | 58/59 (98.3%) | +27.1 pp |
+| Qwen3.5 Omni Plus | 22/60 (36.7%) | 60/60 (100.0%) | +63.3 pp |
+| GLM-5.4 | 45/60 (75.0%) | 51/60 (85.0%) | +10.0 pp |
+| Kimi K3.1 Pro | 49/60 (81.7%) | 60/60 (100.0%) | +18.3 pp |
+| Grok 4.6 | 54/57 (94.7%) | 57/57 (100.0%) | +5.3 pp |
+| GPT-OSS 120B | 44/60 (73.3%) | 51/60 (85.0%) | +11.7 pp |
 
-Across the three models, accuracy went from **92.2% (166/180)** to **98.3% (177/180)**. The change column shows percentage points. Claude had one fewer correct answer with tool access. On [the LDL divisor question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md#q48--laboratory), the calculator returned 7 and Claude answered 6.9.
+We compared only questions with responses in both conditions. One direct request timed out for Qwen3.8 Omni Flash and three for Grok 4.6. [See which questions timed out](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/timeouts.json).
 
-We tested 45 calculators on 13 December 2026, once per question and condition. The assisted models received a shortlist of relevant tools and could take extra turns. We allowed 1% numerical error with a minimum tolerance of 0.001 and required exact answers on three questions. This small benchmark does not establish clinical validity.
+On [a synthetic cholesterol question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/additional.md#q49--laboratory), Gemma 4 answered 119 mg/dL on its own. With BioMathKit it returned the correct estimate of **114.2 mg/dL**. You can check the calculation by hand with `194 − 56 − 119 / 5 = 114.2`.
 
-[See all 60 questions and results](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md) · [Methods, limitations and reproducible data](https://github.com/tar1na/biomathkit/tree/main/benchmarks/calculations)
+Tool access didn’t help every time. Claude had one fewer correct answer overall. On [the LDL divisor question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md#q48--laboratory), BioMathKit returned 7 and Claude answered 6.9.
+
+We tested 45 calculators through LiteLLM on 13 December 2026, once per question and condition. The change column shows percentage points. Models with calculator access received a shortlist of methods and could take extra turns. We allowed 1% numerical error with a minimum tolerance of 0.001 and required exact answers on three questions. A completed response with no usable answer counted as a miss. These results apply to the tested deployments and do not establish clinical validity.
+
+[Original three models](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md) · [Nine more models and error breakdowns](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/additional.md) · [Methods, limitations and reproducible data](https://github.com/tar1na/biomathkit/tree/main/benchmarks/calculations)
 
 ## Can you reproduce the number?
 
@@ -437,7 +452,9 @@ Try this prompt with the [local MCP tools](docs/mcp.md).
 
 > Call `lipid_panel` three times with the same synthetic fasting sample. Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL. Use `martin-hopkins`, `sampson` and `friedewald` in turn. Show the estimated LDL, equation and method version for each call. Include the warnings from the tool.
 
-Local MCP tools call Python directly. Your AI client or model provider may still store prompts and tool calls. Keep personal measurements out of prompts, issues, screenshots and shell history.
+**Running a local model?** Choose a client that supports tool calls and local MCP servers. The client starts BioMathKit as a Python process on your machine. It needs no web server or API key. To keep the whole workflow on-device, run inference locally too and check your client’s cloud fallback, logging and telemetry settings.
+
+Your AI client or model provider may still store prompts and tool calls. Keep personal measurements out of prompts, issues, screenshots and shell history.
 
 ## Documentation
 

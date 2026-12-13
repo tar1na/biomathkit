@@ -36,6 +36,9 @@ def test_snapshot(tmp_path):
     assert (tree / "docs/api.md").is_file()
     assert (tree / ".github/workflows/check.yml").is_file()
     assert (tree / "tests/test_reference.py").is_file()
+    if Path("benchmarks/calculations").is_dir():
+        for name in ("test_benchmark.py", "trials.jsonl", "additional.jsonl"):
+            assert (tree / "benchmarks/calculations" / name).is_file()
     assert (tree / "docs/brand/wordmark-dark.svg").is_file()
     assert not any(
         (tree / name).exists()

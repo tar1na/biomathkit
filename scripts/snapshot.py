@@ -13,6 +13,25 @@ CHANGELOG.md SECURITY.md Dockerfile Makefile compose.yaml pyproject.toml uv.lock
 scripts/sdk-smoke/package-lock.json scripts/sdk-smoke/tsconfig.json scripts/sdk-smoke/client.ts
 biomathkit/py.typed biomathkit/datasets/manifest.json docs/app.js docs/evidence.json docs/catalog.js docs/style.css
 docs/index.html docs/wordmark.svg docs/favicon.svg docs/openapi.json examples/client.ts""".split()
+# Distribution archives omit benchmark data. A repository snapshot includes the replay suite.
+if (root / "benchmarks/calculations").is_dir():
+    files.extend(
+        f"benchmarks/calculations/{name}"
+        for name in (
+            "README.md",
+            "cases.py",
+            "evaluate.py",
+            "additional.py",
+            "protocol.json",
+            "timeouts.json",
+            "report.py",
+            "test_benchmark.py",
+            "trials.jsonl",
+            "additional.jsonl",
+            "results.md",
+            "additional.md",
+        )
+    )
 patterns = [
     "biomathkit/*.py",
     "biomathkit/calculators/*.py",

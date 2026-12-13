@@ -4,6 +4,10 @@ on:
     types: [published]
   workflow_dispatch:
     inputs:
+      refresh_ui:
+        description: Refresh only the latest v2 explorer and guide navigation from main
+        type: boolean
+        default: false
       tag:
         description: Published release tag to deploy
         required: true
@@ -20,14 +24,25 @@ jobs:
     needs: review
     runs-on: ubuntu-latest
     steps:
-      - name: Verify the exact Pages site approved with the release
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: inputs.refresh_ui
+        with:
+          persist-credentials: false
+      - name: Verify the released website and prepare the selected interface
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          REFRESH_UI: ${{ inputs.refresh_ui }}
         run: |
           [[ "$TAG" == v2.0.0rc2 || "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,tagName |
             jq -e --arg tag "$TAG" '.tagName == $tag and (.isDraft | not) and (.isPrerelease == ($tag == "v2.0.0rc2"))'
+          if [[ "$REFRESH_UI" == true ]]; then
+            test "$GITHUB_REF" = refs/heads/main
+            test "$TAG" = "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
+            [[ "$TAG" == v2.* ]]
+            python3 scripts/release_gate.py "$TAG"
+          fi
           install_site() {
             local tag="$1" dest="$2" work
             work=$(mktemp -d)
@@ -45,6 +60,9 @@ jobs:
             install_site "$TAG" site/v2
           else
             install_site "$TAG" site
+            if [[ "$REFRESH_UI" == true ]]; then
+              python3 scripts/pages_ui.py site "$TAG"
+            fi
             if [[ "$TAG" == v2.* ]]; then
               # Preserve published deep links and the version 1 reference.
               tar -cf "$RUNNER_TEMP/current.tar" -C site .

@@ -54,3 +54,9 @@ Both Pages and PyPI check the review record at the selected tag against the defa
 ## Version 2 verification
 
 Use Python 3.12–3.14 and `uv sync --locked --all-extras` for the full suite. Set `BIOMATHKIT_DATA_DIR` to a verified directory as described above. Rebuild the catalog with `uv run --no-sync python -m scripts.docs`. Follow [the external checks](docs/verification.md) and review any difference in coverage, source identity or accuracy before accepting a new edition. Store raw validation records outside the package. The default installation requires no solver or food catalog.
+
+## Calculator explorer
+
+The search field and dropdowns use [shadcn/ui](https://ui.shadcn.com/) with Radix Select. Their source and lockfile live in `scripts/explorer`. Use Node 24 and run `npm ci`, `npm run build`, `npx playwright install chromium` and `npm test` there. Commit the generated `docs/controls.js`, `docs/controls.css` and `docs/controls-licenses.txt` so the offline explorer works without Node or a network. Set `EXPLORER_URL` to test the hosted explorer.
+
+A normal Pages release or retry uses the checksummed release archive. For a presentation-only refresh of the latest stable v2 release, run the Pages workflow from main with its exact tag and `refresh_ui=true`. The current release gate must pass and the catalog, OpenAPI and evidence must match the released files byte for byte. This updates the explorer and guide navigation at the root and under `/v2/`. Run the same workflow with the option off to restore the archived interface.

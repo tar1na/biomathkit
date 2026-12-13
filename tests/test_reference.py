@@ -122,7 +122,37 @@ def test_readme(capsys):
 def test_pages(tmp_path):
     render(tmp_path / "biomathkit")
     assert not list(tmp_path.rglob("*.py"))
-    assert "api.html" in (tmp_path / "biomathkit/index.html").read_text()
+    root = tmp_path / "biomathkit"
+    index = (root / "index.html").read_text()
+    assert "api.html" in index and "controls.js" in index and "controls.css" in index
+    for page in root.rglob("*.html"):
+        assert 'href="https://biomathkit.com/"' in page.read_text().split("</header>")[0], page
+
+
+def test_pages_interface_refresh(tmp_path):
+    import tomllib
+
+    from scripts.pages_ui import WEBSITE, refresh
+
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+    if not version.startswith("2."):
+        pytest.skip("Only v2 has an interface refresh")
+    tag = "v" + version
+    for name in ("catalog.js", "openapi.json", "evidence.json"):
+        (tmp_path / name).write_bytes((ROOT / "docs" / name).read_bytes())
+    guide = tmp_path / "api.html"
+    body = '<nav><a href="openapi.json">OpenAPI</a></nav><main>Original text</main>'
+    guide.write_text(body)
+    refresh(tmp_path, tag)
+    refresh(tmp_path, tag)
+    assert guide.read_text().count(WEBSITE) == 1
+    assert guide.read_text().replace(WEBSITE, "") == body
+    assert (tmp_path / "controls.js").is_file()
+    with pytest.raises(ValueError, match="match"):
+        refresh(tmp_path, "v1.0.0")
+    (tmp_path / "catalog.js").write_text("different")
+    with pytest.raises(ValueError, match="catalog"):
+        refresh(tmp_path, tag)
 
 
 def test_optional_redis(monkeypatch):

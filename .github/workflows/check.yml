@@ -19,6 +19,17 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           version: ${{ env.UV_VERSION }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - name: Build and verify offline shadcn explorer
+        working-directory: scripts/explorer
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          git diff --exit-code -- ../../docs/controls.js ../../docs/controls.css ../../docs/controls-licenses.txt
+          npx playwright install --with-deps chromium
+          npm test
       - name: Validate source and public contracts
         run: |
           uv sync --locked --python 3.14 --all-extras

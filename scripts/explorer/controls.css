@@ -1,0 +1,147 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@source "./ui/*.tsx";
+@source "./controls.tsx";
+@theme inline {
+  --color-input: var(--control-edge);
+  --color-ring: var(--accent);
+  --color-accent: var(--sel);
+  --color-accent-foreground: var(--text);
+  --color-background: var(--paper);
+  --color-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--paper);
+  --color-muted-foreground: var(--minor);
+  --color-popover: var(--paper);
+  --color-popover-foreground: var(--text);
+  --color-border: var(--line);
+}
+:root {
+  --control-edge: #81958d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --control-edge: #64847a;
+  }
+}
+#filters {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+#filters > label {
+  display: block;
+}
+#filters button,
+#filters input,
+#scenarios button,
+[data-slot="select-content"] {
+  font-family: inherit;
+  color: var(--text);
+  border-style: solid;
+  border-radius: 5px;
+}
+#filters button,
+#filters input,
+#scenarios button {
+  min-height: 40px;
+  height: auto;
+  line-height: 1.35;
+}
+#filters input {
+  padding-block: 9px;
+}
+#filters [data-slot="select-trigger"],
+#scenarios [data-slot="select-trigger"] {
+  white-space: normal;
+  text-align: left;
+}
+[data-slot="select-value"] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-slot="select-content"] {
+  border-color: var(--line);
+  width: var(--radix-select-trigger-width);
+  max-width: var(--radix-select-content-available-width);
+}
+[data-slot="select-item"] {
+  min-height: 36px;
+  cursor: pointer;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+[data-slot="select-item"][data-highlighted] {
+  background: var(--sel);
+  color: var(--text);
+  outline: none;
+}
+[data-slot="select-item"][data-state="checked"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+[data-slot="select-item-indicator"] svg {
+  display: block;
+}
+#scenarios {
+  width: min(60%, 22rem);
+  min-width: 0;
+}
+#scenarios:empty {
+  display: none;
+}
+#browse {
+  justify-content: space-between;
+  color: var(--accent);
+  border-color: var(--line);
+}
+@media (max-width: 767px), (pointer: coarse) {
+  #filters button,
+  #filters input,
+  #scenarios button,
+  [data-slot="select-item"] {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 767px) {
+  #filters {
+    gap: 9px;
+  }
+  #scenarios {
+    width: 100%;
+  }
+}
+@media (min-width: 520px) and (max-width: 767px) {
+  #filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #filters label,
+  #browse {
+    grid-column: 1/-1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot] {
+    transition: none !important;
+  }
+}
+#filters > label {
+  font-size: 0.93rem;
+}
+#filters > .relative > svg {
+  display: block;
+}
+#filters button,
+#scenarios button {
+  cursor: pointer;
+}
+#filters input {
+  appearance: none;
+}
+[data-slot="select-content"] {
+  box-sizing: border-box;
+}
+[data-slot="select-item"] {
+  border-radius: 4px;
+}

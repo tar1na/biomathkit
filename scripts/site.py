@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 import markdown
 from bs4 import BeautifulSoup
 
+from scripts.pages_ui import CONTROLS, WEBSITE, write_explorer
+
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs"
 REPO = "https://github.com/tar1na/biomathkit"
@@ -36,6 +38,7 @@ EXTERNAL = {
     "CONTRIBUTING.md": "contributing",
 }
 ASSETS = [
+    *CONTROLS,
     "app.js",
     "style.css",
     "catalog.js",
@@ -121,16 +124,9 @@ def render(dest):
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · BioMathKit</title>
 <link rel="icon" href="{base}favicon.svg"><link rel="stylesheet" href="{base}style.css"></head>
 <body><a class="skip" href="#guide">Skip navigation</a><header><a href="{base}index.html"><img src="{base}wordmark.svg" width="209" alt="BioMathKit"></a>
-<nav><a href="{base}openapi.json">OpenAPI</a><a href="{REPO}">GitHub</a></nav></header>
+<nav>{WEBSITE}<a href="{base}openapi.json">OpenAPI</a><a href="{REPO}">GitHub</a></nav></header>
 <main id="guide" class="guide"><nav class="menu">{menu}</nav>{body}</main></body></html>''')
-    index = (
-        (DOC / "index.html")
-        .read_text()
-        .replace("<body>", '<body data-pages="true">')
-        .replace('href="usage.md" id="start"', 'href="start.html#quick-start" id="start"')
-        .replace('.md">', '.html">')
-    )
-    (dest / "index.html").write_text(index)
+    write_explorer(dest)
     (dest / ".nojekyll").touch()
     validate(dest)
 

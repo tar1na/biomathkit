@@ -12,6 +12,7 @@ CHANGELOG.md SECURITY.md Dockerfile Makefile compose.yaml pyproject.toml uv.lock
 .github/workflows/pages.yml .github/workflows/review.yml deploy/Caddyfile deploy/README.md scripts/sdk-smoke/package.json
 scripts/sdk-smoke/package-lock.json scripts/sdk-smoke/tsconfig.json scripts/sdk-smoke/client.ts
 biomathkit/py.typed biomathkit/datasets/manifest.json docs/app.js docs/evidence.json docs/catalog.js docs/style.css
+docs/controls.js docs/controls.css docs/controls-licenses.txt
 docs/index.html docs/wordmark.svg docs/favicon.svg docs/openapi.json examples/client.ts""".split()
 # Distribution archives omit benchmark data. A repository snapshot includes the replay suite.
 if (root / "benchmarks/calculations").is_dir():
@@ -58,6 +59,13 @@ patterns = [
     "docs/api/*.md",
     "docs/brand/*.png",
     "docs/brand/*.svg",
+    "scripts/explorer/*.mjs",
+    "scripts/explorer/*.tsx",
+    "scripts/explorer/package*.json",
+    "scripts/explorer/ui/*.tsx",
+    "scripts/explorer/ui/utils.ts",
+    "scripts/explorer/ui/LICENSE",
+    "scripts/explorer/controls.css",
     "scripts/*.sh",
     "scripts/*.py",
 ]

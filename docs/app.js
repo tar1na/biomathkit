@@ -25,24 +25,35 @@ const illustrations = {
 };
 let language = "python";
 const compact = matchMedia("(max-width: 767px)");
-function browse(open){
+const categories = [
+  {label:"All categories", value:"all"},
+  ...[...new Set(methods.map(m=>m.category))].sort().map(value=>({value,label:title(value)}))
+];
+let query="", category="all", scenario=0;
+function browse(open) {
   $("#index").hidden=compact.matches && !open;
-  $("#browse").hidden=!compact.matches;
-  $("#browse").setAttribute("aria-expanded",String(!$("#index").hidden));
-  $("#browse").textContent=open?"Hide calculator list":"Show calculator list";
+  filter();
+}
+function resetFilters() {
+  query="";
+  category="all";
+  filter();
 }
 compact.addEventListener("change",()=>browse(false));
-$("#browse").onclick=()=>browse($("#index").hidden);
-for (const name of [...new Set(methods.map(m=>m.category))].sort()) {
-  $("#category").add(new Option(title(name),name));
-}
 function selected() {
   return methods.find(m=>m.id===location.hash.slice(1)) || methods.find(m=>m.id==="lipid-panel");
 }
 function filter() {
-  const cat=$("#category").value, query=$("#query").value.trim().toLowerCase();
-  const matches=methods.filter(m=>(!cat||cat===m.category)&&[title(m.id),m.id,m.method,m.category,...m.references,...m.scenarios.map(s=>s.label)].join(" ").toLowerCase().includes(query));
-  $("#count").textContent=matches.length+" / "+methods.length;
+  const term=query.trim().toLowerCase();
+  const matches=methods.filter(m=>(category==="all"||category===m.category)&&[title(m.id),m.id,m.method,m.category,...m.references,...m.scenarios.map(s=>s.label)].join(" ").toLowerCase().includes(term));
+  ExplorerUI.filters({
+    query, category, categories,
+    count:matches.length+" / "+methods.length,
+    compact:compact.matches, expanded:!$("#index").hidden,
+    search(value){query=value; browse(true)},
+    select(value){category=value; browse(true)},
+    browse
+  });
   $("#index").replaceChildren(...matches.map(m=>{
     const a=document.createElement("a");
     a.href="#"+m.id;a.textContent=title(m.id);
@@ -52,13 +63,17 @@ function filter() {
   if(!matches.length){
     const reset=document.createElement("button");
     reset.textContent="Clear filters";
-    reset.onclick=()=>{$("#query").value=$("#category").value="";filter();$("#query").focus()};
+    reset.onclick=()=>{resetFilters();$("#query").focus()};
     $("#index").append("No matching calculators. ",reset);
   }
 }
 function sample(){
   const m=selected();
-  const example=m.scenarios[Number($("#scenario").value)];
+  const example=m.scenarios[scenario];
+  ExplorerUI.scenario(m.id,m.scenarios.map(s=>s.label),scenario,index=>{
+    scenario=index;
+    sample();
+  });
   $("#example").textContent=example.examples[language];
   $("#output").textContent=pretty(example.response);
   for(const lang of ["curl","json","python"])$("#"+lang).setAttribute("aria-pressed",String(lang===language));
@@ -82,7 +97,7 @@ function sample(){
 }
 function display(){
   const m=selected();
-  filter();
+  browse(false);
   for(const link of document.querySelectorAll('#tour a[href^="#"]')){
     if(link.hash==="#"+m.id)link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
@@ -102,10 +117,7 @@ function display(){
   for(const [sel,key] of [["#formula","formula"],["#limit","limitations"],["#conditions","conditions"]])$(sel).textContent=m[key];
   const extension = document.body.dataset.pages ? "html" : "md";
   $("#manual").href="api/"+m.category+"."+extension+"#"+m.id;
-  const picker=$("#scenario");
-  picker.hidden=m.scenarios.length<2;
-  picker.replaceChildren(...m.scenarios.map((scenario,i)=>new Option(scenario.label,String(i))));
-  picker.value="0";
+  scenario=0;
   sample();
   const levels=Object.values(catalog.activity).find(item=>item.calculator===m.id);
   $("#pal").hidden=!levels;
@@ -122,14 +134,7 @@ function display(){
     return li;
   }));
 }
-$("#scenario").onchange=sample;
-$("#query").oninput=$("#category").onchange=()=>{browse(true);filter()};
-$("#query").onkeydown=e=>{
-  if(e.key==="Enter")$("#index a")?.click();
-  if(e.key==="Escape")browse(false);
-};
 function navigate(){
-  browse(false);
   display();
   $("#method").focus({preventScroll:true});
   const top=$("#method").getBoundingClientRect().top;
@@ -137,8 +142,7 @@ function navigate(){
 }
 $("#tour").onclick=e=>{
   if(e.target.matches('a[href^="#"]')){
-    $("#query").value=$("#category").value="";
-    filter();
+    resetFilters();
   }
 };
 document.addEventListener("click", e=>{
@@ -151,5 +155,4 @@ $("#copy").onclick=async()=>{
   catch{const range=document.createRange();range.selectNodeContents($("#example"));window.getSelection().removeAllRanges();window.getSelection().addRange(range);$("#copy").textContent="Selected"}
   setTimeout(()=>$("#copy").textContent="Copy",1600)
 };
-browse(false);
 display();

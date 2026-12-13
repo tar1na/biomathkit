@@ -1,0 +1,4 @@
+interface:
+  display_name: "BioMathKit"
+  short_description: "Run traceable health, nutrition and sleep calculations"
+  default_prompt: "Use $biomathkit to verify my inputs and units, run the appropriate calculation, and show its exact output and limitations."

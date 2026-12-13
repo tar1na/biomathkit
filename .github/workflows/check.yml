@@ -28,6 +28,7 @@ jobs:
           export BIOMATHKIT_DATA_DIR="$RUNNER_TEMP/references"
           uv run --locked --all-extras --with pyreadr==0.5.9 --with pandas python -m scripts.prepare_data "$BIOMATHKIT_DATA_DIR" --download
           uv run --locked --all-extras --with openpyxl python -m scripts.verify_food > "$RUNNER_TEMP/verification.json"
+          uv run --no-sync python -m scripts.check_skill
           uv run --no-sync python -m scripts.docs
           uv run --no-sync python scripts/deployment.py --out .
           test -z "$(git status --porcelain -- docs compose.yaml)"

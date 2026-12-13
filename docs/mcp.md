@@ -1,5 +1,11 @@
 # MCP integration
 
+## Optional agent skill
+
+For a skill-aware client, copy the complete [BioMathKit skill folder](https://github.com/tar1na/biomathkit/tree/main/skills/biomathkit) into the client’s skills directory. It includes worked examples with JSON requests and captured results for lipids, meals and sleep. The instructions also work with the local CLI if MCP is unavailable.
+
+If your client can render a structured response directly, show that object alongside the explanation. The agent can choose the right method and still misreport the answer. In [one benchmark case](https://github.com/tar1na/biomathkit/blob/v2.0.1/benchmarks/calculations/results.md#q48--laboratory), the tool returned a divisor of 7.0 and the model wrote 6.9. The benchmark predates this skill and did not measure its effect.
+
 ## Local stdio
 
 Install the MCP extra with `python -m pip install ".[mcp]"` from the checkout. Configure the client with an absolute path to the installed executable when its PATH differs from your terminal.

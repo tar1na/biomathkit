@@ -32,6 +32,21 @@ if (root / "benchmarks/calculations").is_dir():
             "additional.md",
         )
     )
+if (root / "skills/biomathkit").is_dir():
+    files.extend(
+        f"skills/biomathkit/{name}"
+        for name in (
+            "SKILL.md",
+            "agents/openai.yaml",
+            "references/units.md",
+            "references/calculator-selection.md",
+            "references/missing-values.md",
+            "references/interpretation-limits.md",
+            "examples/lipid-panel.md",
+            "examples/nutrition.md",
+            "examples/sleep.md",
+        )
+    )
 patterns = [
     "biomathkit/*.py",
     "biomathkit/calculators/*.py",

@@ -18,6 +18,7 @@ patterns = [
     "biomathkit/calculators/*.py",
     "tests/test_*.py",
     "examples/*.py",
+    "examples/biomathkit-tour.ipynb",
     "licenses/*.txt",
     "docs/*.md",
     "docs/api/*.md",

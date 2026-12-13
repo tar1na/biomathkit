@@ -1,69 +1,62 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/wordmark-dark.svg">
-    <img src="docs/brand/wordmark-light.svg" alt="BioMathKit" width="460">
+    <img src="docs/brand/wordmark-light.svg" alt="BioMathKit" width="380">
   </picture>
 </p>
 
 <p align="center"><strong>Health calculations you can run locally and trace back to the equation.</strong></p>
 
-[Quick start](#quick-start) · [2.0 documentation](https://tar1na.github.io/biomathkit/v2/) · [74 calculators](docs/calculators.md) · [Methods](docs/methods.md) · [HTTP API](docs/api.md) · [MCP](docs/mcp.md)
+<p align="center">
+  <a href="https://github.com/tar1na/biomathkit/blob/main/examples/biomathkit-tour.ipynb"><strong>Open the notebook</strong></a> ·
+  <a href="#quick-start">Install with Python</a> ·
+  <a href="#connect-an-ai-agent">Connect an AI agent</a> ·
+  <a href="https://tar1na.github.io/biomathkit/">Explore 74 calculators</a>
+</p>
 
-**2.0.0rc2 · Research preview.** The HTTP API uses `/v2`. This checkout includes nutrient, recipe, diet quality, wearable and meal planning calculations. Start with the [input guide](docs/audit.md) or [reference checks](docs/verification.md).
+BioMathKit 2.0.0 brings 74 calculations to Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
 
-## One lipid panel, three LDL estimates
+## Can you reproduce the number?
 
-A lab reports an estimated LDL cholesterol of **150 mg/dL**. Can I reproduce that number from the rest of the report?
+A synthetic lab report gives an estimated LDL cholesterol of **150 mg/dL**. Which equation reproduces it? Start with the same fasting sample for all three estimates.
 
-Take one synthetic fasting sample with total cholesterol of 250, HDL of 40 and triglycerides of 300, all in mg/dL. Here’s what BioMathKit returns.
+[![The same synthetic fasting panel gives LDL estimates of 150.00 mg/dL with Friedewald, 154.18 with Sampson–NIH and 163.85 with Martin–Hopkins.](docs/brand/example-ldl.svg)](examples/biomathkit-tour.ipynb)
+
+Friedewald reproduces the reported value. Martin–Hopkins gives **13.85 mg/dL more**. The measurements stayed the same. Without a measured LDL value we can’t tell which estimate is closest.
+
+<details>
+<summary>Read the sample and results as text</summary>
+
+Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL.
 
 | Equation | Estimated LDL (mg/dL) |
 |---|---:|
-| Martin–Hopkins | 163.85 |
-| Sampson–NIH | 154.18 |
 | Friedewald | 150.00 |
+| Sampson–NIH | 154.18 |
+| Martin–Hopkins | 163.85 |
 
-Friedewald reproduces the lab’s estimate. Martin–Hopkins gives me **13.85 mg/dL more** from the same three measurements. That’s why I save the equation in my spreadsheet right next to the result.
+</details>
 
-If I leave out the equation, BioMathKit still calculates non-HDL cholesterol (210 mg/dL here). It leaves LDL empty until I choose a method.
-
-BioMathKit is an offline Python library with 74 health calculators. Each result includes the method, its revision, reference IDs and any warnings. You can also use the command line, HTTP API or MCP.
-
-> **For research and education.** BioMathKit has automated tests. It hasn’t undergone independent scientific review or clinical validation. The examples use synthetic data. Results can’t diagnose a condition or recommend treatment.
+> **For research and education.** The examples use synthetic data. BioMathKit has automated tests and has not undergone independent scientific review or clinical validation.
 
 ## Quick start
 
-Use Python 3.12–3.14 on Linux or macOS. In a virtual environment, explicitly select the preview to use this guide. Unpinned stable installs use the 1.x API.
+Use Python 3.12–3.14 on Linux or macOS in a virtual environment. The [Python package](https://pypi.org/project/biomathkit/) includes everything needed for the three [notebook examples](examples/biomathkit-tour.ipynb).
 
 ```sh
-python -m pip install "biomathkit==2.0.0rc2"
+python -m pip install "biomathkit==2.0.0"
 biomathkit verify
 ```
 
-For meal planning, install `python -m pip install "biomathkit[optimization]==2.0.0rc2"`. The [published package](https://pypi.org/project/biomathkit/) and [documentation site](https://tar1na.github.io/biomathkit/) track stable releases.
+On a fresh install you’ll see
 
-### Sum a meal even when some values are unknown
-
-```python
-from biomathkit import calculate
-
-answer = calculate(
-    "meal-nutrients",
-    items=[
-        {
-            "id": "a",
-            "weight_g": 150,
-            "basis": "per_100g",
-            "nutrients": {"energy_kcal": 160, "fiber_g": 4},
-        },
-        {"id": "b", "weight_g": 50, "basis": "consumed", "nutrients": {"energy_kcal": 60}},
-    ],
-)
-print(answer["result"]["amounts"])
-print(answer["quality"]["missing_inputs"])
+```text
+74 calculation contracts verified
+2/2 bundled datasets verified
+11 optional datasets available for installation
 ```
 
-The two portions supply 300 kcal. The first provides 6 g of fiber. The second has no fiber entry, so the meal’s fiber total is null. The response preserves the known 6 g separately. Run `biomathkit nutrients` for the supported units.
+Both bundled files passed. You have the CDC BMI-for-age reference and the USDA cooking retention factors. The [optional references](docs/methods.md#optional-reference-files) cover WHO growth, pediatric blood pressure below age 13 and US/Canada dietary reference values.
 
 ### Compare the equations
 
@@ -77,7 +70,7 @@ panel = {
     "fasting": True,
 }
 
-for equation in ("martin-hopkins", "sampson", "friedewald"):
+for equation in ("friedewald", "sampson", "martin-hopkins"):
     answer = calculate("lipid-panel", equation=equation, **panel)
     result = answer["result"]
     print(f"{result['equation']} {result['ldl_mg_dl']:.2f}")
@@ -87,17 +80,81 @@ print(without_equation["non_hdl_mg_dl"], without_equation["ldl_mg_dl"])
 ```
 
 ```text
-martin-hopkins 163.85
-sampson 154.18
 friedewald 150.00
+sampson 154.18
+martin-hopkins 163.85
 210.0 None
 ```
 
-All three estimates have `"method": "lipid-panel"`. Save **`answer["result"]["equation"]`** alongside the unrounded result and `answer["method_version"]` to tell them apart.
+All three responses use the same method ID, `lipid-panel`. To reproduce your result, keep the inputs, units, package version, `answer["result"]["equation"]`, `answer["method_version"]` and warnings with the unrounded estimate.
 
-[How the equations differ](docs/api/metabolism.md#lipid-panel) · [What to save to reproduce a result](docs/usage.md#reproduce-a-result)
+[How the equations differ](docs/api/metabolism.md#lipid-panel) · [What to save](docs/usage.md#reproduce-a-result)
 
-### Inspect a method from the command line
+Omit the equation and the last line shows **210 mg/dL non-HDL** and `None` for LDL. Try [switching equations in the explorer](https://tar1na.github.io/biomathkit/#lipid-panel).
+
+## What happens when a label leaves fiber blank?
+
+[![Changing a blank fiber field to zero makes the total 6 g. With 2 g reported, the total is 8 g.](docs/brand/example-meal.svg)](https://tar1na.github.io/biomathkit/#meal-nutrients)
+
+Item A supplies 4 g of fiber per 100 g and weighs 150 g. Item B has 60 kcal **for the entire portion**. Change one field on the second label.
+
+```python
+from biomathkit import calculate
+
+for label in ({}, {"fiber_g": 0}, {"fiber_g": 2}):
+    answer = calculate(
+        "meal-nutrients",
+        items=[
+            {
+                "id": "a",
+                "weight_g": 150,
+                "basis": "per_100g",
+                "nutrients": {"energy_kcal": 160, "fiber_g": 4},
+            },
+            {"id": "b", "weight_g": 50, "basis": "consumed", "nutrients": {"energy_kcal": 60, **label}},
+        ],
+    )
+    result = answer["result"]
+    print(
+        result["amounts"]["energy_kcal"],
+        result["amounts"]["fiber_g"],
+        answer["quality"]["missing_inputs"],
+    )
+```
+
+```text
+300.0 None ['b/fiber_g']
+300.0 6.0 []
+300.0 8.0 []
+```
+
+In the first meal, `result["known"]["fiber_g"]` still holds the 6 g we can account for. If you’re building a food log, show that subtotal and flag the missing label. Run `biomathkit nutrients` to see the accepted units.
+
+## How far apart are two bedtimes across midnight?
+
+[![Bedtimes of 23:50 and 00:10 are 20 minutes apart on the clock. Linear standard deviation is 710 minutes and circular standard deviation is about 10 minutes.](docs/brand/example-sleep.svg)](https://tar1na.github.io/biomathkit/#sleep-variability)
+
+On two consecutive nights in Tallinn, sleep starts at 23:50 and 00:10. Here’s why a sleep dashboard needs circular statistics.
+
+```python
+from statistics import pstdev
+from biomathkit import calculate
+
+sleep = calculate(
+    "sleep-variability",
+    timezone="Europe/Tallinn",
+    episodes=[
+        {"start": "2026-12-01T23:50:00+02:00", "end": "2026-12-02T07:50:00+02:00"},
+        {"start": "2026-12-03T00:10:00+02:00", "end": "2026-12-03T08:10:00+02:00"},
+    ],
+)
+print(pstdev([23 * 60 + 50, 10]))
+print(round(60 * sleep["result"]["onset_sd_hours"], 1))
+```
+
+The linear calculation puts the two times at opposite ends of a day. On a clock they’re 20 minutes apart, with a circular standard deviation of about 10 minutes. These two nights illustrate the arithmetic only.
+
+## Inspect a method from the command line
 
 ```sh
 biomathkit describe lipid-panel
@@ -105,7 +162,7 @@ biomathkit list --population adolescent
 biomathkit verify
 ```
 
-On a fresh install of 2.0.0rc2, `74 contracts and 2/13 datasets verified` means the check passed. The contracts describe the inputs and outputs of all 74 calculators. The package includes the CDC BMI-for-age reference and USDA cooking retention factors.
+[Check the food arithmetic](docs/verification.md) against 22,043 USDA portions and 709 Nutrition5k dishes. These comparisons use supplied weights and nutrient values. They can’t establish that a food was identified or weighed correctly.
 
 ## What can I calculate?
 
@@ -131,7 +188,67 @@ On a fresh install of 2.0.0rc2, `74 contracts and 2/13 datasets verified` means 
 
 ## More examples
 
-Expand an example to see the inputs, the Python code and the result.
+Expand an example for inputs and runnable Python. The three examples above and the examples below use the base package.
+
+<details>
+<summary>Compare two portions with the same energy</summary>
+
+The original portion contains 300 kcal. How many grams of an alternative would give the same energy, and how much would protein change?
+
+```python
+from biomathkit import calculate
+
+swap = calculate(
+    "food-substitution",
+    comparison="equal_energy",
+    original=dict(
+        id="a", weight_g=200, basis="per_100g", nutrients={"energy_kcal": 150, "protein_g": 5}
+    ),
+    alternative=dict(
+        id="b", weight_g=100, basis="per_100g", nutrients={"energy_kcal": 100, "protein_g": 10}
+    ),
+)["result"]
+print(swap["alternative_g"], swap["changes"]["protein_g"])
+```
+
+The replacement weighs **300 g** and supplies **20 g more protein**. [Food substitution](docs/api/food.md#food-substitution) also supports equal weights and the portions as supplied.
+
+</details>
+
+<details>
+<summary>Find the retained amount per serving after cooking</summary>
+
+```python
+from biomathkit import calculate
+
+recipe = calculate(
+    "recipe-nutrients",
+    cooked_g=250,
+    servings=2,
+    items=[
+        dict(
+            id="base",
+            weight_g=300,
+            basis="per_100g",
+            preparation="raw",
+            nutrients={"vitamin_c_mg": 40},
+            retention={"vitamin_c_mg": 0.75},
+        ),
+        dict(
+            id="finish",
+            weight_g=10,
+            basis="consumed",
+            preparation="as_served",
+            nutrients={"vitamin_c_mg": 2},
+        ),
+    ],
+)["result"]
+print(recipe["per_serving"]["vitamin_c_mg"])
+```
+
+The base contributes 90 mg after cooking and the finish adds 2 mg. Each serving contains **46 mg**. The 75% retention fraction is synthetic. For a documented preparation, choose an applicable [USDA code](docs/retention.md).
+
+</details>
 
 <details>
 <summary>BMI for age · Which growth reference did you use?</summary>
@@ -201,21 +318,23 @@ answer = calculate(
 print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
 ```
 
-The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.0.0rc2** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.0.0** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
 
 For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](docs/methods.md#optional-reference-files).
 
 </details>
 
+For constrained planning, install `python -m pip install "biomathkit[optimization]==2.0.0"` and try the [minimum-cost example](docs/audit.md#optimization).
+
 ## Use the HTTP API
 
-From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.0.0rc2) includes the tested deployment kit for AMD64 and ARM64.
+From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.0.0) includes the tested deployment kit for AMD64 and ARM64.
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install "biomathkit[api]==2.0.0rc2"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install "biomathkit[api]==2.0.0"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 
@@ -284,7 +403,7 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 ## Connect an AI agent
 
-Run `python -m pip install "biomathkit[mcp]==2.0.0rc2"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
+Run `python -m pip install "biomathkit[mcp]==2.0.0"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
 
 ```json
 {
@@ -301,6 +420,8 @@ Try this prompt with the [local MCP tools](docs/mcp.md).
 Local MCP tools call Python directly. Your AI client or model provider may still store prompts and tool calls. Keep personal measurements out of prompts, issues, screenshots and shell history.
 
 ## Documentation
+
+[Interactive explorer](https://tar1na.github.io/biomathkit/) · [Worked notebook](examples/biomathkit-tour.ipynb) · [Verification report](docs/verification.md) · [Version 1 docs](https://tar1na.github.io/biomathkit/v1/)
 
 - [Calculator index](docs/calculators.md) · [Method notes](docs/methods.md) · [Sources](docs/references.md)
 - [Usage guide](docs/usage.md) · [HTTP API](docs/api.md) · [OpenAPI](docs/openapi.json) · [MCP](docs/mcp.md)

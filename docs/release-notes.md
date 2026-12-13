@@ -1,6 +1,8 @@
 # Releases and migration
 
-BioMathKit 2.0.0rc2 is a [research preview](https://github.com/tar1na/biomathkit/releases/tag/v2.0.0rc2). Install it with `python -m pip install "biomathkit==2.0.0rc2"`. The [stable documentation](https://tar1na.github.io/biomathkit/) covers 1.0.0. Use the [changelog](../CHANGELOG.md), [input guide](audit.md), [verification results](verification.md) and [maintainer checklist](../CONTRIBUTING.md). The reference examples are synthetic.
+[BioMathKit 2.0.0](https://github.com/tar1na/biomathkit/releases/tag/v2.0.0) is the stable software release. Install with `python -m pip install "biomathkit==2.0.0"`. It has not undergone independent scientific review or clinical validation. See [the input guide](audit.md), [verification results](verification.md) and [maintainer checklist](../CONTRIBUTING.md).
+
+For the HTTP API, update clients to `/v2`. Read source IDs in `evidence.references` and input completeness in `quality`. [Version 1 documentation](https://tar1na.github.io/biomathkit/v1/) remains available for earlier installations.
 
 ## Upgrade and rollback
 

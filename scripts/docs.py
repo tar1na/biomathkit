@@ -11,6 +11,7 @@ from biomathkit.config import Settings
 from biomathkit.core import dataset_info, table
 from biomathkit.references import SOURCES
 from examples.cases import CASES, MODES
+from scripts.charts import generate_charts
 from scripts.reference import conditions, generate
 
 out = Path("docs")
@@ -32,6 +33,10 @@ def scenario(slug, request):
             None: "Non-HDL only",
         }.get(request.get("equation")),
     }.get(slug, "Example")
+    if slug == "meal-nutrients":
+        label = {None: "Fiber unknown", 0: "Fiber reported as zero", 2: "Fiber reported as 2 g"}[
+            request["items"][1]["nutrients"].get("fiber_g")
+        ]
     body = json.dumps(request, indent=2)
     examples = dict(
         json=body,
@@ -62,7 +67,13 @@ for method in methods:
 (out / "catalog.js").write_text(
     "const catalog = "
     + json.dumps(
-        dict(methods=methods, sources=SOURCES, version=__version__, activity=activity_levels()),
+        dict(
+            methods=methods,
+            sources=SOURCES,
+            version=__version__,
+            activity=activity_levels(),
+            optional=[k for k, v in dataset_info().items() if not v["bundled"]],
+        ),
         sort_keys=True,
         ensure_ascii=False,
         indent=2,
@@ -124,3 +135,5 @@ for slug, specification in sorted(REGISTRY.items()):
         ]
     )
 )
+
+generate_charts(methods)

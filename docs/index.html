@@ -1,24 +1,46 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BioMathKit · Method reference</title>
+<title>BioMathKit · Calculator explorer</title>
+<meta property="og:title" content="BioMathKit · Calculator explorer">
+<meta property="og:description" content="Compare examples and trace the equation, inputs and sources behind each calculation.">
+<meta property="og:image" content="https://tar1na.github.io/biomathkit/brand/social.png">
 <meta name="description" content="Explore the equations, inputs, limitations and published sources behind BioMathKit's offline health calculations.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="brand/favicon.png"><link rel="stylesheet" href="style.css"><script defer src="catalog.js"></script><script defer src="app.js"></script></head>
-<body><header><img src="wordmark.svg" width="209" height="40" alt="BioMathKit">
-<nav><a href="usage.md">Start</a><a href="api.md">HTTP API</a><a href="mcp.md">MCP</a><a href="methods.md">Methods</a><a href="openapi.json">OpenAPI</a><a href="https://github.com/tar1na/biomathkit">GitHub</a></nav></header>
-<div id="layout"><aside>
-<label for="query">Method index <span id="count"></span></label>
-<input id="query" type="search" placeholder="Search methods">
-<select id="category" aria-label="Calculation category"><option value="">All categories</option></select>
-<nav id="index" aria-label="Calculations"></nav>
+<body>
+<a class="skip" href="#method">Skip to calculation</a>
+<header>
+  <a href="index.html" class="brand"><img src="wordmark.svg" width="209" height="40" alt="BioMathKit"></a>
+  <span id="release"></span>
+  <nav aria-label="Documentation"><a href="usage.md" id="start">Quick start</a><a href="api.md">HTTP API</a><a href="mcp.md">MCP</a><a href="methods.md">Methods</a><a href="openapi.json">OpenAPI</a><a href="https://github.com/tar1na/biomathkit">GitHub ↗</a></nav>
+</header>
+<div id="layout">
+<aside aria-label="Calculator search">
+  <label for="query">Calculators <span id="count" aria-live="polite"></span></label>
+  <input id="query" type="search" placeholder="Search methods" aria-controls="index">
+  <select id="category" aria-label="Calculation category" aria-controls="index"><option value="">All categories</option></select>
+  <button id="browse" aria-controls="index" aria-expanded="false">Show calculator list</button>
+  <nav id="index" aria-label="Calculations"></nav>
 </aside>
-<main><div id="eyebrow"></div><h1></h1>
-<div id="path"><b>POST</b> <code></code></div>
-<section><h2>Equation</h2><p id="formula"></p><p id="limit"></p></section>
-<p id="conditions"></p><a id="manual">Input and response fields</a><section><h2>Example</h2><select hidden id="scenario" aria-label="Example input"></select><div class="tabs"><button id="curl">curl</button><button id="python">Python</button><button id="json">JSON</button><button id="copy">Copy</button></div><pre id="example"></pre>
+<main id="method" tabindex="-1">
+  <nav id="tour" aria-label="Worked examples">
+    <span>Examples</span>
+    <a href="#lipid-panel">LDL</a><a href="#meal-nutrients">Meal</a><a href="#sleep-variability">Sleep</a>
+    <a class="notebook" href="https://github.com/tar1na/biomathkit/blob/main/examples/biomathkit-tour.ipynb">Notebook ↗</a>
+  </nav>
+  <div id="eyebrow"></div><h1></h1>
+  <figure id="chart" hidden><a id="full-chart" target="_blank" rel="noopener" title="Open the full-size chart"><img id="graphic" width="1120" height="436" alt=""></a><figcaption id="caption"></figcaption></figure>
+  <div id="path"><b>POST</b> <code></code></div>
+  <section id="demo">
+  <div class="example-header"><h2>Try an example</h2><select hidden id="scenario" aria-label="Example input"></select></div>
+  <p id="requires" hidden></p>
+  <p id="reading" role="status" hidden></p>
+  <div class="tabs" role="group" aria-label="Code samples"><button id="python">Python</button><button id="curl">curl</button><button id="json">JSON</button><button id="copy">Copy</button></div><pre id="example"></pre>
 <details open><summary>Calculated result</summary><pre id="output"></pre></details>
 <details hidden id="pal"><summary>Physical activity levels</summary><pre></pre></details>
 <details><summary>Input schema</summary><pre id="input"></pre></details>
 <details><summary>Response schema</summary><pre id="schema"></pre></details></section>
+<section><h2>Equation and limits</h2><p id="formula"></p><p id="limit"></p>
+<p id="conditions"></p><a id="manual">Input and response fields →</a></section>
 <section><h2>Sources</h2><ul id="references"></ul></section>
-<footer>Examples use synthetic inputs. Research and education only. <span id="version"></span> · AGPL-3.0-only<br>Source: CDC/NCHS. The <a href="https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm" target="_blank" rel="noopener noreferrer">2022 extended BMI data</a> are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.</footer>
+<footer>Examples use synthetic inputs. For research and education. No independent scientific review or clinical validation. <span id="version"></span> · AGPL-3.0-only<br>Source: CDC/NCHS. The <a href="https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm" target="_blank" rel="noopener noreferrer">2022 extended BMI data</a> are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.</footer>
 </main></div></body></html>

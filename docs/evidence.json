@@ -1431,7 +1431,7 @@
       "evidence_type": "published_equation",
       "fixture": {
         "absolute_tolerance": 1e-08,
-        "expected": 163.84615384615384,
+        "expected": 150.0,
         "field": "ldl_mg_dl"
       },
       "formula": "Non-HDL = TC − HDL. Martin–Hopkins uses TG / stratum factor. Sampson uses the NIH quadratic regression. All concentrations in mg/dL.",
@@ -2261,7 +2261,7 @@
       "evidence_type": "descriptive_statistic",
       "fixture": {
         "absolute_tolerance": 1e-10,
-        "expected": 7.5,
+        "expected": 8,
         "field": "mean_hours"
       },
       "formula": "Elapsed sleep intervals with population SD. Clock SD in hours is 12/π × sqrt(−2 ln mean resultant length).",
@@ -2529,5 +2529,5 @@
       "verification": "synthetic_example"
     }
   },
-  "package_version": "2.0.0rc2"
+  "package_version": "2.0.0"
 }

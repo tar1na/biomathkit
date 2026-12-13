@@ -1,6 +1,6 @@
 # Food calculations
 
-BioMathKit 2.0.0rc2 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 2.0.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -571,7 +571,13 @@ Sources include [usda-portion](../references.md#usda-portion), [faorecipe](../re
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
 | `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
-### Example
+### Worked comparison
+
+![A blank fiber field gives an unknown total. Zero gives 6 g and 2 g gives 8 g.](../brand/example-meal.svg)
+
+[Open the notebook](../../examples/biomathkit-tour.ipynb)
+
+### Fiber unknown
 
 ```sh
 curl -fsS http://127.0.0.1:8000/v2/calculate/meal-nutrients \
@@ -583,17 +589,16 @@ curl -fsS http://127.0.0.1:8000/v2/calculate/meal-nutrients \
       "weight_g": 150,
       "basis": "per_100g",
       "nutrients": {
-        "energy_kcal": 296,
-        "protein_g": 2.7
+        "energy_kcal": 160,
+        "fiber_g": 4
       }
     },
     {
       "id": "b",
       "weight_g": 50,
-      "basis": "per_100g",
+      "basis": "consumed",
       "nutrients": {
-        "energy_kcal": 296,
-        "protein_g": 2.7
+        "energy_kcal": 60
       }
     }
   ]
@@ -605,11 +610,11 @@ from biomathkit import calculate
 
 inputs = {'items': [{'basis': 'per_100g',
             'id': 'a',
-            'nutrients': {'energy_kcal': 296, 'protein_g': 2.7},
+            'nutrients': {'energy_kcal': 160, 'fiber_g': 4},
             'weight_g': 150},
-           {'basis': 'per_100g',
+           {'basis': 'consumed',
             'id': 'b',
-            'nutrients': {'energy_kcal': 296, 'protein_g': 2.7},
+            'nutrients': {'energy_kcal': 60},
             'weight_g': 50}]}
 print(calculate("meal-nutrients", **inputs))
 ```
@@ -621,17 +626,185 @@ print(calculate("meal-nutrients", **inputs))
   "method_version": "1.0.0",
   "result": {
     "amounts": {
-      "energy_kcal": 592.0,
-      "protein_g": 5.4
+      "energy_kcal": 300.0,
+      "fiber_g": null
     },
     "combined": {},
     "known": {
-      "energy_kcal": 592.0,
-      "protein_g": 5.4
+      "energy_kcal": 300.0,
+      "fiber_g": 6.0
     },
     "coverage": {
       "energy_kcal": 1.0,
-      "protein_g": 1.0
+      "fiber_g": 0.75
+    },
+    "weight_g": 200.0
+  },
+  "warnings": [
+    "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
+  ],
+  "evidence": {
+    "type": "arithmetic",
+    "references": [
+      "usda-portion",
+      "faorecipe"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": false,
+    "missing_inputs": [
+      "b/fiber_g"
+    ],
+    "estimated_inputs": []
+  }
+}
+```
+
+### Fiber reported as zero
+
+```sh
+curl -fsS http://127.0.0.1:8000/v2/calculate/meal-nutrients \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "items": [
+    {
+      "id": "a",
+      "weight_g": 150,
+      "basis": "per_100g",
+      "nutrients": {
+        "energy_kcal": 160,
+        "fiber_g": 4
+      }
+    },
+    {
+      "id": "b",
+      "weight_g": 50,
+      "basis": "consumed",
+      "nutrients": {
+        "energy_kcal": 60,
+        "fiber_g": 0
+      }
+    }
+  ]
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'items': [{'basis': 'per_100g',
+            'id': 'a',
+            'nutrients': {'energy_kcal': 160, 'fiber_g': 4},
+            'weight_g': 150},
+           {'basis': 'consumed',
+            'id': 'b',
+            'nutrients': {'energy_kcal': 60, 'fiber_g': 0},
+            'weight_g': 50}]}
+print(calculate("meal-nutrients", **inputs))
+```
+
+```json
+{
+  "calculator": "meal-nutrients",
+  "method": "edible-meal",
+  "method_version": "1.0.0",
+  "result": {
+    "amounts": {
+      "energy_kcal": 300.0,
+      "fiber_g": 6.0
+    },
+    "combined": {},
+    "known": {
+      "energy_kcal": 300.0,
+      "fiber_g": 6.0
+    },
+    "coverage": {
+      "energy_kcal": 1.0,
+      "fiber_g": 1.0
+    },
+    "weight_g": 200.0
+  },
+  "warnings": [
+    "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
+  ],
+  "evidence": {
+    "type": "arithmetic",
+    "references": [
+      "usda-portion",
+      "faorecipe"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
+}
+```
+
+### Fiber reported as 2 g
+
+```sh
+curl -fsS http://127.0.0.1:8000/v2/calculate/meal-nutrients \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "items": [
+    {
+      "id": "a",
+      "weight_g": 150,
+      "basis": "per_100g",
+      "nutrients": {
+        "energy_kcal": 160,
+        "fiber_g": 4
+      }
+    },
+    {
+      "id": "b",
+      "weight_g": 50,
+      "basis": "consumed",
+      "nutrients": {
+        "energy_kcal": 60,
+        "fiber_g": 2
+      }
+    }
+  ]
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'items': [{'basis': 'per_100g',
+            'id': 'a',
+            'nutrients': {'energy_kcal': 160, 'fiber_g': 4},
+            'weight_g': 150},
+           {'basis': 'consumed',
+            'id': 'b',
+            'nutrients': {'energy_kcal': 60, 'fiber_g': 2},
+            'weight_g': 50}]}
+print(calculate("meal-nutrients", **inputs))
+```
+
+```json
+{
+  "calculator": "meal-nutrients",
+  "method": "edible-meal",
+  "method_version": "1.0.0",
+  "result": {
+    "amounts": {
+      "energy_kcal": 300.0,
+      "fiber_g": 8.0
+    },
+    "combined": {},
+    "known": {
+      "energy_kcal": 300.0,
+      "fiber_g": 8.0
+    },
+    "coverage": {
+      "energy_kcal": 1.0,
+      "fiber_g": 1.0
     },
     "weight_g": 200.0
   },

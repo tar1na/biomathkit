@@ -80,12 +80,14 @@ def blockers(tag, version, record, *, preview=False):
             and "independent scientific review" in Path("README.md").read_text()
         ):
             continue
-        # Owner decision for the first software release only. Never waive data rights.
+        # Explicit version-specific owner decisions. Data reviews always apply.
         if (
             k == "scientific_review"
             and isinstance(entry, dict)
             and entry.get("decision") == "waived"
-            and version == entry.get("version") == "1.0.0"
+            and version == entry.get("version")
+            and version in {"1.0.0", "2.0.0"}
+            and not preview
             and entry.get("reviewer") == "Teemu Arina"
             and isinstance(entry.get("evidence"), str)
             and entry["evidence"].strip()

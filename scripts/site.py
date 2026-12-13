@@ -47,10 +47,14 @@ ASSETS = [
     "brand/wordmark-dark.svg",
     "brand/wordmark-light.svg",
     "brand/social.png",
+    "brand/example-ldl.svg",
+    "brand/example-meal.svg",
+    "brand/example-sleep.svg",
 ]
 MENU = {
     "index": "Explorer",
-    "usage": "Start",
+    "start": "Quick start",
+    "usage": "Usage",
     "calculators": "Calculators",
     "api": "HTTP API",
     "mcp": "MCP",
@@ -78,7 +82,10 @@ def render(dest):
         page.parent.mkdir(exist_ok=True, parents=True)
         base = os.path.relpath(dest, page.parent) + "/"
         body = BeautifulSoup(
-            markdown.markdown(src.read_text(), extensions=["tables", "fenced_code", "toc"]),
+            markdown.markdown(
+                src.read_text().replace("<details>", '<details markdown="1">'),
+                extensions=["tables", "fenced_code", "toc", "md_in_html"],
+            ),
             "html.parser",
         )
         for tag in body.select("a[href], img[src], source[srcset]"):
@@ -104,18 +111,23 @@ def render(dest):
                     + local.relative_to(ROOT).as_posix()
                 )
             tag[attr] = href + ("#" + link.fragment if link.fragment else "")
-        title = html.escape(body.h1.get_text(strip=True) if body.h1 else "BioMathKit")
+        # Keep the illustrated tour usable under the project prefix and offline.
+        for anchor in body.select('a[href^="https://tar1na.github.io/biomathkit/#"]'):
+            anchor["href"] = base + "index.html#" + urlsplit(anchor["href"]).fragment
+            anchor.attrs.pop("target", None)
+        title = html.escape(body.h1.get_text(strip=True) if body.h1 else "Getting started")
         menu = "".join(f'<a href="{base}{name}.html">{caption}</a>' for name, caption in MENU.items())
         page.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · BioMathKit</title>
 <link rel="icon" href="{base}favicon.svg"><link rel="stylesheet" href="{base}style.css"></head>
-<body><header><a href="{base}index.html"><img src="{base}wordmark.svg" width="209" alt="BioMathKit"></a>
+<body><a class="skip" href="#guide">Skip navigation</a><header><a href="{base}index.html"><img src="{base}wordmark.svg" width="209" alt="BioMathKit"></a>
 <nav><a href="{base}openapi.json">OpenAPI</a><a href="{REPO}">GitHub</a></nav></header>
-<main class="guide"><nav class="menu">{menu}</nav>{body}</main></body></html>''')
+<main id="guide" class="guide"><nav class="menu">{menu}</nav>{body}</main></body></html>''')
     index = (
         (DOC / "index.html")
         .read_text()
         .replace("<body>", '<body data-pages="true">')
+        .replace('href="usage.md" id="start"', 'href="start.html#quick-start" id="start"')
         .replace('.md">', '.html">')
     )
     (dest / "index.html").write_text(index)

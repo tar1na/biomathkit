@@ -1,6 +1,6 @@
 # References
 
-Generated for BioMathKit 2.0.0rc2 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 2.0.0 from the registered methods and [OpenAPI](openapi.json).
 
 Source: CDC/NCHS. The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 436" width="1120" height="436" role="img" aria-labelledby="title description">
+<title id="title">Does a blank field mean zero?</title>
+<desc id="description">The first item supplies 6 g of fiber. Only the second label changes.</desc>
+<defs><linearGradient id="ink" x2="1" y2=".6"><stop stop-color="#0b2221"/><stop offset="1" stop-color="#113632"/></linearGradient></defs>
+<rect width="1120" height="436" rx="20" fill="url(#ink)"/>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="48" y="64" text-anchor="start" font-size="42" fill="#f4fbfa" font-weight="700">Does a blank field mean zero?</text>
+<text x="48" y="109" text-anchor="start" font-size="27" fill="#b5d3cb" font-weight="400">The first item supplies 6 g of fiber. Only the second label changes.</text>
+<path d="M 48 138 L 1072 138" stroke="#39635d" stroke-width="2"/>
+<text x="48" y="218" text-anchor="start" font-size="28" fill="#b5d3cb" font-weight="500">Second label</text><path d="M 48 265 L 1072 265" stroke="#39635d" stroke-width="2"/><text x="48" y="349" text-anchor="start" font-size="29" fill="#b5d3cb" font-weight="600">Total fiber</text><text x="414" y="222" text-anchor="middle" font-size="42" fill="#f4fbfa" font-weight="700">Blank</text><circle cx="414" cy="265" r="8" fill="#dbf6a0"/><text x="414" y="353" text-anchor="middle" font-size="47" fill="#dbf6a0" font-weight="700">Unknown</text><text x="704" y="222" text-anchor="middle" font-size="42" fill="#f4fbfa" font-weight="700">0 g</text><circle cx="704" cy="265" r="8" fill="#8be2c8"/><text x="704" y="353" text-anchor="middle" font-size="47" fill="#8be2c8" font-weight="700">6 g</text><text x="970" y="222" text-anchor="middle" font-size="42" fill="#f4fbfa" font-weight="700">2 g</text><circle cx="970" cy="265" r="8" fill="#8be2c8"/><text x="970" y="353" text-anchor="middle" font-size="47" fill="#8be2c8" font-weight="700">8 g</text>
+</g></svg>

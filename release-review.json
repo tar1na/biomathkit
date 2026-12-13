@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0rc2",
+  "version": "2.0.0",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -7,8 +7,10 @@
       "evidence": "On 2026-12-12 Teemu Arina confirmed control of the original code rights and requested author credit. The owner selected AGPL-3.0-only for BioMathKit. Scope excludes third-party material."
     },
     "scientific_review": {
-      "decision": "pending",
-      "evidence": "Source comparison and reproducible test results are recorded separately from independent scientific review."
+      "decision": "waived",
+      "reviewer": "Teemu Arina",
+      "version": "2.0.0",
+      "evidence": "On 2026-12-13 the project owner expressly authorized the 2.0.0 software release without independent scientific review. See docs/verification.md for software checks. No independent review or clinical validation is claimed."
     },
     "who_growth": {
       "decision": "cleared",
@@ -51,5 +53,5 @@
       "evidence": "2026-12-13. Rebuilt 270 USDA Release 6 cooking records from the pinned source. Data.gov lists CC0. retention.json SHA-256 8a0065f113782f9648125854aa974b2d04edfe3349f6c5bbaa826731c49eee9e. Source and package inventories contain independently written calculations, numeric parameters and source links. No validation datasets, NCI software, third-party forms, food catalog or personal records are included. See THIRD_PARTY.md and docs/verification.md."
     }
   },
-  "channel": "prerelease"
+  "channel": "stable"
 }

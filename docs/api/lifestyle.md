@@ -1,6 +1,6 @@
 # Lifestyle calculations
 
-BioMathKit 2.0.0rc2 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 2.0.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -616,21 +616,27 @@ Sources include [sleep-variability](../references.md#sleep-variability).
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
 | `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
+### Worked comparison
+
+![For 23:50 and 00:10 the circular standard deviation is about 10 minutes.](../brand/example-sleep.svg)
+
+[Open the notebook](../../examples/biomathkit-tour.ipynb)
+
 ### Example
 
 ```sh
 curl -fsS http://127.0.0.1:8000/v2/calculate/sleep-variability \
   -H 'Content-Type: application/json' \
   -d '{
-  "timezone": "UTC",
+  "timezone": "Europe/Tallinn",
   "episodes": [
     {
-      "start": "2026-03-19T23:00:00Z",
-      "end": "2026-03-20T07:00:00Z"
+      "start": "2026-12-01T23:50:00+02:00",
+      "end": "2026-12-02T07:50:00+02:00"
     },
     {
-      "start": "2026-03-21T00:00:00Z",
-      "end": "2026-03-21T07:00:00Z"
+      "start": "2026-12-03T00:10:00+02:00",
+      "end": "2026-12-03T08:10:00+02:00"
     }
   ]
 }'
@@ -639,11 +645,11 @@ curl -fsS http://127.0.0.1:8000/v2/calculate/sleep-variability \
 ```python
 from biomathkit import calculate
 
-inputs = {'episodes': [{'end': '2026-03-20T07:00:00Z',
-               'start': '2026-03-19T23:00:00Z'},
-              {'end': '2026-03-21T07:00:00Z',
-               'start': '2026-03-21T00:00:00Z'}],
- 'timezone': 'UTC'}
+inputs = {'episodes': [{'end': '2026-12-02T07:50:00+02:00',
+               'start': '2026-12-01T23:50:00+02:00'},
+              {'end': '2026-12-03T08:10:00+02:00',
+               'start': '2026-12-03T00:10:00+02:00'}],
+ 'timezone': 'Europe/Tallinn'}
 print(calculate("sleep-variability", **inputs))
 ```
 
@@ -653,11 +659,11 @@ print(calculate("sleep-variability", **inputs))
   "method": "circular-clock",
   "method_version": "1.0.0",
   "result": {
-    "mean_hours": 7.5,
-    "duration_sd_hours": 0.5,
-    "onset_sd_hours": 0.5007167126748865,
-    "wake_sd_hours": -0.0,
-    "midpoint_sd_hours": 0.2500893295020172
+    "mean_hours": 8.0,
+    "duration_sd_hours": 0.0,
+    "onset_sd_hours": 0.16669312048410595,
+    "wake_sd_hours": 0.16669312048410595,
+    "midpoint_sd_hours": 0.1666931204841157
   },
   "warnings": [
     "One main sleep interval per night in chronological order. Duration spans onset to wake. Opposing clock times with no resultant direction return null."

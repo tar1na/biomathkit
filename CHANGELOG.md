@@ -1,13 +1,12 @@
-# BioMathKit 2.0.0rc2
+# BioMathKit 2.0.0
 
-This research preview includes 74 calculations and 89 HTTP operations. Code is licensed under AGPL-3.0-only. The methods have software tests, with independent numerical comparisons documented in the [verification report](https://tar1na.github.io/biomathkit/v2/verification.html). The release candidate has not undergone independent scientific review or clinical validation.
+One fasting lipid panel, three estimates. A meal with a blank fiber field. Bedtimes either side of midnight. [Run all three examples](https://github.com/tar1na/biomathkit/blob/v2.0.0/examples/biomathkit-tour.ipynb) with the base Python package.
 
-- Supply measured amounts directly to the new portion, recipe, nutrient exposure and food comparison methods.
-- Score dietary patterns using HEI-2020, HEI-Toddlers-2020 and selected Nordic and WHO criteria.
-- Summarize time-stamped sleep, glucose and caffeine data, weekly physical activity and daily nutrient records.
-- Solve bounded diet and meal planning problems with the optional optimization extra.
-- Use `/v2` for HTTP calculations. Read the source IDs and dataset checksums in `evidence` and the input coverage in `quality`.
+- Install with `python -m pip install "biomathkit==2.0.0"`. Use the optional `api`, `mcp` and `optimization` extras as needed.
+- Explore [74 calculators](https://tar1na.github.io/biomathkit/) and [89 HTTP operations](https://tar1na.github.io/biomathkit/api.html). Update HTTP clients to `/v2`. Results include source IDs in `evidence.references` and missing contributions in `quality`.
+- Calculate food portions, recipe yields, nutrient exposure and dietary indicators. Summarize time-stamped sleep, glucose and caffeine data. Optimize meals with explicit constraints.
+- `biomathkit verify` reports bundled and optional files separately. The package includes CDC BMI-for-age coefficients and USDA cooking retention factors. See [optional reference setup](https://tar1na.github.io/biomathkit/methods.html#optional-reference-files) for WHO growth, pediatric blood pressure and US/Canada dietary reference values.
 
-[Published releases](https://github.com/tar1na/biomathkit/releases)
+For research and education. The project owner authorized this software release without independent scientific review. See the [verification report](https://tar1na.github.io/biomathkit/verification.html) for the automated comparisons. No clinical validation is claimed.
 
-Install the preview with `python -m pip install "biomathkit==2.0.0rc2"`. See the [API documentation](https://tar1na.github.io/biomathkit/v2/api.html) for the updated request and response contracts. The stable release is [1.0.0](https://github.com/tar1na/biomathkit/releases/tag/v1.0.0).
+[Version 1 documentation](https://tar1na.github.io/biomathkit/v1/) · [Earlier releases](https://github.com/tar1na/biomathkit/releases)

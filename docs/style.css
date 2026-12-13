@@ -37,3 +37,101 @@ header img{display:block;max-width:100%}
 .guide img{max-width:100%;height:auto}
 .guide .menu a{white-space:nowrap}
 .guide td code{overflow-wrap:anywhere}
+
+/* The explorer and its generated reference share one reading surface. */
+[hidden] {display:none!important}
+:root {font-variant-numeric:tabular-nums; --ink:#102e28; --mint:#99e5cb}
+.skip {position:fixed;left:1rem;top:-10rem;background:var(--paper);padding:.8rem;z-index:2}
+.skip:focus {top:.5rem}
+header {height:auto;min-height:80px;padding-block:16px}
+#release {margin-right:auto;color:var(--minor);font:.8rem ui-monospace,monospace}
+#method {padding-top:30px;scroll-margin-top:12px}
+#method:focus {outline:0}
+#method h1 {margin:8px 0 20px;font-size:clamp(2.35rem,4vw,3.55rem)}
+#tour {display:flex;align-items:center;gap:4px;padding-bottom:21px;border-bottom:1px solid var(--line);margin-bottom:28px}
+#tour span, #tour a {font-size:.92rem;font-weight:600}
+#tour span {margin-right:12px}
+#tour a {text-decoration:none;padding:7px 14px;border-radius:6px;color:var(--minor)}
+#tour a:hover {background:var(--wash);color:var(--accent)}
+#tour a[aria-current] {background:var(--ink);color:var(--mint)}
+#tour .notebook {margin-left:auto;color:var(--accent);padding-right:0}
+#eyebrow {color:var(--minor);font:500 .8rem/1.5 ui-monospace,monospace;letter-spacing:0;text-transform:none;white-space:pre-wrap;overflow-wrap:anywhere}
+#chart {margin:0 0 20px}
+#graphic {display:block;width:100%;height:auto}
+figcaption {line-height:1.55;margin-top:14px;text-wrap:pretty}
+#path {font-size:.95rem;overflow-wrap:anywhere;gap:14px}
+#demo {margin-top:22px;border:0;padding:0}
+.example-header {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.example-header h2 {margin:0}
+#scenario {width:auto;max-width:60%;margin:0}
+#reading {font-weight:550;font-size:1.1rem;letter-spacing:-.012em;color:var(--accent);margin:0 0 18px}
+#example {line-height:1.6;border-radius:9px}
+#method #formula {text-wrap:pretty}
+#method h2 {font-size:1.15rem;letter-spacing:-.02em}
+#query,#category {width:100%}
+#index {min-height:0}
+#index button {margin:6px 0}
+#browse {grid-column:1/-1;color:var(--accent);padding:5px;text-align:left;border:0}
+#browse::after {content:"+";float:right}
+#browse[aria-expanded=true]::after {content:"−"}
+.guide img[src*="example-"] {display:block;width:100%;max-width:50rem;margin:1.5rem 0}
+.guide details {padding:1rem 0}
+.guide details summary {color:var(--accent);font-size:1.01rem}
+.guide h1, .guide h2, .guide h3 {text-wrap:balance}
+.guide blockquote {margin:1rem 0;padding:.1rem 1.4rem;background:var(--wash);border-left:3px solid var(--accent)}
+.guide pre {line-height:1.65}
+.guide .menu a {padding-block:3px}
+.guide td code {word-break:normal}
+@media(min-width:768px) and (max-width:1080px) {
+  #layout {grid-template-columns:230px minmax(0,1fr);gap:30px}
+  body {padding-inline:26px}
+  #tour a {padding-inline:8px}
+  header nav {gap:14px}
+  header {gap:14px}
+}
+@media(max-width:767px){
+  header {gap:10px}
+  header nav {justify-content:space-between;gap:7px}
+  aside {padding:14px 0 8px;gap:8px;border-bottom:1px solid var(--line)}
+  aside label {font-size:.87rem}
+  #index {max-height:38dvh;border:0}
+  #method {padding-top:16px}
+  #tour {margin-bottom:18px;padding-bottom:14px;gap:2px}
+  #tour span {display:none}
+  #tour a {padding:8px 12px;font-size:.86rem}
+  #chart {margin-bottom:14px}
+  #chart figcaption {font-size:.95rem;margin-top:11px}
+  #path {padding:10px;gap:9px}
+  #path code {font-size:.75rem}
+  #method h1 {margin-bottom:15px}
+  #method h2 {font-size:1rem}
+  #reading {font-size:1rem}
+  #demo {margin-top:17px}
+  .example-header {flex-wrap:wrap}
+  #scenario {padding:8px;font-size:.88rem}
+  .guide .menu {margin-bottom:22px}
+  .guide table {font-size:.86rem}
+}
+@media(max-width:380px){
+  #tour a {font-size:.8rem;padding:8px}
+  header nav {flex-wrap:wrap;justify-content:flex-start;column-gap:12px}
+  .tabs button {padding:7px 8px}
+}
+@media(prefers-color-scheme:dark) {
+  #tour a[aria-current] {background:var(--mint);color:var(--ink)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  button, #tour a:not([aria-current]), #index a:not([aria-current]) {transition:background-color .17s,color .17s}
+  button:active {transform:translateY(1px)}
+}
+
+#requires {font-size:.95rem;background:var(--wash);border-left:3px solid var(--accent);padding:12px 16px;overflow-wrap:anywhere}
+@media(max-width:850px) {
+  header:has(#release) {position:relative}
+  header:has(#release) nav a:last-child {position:absolute;right:0;top:20px}
+  header:has(#release) nav {justify-content:space-between}
+  #release {font-size:.72rem}
+}
+@media(max-width:385px) {#release {display:none}}
+
+#full-chart {display:block;cursor:zoom-in}

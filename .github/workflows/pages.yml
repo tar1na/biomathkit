@@ -45,6 +45,13 @@ jobs:
             install_site "$TAG" site/v2
           else
             install_site "$TAG" site
+            if [[ "$TAG" == v2.* ]]; then
+              # Preserve published deep links and the version 1 reference.
+              tar -cf "$RUNNER_TEMP/current.tar" -C site .
+              mkdir site/v2
+              tar -xf "$RUNNER_TEMP/current.tar" -C site/v2
+              install_site v1.0.0 site/v1
+            fi
           fi
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:

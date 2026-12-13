@@ -2,7 +2,7 @@
 
 Start with the method's population and required units. The [catalog](index.html) includes synthetic results, equations, source links and JSON Schema. [OpenAPI](openapi.json) describes the shared deployment. The [input guide](audit.md) covers food, time series and optimization. See [verification](verification.md) for reproducible checks.
 
-A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 2.0.0rc2 has automated software tests. It has not undergone independent scientific review or clinical validation.
+A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 2.0.0 has automated software tests. It has not undergone independent scientific review or clinical validation.
 
 ## Optional reference files
 
@@ -22,7 +22,7 @@ uv run --locked --with pyreadr --with pandas python -m scripts.prepare_data "$BI
 uv run --locked biomathkit verify
 ```
 
-Set the variable before starting the process. Restart after changing files. A complete installation verifies 13 of 13 files. GET /v2/datasets reports availability. Missing reference files raise `DatasetUnavailable` in Python and return HTTP 503 with `dataset_unavailable` for a single request. Batches report the error only for affected entries. A checksum mismatch fails verification. The service never substitutes another population or reference.
+Set the variable before starting the process. Restart after changing files. A complete installation reports `2/2 bundled datasets verified` and `11/11 optional datasets verified`. GET /v2/datasets reports availability. Missing reference files raise `DatasetUnavailable` in Python and return HTTP 503 with `dataset_unavailable` for a single request. Batches report the error only for affected entries. A checksum mismatch fails verification. The service never substitutes another population or reference.
 
 ## Age and growth
 

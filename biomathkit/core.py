@@ -168,11 +168,15 @@ def _load(path: Path, expected: str) -> Data:
     return result
 
 
-def verify_data() -> None:
+def verify_data() -> set[str]:
+    """Return only filenames whose contents were actually verified in this run."""
     _load.cache_clear()
+    checked: set[str] = set()
     for name in MANIFEST:
         if dataset_path(name) is not None:
             table(name.removesuffix(".json"))
+            checked.add(name)
+    return checked
 
 
 def require(test: bool, reason: str) -> None:

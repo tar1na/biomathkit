@@ -9,7 +9,7 @@ from typing import Any
 from . import REGISTRY, __version__, calculate
 from .calculators.optimization import SolverUnavailable
 from .config import ConfigurationError, Settings
-from .core import MANIFEST, DatasetUnavailable, dataset_path, verify_data
+from .core import BUNDLED, MANIFEST, DatasetUnavailable, verify_data
 from .quantities import NUTRIENTS
 from .registry import POPULATIONS
 
@@ -80,12 +80,23 @@ def main() -> None:
             verify_data()
             build_mcp().run(transport="stdio", show_banner=False)
         elif args.cmd == "verify":
-            verify_data()
+            try:
+                checked = verify_data()
+            except (OSError, RuntimeError) as exc:
+                parser.error(str(exc))
             for s in REGISTRY.values():
                 s.request.model_json_schema()
                 s.response.model_json_schema()
-            count = sum(dataset_path(k) is not None for k in MANIFEST)
-            print(f"{len(REGISTRY)} contracts and {count}/{len(MANIFEST)} datasets verified")
+            optional = MANIFEST.keys() - BUNDLED
+            installed = checked & optional
+            missing = len(optional - checked)
+            print(f"{len(REGISTRY)} calculation contracts verified")
+            print(f"{len(checked & BUNDLED)}/{len(BUNDLED)} bundled datasets verified")
+            if installed:
+                print(f"{len(installed)}/{len(optional)} optional datasets verified")
+            if missing:
+                noun = "dataset" if missing == 1 else "datasets"
+                print(f"{missing} optional {noun} available for installation")
         elif args.cmd == "preflight":
             cfg = Settings(require_auth=args.require_auth)
             print(

@@ -9,7 +9,7 @@ biomathkit verify
 biomathkit preflight --require-auth
 ```
 
-The first command reads the packaged tables and checks schemas. The second requires a valid key configuration. Run it with the same environment, secret mounts and UID that will serve traffic. Redis connectivity is tested during application startup.
+The first command checks all calculation schemas and the integrity of every installed table. It reports bundled and optional files separately. The [11 optional references](methods.md#optional-reference-files) can be installed individually. Missing optional files leave other calculations available. A corrupt file fails verification. The second requires a valid key configuration. Run it with the same environment, secret mounts and UID that will serve traffic. Redis connectivity is tested during application startup.
 
 ## Monitor the deployment
 

@@ -6,6 +6,18 @@ BODY = dict(age_years=50, height_cm=180, weight_kg=81)
 MALE = dict(**BODY, sex="male")
 NEWBORN = dict(sex="male", age_days=0)
 FAST = dict(age_years=50, fasting_insulin_uiu_ml=10, fasting_glucose_mg_dl=90)
+PANEL = dict(total_cholesterol_mg_dl=250, hdl_mg_dl=40, triglycerides_mg_dl=300, fasting=True)
+
+
+def meal_example(**fiber):
+    return dict(
+        items=[
+            dict(id="a", weight_g=150, basis="per_100g", nutrients=dict(energy_kcal=160, fiber_g=4)),
+            dict(id="b", weight_g=50, basis="consumed", nutrients=dict(energy_kcal=60, **fiber)),
+        ]
+    )
+
+
 CASES = {
     "bmi": (BODY, "bmi_kg_m2", 25, 1e-10),
     "body-surface-area": (dict(height_cm=180, weight_kg=80), "area_m2", 2, 1e-10),
@@ -118,11 +130,9 @@ CASES = {
     "quicki": (dict(FAST, fasting_glucose_mg_dl=100), "quicki", 1 / 3, 1e-9),
     "estimated-average-glucose": (dict(age_years=50, hba1c_percent=6), "mg_dl", 125.5, 1e-8),
     "lipid-panel": (
-        dict(
-            total_cholesterol_mg_dl=250, hdl_mg_dl=40, triglycerides_mg_dl=300, equation="martin-hopkins"
-        ),
+        dict(**PANEL, equation="friedewald"),
         "ldl_mg_dl",
-        163.84615384615384,
+        150.0,
         1e-8,
     ),
     "tdee": (dict(age_years=38, bmr_kcal_day=1697, pal=1.75), "tdee_kcal_day", 2969.75, 1e-8),
@@ -196,21 +206,11 @@ CASES = {
 
 # Different modes of the same contracts, exercised across every transport.
 MODES = [
-    ("lipid-panel", dict(total_cholesterol_mg_dl=250, hdl_mg_dl=40)),
-    (
-        "lipid-panel",
-        dict(total_cholesterol_mg_dl=250, hdl_mg_dl=40, triglycerides_mg_dl=300, equation="sampson"),
-    ),
-    (
-        "lipid-panel",
-        dict(
-            total_cholesterol_mg_dl=250,
-            hdl_mg_dl=40,
-            triglycerides_mg_dl=300,
-            equation="friedewald",
-            fasting=True,
-        ),
-    ),
+    ("lipid-panel", dict(**PANEL, equation="sampson")),
+    ("lipid-panel", dict(**PANEL, equation="martin-hopkins")),
+    ("lipid-panel", PANEL),
+    ("meal-nutrients", meal_example(fiber_g=0)),
+    ("meal-nutrients", meal_example(fiber_g=2)),
     (
         "target-heart-rate",
         dict(
@@ -241,7 +241,7 @@ CASES.update(
         "edible-portion": (dict(purchased_g=250, edible_percent=80), "edible_g", 200, 0),
         "portion-conversion": (dict(quantity=2, unit="serving", serving_g=45), "weight_g", 90, 0),
         "nutrient-conversion": (dict(conversion="vitamin_d_iu_to_mcg", amount=800), "value", 20, 0),
-        "meal-nutrients": (dict(items=[SAMPLE, SAMPLE | dict(id="b", weight_g=50)]), "weight_g", 200, 0),
+        "meal-nutrients": (meal_example(), "weight_g", 200, 0),
         "nutrient-coverage": (
             dict(
                 items=[
@@ -423,14 +423,14 @@ CASES.update(
         ),
         "sleep-variability": (
             dict(
-                timezone="UTC",
+                timezone="Europe/Tallinn",
                 episodes=[
-                    dict(start="2026-03-19T23:00:00Z", end="2026-03-20T07:00:00Z"),
-                    dict(start="2026-03-21T00:00:00Z", end="2026-03-21T07:00:00Z"),
+                    dict(start="2026-12-01T23:50:00+02:00", end="2026-12-02T07:50:00+02:00"),
+                    dict(start="2026-12-03T00:10:00+02:00", end="2026-12-03T08:10:00+02:00"),
                 ],
             ),
             "mean_hours",
-            7.5,
+            8,
             1e-10,
         ),
         "physical-activity-adherence": (

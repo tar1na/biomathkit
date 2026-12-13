@@ -1,6 +1,6 @@
 # Metabolism calculations
 
-BioMathKit 2.0.0rc2 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 2.0.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -566,6 +566,140 @@ Sources include [acc-lipids-2026](../references.md#acc-lipids-2026), [sampson-20
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
 | `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
+### Worked comparison
+
+![The three LDL estimates span 150.00 to 163.85 mg/dL for the same synthetic fasting panel.](../brand/example-ldl.svg)
+
+[Open the notebook](../../examples/biomathkit-tour.ipynb)
+
+### Friedewald
+
+```sh
+curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "total_cholesterol_mg_dl": 250,
+  "hdl_mg_dl": 40,
+  "triglycerides_mg_dl": 300,
+  "fasting": true,
+  "equation": "friedewald"
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'equation': 'friedewald',
+ 'fasting': True,
+ 'hdl_mg_dl': 40,
+ 'total_cholesterol_mg_dl': 250,
+ 'triglycerides_mg_dl': 300}
+print(calculate("lipid-panel", **inputs))
+```
+
+```json
+{
+  "calculator": "lipid-panel",
+  "method": "lipid-panel",
+  "method_version": "1.0.0",
+  "result": {
+    "non_hdl_mg_dl": 210.0,
+    "ldl_mg_dl": 150.0,
+    "vldl_mg_dl": 60.0,
+    "equation": "friedewald",
+    "martin_factor": null,
+    "ratios": {
+      "ldl_hdl": 3.75,
+      "tc_hdl": 6.25,
+      "tg_hdl": 7.5
+    }
+  },
+  "warnings": [
+    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
+  ],
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "acc-lipids-2026",
+      "sampson-2020",
+      "martin-2013",
+      "friedewald-1972",
+      "lipid-ratios"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
+}
+```
+
+### Sampson–NIH
+
+```sh
+curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "total_cholesterol_mg_dl": 250,
+  "hdl_mg_dl": 40,
+  "triglycerides_mg_dl": 300,
+  "fasting": true,
+  "equation": "sampson"
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'equation': 'sampson',
+ 'fasting': True,
+ 'hdl_mg_dl': 40,
+ 'total_cholesterol_mg_dl': 250,
+ 'triglycerides_mg_dl': 300}
+print(calculate("lipid-panel", **inputs))
+```
+
+```json
+{
+  "calculator": "lipid-panel",
+  "method": "lipid-panel",
+  "method_version": "1.0.0",
+  "result": {
+    "non_hdl_mg_dl": 210.0,
+    "ldl_mg_dl": 154.18251627597692,
+    "vldl_mg_dl": 58.89591919660997,
+    "equation": "sampson",
+    "martin_factor": null,
+    "ratios": {
+      "ldl_hdl": 3.854562906899423,
+      "tc_hdl": 6.25,
+      "tg_hdl": 7.5
+    }
+  },
+  "warnings": [
+    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
+  ],
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "acc-lipids-2026",
+      "sampson-2020",
+      "martin-2013",
+      "friedewald-1972",
+      "lipid-ratios"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
+}
+```
+
 ### Martin–Hopkins
 
 ```sh
@@ -575,6 +709,7 @@ curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
   "total_cholesterol_mg_dl": 250,
   "hdl_mg_dl": 40,
   "triglycerides_mg_dl": 300,
+  "fasting": true,
   "equation": "martin-hopkins"
 }'
 ```
@@ -583,6 +718,7 @@ curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
 from biomathkit import calculate
 
 inputs = {'equation': 'martin-hopkins',
+ 'fasting': True,
  'hdl_mg_dl': 40,
  'total_cholesterol_mg_dl': 250,
  'triglycerides_mg_dl': 300}
@@ -635,14 +771,19 @@ curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
   -H 'Content-Type: application/json' \
   -d '{
   "total_cholesterol_mg_dl": 250,
-  "hdl_mg_dl": 40
+  "hdl_mg_dl": 40,
+  "triglycerides_mg_dl": 300,
+  "fasting": true
 }'
 ```
 
 ```python
 from biomathkit import calculate
 
-inputs = {'hdl_mg_dl': 40, 'total_cholesterol_mg_dl': 250}
+inputs = {'fasting': True,
+ 'hdl_mg_dl': 40,
+ 'total_cholesterol_mg_dl': 250,
+ 'triglycerides_mg_dl': 300}
 print(calculate("lipid-panel", **inputs))
 ```
 
@@ -658,131 +799,6 @@ print(calculate("lipid-panel", **inputs))
     "equation": null,
     "martin_factor": null,
     "ratios": {
-      "tc_hdl": 6.25
-    }
-  },
-  "warnings": [
-    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-  ],
-  "evidence": {
-    "type": "published_equation",
-    "references": [
-      "acc-lipids-2026",
-      "sampson-2020",
-      "martin-2013",
-      "friedewald-1972",
-      "lipid-ratios"
-    ],
-    "datasets": {}
-  },
-  "quality": {
-    "complete": true,
-    "missing_inputs": [],
-    "estimated_inputs": []
-  }
-}
-```
-
-### Sampson–NIH
-
-```sh
-curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "total_cholesterol_mg_dl": 250,
-  "hdl_mg_dl": 40,
-  "triglycerides_mg_dl": 300,
-  "equation": "sampson"
-}'
-```
-
-```python
-from biomathkit import calculate
-
-inputs = {'equation': 'sampson',
- 'hdl_mg_dl': 40,
- 'total_cholesterol_mg_dl': 250,
- 'triglycerides_mg_dl': 300}
-print(calculate("lipid-panel", **inputs))
-```
-
-```json
-{
-  "calculator": "lipid-panel",
-  "method": "lipid-panel",
-  "method_version": "1.0.0",
-  "result": {
-    "non_hdl_mg_dl": 210.0,
-    "ldl_mg_dl": 154.18251627597692,
-    "vldl_mg_dl": 58.89591919660997,
-    "equation": "sampson",
-    "martin_factor": null,
-    "ratios": {
-      "ldl_hdl": 3.854562906899423,
-      "tc_hdl": 6.25,
-      "tg_hdl": 7.5
-    }
-  },
-  "warnings": [
-    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-  ],
-  "evidence": {
-    "type": "published_equation",
-    "references": [
-      "acc-lipids-2026",
-      "sampson-2020",
-      "martin-2013",
-      "friedewald-1972",
-      "lipid-ratios"
-    ],
-    "datasets": {}
-  },
-  "quality": {
-    "complete": true,
-    "missing_inputs": [],
-    "estimated_inputs": []
-  }
-}
-```
-
-### Friedewald
-
-```sh
-curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "total_cholesterol_mg_dl": 250,
-  "hdl_mg_dl": 40,
-  "triglycerides_mg_dl": 300,
-  "equation": "friedewald",
-  "fasting": true
-}'
-```
-
-```python
-from biomathkit import calculate
-
-inputs = {'equation': 'friedewald',
- 'fasting': True,
- 'hdl_mg_dl': 40,
- 'total_cholesterol_mg_dl': 250,
- 'triglycerides_mg_dl': 300}
-print(calculate("lipid-panel", **inputs))
-```
-
-```json
-{
-  "calculator": "lipid-panel",
-  "method": "lipid-panel",
-  "method_version": "1.0.0",
-  "result": {
-    "non_hdl_mg_dl": 210.0,
-    "ldl_mg_dl": 150.0,
-    "vldl_mg_dl": 60.0,
-    "equation": "friedewald",
-    "martin_factor": null,
-    "ratios": {
-      "ldl_hdl": 3.75,
       "tc_hdl": 6.25,
       "tg_hdl": 7.5
     }

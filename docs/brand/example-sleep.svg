@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 436" width="1120" height="436" role="img" aria-labelledby="title description">
+<title id="title">Two bedtimes, 20 minutes apart</title>
+<desc id="description">Two nights in Tallinn   ·   The same clock times give two measures of variability.</desc>
+<defs><linearGradient id="ink" x2="1" y2=".6"><stop stop-color="#0b2221"/><stop offset="1" stop-color="#113632"/></linearGradient></defs>
+<rect width="1120" height="436" rx="20" fill="url(#ink)"/>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="48" y="64" text-anchor="start" font-size="42" fill="#f4fbfa" font-weight="700">Two bedtimes, 20 minutes apart</text>
+<text x="48" y="109" text-anchor="start" font-size="27" fill="#b5d3cb" font-weight="400">Two nights in Tallinn   ·   The same clock times give two measures of variability.</text>
+<path d="M 48 138 L 1072 138" stroke="#39635d" stroke-width="2"/>
+<path d="M50 351Q258 131 466 351" fill="none" stroke="#4d7871" stroke-width="4"/><path d="M163 264Q258 219 353 264" fill="none" stroke="#8be2c8" stroke-width="7"/><path d="M 258 212 L 258 254" stroke="#b5d3cb" stroke-width="3"/><text x="258" y="335" text-anchor="middle" font-size="29" fill="#b5d3cb" font-weight="500">Midnight</text><path d="M 514 177 L 514 391" stroke="#39635d" stroke-width="2"/><text x="561" y="203" text-anchor="start" font-size="28" fill="#b5d3cb" font-weight="600">Standard deviation</text><text x="163" y="223" text-anchor="middle" font-size="38" fill="#f4fbfa" font-weight="700">23:50</text><circle cx="163" cy="264" r="15" fill="#dbf6a0" stroke="#0f2a28" stroke-width="5"/><text x="353" y="223" text-anchor="middle" font-size="38" fill="#f4fbfa" font-weight="700">00:10</text><circle cx="353" cy="264" r="15" fill="#dbf6a0" stroke="#0f2a28" stroke-width="5"/><text x="561" y="281" text-anchor="start" font-size="33" fill="#f4fbfa" font-weight="500">Linear</text><text x="1070" y="281" text-anchor="end" font-size="46" fill="#f4fbfa" font-weight="700">710 min</text><text x="561" y="364" text-anchor="start" font-size="33" fill="#8be2c8" font-weight="500">Circular</text><text x="1070" y="364" text-anchor="end" font-size="46" fill="#8be2c8" font-weight="700">≈ 10 min</text>
+</g></svg>

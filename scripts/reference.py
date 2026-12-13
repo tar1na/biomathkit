@@ -158,6 +158,32 @@ def endpoint(m):
         *table(m["responseSchema"]),
         "",
     ]
+    charts = {
+        "lipid-panel": (
+            "ldl",
+            "The three LDL estimates span 150.00 to 163.85 mg/dL for the same synthetic fasting panel.",
+        ),
+        "meal-nutrients": (
+            "meal",
+            "A blank fiber field gives an unknown total. Zero gives 6 g and 2 g gives 8 g.",
+        ),
+        "sleep-variability": (
+            "sleep",
+            "For 23:50 and 00:10 the circular standard deviation is about 10 minutes.",
+        ),
+    }
+    if slug in charts:
+        name, description = charts[slug]
+        lines.extend(
+            [
+                "### Worked comparison",
+                "",
+                f"![{description}](../brand/example-{name}.svg)",
+                "",
+                "[Open the notebook](../../examples/biomathkit-tour.ipynb)",
+                "",
+            ]
+        )
     for case in m["scenarios"]:
         lines.extend(
             [

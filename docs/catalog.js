@@ -12065,11 +12065,11 @@ const catalog = {
       "scenarios": [
         {
           "examples": {
-            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"equation\": \"martin-hopkins\"\n}'",
-            "json": "{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"equation\": \"martin-hopkins\"\n}",
-            "python": "from biomathkit import calculate\n\ninputs = {'equation': 'martin-hopkins',\n 'hdl_mg_dl': 40,\n 'total_cholesterol_mg_dl': 250,\n 'triglycerides_mg_dl': 300}\nprint(calculate(\"lipid-panel\", **inputs))"
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"fasting\": true,\n  \"equation\": \"friedewald\"\n}'",
+            "json": "{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"fasting\": true,\n  \"equation\": \"friedewald\"\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'equation': 'friedewald',\n 'fasting': True,\n 'hdl_mg_dl': 40,\n 'total_cholesterol_mg_dl': 250,\n 'triglycerides_mg_dl': 300}\nprint(calculate(\"lipid-panel\", **inputs))"
           },
-          "label": "Martin–Hopkins",
+          "label": "Friedewald",
           "response": {
             "calculator": "lipid-panel",
             "evidence": {
@@ -12091,58 +12091,16 @@ const catalog = {
               "missing_inputs": []
             },
             "result": {
-              "equation": "martin-hopkins",
-              "ldl_mg_dl": 163.84615384615384,
-              "martin_factor": 6.5,
-              "non_hdl_mg_dl": 210.0,
-              "ratios": {
-                "ldl_hdl": 4.096153846153846,
-                "tc_hdl": 6.25,
-                "tg_hdl": 7.5
-              },
-              "vldl_mg_dl": 46.15384615384615
-            },
-            "warnings": [
-              "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-            ]
-          }
-        },
-        {
-          "examples": {
-            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40\n}'",
-            "json": "{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40\n}",
-            "python": "from biomathkit import calculate\n\ninputs = {'hdl_mg_dl': 40, 'total_cholesterol_mg_dl': 250}\nprint(calculate(\"lipid-panel\", **inputs))"
-          },
-          "label": "Non-HDL only",
-          "response": {
-            "calculator": "lipid-panel",
-            "evidence": {
-              "datasets": {},
-              "references": [
-                "acc-lipids-2026",
-                "sampson-2020",
-                "martin-2013",
-                "friedewald-1972",
-                "lipid-ratios"
-              ],
-              "type": "published_equation"
-            },
-            "method": "lipid-panel",
-            "method_version": "1.0.0",
-            "quality": {
-              "complete": true,
-              "estimated_inputs": [],
-              "missing_inputs": []
-            },
-            "result": {
-              "equation": null,
-              "ldl_mg_dl": null,
+              "equation": "friedewald",
+              "ldl_mg_dl": 150.0,
               "martin_factor": null,
               "non_hdl_mg_dl": 210.0,
               "ratios": {
-                "tc_hdl": 6.25
+                "ldl_hdl": 3.75,
+                "tc_hdl": 6.25,
+                "tg_hdl": 7.5
               },
-              "vldl_mg_dl": null
+              "vldl_mg_dl": 60.0
             },
             "warnings": [
               "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
@@ -12151,9 +12109,9 @@ const catalog = {
         },
         {
           "examples": {
-            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"equation\": \"sampson\"\n}'",
-            "json": "{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"equation\": \"sampson\"\n}",
-            "python": "from biomathkit import calculate\n\ninputs = {'equation': 'sampson',\n 'hdl_mg_dl': 40,\n 'total_cholesterol_mg_dl': 250,\n 'triglycerides_mg_dl': 300}\nprint(calculate(\"lipid-panel\", **inputs))"
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"fasting\": true,\n  \"equation\": \"sampson\"\n}'",
+            "json": "{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"fasting\": true,\n  \"equation\": \"sampson\"\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'equation': 'sampson',\n 'fasting': True,\n 'hdl_mg_dl': 40,\n 'total_cholesterol_mg_dl': 250,\n 'triglycerides_mg_dl': 300}\nprint(calculate(\"lipid-panel\", **inputs))"
           },
           "label": "Sampson–NIH",
           "response": {
@@ -12195,11 +12153,11 @@ const catalog = {
         },
         {
           "examples": {
-            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"equation\": \"friedewald\",\n  \"fasting\": true\n}'",
-            "json": "{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"equation\": \"friedewald\",\n  \"fasting\": true\n}",
-            "python": "from biomathkit import calculate\n\ninputs = {'equation': 'friedewald',\n 'fasting': True,\n 'hdl_mg_dl': 40,\n 'total_cholesterol_mg_dl': 250,\n 'triglycerides_mg_dl': 300}\nprint(calculate(\"lipid-panel\", **inputs))"
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"fasting\": true,\n  \"equation\": \"martin-hopkins\"\n}'",
+            "json": "{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"fasting\": true,\n  \"equation\": \"martin-hopkins\"\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'equation': 'martin-hopkins',\n 'fasting': True,\n 'hdl_mg_dl': 40,\n 'total_cholesterol_mg_dl': 250,\n 'triglycerides_mg_dl': 300}\nprint(calculate(\"lipid-panel\", **inputs))"
           },
-          "label": "Friedewald",
+          "label": "Martin–Hopkins",
           "response": {
             "calculator": "lipid-panel",
             "evidence": {
@@ -12221,16 +12179,59 @@ const catalog = {
               "missing_inputs": []
             },
             "result": {
-              "equation": "friedewald",
-              "ldl_mg_dl": 150.0,
-              "martin_factor": null,
+              "equation": "martin-hopkins",
+              "ldl_mg_dl": 163.84615384615384,
+              "martin_factor": 6.5,
               "non_hdl_mg_dl": 210.0,
               "ratios": {
-                "ldl_hdl": 3.75,
+                "ldl_hdl": 4.096153846153846,
                 "tc_hdl": 6.25,
                 "tg_hdl": 7.5
               },
-              "vldl_mg_dl": 60.0
+              "vldl_mg_dl": 46.15384615384615
+            },
+            "warnings": [
+              "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
+            ]
+          }
+        },
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"fasting\": true\n}'",
+            "json": "{\n  \"total_cholesterol_mg_dl\": 250,\n  \"hdl_mg_dl\": 40,\n  \"triglycerides_mg_dl\": 300,\n  \"fasting\": true\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'fasting': True,\n 'hdl_mg_dl': 40,\n 'total_cholesterol_mg_dl': 250,\n 'triglycerides_mg_dl': 300}\nprint(calculate(\"lipid-panel\", **inputs))"
+          },
+          "label": "Non-HDL only",
+          "response": {
+            "calculator": "lipid-panel",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "acc-lipids-2026",
+                "sampson-2020",
+                "martin-2013",
+                "friedewald-1972",
+                "lipid-ratios"
+              ],
+              "type": "published_equation"
+            },
+            "method": "lipid-panel",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "equation": null,
+              "ldl_mg_dl": null,
+              "martin_factor": null,
+              "non_hdl_mg_dl": 210.0,
+              "ratios": {
+                "tc_hdl": 6.25,
+                "tg_hdl": 7.5
+              },
+              "vldl_mg_dl": null
             },
             "warnings": [
               "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
@@ -13281,11 +13282,58 @@ const catalog = {
       "scenarios": [
         {
           "examples": {
-            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/meal-nutrients \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"items\": [\n    {\n      \"id\": \"a\",\n      \"weight_g\": 150,\n      \"basis\": \"per_100g\",\n      \"nutrients\": {\n        \"energy_kcal\": 296,\n        \"protein_g\": 2.7\n      }\n    },\n    {\n      \"id\": \"b\",\n      \"weight_g\": 50,\n      \"basis\": \"per_100g\",\n      \"nutrients\": {\n        \"energy_kcal\": 296,\n        \"protein_g\": 2.7\n      }\n    }\n  ]\n}'",
-            "json": "{\n  \"items\": [\n    {\n      \"id\": \"a\",\n      \"weight_g\": 150,\n      \"basis\": \"per_100g\",\n      \"nutrients\": {\n        \"energy_kcal\": 296,\n        \"protein_g\": 2.7\n      }\n    },\n    {\n      \"id\": \"b\",\n      \"weight_g\": 50,\n      \"basis\": \"per_100g\",\n      \"nutrients\": {\n        \"energy_kcal\": 296,\n        \"protein_g\": 2.7\n      }\n    }\n  ]\n}",
-            "python": "from biomathkit import calculate\n\ninputs = {'items': [{'basis': 'per_100g',\n            'id': 'a',\n            'nutrients': {'energy_kcal': 296, 'protein_g': 2.7},\n            'weight_g': 150},\n           {'basis': 'per_100g',\n            'id': 'b',\n            'nutrients': {'energy_kcal': 296, 'protein_g': 2.7},\n            'weight_g': 50}]}\nprint(calculate(\"meal-nutrients\", **inputs))"
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/meal-nutrients \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"items\": [\n    {\n      \"id\": \"a\",\n      \"weight_g\": 150,\n      \"basis\": \"per_100g\",\n      \"nutrients\": {\n        \"energy_kcal\": 160,\n        \"fiber_g\": 4\n      }\n    },\n    {\n      \"id\": \"b\",\n      \"weight_g\": 50,\n      \"basis\": \"consumed\",\n      \"nutrients\": {\n        \"energy_kcal\": 60\n      }\n    }\n  ]\n}'",
+            "json": "{\n  \"items\": [\n    {\n      \"id\": \"a\",\n      \"weight_g\": 150,\n      \"basis\": \"per_100g\",\n      \"nutrients\": {\n        \"energy_kcal\": 160,\n        \"fiber_g\": 4\n      }\n    },\n    {\n      \"id\": \"b\",\n      \"weight_g\": 50,\n      \"basis\": \"consumed\",\n      \"nutrients\": {\n        \"energy_kcal\": 60\n      }\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'items': [{'basis': 'per_100g',\n            'id': 'a',\n            'nutrients': {'energy_kcal': 160, 'fiber_g': 4},\n            'weight_g': 150},\n           {'basis': 'consumed',\n            'id': 'b',\n            'nutrients': {'energy_kcal': 60},\n            'weight_g': 50}]}\nprint(calculate(\"meal-nutrients\", **inputs))"
           },
-          "label": "Example",
+          "label": "Fiber unknown",
+          "response": {
+            "calculator": "meal-nutrients",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "usda-portion",
+                "faorecipe"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "edible-meal",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": false,
+              "estimated_inputs": [],
+              "missing_inputs": [
+                "b/fiber_g"
+              ]
+            },
+            "result": {
+              "amounts": {
+                "energy_kcal": 300.0,
+                "fiber_g": null
+              },
+              "combined": {},
+              "coverage": {
+                "energy_kcal": 1.0,
+                "fiber_g": 0.75
+              },
+              "known": {
+                "energy_kcal": 300.0,
+                "fiber_g": 6.0
+              },
+              "weight_g": 200.0
+            },
+            "warnings": [
+              "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
+            ]
+          }
+        },
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/meal-nutrients \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"items\": [\n    {\n      \"id\": \"a\",\n      \"weight_g\": 150,\n      \"basis\": \"per_100g\",\n      \"nutrients\": {\n        \"energy_kcal\": 160,\n        \"fiber_g\": 4\n      }\n    },\n    {\n      \"id\": \"b\",\n      \"weight_g\": 50,\n      \"basis\": \"consumed\",\n      \"nutrients\": {\n        \"energy_kcal\": 60,\n        \"fiber_g\": 0\n      }\n    }\n  ]\n}'",
+            "json": "{\n  \"items\": [\n    {\n      \"id\": \"a\",\n      \"weight_g\": 150,\n      \"basis\": \"per_100g\",\n      \"nutrients\": {\n        \"energy_kcal\": 160,\n        \"fiber_g\": 4\n      }\n    },\n    {\n      \"id\": \"b\",\n      \"weight_g\": 50,\n      \"basis\": \"consumed\",\n      \"nutrients\": {\n        \"energy_kcal\": 60,\n        \"fiber_g\": 0\n      }\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'items': [{'basis': 'per_100g',\n            'id': 'a',\n            'nutrients': {'energy_kcal': 160, 'fiber_g': 4},\n            'weight_g': 150},\n           {'basis': 'consumed',\n            'id': 'b',\n            'nutrients': {'energy_kcal': 60, 'fiber_g': 0},\n            'weight_g': 50}]}\nprint(calculate(\"meal-nutrients\", **inputs))"
+          },
+          "label": "Fiber reported as zero",
           "response": {
             "calculator": "meal-nutrients",
             "evidence": {
@@ -13305,17 +13353,62 @@ const catalog = {
             },
             "result": {
               "amounts": {
-                "energy_kcal": 592.0,
-                "protein_g": 5.4
+                "energy_kcal": 300.0,
+                "fiber_g": 6.0
               },
               "combined": {},
               "coverage": {
                 "energy_kcal": 1.0,
-                "protein_g": 1.0
+                "fiber_g": 1.0
               },
               "known": {
-                "energy_kcal": 592.0,
-                "protein_g": 5.4
+                "energy_kcal": 300.0,
+                "fiber_g": 6.0
+              },
+              "weight_g": 200.0
+            },
+            "warnings": [
+              "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
+            ]
+          }
+        },
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/meal-nutrients \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"items\": [\n    {\n      \"id\": \"a\",\n      \"weight_g\": 150,\n      \"basis\": \"per_100g\",\n      \"nutrients\": {\n        \"energy_kcal\": 160,\n        \"fiber_g\": 4\n      }\n    },\n    {\n      \"id\": \"b\",\n      \"weight_g\": 50,\n      \"basis\": \"consumed\",\n      \"nutrients\": {\n        \"energy_kcal\": 60,\n        \"fiber_g\": 2\n      }\n    }\n  ]\n}'",
+            "json": "{\n  \"items\": [\n    {\n      \"id\": \"a\",\n      \"weight_g\": 150,\n      \"basis\": \"per_100g\",\n      \"nutrients\": {\n        \"energy_kcal\": 160,\n        \"fiber_g\": 4\n      }\n    },\n    {\n      \"id\": \"b\",\n      \"weight_g\": 50,\n      \"basis\": \"consumed\",\n      \"nutrients\": {\n        \"energy_kcal\": 60,\n        \"fiber_g\": 2\n      }\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'items': [{'basis': 'per_100g',\n            'id': 'a',\n            'nutrients': {'energy_kcal': 160, 'fiber_g': 4},\n            'weight_g': 150},\n           {'basis': 'consumed',\n            'id': 'b',\n            'nutrients': {'energy_kcal': 60, 'fiber_g': 2},\n            'weight_g': 50}]}\nprint(calculate(\"meal-nutrients\", **inputs))"
+          },
+          "label": "Fiber reported as 2 g",
+          "response": {
+            "calculator": "meal-nutrients",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "usda-portion",
+                "faorecipe"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "edible-meal",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "amounts": {
+                "energy_kcal": 300.0,
+                "fiber_g": 8.0
+              },
+              "combined": {},
+              "coverage": {
+                "energy_kcal": 1.0,
+                "fiber_g": 1.0
+              },
+              "known": {
+                "energy_kcal": 300.0,
+                "fiber_g": 8.0
               },
               "weight_g": 200.0
             },
@@ -19635,9 +19728,9 @@ const catalog = {
       "scenarios": [
         {
           "examples": {
-            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/sleep-variability \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"timezone\": \"UTC\",\n  \"episodes\": [\n    {\n      \"start\": \"2026-03-19T23:00:00Z\",\n      \"end\": \"2026-03-20T07:00:00Z\"\n    },\n    {\n      \"start\": \"2026-03-21T00:00:00Z\",\n      \"end\": \"2026-03-21T07:00:00Z\"\n    }\n  ]\n}'",
-            "json": "{\n  \"timezone\": \"UTC\",\n  \"episodes\": [\n    {\n      \"start\": \"2026-03-19T23:00:00Z\",\n      \"end\": \"2026-03-20T07:00:00Z\"\n    },\n    {\n      \"start\": \"2026-03-21T00:00:00Z\",\n      \"end\": \"2026-03-21T07:00:00Z\"\n    }\n  ]\n}",
-            "python": "from biomathkit import calculate\n\ninputs = {'episodes': [{'end': '2026-03-20T07:00:00Z',\n               'start': '2026-03-19T23:00:00Z'},\n              {'end': '2026-03-21T07:00:00Z',\n               'start': '2026-03-21T00:00:00Z'}],\n 'timezone': 'UTC'}\nprint(calculate(\"sleep-variability\", **inputs))"
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/sleep-variability \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"timezone\": \"Europe/Tallinn\",\n  \"episodes\": [\n    {\n      \"start\": \"2026-12-01T23:50:00+02:00\",\n      \"end\": \"2026-12-02T07:50:00+02:00\"\n    },\n    {\n      \"start\": \"2026-12-03T00:10:00+02:00\",\n      \"end\": \"2026-12-03T08:10:00+02:00\"\n    }\n  ]\n}'",
+            "json": "{\n  \"timezone\": \"Europe/Tallinn\",\n  \"episodes\": [\n    {\n      \"start\": \"2026-12-01T23:50:00+02:00\",\n      \"end\": \"2026-12-02T07:50:00+02:00\"\n    },\n    {\n      \"start\": \"2026-12-03T00:10:00+02:00\",\n      \"end\": \"2026-12-03T08:10:00+02:00\"\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'episodes': [{'end': '2026-12-02T07:50:00+02:00',\n               'start': '2026-12-01T23:50:00+02:00'},\n              {'end': '2026-12-03T08:10:00+02:00',\n               'start': '2026-12-03T00:10:00+02:00'}],\n 'timezone': 'Europe/Tallinn'}\nprint(calculate(\"sleep-variability\", **inputs))"
           },
           "label": "Example",
           "response": {
@@ -19657,11 +19750,11 @@ const catalog = {
               "missing_inputs": []
             },
             "result": {
-              "duration_sd_hours": 0.5,
-              "mean_hours": 7.5,
-              "midpoint_sd_hours": 0.2500893295020172,
-              "onset_sd_hours": 0.5007167126748865,
-              "wake_sd_hours": -0.0
+              "duration_sd_hours": 0.0,
+              "mean_hours": 8.0,
+              "midpoint_sd_hours": 0.1666931204841157,
+              "onset_sd_hours": 0.16669312048410595,
+              "wake_sd_hours": 0.16669312048410595
             },
             "warnings": [
               "One main sleep interval per night in chronological order. Duration spans onset to wake. Opposing clock times with no resultant direction return null."
@@ -22125,6 +22218,19 @@ const catalog = {
       ]
     }
   ],
+  "optional": [
+    "aap.json",
+    "bfa.json",
+    "bmi.json",
+    "dri.json",
+    "hc.json",
+    "hfa.json",
+    "len.json",
+    "wei.json",
+    "wfa.json",
+    "wfh.json",
+    "wfl.json"
+  ],
   "sources": {
     "aap-2017": "https://doi.org/10.1542/peds.2017-1904",
     "abi-2012": "https://pubmed.ncbi.nlm.nih.gov/23159553/",
@@ -22211,5 +22317,5 @@ const catalog = {
     "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028",
     "who-waist": "https://www.who.int/publications/i/item/9789241501491"
   },
-  "version": "2.0.0rc2"
+  "version": "2.0.0"
 };

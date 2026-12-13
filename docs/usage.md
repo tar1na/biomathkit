@@ -2,6 +2,8 @@
 
 [Calculator index](calculators.md) · [HTTP API](api.md) · [MCP](mcp.md) · [Operations](operations.md)
 
+Explore [three worked examples in the notebook](../examples/biomathkit-tour.ipynb) or go straight to [LDL estimates](api/metabolism.md#lipid-panel), [meal totals](api/food.md#meal-nutrients) or [bedtimes across midnight](api/lifestyle.md#sleep-variability). All three run with the base installation.
+
 ## Choose an interface
 
 Python calls run in your own process. Install the base wheel to call `calculate` and inspect `REGISTRY`. Use the API extra for a long-running HTTP service. Use the MCP extra to run an agent tool process. The [README](../README.md) shows how to install each option.

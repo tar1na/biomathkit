@@ -75,7 +75,7 @@ def test_publication_review():
         assert jobs["review"]["uses"] == "./.github/workflows/review.yml"
 
 
-def test_science_waiver_is_scoped_to_the_owner_and_first_release():
+def test_science_waiver_is_scoped_to_owner_and_exact_versions():
     reviews = {k: dict(reviewer="test", evidence="fixture", decision="cleared") for k in CHECKS}
     waiver = dict(reviewer="Teemu Arina", evidence="fixture", decision="waived", version="1.0.0")
     reviews["scientific_review"] = waiver
@@ -105,3 +105,17 @@ def test_preview_policy():
     assert blockers("v" + v, v, record | {"channel": "stable"}, preview=True)
     reviews["nutrition_and_lifestyle"]["decision"] = "pending"
     assert blockers("v" + v, v, record, preview=True)
+
+
+def test_stable_v2_science_decision_cannot_waive_other_reviews():
+    reviews = {k: dict(reviewer="test", evidence="fixture", decision="cleared") for k in CHECKS}
+    reviews["scientific_review"] = dict(
+        reviewer="Teemu Arina", evidence="fixture", decision="waived", version="2.0.0"
+    )
+    record = dict(version="2.0.0", review=reviews)
+    assert not blockers("v2.0.0", "2.0.0", record)
+    reviews["scientific_review"]["version"] = "2.0.1"
+    assert blockers("v2.0.1", "2.0.1", record | {"version": "2.0.1"})
+    reviews["scientific_review"]["version"] = "2.0.0"
+    reviews["nutrition_and_lifestyle"] = reviews["scientific_review"].copy()
+    assert blockers("v2.0.0", "2.0.0", record)

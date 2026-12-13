@@ -2,7 +2,9 @@
 
 import argparse
 import concurrent.futures
+import hashlib
 import json
+import math
 import random
 import re
 from pathlib import Path
@@ -130,6 +132,30 @@ def probe(router, model):
         raise RequestFailure("no final text")
 
 
+def frozen_protocol():
+    """Check the published key before using its exact values on every platform."""
+    data = Path(__file__).with_name("protocol.json").read_bytes()
+    if (
+        hashlib.sha256(data).hexdigest()
+        != "85ae7e1d1d4c422ee3a13a8a976e3f79ce4638c2567f0f701b4379b4e6df0380"
+    ):
+        raise ValueError("Frozen protocol checksum mismatch")
+    saved = json.loads(data)
+    local = json.loads(json.dumps(protocol()))
+    # Platform math libraries can round log, exp and cos differently.
+    # Only floating-point key values may vary. Never change the scoring threshold.
+    for expected, actual in zip(saved["cases"], local["cases"], strict=True):
+        x, y = expected["expected"], actual["expected"]
+        if type(x) is float and type(y) is float and math.isclose(x, y, rel_tol=1e-12, abs_tol=1e-12):
+            actual["expected"] = x
+        if actual != expected:
+            raise ValueError(f"Calculation benchmark changed at {expected['id']}")
+    if local != saved:
+        fields = sorted(k for k in local.keys() | saved.keys() if local.get(k) != saved.get(k))
+        raise ValueError(f"Benchmark protocol differs in {fields}")
+    return saved
+
+
 def run():
     cli = argparse.ArgumentParser()
     cli.add_argument("directory", type=Path)
@@ -149,11 +175,7 @@ def run():
     else:
         path, models = args.directory, tuple(LABELS)
     path.mkdir(exist_ok=True, parents=True)
-    spec = dict(protocol(), models=models)
-    if json.loads((Path(__file__).parent / "protocol.json").read_text()) != json.loads(
-        json.dumps(protocol())
-    ):
-        raise ValueError("Original protocol changed")
+    spec = dict(frozen_protocol(), models=models)
     dest = path / "protocol.json"
     frozen = json.dumps(spec, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
     if dest.exists() and dest.read_text() != frozen:

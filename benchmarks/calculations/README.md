@@ -88,6 +88,8 @@ uv run --no-project --python 3.14 --with biomathkit==2.0.0 --with httpx==0.29.0 
 
 [The evaluator](evaluate.py) contains the prompts, tool interface, parser, scoring and request limits. [The report generator](report.py) rejects missing and duplicate trials, compares the frozen protocol to the current code, checks reported model IDs, verifies input hashes and replays successful calls. The protocol SHA-256 for the published run is `85ae7e1d1d4c422ee3a13a8a976e3f79ce4638c2567f0f701b4379b4e6df0380`.
 
+Replay verifies the SHA-256 digest of the published protocol. The independent formulas can produce tiny rounding differences on different platforms. Only recomputed floating-point reference values may differ, with relative and absolute tolerances of 1e-12. The scorer always uses the exact saved values. Questions, prompts, calculator inputs and scores remain unchanged.
+
 ### Run a new paid evaluation
 
 Set `BMK_BENCH_URL` to an HTTPS chat API base including its version path and supply `BMK_BENCH_KEY` through your environment. Use a fresh private directory for each run. These commands send synthetic questions to external providers and incur charges. Set your own spending limits at the provider. The script’s cost guard relies on optional router headers and cannot guarantee a hard cap.

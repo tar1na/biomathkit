@@ -1,9 +1,11 @@
 """Offline regression tests. No endpoint, credentials or paid requests needed."""
 
 import json
+import math
 from pathlib import Path
 from unittest.mock import Mock
 
+import additional
 import httpx
 import pytest
 from additional import LABELS, AdditionalRouter, probe
@@ -157,3 +159,19 @@ def test_streamed_text_preserves_answer_and_rejects_partial_responses():
         replay(prefix)
     with pytest.raises(RequestFailure, match="model_mismatch"):
         replay(prefix + frame("fallback", "12}", "stop") + "data: [DONE]\n")
+
+
+def test_platform_rounding_does_not_change_frozen_key(monkeypatch):
+    saved = json.loads((ROOT / "protocol.json").read_text())
+    local = json.loads(json.dumps(additional.protocol()))
+    monkeypatch.setattr(additional, "protocol", lambda: local)
+    case = local["cases"][27]
+    case["expected"] = math.nextafter(case["expected"], math.inf)
+    assert additional.frozen_protocol() == saved
+    case["expected"] += 0.00001
+    with pytest.raises(ValueError, match="Q28"):
+        additional.frozen_protocol()
+    case["expected"] = saved["cases"][27]["expected"]
+    case["question"] += "?"
+    with pytest.raises(ValueError, match="Q28"):
+        additional.frozen_protocol()

@@ -8,12 +8,13 @@ from collections import Counter
 from pathlib import Path
 from statistics import quantiles
 
-from additional import LABELS, filename
-from evaluate import ARMS, CASES, MODELS, correct, menu, parse, protocol, validate
+from additional import LABELS, filename, frozen_protocol
+from evaluate import ARMS, MODELS, correct, menu, parse, validate
 
 from biomathkit import REGISTRY, calculate
 
 BASE = Path(__file__).parent
+CASES = json.loads((BASE / "protocol.json").read_text())["cases"]
 NAMES = dict(zip(MODELS, ["GPT-6.2 Sol", "Claude Opus 5.5", "Gemini 4 Argon"], strict=True))
 DOMAINS = list(dict.fromkeys(c["domain"] for c in CASES))
 
@@ -26,7 +27,7 @@ def require(condition, reason):
 def audit(spec, records, models=MODELS, unavailable=()):
     validate()
     require(
-        spec == json.loads(json.dumps(dict(protocol(), models=models))),
+        spec == dict(frozen_protocol(), models=list(models)),
         "Protocol or code differs from the frozen run",
     )
     rows = {}

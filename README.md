@@ -466,7 +466,21 @@ Try this prompt with the [local MCP tools](docs/mcp.md).
 
 The [BioMathKit agent skill](https://github.com/tar1na/biomathkit/tree/main/skills/biomathkit) guides an AI through unit checks, equation selection and missing values. It asks the agent to display the structured result and check every number in its explanation against that result. This matters even after a successful tool call, as [the benchmark](#how-often-did-calculator-access-improve-the-answer) illustrates.
 
-Copy the entire `skills/biomathkit` folder into your agent’s skills directory. For Codex, use `~/.codex/skills/biomathkit/` and start a new session. Give the agent access to the MCP server above or the [installed CLI](#quick-start). The skill contains instructions and examples. The calculator runs separately.
+With Node.js installed, run the [Skills CLI](https://skills.sh/docs/cli) from your project directory.
+
+```sh
+npx skills add tar1na/biomathkit --skill biomathkit
+```
+
+Choose your agent and select **Project** for this repository or **Global** for all your projects.
+
+**Using Codex without Node.js?** Paste this into Codex instead.
+
+```text
+$skill-installer install https://github.com/tar1na/biomathkit/tree/main/skills/biomathkit
+```
+
+The skill provides instructions and examples. Give your agent access to the [local MCP server](#local-mcp-server) or the [installed CLI](#quick-start) to run calculations.
 
 Try this prompt with the skill enabled.
 

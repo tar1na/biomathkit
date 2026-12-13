@@ -2,7 +2,31 @@
 
 ## Optional agent skill
 
-For a skill-aware client, copy the complete [BioMathKit skill folder](https://github.com/tar1na/biomathkit/tree/main/skills/biomathkit) into the client’s skills directory. It includes worked examples with JSON requests and captured results for lipids, meals and sleep. The instructions also work with the local CLI if MCP is unavailable.
+The [BioMathKit skill](https://github.com/tar1na/biomathkit/tree/main/skills/biomathkit) guides an agent through input checks, method selection and reporting. It includes worked examples for lipids, meals and sleep. Calculations require a configured MCP server or the installed BioMathKit CLI.
+
+### Install with the Skills CLI
+
+With Node.js installed, run this command from your project directory.
+
+```sh
+npx skills add tar1na/biomathkit --skill biomathkit
+```
+
+Select your agent and installation scope. Choose **Project** for the current repository or **Global** to use the skill across projects. Check the installation with `npx skills list` for a project or `npx skills list -g` for a global installation.
+
+To target a specific agent, append `-a codex` or `-a claude-code` to the install command. See the [Skills CLI documentation](https://skills.sh/docs/cli) for more options.
+
+### Install from Codex without Node.js
+
+Paste this request into Codex instead of running a shell command.
+
+```text
+$skill-installer install https://github.com/tar1na/biomathkit/tree/main/skills/biomathkit
+```
+
+### Check the result
+
+Try the [synthetic meal example](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/nutrition.md) with the skill enabled. Confirm that the fiber total remains null and that the known subtotal stays separate.
 
 If your client can render a structured response directly, show that object alongside the explanation. The agent can choose the right method and still misreport the answer. In [one benchmark case](https://github.com/tar1na/biomathkit/blob/v2.0.1/benchmarks/calculations/results.md#q48--laboratory), the tool returned a divisor of 7.0 and the model wrote 6.9. The benchmark predates this skill and did not measure its effect.
 

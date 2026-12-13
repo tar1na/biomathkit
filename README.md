@@ -29,7 +29,7 @@ BioMathKit 2.0.2 provides 74 calculations to Python, the command line, HTTP and 
 
 **11 of 12 models answered more questions correctly with BioMathKit.**
 
-> **AI can still hallucinate after using a tool correctly.** Claude Opus 5.5 was the only model whose accuracy fell, from **98.3%** to **96.7%**. On [the LDL divisor question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md#q48--laboratory), Claude answered **7.0** on its own. It then supplied the correct inputs to BioMathKit in a separate trial. BioMathKit returned **7.0**, but Claude reported **6.9**. That reporting error accounts for the entire one-question drop.
+> **AI can still hallucinate after using a tool correctly.** Claude Opus 5.5 was the only model whose accuracy fell, from **98.3%** to **96.7%**. On [the LDL divisor question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md#q48--laboratory), Claude answered **7.0** on its own. It then supplied the correct inputs to BioMathKit in a separate trial. BioMathKit returned **7.0**, but Claude reported **6.9**. That single reporting error accounts for the entire drop of **1.7 percentage points**. Claude could report 7.0 on another run.
 
 We gave each model the same 60 synthetic questions twice, once without tools and once with access to BioMathKit 2.0.0. We scored the model’s final answer, even when it ignored the tool or reported a different number.
 

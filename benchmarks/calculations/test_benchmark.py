@@ -60,6 +60,8 @@ def test_published_tables():
     assert len(rows) == 360
     results, table = build(rows)
     assert results == (ROOT / "results.md").read_text()
+    # Compute the change before rounding the two displayed percentages.
+    assert ("Claude Opus 5.5", "98.3%", "96.7%", "-1.7 pp") in table
     assert readme_table(table) in (ROOT.parents[1] / "README.md").read_text()
     with pytest.raises(ValueError, match="Incomplete"):
         audit(spec, records[:-1])

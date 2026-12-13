@@ -20,6 +20,22 @@ For health and bioinformatics questions that depend on a calculation, [giving an
 
 BioMathKit 2.0.0 brings 74 calculations to Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
 
+## How often did calculator access improve the answer?
+
+We gave each model the same **60 synthetic questions** twice, once without tools and once with access to BioMathKit 2.0.0. We scored the model’s final answer, including cases where it ignored the tool or reported a different number.
+
+| Model | Without tools | With BioMathKit | Change |
+|---|---:|---:|---:|
+| GPT-6.2 Sol | 54/60 (90.0%) | 59/60 (98.3%) | +8.3 pp |
+| Claude Opus 5.5 | 59/60 (98.3%) | 58/60 (96.7%) | -1.7 pp |
+| Gemini 4 Argon | 53/60 (88.3%) | 60/60 (100.0%) | +11.7 pp |
+
+Across the three models, accuracy went from **92.2% (166/180)** to **98.3% (177/180)**. The change column shows percentage points. Claude had one fewer correct answer with tool access. On [the LDL divisor question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md#q48--laboratory), the calculator returned 7 and Claude answered 6.9.
+
+We tested 45 calculators on 13 December 2026, once per question and condition. The assisted models received a shortlist of relevant tools and could take extra turns. We allowed 1% numerical error with a minimum tolerance of 0.001 and required exact answers on three questions. This small benchmark does not establish clinical validity.
+
+[See all 60 questions and results](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md) · [Methods, limitations and reproducible data](https://github.com/tar1na/biomathkit/tree/main/benchmarks/calculations)
+
 ## Can you reproduce the number?
 
 A synthetic lab report gives an estimated LDL cholesterol of **150 mg/dL**. Which equation reproduces it? Start with the same fasting sample for all three estimates.

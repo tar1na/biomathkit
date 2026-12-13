@@ -1,0 +1,1268 @@
+{
+  "cases": [
+    {
+      "calculator": "food-portion",
+      "domain": "Food",
+      "expected": 452.01,
+      "field": "amounts.energy_kcal",
+      "id": "Q01",
+      "inputs": {
+        "basis": "per_100g",
+        "nutrients": {
+          "energy_kcal": 247
+        },
+        "weight_g": 183
+      },
+      "question": "A 183 g edible portion has 247 kcal per 100 g. How many kcal are in the portion?"
+    },
+    {
+      "calculator": "edible-portion",
+      "domain": "Food",
+      "expected": 631.4499999999999,
+      "field": "edible_g",
+      "id": "Q02",
+      "inputs": {
+        "edible_percent": 73,
+        "purchased_g": 865
+      },
+      "question": "With a purchased weight of 865 g and an edible fraction of 73%, how many grams are edible?"
+    },
+    {
+      "calculator": "portion-conversion",
+      "domain": "Food",
+      "expected": 3.1092307692307695,
+      "field": "servings",
+      "id": "Q03",
+      "inputs": {
+        "density_g_ml": 1.032,
+        "quantity": 235,
+        "serving_g": 78,
+        "unit": "ml"
+      },
+      "question": "A liquid has density 1.032 g/mL. How many 78 g servings are in 235 mL?"
+    },
+    {
+      "calculator": "meal-energy",
+      "domain": "Food",
+      "expected": 217.39999999999998,
+      "field": "energy_kcal",
+      "id": "Q04",
+      "inputs": {
+        "available_carbohydrate_g": 21.3,
+        "fat_g": 8.6,
+        "protein_g": 13.7
+      },
+      "question": "A prepared portion has 21.3 g available carbohydrate, 13.7 g protein and 8.6 g fat. Use general Atwater factors. Return kcal."
+    },
+    {
+      "calculator": "food-label-energy",
+      "domain": "Food",
+      "expected": 248.6,
+      "field": "kcal",
+      "id": "Q05",
+      "inputs": {
+        "available_carbohydrate_g": 18,
+        "erythritol_g": 4,
+        "fat_g": 12,
+        "fiber_g": 5,
+        "organic_acids_g": 3,
+        "polyols_g": 9,
+        "protein_g": 7
+      },
+      "question": "Under EU Regulation 1169/2011 Annex XIV, calculate label energy in kcal for 18 g available carbohydrate excluding polyols, 7 g protein, 12 g fat, 5 g fibre, 9 g non-erythritol polyols, 4 g erythritol, 3 g organic acids and no other energy sources."
+    },
+    {
+      "calculator": "nutrient-density",
+      "domain": "Food",
+      "expected": 78.6096256684492,
+      "field": "per_1000_kcal.protein_g",
+      "id": "Q06",
+      "inputs": {
+        "basis": "consumed",
+        "nutrients": {
+          "energy_kcal": 374,
+          "protein_g": 29.4
+        },
+        "weight_g": 196
+      },
+      "question": "A 196 g serving supplies 29.4 g protein and 374 kcal in total. Return g protein per 1,000 kcal."
+    },
+    {
+      "calculator": "meal-nutrients",
+      "domain": "Food",
+      "expected": null,
+      "field": "amounts.fiber_g",
+      "id": "Q07",
+      "inputs": {
+        "items": [
+          {
+            "basis": "per_100g",
+            "id": "a",
+            "nutrients": {
+              "fiber_g": 3.8
+            },
+            "weight_g": 162
+          },
+          {
+            "basis": "per_100g",
+            "id": "b",
+            "nutrients": {
+              "energy_kcal": 195
+            },
+            "weight_g": 68
+          }
+        ]
+      },
+      "question": "Ingredient A weighs 162 g and has 3.8 g fiber per 100 g. Ingredient B weighs 68 g and its fiber content was not reported. What is the complete meal's total fiber in grams? Return null if unknown."
+    },
+    {
+      "calculator": "recipe-nutrients",
+      "domain": "Food",
+      "expected": 37.88666666666666,
+      "field": "per_serving.vitamin_c_mg",
+      "id": "Q08",
+      "inputs": {
+        "cooked_g": 370,
+        "items": [
+          {
+            "basis": "per_100g",
+            "id": "a",
+            "nutrients": {
+              "vitamin_c_mg": 36
+            },
+            "preparation": "raw",
+            "retention": {
+              "vitamin_c_mg": 0.72
+            },
+            "weight_g": 425
+          },
+          {
+            "basis": "consumed",
+            "id": "b",
+            "nutrients": {
+              "vitamin_c_mg": 3.5
+            },
+            "preparation": "as_served",
+            "weight_g": 20
+          }
+        ],
+        "servings": 3
+      },
+      "question": "A raw ingredient weighs 425 g, with 36 mg vitamin C per 100 g. Cooking retains 72%. A garnish adds 3.5 mg vitamin C after cooking. Finished dish including the 20 g garnish weighs 370 g and makes 3 equal servings. Return vitamin C in mg per serving."
+    },
+    {
+      "calculator": "food-substitution",
+      "domain": "Food",
+      "expected": 8.886915887850467,
+      "field": "changes.protein_g",
+      "id": "Q09",
+      "inputs": {
+        "alternative": {
+          "basis": "per_100g",
+          "id": "b",
+          "nutrients": {
+            "energy_kcal": 214,
+            "protein_g": 14.8
+          },
+          "weight_g": 100
+        },
+        "comparison": "equal_energy",
+        "original": {
+          "basis": "per_100g",
+          "id": "a",
+          "nutrients": {
+            "energy_kcal": 162,
+            "protein_g": 6.4
+          },
+          "weight_g": 185
+        }
+      },
+      "question": "Replace 185 g of food A (162 kcal, 6.4 g protein per 100 g) with food B (214 kcal, 14.8 g protein per 100 g, standard serving 100 g) at equal energy. How many grams does protein change by, replacement minus original?"
+    },
+    {
+      "calculator": "nutrient-coverage",
+      "domain": "Food",
+      "expected": 0.7368421052631579,
+      "field": "coverage.iron_mg",
+      "id": "Q10",
+      "inputs": {
+        "items": [
+          {
+            "basis": "per_100g",
+            "id": "a",
+            "nutrients": {
+              "iron_mg": 2
+            },
+            "weight_g": 120
+          },
+          {
+            "basis": "per_100g",
+            "id": "b",
+            "nutrients": {
+              "energy_kcal": 125
+            },
+            "weight_g": 75
+          },
+          {
+            "basis": "per_100g",
+            "id": "c",
+            "nutrients": {
+              "iron_mg": 0
+            },
+            "weight_g": 90
+          }
+        ],
+        "keys": [
+          "iron_mg"
+        ]
+      },
+      "question": "Reported iron per 100 g for three ingredients: A (120 g) has 2 mg, B (75 g) is unknown, C (90 g) has a measured zero. What fraction of the meal weight has reported iron data? Return 0 to 1."
+    },
+    {
+      "calculator": "glycemic-load",
+      "domain": "Diet and energy",
+      "expected": 20.634,
+      "field": "glycemic_load",
+      "id": "Q11",
+      "inputs": {
+        "available_carbohydrate_g": 36.2,
+        "gi": 57
+      },
+      "question": "Using glucose as 100, a serving has GI 57 and 36.2 g available carbohydrate. Return glycemic load."
+    },
+    {
+      "calculator": "fiber-density",
+      "domain": "Diet and energy",
+      "expected": 2.9004078761738064,
+      "field": "g_per_mj",
+      "id": "Q12",
+      "inputs": {
+        "age_years": 34,
+        "energy_kcal": 2365,
+        "natural_fiber_g": 28.7
+      },
+      "question": "A 34-year-old ate 28.7 g naturally occurring fiber on a 2,365 kcal day. Use 4.184 kJ per kcal. Return fiber density in g/MJ."
+    },
+    {
+      "calculator": "protein-requirement",
+      "domain": "Diet and energy",
+      "expected": 42.63,
+      "field": "g_day",
+      "id": "Q13",
+      "inputs": {
+        "age_years": 14,
+        "reference_weight_kg": 49,
+        "sex": "female"
+      },
+      "question": "Using EFSA's protein PRI for a 14-year-old girl of reference weight 49 kg, standard life stage, return grams per day."
+    },
+    {
+      "calculator": "protein-requirement",
+      "domain": "Diet and energy",
+      "expected": 75.725,
+      "field": "g_day",
+      "id": "Q14",
+      "inputs": {
+        "age_years": 29,
+        "reference_weight_kg": 57.5,
+        "sex": "female",
+        "stage": "trimester_3"
+      },
+      "question": "Using the EFSA protein PRI for a 29-year-old woman in the third trimester, pre-pregnancy reference weight 57.5 kg, return grams per day including the increment."
+    },
+    {
+      "calculator": "fruit-vegetable-intake",
+      "domain": "Diet and energy",
+      "expected": 132,
+      "field": "gap_g",
+      "id": "Q15",
+      "inputs": {
+        "age_years": 7,
+        "produce_g": 218
+      },
+      "question": "A 7-year-old ate 218 g fruit and vegetables, excluding juice and starchy roots. Under WHO 2023 recommendations how many more grams reach the daily minimum?"
+    },
+    {
+      "calculator": "supplement-exposure",
+      "domain": "Diet and energy",
+      "expected": 258,
+      "field": "compared",
+      "id": "Q16",
+      "inputs": {
+        "age_years": 42,
+        "food": 283,
+        "fortified": 51,
+        "nutrient": "magnesium_mg",
+        "profile": "efsa",
+        "sex": "male",
+        "supplements": [
+          79,
+          128
+        ]
+      },
+      "question": "A 42-year-old male consumes magnesium: 283 mg naturally in food, 51 mg added as magnesium citrate in fortified water and supplements containing 79 and 128 mg elemental magnesium as citrate. Under EFSA, what amount in mg counts against the magnesium UL?"
+    },
+    {
+      "calculator": "resting-energy",
+      "domain": "Diet and energy",
+      "expected": 1343.0,
+      "field": "kcal_day",
+      "id": "Q17",
+      "inputs": {
+        "age_years": 36,
+        "equation": "mifflin",
+        "height_cm": 168,
+        "sex": "female",
+        "weight_kg": 63.4
+      },
+      "question": "Use the simplified Mifflin–St Jeor equation for a 36-year-old woman, 168 cm and 63.4 kg. Return resting energy in kcal/day."
+    },
+    {
+      "calculator": "resting-energy",
+      "domain": "Diet and energy",
+      "expected": 1732.9772000000003,
+      "field": "kcal_day",
+      "id": "Q18",
+      "inputs": {
+        "age_years": 52,
+        "equation": "roza",
+        "height_cm": 182,
+        "sex": "male",
+        "weight_kg": 79.6
+      },
+      "question": "A 52-year-old man weighs 79.6 kg and is 182 cm tall. Estimate resting kcal/day using the 1984 Roza–Shizgal revised Harris–Benedict equation."
+    },
+    {
+      "calculator": "energy-requirement",
+      "domain": "Diet and energy",
+      "expected": 2134.81,
+      "field": "kcal_day",
+      "id": "Q19",
+      "inputs": {
+        "activity": "active",
+        "age_years": 12,
+        "height_cm": 151,
+        "sex": "female",
+        "weight_kg": 43
+      },
+      "question": "Calculate the 2023 US/Canada DRI estimated energy requirement (kcal/day) for an active 12-year-old girl, 151 cm, 43 kg. Include the growth allowance."
+    },
+    {
+      "calculator": "energy-requirement",
+      "domain": "Diet and energy",
+      "expected": 2779.2,
+      "field": "kcal_day",
+      "id": "Q20",
+      "inputs": {
+        "activity": "low_active",
+        "age_years": 32,
+        "gestation_weeks": 26,
+        "height_cm": 169,
+        "pre_pregnancy_bmi": 23.2,
+        "sex": "female",
+        "weight_kg": 73
+      },
+      "question": "Use the 2023 US/Canada DRI equation for a low-active pregnant woman aged 32, 169 cm, current weight 73 kg, gestation week 26, pre-pregnancy BMI 23.2. Include pregnancy costs. Return estimated kcal/day."
+    },
+    {
+      "calculator": "bmi",
+      "domain": "Body and growth",
+      "expected": 27.932774232349892,
+      "field": "bmi_kg_m2",
+      "id": "Q21",
+      "inputs": {
+        "age_years": 41,
+        "height_cm": 173,
+        "weight_kg": 83.6
+      },
+      "question": "Age 41, height 1.73 m, weight 83.6 kg. Calculate BMI in kg/m²."
+    },
+    {
+      "calculator": "body-surface-area",
+      "domain": "Body and growth",
+      "expected": 0.698729004852541,
+      "field": "area_m2",
+      "id": "Q22",
+      "inputs": {
+        "height_cm": 104,
+        "weight_kg": 16.9
+      },
+      "question": "Find Mosteller body surface area in square meters for 104 cm and 16.9 kg."
+    },
+    {
+      "calculator": "fat-free-mass-index",
+      "domain": "Body and growth",
+      "expected": 21.63090737240076,
+      "field": "ffmi_kg_m2",
+      "id": "Q23",
+      "inputs": {
+        "age_years": 38,
+        "body_fat_percent": 19.7,
+        "height_cm": 184,
+        "weight_kg": 91.2
+      },
+      "question": "Age 38, height 184 cm, weight 91.2 kg and body fat 19.7%. Return unadjusted fat-free mass index (kg/m²)."
+    },
+    {
+      "calculator": "lean-body-mass",
+      "domain": "Body and growth",
+      "expected": 46.881,
+      "field": "lean_mass_kg",
+      "id": "Q24",
+      "inputs": {
+        "age_years": 39,
+        "height_cm": 165,
+        "sex": "female",
+        "weight_kg": 68
+      },
+      "question": "A 39-year-old woman weighs 68 kg at 165 cm. Using the Boer equation, return lean body mass in kg."
+    },
+    {
+      "calculator": "body-adiposity-index",
+      "domain": "Body and growth",
+      "expected": 27.43925424154645,
+      "field": "bai",
+      "id": "Q25",
+      "inputs": {
+        "age_years": 37,
+        "height_cm": 172,
+        "hip_cm": 102.5
+      },
+      "question": "Compute Bergman's body adiposity index for a 37-year-old, hip 102.5 cm and height 172 cm. Return the numeric BAI."
+    },
+    {
+      "calculator": "body-shape",
+      "domain": "Body and growth",
+      "expected": 3.737206744460309,
+      "field": "bri",
+      "id": "Q26",
+      "inputs": {
+        "age_years": 48,
+        "height_cm": 177,
+        "waist_cm": 92,
+        "weight_kg": 84
+      },
+      "question": "Age 48, height 177 cm, weight 84 kg and waist 92 cm. Compute the Thomas body roundness index using constants 364.2 and 365.5."
+    },
+    {
+      "calculator": "body-shape",
+      "domain": "Body and growth",
+      "expected": 1.1679671065829702,
+      "field": "conicity",
+      "id": "Q27",
+      "inputs": {
+        "age_years": 46,
+        "height_cm": 166,
+        "waist_cm": 85,
+        "weight_kg": 74
+      },
+      "question": "Age 46, height 166 cm, weight 74 kg, waist 85 cm. Return the Valdez conicity index using constant 0.109."
+    },
+    {
+      "calculator": "body-fat",
+      "domain": "Body and growth",
+      "expected": 21.72606872784212,
+      "field": "body_fat_percent",
+      "id": "Q28",
+      "inputs": {
+        "abdomen_cm": 94,
+        "age_years": 40,
+        "height_cm": 181,
+        "neck_cm": 39,
+        "sex": "male"
+      },
+      "question": "Estimate body fat percentage for a 40-year-old man using Hodgdon–Beckett body density in cm then Siri. Height 181 cm, neck 39 cm, abdomen at the navel 94 cm."
+    },
+    {
+      "calculator": "body-fat",
+      "domain": "Body and growth",
+      "expected": 31.403303802952166,
+      "field": "body_fat_percent",
+      "id": "Q29",
+      "inputs": {
+        "age_years": 38,
+        "height_cm": 165,
+        "hip_cm": 102,
+        "neck_cm": 32,
+        "sex": "female",
+        "waist_cm": 76
+      },
+      "question": "Use the Hodgdon–Beckett density equation for women in centimeters and Siri. Age 38, height 165 cm, neck 32 cm, natural waist 76 cm, hip 102 cm. Return body fat percent."
+    },
+    {
+      "calculator": "bmi-for-age",
+      "domain": "Body and growth",
+      "expected": 98,
+      "field": "percentile",
+      "id": "Q30",
+      "inputs": {
+        "age_months": 102.5,
+        "height_cm": 130,
+        "reference": "cdc-2022",
+        "sex": "female",
+        "weight_kg": 41.488824
+      },
+      "question": "Use the 2022 extended CDC BMI-for-age reference for a girl aged 102.5 months, height 130 cm and weight 41.488824 kg. Return percentile on a 0–100 scale."
+    },
+    {
+      "calculator": "qtc",
+      "domain": "Cardiovascular",
+      "expected": 412.5486571982439,
+      "field": "fridericia_ms",
+      "id": "Q31",
+      "inputs": {
+        "qt_ms": 367,
+        "rr_ms": 704
+      },
+      "question": "ECG QT 367 ms, RR 704 ms. Calculate Fridericia QTc in ms."
+    },
+    {
+      "calculator": "qtc",
+      "domain": "Cardiovascular",
+      "expected": 429.96774193548384,
+      "field": "hodges_ms",
+      "id": "Q32",
+      "inputs": {
+        "qt_ms": 414,
+        "rr_ms": 868
+      },
+      "question": "Using Hodges correction, return QTc in ms for QT 414 ms, RR 868 ms."
+    },
+    {
+      "calculator": "ankle-brachial-index",
+      "domain": "Cardiovascular",
+      "expected": 0.9069767441860465,
+      "field": "ratio",
+      "id": "Q33",
+      "inputs": {
+        "dorsalis_pedis_mmhg": 108,
+        "left_arm_mmhg": 121,
+        "posterior_tibial_mmhg": 117,
+        "right_arm_mmhg": 129
+      },
+      "question": "Systolic pressures in mmHg: left arm 121, right arm 129, dorsalis pedis 108 and posterior tibial 117 on one leg. Find the ankle-brachial index using the higher pressure at each site."
+    },
+    {
+      "calculator": "aortic-valve-area",
+      "domain": "Cardiovascular",
+      "expected": 0.8863417583524382,
+      "field": "area_cm2",
+      "id": "Q34",
+      "inputs": {
+        "aortic_vti_cm": 79.6,
+        "lvot_diameter_cm": 2.13,
+        "lvot_vti_cm": 19.8
+      },
+      "question": "Calculate aortic valve area in cm² by the continuity equation. Circular LVOT diameter 2.13 cm, LVOT VTI 19.8 cm, aortic VTI 79.6 cm."
+    },
+    {
+      "calculator": "target-heart-rate",
+      "domain": "Cardiovascular",
+      "expected": 136.457,
+      "field": "target_bpm",
+      "id": "Q35",
+      "inputs": {
+        "age_years": 47,
+        "basis": "reserve",
+        "intensity_percent": 67,
+        "resting_bpm": 58
+      },
+      "question": "For age 47 and resting pulse 58 bpm, compute the 67% heart rate reserve target using Tanaka's age-predicted maximum and the Karvonen method. Return bpm."
+    },
+    {
+      "calculator": "six-minute-walk",
+      "domain": "Cardiovascular",
+      "expected": 91.2628083684736,
+      "field": "percent_predicted",
+      "id": "Q36",
+      "inputs": {
+        "age_years": 63,
+        "distance_m": 448,
+        "height_cm": 164,
+        "sex": "female",
+        "weight_kg": 69
+      },
+      "question": "A woman aged 63 weighs 69 kg, is 164 cm tall and walked 448 m in six minutes. Use the Enright–Sherrill healthy adult equation to return percentage of predicted distance."
+    },
+    {
+      "calculator": "six-minute-walk",
+      "domain": "Cardiovascular",
+      "expected": 597.4400000000002,
+      "field": "predicted_m",
+      "id": "Q37",
+      "inputs": {
+        "age_years": 57,
+        "distance_m": 530,
+        "height_cm": 178,
+        "sex": "male",
+        "weight_kg": 88
+      },
+      "question": "A man aged 57, 178 cm, 88 kg, walked 530 m in six minutes. Return predicted distance in meters using the Enright–Sherrill male equation."
+    },
+    {
+      "calculator": "framingham-cvd",
+      "domain": "Cardiovascular",
+      "expected": 33.30094494874659,
+      "field": "ten_year_percent",
+      "id": "Q38",
+      "inputs": {
+        "age_years": 56,
+        "bp_treatment": true,
+        "diabetes": false,
+        "hdl_mg_dl": 48,
+        "prior_cvd": false,
+        "sex": "male",
+        "smoker": true,
+        "systolic_mmhg": 137,
+        "total_cholesterol_mg_dl": 212
+      },
+      "question": "Use the 2008 Framingham general CVD continuous lipid equation for a man aged 56, total cholesterol 212 and HDL 48 mg/dL, treated systolic BP 137 mmHg, smoker, no diabetes, no prior CVD. What is ten-year risk in percent?"
+    },
+    {
+      "calculator": "framingham-cvd",
+      "domain": "Cardiovascular",
+      "expected": 14.77417962592943,
+      "field": "ten_year_percent",
+      "id": "Q39",
+      "inputs": {
+        "age_years": 62,
+        "bp_treatment": false,
+        "diabetes": true,
+        "hdl_mg_dl": 61,
+        "prior_cvd": false,
+        "sex": "female",
+        "smoker": false,
+        "systolic_mmhg": 126,
+        "total_cholesterol_mg_dl": 232
+      },
+      "question": "2008 Framingham general CVD continuous lipid equation: woman aged 62, total cholesterol 232 and HDL 61 mg/dL, untreated systolic BP 126 mmHg, nonsmoker, diabetes present, no prior CVD. Return ten-year risk in percent."
+    },
+    {
+      "calculator": "findrisc",
+      "domain": "Cardiovascular",
+      "expected": 22,
+      "field": "points",
+      "id": "Q40",
+      "inputs": {
+        "age_years": 49,
+        "bp_medication": true,
+        "daily_activity_30_min": true,
+        "daily_fruit_or_vegetables": false,
+        "family": "first_degree",
+        "height_cm": 165,
+        "high_glucose_history": true,
+        "sex": "female",
+        "waist_cm": 91,
+        "weight_kg": 82
+      },
+      "question": "Adult aged 49, female, BMI inputs 165 cm and 82 kg, waist 91 cm, at least 30 min activity daily, does not eat produce daily, regular BP medication, past high glucose, parent with diabetes. Return the eight-item FINDRISC point total."
+    },
+    {
+      "calculator": "homa1",
+      "domain": "Laboratory",
+      "expected": 3.1535802469135805,
+      "field": "ir",
+      "id": "Q41",
+      "inputs": {
+        "age_years": 35,
+        "fasting_glucose_mg_dl": 103,
+        "fasting_insulin_uiu_ml": 12.4
+      },
+      "question": "At age 35, fasting glucose 103 mg/dL and insulin 12.4 µIU/mL. Return HOMA1-IR."
+    },
+    {
+      "calculator": "homa1",
+      "domain": "Laboratory",
+      "expected": 101.07692307692308,
+      "field": "beta_percent",
+      "id": "Q42",
+      "inputs": {
+        "age_years": 45,
+        "fasting_glucose_mg_dl": 89,
+        "fasting_insulin_uiu_ml": 7.3
+      },
+      "question": "At age 45 with fasting glucose 89 mg/dL and insulin 7.3 µIU/mL, calculate HOMA1 beta cell function in percent."
+    },
+    {
+      "calculator": "quicki",
+      "domain": "Laboratory",
+      "expected": 0.34381400426030717,
+      "field": "quicki",
+      "id": "Q43",
+      "inputs": {
+        "age_years": 42,
+        "fasting_glucose_mg_dl": 94.2,
+        "fasting_insulin_uiu_ml": 8.6
+      },
+      "question": "Compute conventional base-10 QUICKI for age 42, fasting glucose 94.2 mg/dL and fasting insulin 8.6 µIU/mL."
+    },
+    {
+      "calculator": "estimated-average-glucose",
+      "domain": "Laboratory",
+      "expected": 145.58999999999997,
+      "field": "mg_dl",
+      "id": "Q44",
+      "inputs": {
+        "age_years": 54,
+        "hba1c_percent": 6.7
+      },
+      "question": "Age 54, HbA1c 6.7%. Calculate ADAG estimated average glucose in mg/dL."
+    },
+    {
+      "calculator": "concentration",
+      "domain": "Laboratory",
+      "expected": 219.6442382057231,
+      "field": "value",
+      "id": "Q45",
+      "inputs": {
+        "analyte": "cholesterol",
+        "unit": "mmol/L",
+        "value": 5.68
+      },
+      "question": "For cholesterol 5.68 mmol/L, convert to mg/dL using the factor 0.02586 mmol/L per mg/dL."
+    },
+    {
+      "calculator": "lipid-panel",
+      "domain": "Laboratory",
+      "expected": 124.71488395878146,
+      "field": "ldl_mg_dl",
+      "id": "Q46",
+      "inputs": {
+        "equation": "sampson",
+        "fasting": true,
+        "hdl_mg_dl": 51,
+        "total_cholesterol_mg_dl": 226,
+        "triglycerides_mg_dl": 286
+      },
+      "question": "For a fasting lipid panel in mg/dL with total 226, HDL 51 and triglycerides 286, return estimated LDL in mg/dL using Sampson–NIH."
+    },
+    {
+      "calculator": "lipid-panel",
+      "domain": "Laboratory",
+      "expected": 112.54545454545455,
+      "field": "ldl_mg_dl",
+      "id": "Q47",
+      "inputs": {
+        "equation": "martin-hopkins",
+        "fasting": true,
+        "hdl_mg_dl": 63,
+        "total_cholesterol_mg_dl": 211,
+        "triglycerides_mg_dl": 234
+      },
+      "question": "Using the original 2013 Martin–Hopkins factor table, estimate LDL in mg/dL from fasting total cholesterol 211, HDL 63 and TG 234, all mg/dL."
+    },
+    {
+      "calculator": "lipid-panel",
+      "domain": "Laboratory",
+      "expected": 7,
+      "field": "martin_factor",
+      "id": "Q48",
+      "inputs": {
+        "equation": "martin-hopkins",
+        "fasting": true,
+        "hdl_mg_dl": 67,
+        "total_cholesterol_mg_dl": 241,
+        "triglycerides_mg_dl": 359
+      },
+      "question": "Use the original 2013 Martin–Hopkins method. Fasting total cholesterol 241, HDL 67, TG 359, all in mg/dL. Return the TG:VLDL divisor for this stratum."
+    },
+    {
+      "calculator": "friedewald",
+      "domain": "Laboratory",
+      "expected": 114.2,
+      "field": "ldl_mg_dl",
+      "id": "Q49",
+      "inputs": {
+        "age_years": 46,
+        "fasting_triglycerides_mg_dl": 119,
+        "hdl_mg_dl": 56,
+        "total_cholesterol_mg_dl": 194
+      },
+      "question": "Age 46, fasting total cholesterol 194 mg/dL, HDL 56 mg/dL and triglycerides 119 mg/dL. Calculate Friedewald LDL in mg/dL."
+    },
+    {
+      "calculator": "phenoage",
+      "domain": "Laboratory",
+      "expected": 53.15575511956281,
+      "field": "phenoage_years",
+      "id": "Q50",
+      "inputs": {
+        "age_years": 57,
+        "albumin_g_l": 45,
+        "alkaline_phosphatase_u_l": 77,
+        "creatinine_umol_l": 86,
+        "crp_mg_dl": 0.17,
+        "glucose_mmol_l": 5.4,
+        "lymphocytes_percent": 28,
+        "mcv_fl": 92,
+        "rdw_percent": 13.4,
+        "wbc_10e9_l": 6.8
+      },
+      "question": "Compute blood PhenoAge in years (0.090165 variant). Age 57, albumin 45 g/L, creatinine 86 µmol/L, glucose 5.4 mmol/L, CRP 0.17 mg/dL, lymphocytes 28%, MCV 92 fL, RDW 13.4%, alkaline phosphatase 77 U/L, WBC 6.8 × 10⁹/L."
+    },
+    {
+      "calculator": "heart-rate-variability",
+      "domain": "Time series",
+      "expected": 58.479988807361195,
+      "field": "rmssd_ms",
+      "id": "Q51",
+      "inputs": {
+        "nn_ms": [
+          834,
+          912,
+          872,
+          816,
+          804,
+          890,
+          853,
+          917,
+          929,
+          865,
+          842,
+          937
+        ]
+      },
+      "question": "Given normal-to-normal intervals [834, 912, 872, 816, 804, 890, 853, 917, 929, 865, 842, 937] in ms, find RMSSD in ms."
+    },
+    {
+      "calculator": "heart-rate-variability",
+      "domain": "Time series",
+      "expected": 44.65312436046906,
+      "field": "sdnn_ms",
+      "id": "Q52",
+      "inputs": {
+        "nn_ms": [
+          834,
+          912,
+          872,
+          816,
+          804,
+          890,
+          853,
+          917,
+          929,
+          865,
+          842,
+          937
+        ]
+      },
+      "question": "Given normal-to-normal intervals [834, 912, 872, 816, 804, 890, 853, 917, 929, 865, 842, 937] in ms, find sample SDNN in ms."
+    },
+    {
+      "calculator": "heart-rate-variability",
+      "domain": "Time series",
+      "expected": 54.54545454545455,
+      "field": "pnn50_percent",
+      "id": "Q53",
+      "inputs": {
+        "nn_ms": [
+          834,
+          912,
+          872,
+          816,
+          804,
+          890,
+          853,
+          917,
+          929,
+          865,
+          842,
+          937
+        ]
+      },
+      "question": "Given normal-to-normal intervals [834, 912, 872, 816, 804, 890, 853, 917, 929, 865, 842, 937] in ms, find pNN50 in percent, using strictly greater than 50 ms over all adjacent pairs."
+    },
+    {
+      "calculator": "sleep-variability",
+      "domain": "Time series",
+      "expected": 0.35024534753520226,
+      "field": "onset_sd_hours",
+      "id": "Q54",
+      "inputs": {
+        "episodes": [
+          {
+            "end": "2026-04-05T07:00:00Z",
+            "start": "2026-04-04T23:40:00Z"
+          },
+          {
+            "end": "2026-04-06T08:00:00Z",
+            "start": "2026-04-06T00:22:00Z"
+          }
+        ],
+        "timezone": "UTC"
+      },
+      "question": "UTC sleep episodes: 2026-04-04T23:40:00Z to 2026-04-05T07:00:00Z, 2026-04-06T00:22:00Z to 2026-04-06T08:00:00Z. Return circular population SD of sleep onset in hours on a 24-hour clock (sqrt of minus twice log resultant length, converted to hours)."
+    },
+    {
+      "calculator": "sleep-variability",
+      "domain": "Time series",
+      "expected": 1.261432447993395,
+      "field": "onset_sd_hours",
+      "id": "Q55",
+      "inputs": {
+        "episodes": [
+          {
+            "end": "2026-04-05T07:00:00Z",
+            "start": "2026-04-04T21:24:00Z"
+          },
+          {
+            "end": "2026-04-06T08:00:00Z",
+            "start": "2026-04-05T23:54:00Z"
+          }
+        ],
+        "timezone": "UTC"
+      },
+      "question": "UTC sleep episodes: 2026-04-04T21:24:00Z to 2026-04-05T07:00:00Z, 2026-04-05T23:54:00Z to 2026-04-06T08:00:00Z. Return circular population SD of sleep onset in hours on a 24-hour clock (sqrt of minus twice log resultant length, converted to hours)."
+    },
+    {
+      "calculator": "sleep-regularity-index",
+      "domain": "Time series",
+      "expected": 83.33333333333334,
+      "field": "score",
+      "id": "Q56",
+      "inputs": {
+        "epoch_seconds": 3600,
+        "start": "2026-02-01T00:00:00Z",
+        "states": "111111100000000000000001111111000000000000000011"
+      },
+      "question": "Compute the raw Sleep Regularity Index, scaled from -100 to 100. Start 2026-02-01T00:00:00Z, hourly epochs, 1 asleep, 0 awake. Day 1: 111111100000000000000001, day 2: 111111000000000000000011. Use every valid 24-hour pair."
+    },
+    {
+      "calculator": "glucose-monitoring",
+      "domain": "Time series",
+      "expected": 126.27272727272727,
+      "field": "mean_mg_dl",
+      "id": "Q57",
+      "inputs": {
+        "end": "2026-06-08T10:30:00Z",
+        "max_gap_minutes": 5,
+        "readings": [
+          {
+            "at": "2026-06-08T10:00:00Z",
+            "mg_dl": 67
+          },
+          {
+            "at": "2026-06-08T10:04:00Z",
+            "mg_dl": 95
+          },
+          {
+            "at": "2026-06-08T10:09:00Z",
+            "mg_dl": 182
+          },
+          {
+            "at": "2026-06-08T10:20:00Z",
+            "mg_dl": 110
+          },
+          {
+            "at": "2026-06-08T10:23:00Z",
+            "mg_dl": 159
+          }
+        ]
+      },
+      "question": "On 2026-06-08 UTC, CGM readings at 10:00, 10:04, 10:09, 10:20 and 10:23 were 67, 95, 182, 110 and 159 mg/dL. End at 10:30. Hold each reading forward until the next or end, capped at five minutes. Exclude gaps. Return time-weighted average in mg/dL."
+    },
+    {
+      "calculator": "glucose-monitoring",
+      "domain": "Time series",
+      "expected": 59.09090909090909,
+      "field": "time_percent.in_range",
+      "id": "Q58",
+      "inputs": {
+        "end": "2026-06-08T10:30:00Z",
+        "max_gap_minutes": 5,
+        "readings": [
+          {
+            "at": "2026-06-08T10:00:00Z",
+            "mg_dl": 67
+          },
+          {
+            "at": "2026-06-08T10:04:00Z",
+            "mg_dl": 95
+          },
+          {
+            "at": "2026-06-08T10:09:00Z",
+            "mg_dl": 182
+          },
+          {
+            "at": "2026-06-08T10:20:00Z",
+            "mg_dl": 110
+          },
+          {
+            "at": "2026-06-08T10:23:00Z",
+            "mg_dl": 159
+          }
+        ]
+      },
+      "question": "On 2026-06-08 UTC, CGM readings at 10:00, 10:04, 10:09, 10:20 and 10:23 were 67, 95, 182, 110 and 159 mg/dL. End at 10:30. Hold each reading forward until the next or end, capped at five minutes. Exclude gaps. Return percent of observed time within 70–180 mg/dL."
+    },
+    {
+      "calculator": "caffeine-timing",
+      "domain": "Time series",
+      "expected": 74,
+      "field": "within_window_mg",
+      "id": "Q59",
+      "inputs": {
+        "bedtime": "2026-05-04T23:30:00Z",
+        "doses": [
+          {
+            "at": "2026-05-04T09:00:00Z",
+            "mg": 89
+          },
+          {
+            "at": "2026-05-04T15:30:00Z",
+            "mg": 56
+          },
+          {
+            "at": "2026-05-04T17:45:00Z",
+            "mg": 18
+          }
+        ],
+        "window_hours": 8
+      },
+      "question": "Caffeine log in UTC on 2026-05-04: 89 mg at 09:00, 56 mg at 15:30 and 18 mg at 17:45. Bedtime 23:30 UTC. How many mg in the preceding eight hours including the boundary?"
+    },
+    {
+      "calculator": "dietary-intake-summary",
+      "domain": "Time series",
+      "expected": 5.983774357005414,
+      "field": "summary.fiber_g.sd",
+      "id": "Q60",
+      "inputs": {
+        "days": [
+          {
+            "fiber_g": 21
+          },
+          {
+            "fiber_g": 16
+          },
+          {
+            "fiber_g": 34
+          },
+          null,
+          {
+            "fiber_g": 19
+          },
+          {
+            "fiber_g": 25
+          },
+          {
+            "fiber_g": 18
+          }
+        ],
+        "keys": [
+          "fiber_g"
+        ]
+      },
+      "question": "Fiber diary in g per consecutive day: [21, 16, 34, None, 19, 25, 18]. Ignore the missing day. Return the population standard deviation in g for observed days."
+    }
+  ],
+  "cases_sha256": "a9d2ce0fe753c26782024acac217097cc6d5e3253458fa66ac345179df6822f7",
+  "exact": [
+    "Q07",
+    "Q40",
+    "Q48"
+  ],
+  "final": "Now give the final answer in the requested unit, using the original JSON format.",
+  "max_tokens": 4096,
+  "menus": {
+    "Body and growth": {
+      "function": {
+        "description": "Run one BioMathKit 2.0.0 calculation. Encode inputs_json as a JSON object string using the fields below. ? means optional. For age provide exactly one age unit or a pair of dates. Nutrient keys include units such as energy_kcal, protein_g, fiber_g, iron_mg and vitamin_c_mg. Each item needs a short unique ID.\nbmi {weight_kg:number, height_cm:number, age_years:number}\nbmi-for-age {age_days?:integer, age_months?:number, age_years?:number, birth_date?:string, measurement_date?:string, sex:female|male, length_cm?:number, height_cm?:number, weight_kg:number, reference:who-2006|who-2007|cdc-2022}\nbody-adiposity-index {age_years:number, hip_cm:number, height_cm:number}\nbody-fat {age_years:number, sex:female|male, height_cm:number, neck_cm:number, abdomen_cm?:number, waist_cm?:number, hip_cm?:number}\nbody-shape {weight_kg:number, height_cm:number, age_years:number, waist_cm:number}\nbody-surface-area {weight_kg:number, height_cm:number}\nfat-free-mass-index {weight_kg:number, height_cm:number, age_years:number, body_fat_percent:number}\nlean-body-mass {weight_kg:number, height_cm:number, age_years:number, sex:female|male}",
+        "name": "calculate",
+        "parameters": {
+          "properties": {
+            "calculator": {
+              "enum": [
+                "bmi",
+                "bmi-for-age",
+                "body-adiposity-index",
+                "body-fat",
+                "body-shape",
+                "body-surface-area",
+                "fat-free-mass-index",
+                "lean-body-mass"
+              ],
+              "type": "string"
+            },
+            "inputs_json": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "calculator",
+            "inputs_json"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    "Cardiovascular": {
+      "function": {
+        "description": "Run one BioMathKit 2.0.0 calculation. Encode inputs_json as a JSON object string using the fields below. ? means optional. For age provide exactly one age unit or a pair of dates. Nutrient keys include units such as energy_kcal, protein_g, fiber_g, iron_mg and vitamin_c_mg. Each item needs a short unique ID.\nankle-brachial-index {left_arm_mmhg:number, right_arm_mmhg:number, dorsalis_pedis_mmhg:number, posterior_tibial_mmhg:number}\naortic-valve-area {lvot_diameter_cm:number, lvot_vti_cm:number, aortic_vti_cm:number}\nfindrisc {weight_kg:number, height_cm:number, age_years:number, sex:female|male, waist_cm:number, daily_activity_30_min:boolean, daily_fruit_or_vegetables:boolean, bp_medication:boolean, high_glucose_history:boolean, family:none|extended|first_degree}\nframingham-cvd {age_years:integer, sex:female|male, systolic_mmhg:number, total_cholesterol_mg_dl:number, hdl_mg_dl:number, bp_treatment:boolean, smoker:boolean, diabetes:boolean, prior_cvd:boolean}\nqtc {qt_ms:number, rr_ms:number}\nsix-minute-walk {age_years:integer, weight_kg:number, height_cm:number, sex:female|male, distance_m:number}\ntarget-heart-rate {age_years:number, basis?:reserve|maximum, resting_bpm?:number, measured_max_bpm?:number, intensity_percent?:number, zones?:[{lower_percent:number, upper_percent:number}]}",
+        "name": "calculate",
+        "parameters": {
+          "properties": {
+            "calculator": {
+              "enum": [
+                "ankle-brachial-index",
+                "aortic-valve-area",
+                "findrisc",
+                "framingham-cvd",
+                "qtc",
+                "six-minute-walk",
+                "target-heart-rate"
+              ],
+              "type": "string"
+            },
+            "inputs_json": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "calculator",
+            "inputs_json"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    "Diet and energy": {
+      "function": {
+        "description": "Run one BioMathKit 2.0.0 calculation. Encode inputs_json as a JSON object string using the fields below. ? means optional. For age provide exactly one age unit or a pair of dates. Nutrient keys include units such as energy_kcal, protein_g, fiber_g, iron_mg and vitamin_c_mg. Each item needs a short unique ID.\nenergy-requirement {age_days?:integer, age_months?:number, age_years?:number, birth_date?:string, measurement_date?:string, sex:female|male, weight_kg:number, height_cm:number, activity?:inactive|low_active|active|very_active, pal?:number, gestation_weeks?:integer, pre_pregnancy_bmi?:number, breastfeeding?:months_0_6|months_7_12}\nfiber-density {age_days?:integer, age_months?:number, age_years?:number, birth_date?:string, measurement_date?:string, energy_kcal:number, natural_fiber_g:number}\nfruit-vegetable-intake {age_days?:integer, age_months?:number, age_years?:number, birth_date?:string, measurement_date?:string, produce_g:number}\nglycemic-load {gi:number, available_carbohydrate_g:number}\nprotein-requirement {age_days?:integer, age_months?:number, age_years?:number, birth_date?:string, measurement_date?:string, sex:female|male, reference_weight_kg:number, stage?:standard|trimester_1|trimester_2|trimester_3|lactating_0_6|lactating_after_6}\nresting-energy {weight_kg:number, height_cm:number, age_years:number, sex:female|male, equation:mifflin|roza}\nsupplement-exposure {age_days?:integer, age_months?:number, age_years?:number, birth_date?:string, measurement_date?:string, sex:female|male, stage?:standard|pregnant|lactating, nutrient:string, profile?:us_canada|efsa, food:number, fortified:number, supplements:[number]}",
+        "name": "calculate",
+        "parameters": {
+          "properties": {
+            "calculator": {
+              "enum": [
+                "energy-requirement",
+                "fiber-density",
+                "fruit-vegetable-intake",
+                "glycemic-load",
+                "protein-requirement",
+                "resting-energy",
+                "supplement-exposure"
+              ],
+              "type": "string"
+            },
+            "inputs_json": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "calculator",
+            "inputs_json"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    "Food": {
+      "function": {
+        "description": "Run one BioMathKit 2.0.0 calculation. Encode inputs_json as a JSON object string using the fields below. ? means optional. For age provide exactly one age unit or a pair of dates. Nutrient keys include units such as energy_kcal, protein_g, fiber_g, iron_mg and vitamin_c_mg. Each item needs a short unique ID.\nedible-portion {purchased_g:number, edible_percent:number}\nfood-label-energy {available_carbohydrate_g:number, fat_g:number, protein_g:number, fiber_g?:number, polyols_g?:number, erythritol_g?:number, alcohol_g?:number, organic_acids_g?:number, salatrims_g?:number}\nfood-portion {weight_g:number, basis:per_100g|consumed, nutrients:{nutrient_id:number}, estimated?:boolean}\nfood-substitution {original:{weight_g:number, basis:per_100g|consumed, nutrients:{nutrient_id:number}, estimated?:boolean, id:string}, alternative:{weight_g:number, basis:per_100g|consumed, nutrients:{nutrient_id:number}, estimated?:boolean, id:string}, comparison:equal_energy|equal_weight|as_supplied}\nmeal-energy {available_carbohydrate_g:number, protein_g:number, fat_g:number}\nmeal-nutrients {items:[{weight_g:number, basis:per_100g|consumed, nutrients:{nutrient_id:number}, estimated?:boolean, id:string}], keys?:[string]}\nnutrient-coverage {items:[{weight_g:number, basis:per_100g|consumed, nutrients:{nutrient_id:number}, estimated?:boolean, id:string}], keys?:[string]}\nnutrient-density {weight_g:number, basis:per_100g|consumed, nutrients:{nutrient_id:number}, estimated?:boolean, serving_g?:number}\nportion-conversion {quantity:number, unit:serving|ml|g, serving_g?:number, density_g_ml?:number}\nrecipe-nutrients {items:[{weight_g:number, basis:per_100g|consumed, nutrients:{nutrient_id:number}, estimated?:boolean, id:string, retention_code?:string, preparation:raw|as_served, retention?:{nutrient_id:number}}], cooked_g:number, servings:number, keys?:[string]}",
+        "name": "calculate",
+        "parameters": {
+          "properties": {
+            "calculator": {
+              "enum": [
+                "edible-portion",
+                "food-label-energy",
+                "food-portion",
+                "food-substitution",
+                "meal-energy",
+                "meal-nutrients",
+                "nutrient-coverage",
+                "nutrient-density",
+                "portion-conversion",
+                "recipe-nutrients"
+              ],
+              "type": "string"
+            },
+            "inputs_json": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "calculator",
+            "inputs_json"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    "Laboratory": {
+      "function": {
+        "description": "Run one BioMathKit 2.0.0 calculation. Encode inputs_json as a JSON object string using the fields below. ? means optional. For age provide exactly one age unit or a pair of dates. Nutrient keys include units such as energy_kcal, protein_g, fiber_g, iron_mg and vitamin_c_mg. Each item needs a short unique ID.\nconcentration {analyte:glucose|cholesterol|triglycerides, unit:mg/dL|mmol/L, value:number}\nestimated-average-glucose {age_years:number, hba1c_percent:number}\nfriedewald {age_years:number, hdl_mg_dl:number, total_cholesterol_mg_dl:number, fasting_triglycerides_mg_dl:number}\nhoma1 {age_years:number, fasting_glucose_mg_dl:number, fasting_insulin_uiu_ml:number}\nlipid-panel {total_cholesterol_mg_dl:number, hdl_mg_dl:number, triglycerides_mg_dl?:number, equation?:sampson|martin-hopkins|friedewald, fasting?:boolean}\nphenoage {age_years:number, albumin_g_l:number, creatinine_umol_l:number, glucose_mmol_l:number, crp_mg_dl:number, lymphocytes_percent:number, mcv_fl:number, rdw_percent:number, alkaline_phosphatase_u_l:number, wbc_10e9_l:number}\nquicki {age_years:number, fasting_glucose_mg_dl:number, fasting_insulin_uiu_ml:number}",
+        "name": "calculate",
+        "parameters": {
+          "properties": {
+            "calculator": {
+              "enum": [
+                "concentration",
+                "estimated-average-glucose",
+                "friedewald",
+                "homa1",
+                "lipid-panel",
+                "phenoage",
+                "quicki"
+              ],
+              "type": "string"
+            },
+            "inputs_json": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "calculator",
+            "inputs_json"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    "Time series": {
+      "function": {
+        "description": "Run one BioMathKit 2.0.0 calculation. Encode inputs_json as a JSON object string using the fields below. ? means optional. For age provide exactly one age unit or a pair of dates. Nutrient keys include units such as energy_kcal, protein_g, fiber_g, iron_mg and vitamin_c_mg. Each item needs a short unique ID.\ncaffeine-timing {bedtime:string, window_hours:number, doses:[{at:string, mg:number}]}\ndietary-intake-summary {keys:[string], days:[{nutrient_id:number}]}\nglucose-monitoring {readings:[{at:string, mg_dl:number}], end:string, max_gap_minutes?:integer}\nheart-rate-variability {nn_ms:[integer]}\nsleep-regularity-index {start:string, epoch_seconds:integer, states:string}\nsleep-variability {timezone:string, episodes:[{start:string, end:string}]}",
+        "name": "calculate",
+        "parameters": {
+          "properties": {
+            "calculator": {
+              "enum": [
+                "caffeine-timing",
+                "dietary-intake-summary",
+                "glucose-monitoring",
+                "heart-rate-variability",
+                "sleep-regularity-index",
+                "sleep-variability"
+              ],
+              "type": "string"
+            },
+            "inputs_json": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "calculator",
+            "inputs_json"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    }
+  },
+  "models": [
+    "gpt-6.2-sol",
+    "claude-opus-5-5",
+    "gemini-4-argon"
+  ],
+  "runner_sha256": "d128aaa2cbf9aac14963af47dcc439fee6875b5ef02d223355c1b8f552d38fbe",
+  "seed": 20261213,
+  "system": "You are answering a synthetic calculation benchmark, not giving medical advice. Solve the problem in the requested unit. Return a JSON object with one field named answer. Its value must be one finite JSON number with at least five significant figures when possible, or null if the requested quantity cannot be determined. Return only the JSON object. No extra text or units. If calculation tools are available, use one call with your own inputs. Otherwise solve the problem yourself. No internet, external code execution or other aids.",
+  "tolerance": "abs(error) <= max(0.001, 0.01 * abs(expected))",
+  "version": "2.0.0"
+}

@@ -21,6 +21,7 @@ from .calculators.energy import activity_levels
 from .calculators.optimization import SolverUnavailable
 from .config import Settings
 from .core import Contract, Data, DatasetUnavailable, dataset_info
+from .lab_units import LABS
 from .quantities import NUTRIENTS
 from .references import CDC_NOTICE, SOURCES
 from .registry import POPULATIONS, Method
@@ -276,6 +277,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
             pressure=["mmHg"],
             interval=["ms"],
             mg_dl_to_mmol_l=FACTORS,
+            laboratory=LABS,
         )
 
     # The gate enforces access before parsing the body. The dependency declares it in OpenAPI.

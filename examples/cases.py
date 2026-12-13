@@ -498,3 +498,25 @@ CASES.update(
         ),
     }
 )
+
+CASES.update(
+    {
+        "lab-conversion": (
+            dict(analyte="creatinine", value=1.1, unit="mg/dL", target="µmol/L"),
+            "convertible",
+            True,
+            0,
+        ),
+        "lab-panel": (
+            dict(
+                measurements=[
+                    dict(analyte="albumin", value=4.5, unit="g/dL"),
+                    dict(analyte="vitamin_d_25oh", value=32, unit="ng/mL"),
+                ]
+            ),
+            "converted_count",
+            2,
+            0,
+        ),
+    }
+)

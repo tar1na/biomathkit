@@ -3,6 +3,7 @@
 from typing import Any
 
 from .core import Contract, Data
+from .lab_units import LabRule
 from .registry import Evidence, Quality
 
 
@@ -68,6 +69,7 @@ class Units(Contract):
     pressure: list[str]
     interval: list[str]
     mg_dl_to_mmol_l: dict[str, float]
+    laboratory: dict[str, LabRule]
 
 
 class ActivityBand(Contract):

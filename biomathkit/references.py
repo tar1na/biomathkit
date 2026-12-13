@@ -116,3 +116,21 @@ SOURCES.update(
         "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
     }
 )
+
+_NHANES = "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/"
+SOURCES.update(
+    {
+        "cdc-chemistry": _NHANES + "2021/DataFiles/BIOPRO_L.htm",
+        "cdc-lipids": _NHANES + "2007/DataFiles/TRIGLY_E.htm",
+        "cdc-iron": _NHANES + "2017/DataFiles/FETIB_J.htm",
+        "cdc-urine": _NHANES + "2021/DataFiles/ALB_CR_L.htm",
+        "cdc-b": "https://www.cdc.gov/nutrition-report/media/pdfs/2026/06/Water-Soluble-B-Vitamins-508.pdf",
+        "ngsp-ifcc": "https://ngsp.org/ifcc.asp",
+        "mayo-si": "https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html",
+        "quest-si": "https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf",
+        "ucum": "https://ucum.org/ucum",
+        "fhir-lab": "https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab-definitions.html",
+        "eas-lpa": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639807/",
+    }
+)
+SOURCES["nist-urea"] = "https://webbook.nist.gov/cgi/cbook.cgi?ID=C57136"

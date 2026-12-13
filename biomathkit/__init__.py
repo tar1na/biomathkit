@@ -9,6 +9,7 @@ from .calculators import (  # noqa: F401
     energy,
     food,
     growth,
+    laboratory,
     lifestyle,
     longevity,
     metabolism,

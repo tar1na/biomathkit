@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.error import URLError
 from urllib.request import urlopen
 
-from biomathkit.core import MANIFEST, ROOT
+from biomathkit.core import BUNDLED, MANIFEST, ROOT
 
 RDA_SHA256 = "48061b8413a6a10703a3e37d829d65dcee4f7f60f2caff61cf367ba81e0ed095"
 
@@ -24,7 +24,7 @@ def inputs():
             yield "bp.rda", urls[0]
         elif name == "dri.json":
             yield from zip(("vitamins.html", "elements.html", "macronutrients.html"), urls, strict=True)
-        elif name != "cdc.json":
+        elif name not in BUNDLED:
             yield urls[0].rsplit("/", 1)[-1], urls[0]
 
 
@@ -60,7 +60,7 @@ def prepare(source, target):
             ],
             check=True,
         )
-        expected = {k: v for k, v in MANIFEST.items() if k != "cdc.json"}
+        expected = {k: v for k, v in MANIFEST.items() if k not in BUNDLED}
         manifest = staging / "manifest.json"
         if json.loads(manifest.read_text()) != expected:
             raise ValueError("Reference data changed. No files installed.")

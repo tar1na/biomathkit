@@ -149,7 +149,7 @@ def test_optional_redis(monkeypatch):
             assert c.get("/ready").status_code == 200
             assert (
                 c.post(
-                    "/v1/calculate/bmi", headers={"Authorization": "Bearer " + key}, json=CASES["bmi"][0]
+                    "/v2/calculate/bmi", headers={"Authorization": "Bearer " + key}, json=CASES["bmi"][0]
                 ).status_code
                 == status
             )

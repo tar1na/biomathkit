@@ -1,12 +1,12 @@
 # How to interpret a BioMathKit calculation
 
-Start with the method's population and required units. The [catalog](index.html) includes synthetic results, equations, source links and JSON Schema. [OpenAPI](openapi.json) describes the shared deployment. The [audit register](audit.md) accounts for 78 legacy calculation endpoints and 66 MCP tools.
+Start with the method's population and required units. The [catalog](index.html) includes synthetic results, equations, source links and JSON Schema. [OpenAPI](openapi.json) describes the shared deployment. The [input guide](audit.md) covers food, time series and optimization. See [verification](verification.md) for reproducible checks.
 
-A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 1.0.0 has automated software tests. It has not undergone independent scientific review or clinical validation.
+A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 2.0.0rc1 has automated software tests. It has not undergone independent scientific review or clinical validation.
 
 ## Optional reference files
 
-The wheel and container include the CDC 2022 coefficients. Additional references use local files verified against the [manifest](../biomathkit/datasets/manifest.json).
+The wheel and container include the CDC 2022 coefficients and [USDA cooking factors](retention.md). Additional references use local files verified against the [manifest](../biomathkit/datasets/manifest.json).
 
 | Method | Local files |
 |---|---|
@@ -22,7 +22,7 @@ uv run --locked --with pyreadr --with pandas python -m scripts.prepare_data "$BI
 uv run --locked biomathkit verify
 ```
 
-Set the variable before starting the process. Restart after changing files. A complete installation verifies 12 of 12 files. GET /v1/datasets reports availability. Missing reference files raise `DatasetUnavailable` in Python and return HTTP 503 with `dataset_unavailable` for a single request. Batches report the error only for affected entries. A checksum mismatch fails verification. The service never substitutes another population or reference.
+Set the variable before starting the process. Restart after changing files. A complete installation verifies 13 of 13 files. GET /v2/datasets reports availability. Missing reference files raise `DatasetUnavailable` in Python and return HTTP 503 with `dataset_unavailable` for a single request. Batches report the error only for affected entries. A checksum mismatch fails verification. The service never substitutes another population or reference.
 
 ## Age and growth
 
@@ -46,7 +46,7 @@ All examples below use synthetic data. Use the same input objects in Python, RES
 
 ### Lipid panel
 
-Call `POST /v1/calculate/lipid-panel` with `total_cholesterol_mg_dl` and `hdl_mg_dl` to obtain non-HDL cholesterol and the total-to-HDL ratio. No triglycerides or fasting status are needed for those two outputs. Adding `triglycerides_mg_dl` supplies the TG/HDL ratio. For LDL and VLDL estimates, explicitly select an equation. Missing inputs or unsupported values produce a validation error. The service never changes the selected equation.
+Call `POST /v2/calculate/lipid-panel` with `total_cholesterol_mg_dl` and `hdl_mg_dl` to obtain non-HDL cholesterol and the total-to-HDL ratio. No triglycerides or fasting status are needed for those two outputs. Adding `triglycerides_mg_dl` supplies the TG/HDL ratio. For LDL and VLDL estimates, explicitly select an equation. Missing inputs or unsupported values produce a validation error. The service never changes the selected equation.
 
 | `equation` | Inputs and range | Calculation |
 |---|---|---|
@@ -66,7 +66,7 @@ BioMathKit requires explicit confirmation of fasting for Friedewald and for high
 
 ### Physical activity and daily energy
 
-`GET /v1/activity-levels` exposes the numeric bounds used by each method. All lower bounds are inclusive. The two sets of categories must be kept separate.
+`GET /v2/activity-levels` exposes the numeric bounds used by each method. All lower bounds are inclusive. The two sets of categories must be kept separate.
 
 - `tdee` multiplies an explicit `bmr_kcal_day` by `pal` for adults aged 18 or older. BioMathKit supports habitual PAL from 1.40 through 2.40. The [FAO/WHO/UNU bands](https://www.fao.org/4/Y5686e/y5686e07.htm) change at 1.70 and 2.00. The calculation does not include growth, pregnancy or lactation costs.
 - `energy-requirement` uses the 2023 DRI equations. From age three supply exactly one of `activity` or `pal` in [1.00, 2.50). Numeric PAL selects a category from the age band beginning at 3, 9, 14 or 19 years. Omit both fields for younger children. The response includes the selected category.
@@ -93,10 +93,10 @@ Use the original instruments for collection and eligibility. BioMathKit accepts 
 
 ## Verification record
 
-Each of the 43 contracts has a synthetic fixture with at least one asserted reference outcome in [the example set](../examples/cases.py). Transport tests compare whole responses against the Python implementation. These tests establish parity, not independent evidence for every output.
+Each of the 74 contracts has a synthetic fixture with at least one asserted reference outcome in [the example set](../examples/cases.py). Transport tests compare whole responses against the Python implementation. These tests establish parity, not independent evidence for every output.
 
 The implementation was compared to WHO AnthroPlus sample data for 924 height, 919 BMI and 258 weight z-scores within 0.006 units. Each available reference output was checked independently, including fractional ages in the last supported month. The [verification script](../scripts/compare_growth.py) accepts the public sample CSV locally. A second check compared 336 pediatric blood-pressure threshold pairs with the [boys](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-boys-by-age-and-height-measured-and-percentile) and [girls](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-girls-by-age-and-height-measured-and-percentile) tables.
 
 Source comparisons also covered all 438 CDC rows, 5,642 percentile results, 80 energy equations and four Framingham examples. The largest observed CDC percentile deviation was below 0.00176 percentage points. [Screening tests](../tests/test_screening.py) exercise 576 ADA and 9,216 FINDRISC input combinations. See [reproduction instructions](../THIRD_PARTY.md#reproduce-the-comparisons).
 
-Version 1.0.0 describes software stability. The [release record](../release-review.json) describes the scope of review. The software does not claim that every possible input is physiologically plausible.
+The [release record](../release-review.json) describes the scope of review. The software does not claim that every possible input is physiologically plausible.

@@ -223,3 +223,278 @@ MODES = [
     ("waist-ratios", dict(waist_cm=82, height_cm=162, weight_kg=72, age_years=45)),
     ("energy-requirement", dict(age_years=13, height_cm=150, weight_kg=45, sex="female", pal=1.6)),
 ]
+
+SAMPLE = {
+    "id": "a",
+    "weight_g": 150,
+    "basis": "per_100g",
+    "nutrients": {"energy_kcal": 296, "protein_g": 2.7},
+}
+CASES.update(
+    {
+        "food-portion": (
+            {"weight_g": 150, "basis": "per_100g", "nutrients": {"energy_kcal": 296}},
+            "amounts",
+            {"energy_kcal": 444},
+            0,
+        ),
+        "edible-portion": (dict(purchased_g=250, edible_percent=80), "edible_g", 200, 0),
+        "portion-conversion": (dict(quantity=2, unit="serving", serving_g=45), "weight_g", 90, 0),
+        "nutrient-conversion": (dict(conversion="vitamin_d_iu_to_mcg", amount=800), "value", 20, 0),
+        "meal-nutrients": (dict(items=[SAMPLE, SAMPLE | dict(id="b", weight_g=50)]), "weight_g", 200, 0),
+        "nutrient-coverage": (
+            dict(
+                items=[
+                    SAMPLE,
+                    dict(id="b", weight_g=50, basis="consumed", nutrients=dict(energy_kcal=120)),
+                ],
+                keys=["protein_g"],
+            ),
+            "coverage",
+            {"protein_g": 0.75},
+            0,
+        ),
+        "nutrient-density": (
+            dict(
+                weight_g=80, basis="consumed", nutrients=dict(energy_kcal=160, fiber_g=4), serving_g=40
+            ),
+            "per_100g",
+            {"energy_kcal": 200, "fiber_g": 5},
+            0,
+        ),
+        "food-label-energy": (
+            dict(available_carbohydrate_g=10, fat_g=6, protein_g=8, fiber_g=4, polyols_g=5),
+            "kcal",
+            146,
+            0,
+        ),
+        "cooking-yield": (dict(raw_g=500, cooked_g=350), "yield_factor", 0.7, 1e-10),
+        "nutrient-retention": (
+            dict(nutrients={"vitamin_c_mg": 50}, retention={"vitamin_c_mg": 0.8}),
+            "amounts",
+            {"vitamin_c_mg": 40},
+            0,
+        ),
+        "recipe-nutrients": (
+            dict(
+                items=[
+                    dict(
+                        id="a",
+                        preparation="raw",
+                        weight_g=300,
+                        basis="per_100g",
+                        nutrients=dict(protein_g=10),
+                        retention=dict(protein_g=0.9),
+                    )
+                ],
+                cooked_g=225,
+                servings=3,
+            ),
+            "per_serving",
+            {"protein_g": 9},
+            0,
+        ),
+        "nutrient-adequacy": (
+            dict(nutrient="calcium_mg", sex="female", age_years=25, daily=[750, 950, 1000]),
+            "mean",
+            900,
+            0,
+        ),
+        "supplement-exposure": (
+            dict(
+                profile="efsa",
+                nutrient="magnesium_mg",
+                sex="male",
+                age_years=40,
+                food=310,
+                fortified=40,
+                supplements=[150, 75],
+            ),
+            "compared",
+            265,
+            0,
+        ),
+        "food-substitution": (
+            dict(
+                original=SAMPLE,
+                alternative=SAMPLE | dict(id="b", nutrients=dict(energy_kcal=222, protein_g=12)),
+                comparison="equal_energy",
+            ),
+            "alternative_g",
+            200,
+            1e-10,
+        ),
+    }
+)
+
+HEI = dict(
+    age_months=360,
+    energy_kcal=1000,
+    fruit_cups=0.8,
+    whole_fruit_cups=0.4,
+    vegetable_cups=1.1,
+    greens_beans_cups=0.2,
+    whole_grains_oz=1.5,
+    dairy_cups=1.3,
+    protein_foods_oz=2.5,
+    seafood_plants_oz=0.8,
+    unsaturated_fat_g=20,
+    saturated_fat_g=8,
+    refined_grains_oz=1.8,
+    sodium_mg=1100,
+    added_sugar_g=15,
+)
+HEI_CHILD = HEI | dict(
+    age_months=18,
+    fruit_cups=0.7,
+    whole_fruit_cups=0.3,
+    vegetable_cups=0.9,
+    greens_beans_cups=0.1,
+    dairy_cups=2,
+    protein_foods_oz=2,
+    seafood_plants_oz=0.5,
+    unsaturated_fat_g=12,
+    refined_grains_oz=1.5,
+    added_sugar_g=0,
+)
+CASES.update(
+    {
+        "healthy-eating-index": (HEI, "score", 100, 1e-8),
+        "healthy-eating-index-toddler": (HEI_CHILD, "score", 100, 1e-8),
+        "fiber-density": (
+            dict(age_years=30, energy_kcal=2000, natural_fiber_g=25.104),
+            "g_per_mj",
+            3,
+            1e-10,
+        ),
+        "fruit-vegetable-intake": (dict(age_years=8, produce_g=290), "gap_g", 60, 0),
+        "protein-requirement": (
+            dict(age_years=31, sex="female", reference_weight_kg=60, stage="trimester_2"),
+            "g_day",
+            58.8,
+            1e-10,
+        ),
+        "caffeine-exposure": (
+            dict(age_years=39, weight_kg=70, doses_mg=[100, 80, 40]),
+            "total_mg",
+            220,
+            0,
+        ),
+        "glycemic-load": (dict(gi=50, available_carbohydrate_g=25), "glycemic_load", 12.5, 0),
+        "nordic-diet-adherence": (
+            dict(
+                age_years=35,
+                produce_g=600,
+                whole_grain_g=90,
+                fish_week_g=350,
+                fatty_fish_week_g=200,
+                red_meat_week_g=300,
+            ),
+            "meets",
+            dict(produce=True, whole_grain=True, fish=True, fatty_fish=True, red_meat=True),
+            0,
+        ),
+        "who-diet-adherence": (
+            dict(
+                age_years=10,
+                energy_kcal=2100,
+                produce_g=400,
+                natural_fiber_g=25,
+                free_sugar_g=25,
+                saturated_fat_g=20,
+                trans_fat_g=1,
+            ),
+            "meets",
+            dict(produce=True, fiber=True, free_sugar=True, saturated_fat=True, trans_fat=True),
+            0,
+        ),
+    }
+)
+
+CASES.update(
+    {
+        "sleep-regularity-index": (
+            dict(
+                start="2026-01-01T00:00:00Z", epoch_seconds=3600, states="111111110000000000000000" * 2
+            ),
+            "score",
+            100,
+            0,
+        ),
+        "sleep-variability": (
+            dict(
+                timezone="UTC",
+                episodes=[
+                    dict(start="2026-03-19T23:00:00Z", end="2026-03-20T07:00:00Z"),
+                    dict(start="2026-03-21T00:00:00Z", end="2026-03-21T07:00:00Z"),
+                ],
+            ),
+            "mean_hours",
+            7.5,
+            1e-10,
+        ),
+        "physical-activity-adherence": (
+            dict(age_years=50, moderate_minutes=90, vigorous_minutes=30, strength_days=2),
+            "aerobic_minimum_met",
+            True,
+            0,
+        ),
+        "glucose-monitoring": (
+            dict(
+                readings=[
+                    dict(at="2026-03-20T00:00:00Z", mg_dl=80),
+                    dict(at="2026-03-20T00:05:00Z", mg_dl=120),
+                ],
+                end="2026-03-20T00:10:00Z",
+            ),
+            "mean_mg_dl",
+            100,
+            1e-10,
+        ),
+        "caffeine-timing": (
+            dict(
+                doses=[dict(at="2026-03-20T09:00:00Z", mg=90), dict(at="2026-03-20T17:00:00Z", mg=65)],
+                bedtime="2026-03-20T23:00:00Z",
+                window_hours=6,
+            ),
+            "within_window_mg",
+            65,
+            0,
+        ),
+        "dietary-intake-summary": (
+            dict(days=[dict(fiber_g=23), None, dict(fiber_g=27)], keys=["fiber_g"]),
+            "calendar_days",
+            3,
+            0,
+        ),
+    }
+)
+
+FOODS = [
+    dict(id="a", cost_per_100g=1, max_g=300, nutrients=dict(energy_kcal=100, protein_g=10)),
+    dict(id="b", cost_per_100g=2, max_g=300, nutrients=dict(energy_kcal=200, protein_g=10)),
+]
+BOUNDS = dict(energy_kcal=dict(minimum=300, maximum=400), protein_g=dict(minimum=25))
+CASES.update(
+    {
+        "diet-optimization": (
+            dict(candidates=[FOODS[0], FOODS[1] | dict(cost_per_100g=2.5)], limits=BOUNDS),
+            "cost",
+            3,
+            1e-8,
+        ),
+        "meal-plan-optimization": (
+            dict(
+                days=2,
+                meals_per_day=2,
+                candidates=[x | dict(increment_g=50) for x in FOODS],
+                per_meal=dict(energy_kcal=dict(minimum=150, maximum=150)),
+                limits=BOUNDS,
+                min_items=1,
+            ),
+            "cost",
+            6,
+            1e-8,
+        ),
+    }
+)

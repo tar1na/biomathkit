@@ -12,7 +12,7 @@ uv run --no-sync ruff format .
 uv run --no-sync ruff check .
 uv run --no-sync mypy --cache-dir=/dev/null biomathkit
 uv run --no-sync pytest --cov=biomathkit --cov-report=term-missing
-uv run --no-sync coverage report --include='biomathkit/core.py,biomathkit/registry.py,biomathkit/calculators/*' --fail-under=100
+uv run --no-sync coverage report --include='biomathkit/core.py,biomathkit/registry.py,biomathkit/quantities.py,biomathkit/statistics.py,biomathkit/calculators/*' --fail-under=100
 uv build
 ```
 
@@ -33,7 +33,7 @@ Render a Pages preview with `uv run --no-sync python -m scripts.site dist/site-p
 
 Create a fresh local tree using `python scripts/snapshot.py dist/review-tree`. It copies allowlisted release sources, including untracked project files, and excludes private history, caches, experiments and local data. Run Gitleaks with redaction on the exported directory, inspect THIRD_PARTY.md and rerun checks from that directory. Do not expose a review snapshot or its history publicly.
 
-Before publication resolve each entry in release-review.json. Record the version, a reviewer and verifiable evidence of clearance. If a method or dataset cannot be distributed, remove it and all dependent operations, examples and generated references in the release tree, regenerate the registry artifacts and record the exclusion with evidence. Never leave unavailable methods advertised. The review report must contain no personal or private correspondence. Record code ownership and independent scientific review. The project owner expressly waived independent scientific review for version 1.0.0 alone. The waiver cannot be reused for later versions or for third-party rights. At that point prepare the stable package version and run `python scripts/release_gate.py v1.0.0`. Use the clean tree as the initial source for the public repository. Keep the existing private repository, histories and RC archives separate.
+Before publication resolve each entry in release-review.json. Record the version, a reviewer and verifiable evidence of clearance. If a method or dataset cannot be distributed, remove it and all dependent operations, examples and generated references in the release tree, regenerate the registry artifacts and record the exclusion with evidence. Never leave unavailable methods advertised. The review report must contain no personal or private correspondence. Record code ownership and independent scientific review. The project owner expressly waived independent scientific review for version 1.0.0 alone. The waiver cannot be reused for later versions or for third-party rights. At that point prepare the stable package version and run `python scripts/release_gate.py v2.0.0`. Use the clean tree as the initial source for the public repository. Keep the existing private repository, histories and RC archives separate.
 
 ## Publisher settings
 
@@ -48,3 +48,7 @@ Before publication resolve each entry in release-review.json. Record the version
 Run Python builds, tests and documentation checks directly on macOS. Leave Docker to the native Linux CI jobs or use a disposable Linux VM for a local rehearsal. Disable shared folders, SSH agent forwarding and forwarding of guest application ports. Transfer only the clean review snapshot. Run Docker, Compose and the smoke tests inside the guest, using throwaway keys. Stop the VM after testing. The CI jobs repeat the rehearsal on AMD64 and ARM64 and check the merged image by digest.
 
 Both Pages and PyPI check the review record at the selected tag against the default branch release policy before publication, including manual retries.
+
+## Version 2 verification
+
+Use Python 3.12–3.14 and `uv sync --locked --all-extras` for the full suite. Set `BIOMATHKIT_DATA_DIR` to a verified directory as described above. Rebuild the catalog with `uv run --no-sync python -m scripts.docs`. Follow [the external checks](docs/verification.md) and review any difference in coverage, source identity or accuracy before accepting a new edition. Store raw validation records outside the package. The default installation requires no solver or food catalog.

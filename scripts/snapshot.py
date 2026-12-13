@@ -11,7 +11,7 @@ CHANGELOG.md SECURITY.md Dockerfile Makefile compose.yaml pyproject.toml uv.lock
 .github/ISSUE_TEMPLATE/calculation.md .github/workflows/check.yml .github/workflows/pypi.yml
 .github/workflows/pages.yml .github/workflows/review.yml deploy/Caddyfile deploy/README.md scripts/sdk-smoke/package.json
 scripts/sdk-smoke/package-lock.json scripts/sdk-smoke/tsconfig.json scripts/sdk-smoke/client.ts
-biomathkit/py.typed biomathkit/datasets/manifest.json docs/app.js docs/catalog.js docs/style.css
+biomathkit/py.typed biomathkit/datasets/manifest.json docs/app.js docs/evidence.json docs/catalog.js docs/style.css
 docs/index.html docs/wordmark.svg docs/favicon.svg docs/openapi.json examples/client.ts""".split()
 patterns = [
     "biomathkit/*.py",
@@ -35,7 +35,7 @@ def export(destination):
     paths = set(files)
     for pattern in patterns:
         paths.update(p.relative_to(root).as_posix() for p in root.glob(pattern))
-    paths.add("biomathkit/datasets/cdc.json")
+    paths.update({"biomathkit/datasets/cdc.json", "biomathkit/datasets/retention.json"})
     for name in sorted(paths):
         source = root / name
         if (

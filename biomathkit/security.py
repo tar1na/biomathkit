@@ -27,11 +27,13 @@ PUBLIC = {
     "/docs/oauth2-redirect",
     "/redoc",
     "/openapi.json",
-    "/v1/units",
-    "/v1/activity-levels",
-    "/v1/calculators",
-    "/v1/datasets",
-    "/v1/references",
+    "/v2/units",
+    "/v2/populations",
+    "/v2/nutrients",
+    "/v2/activity-levels",
+    "/v2/calculators",
+    "/v2/datasets",
+    "/v2/references",
 }
 
 
@@ -152,7 +154,7 @@ class Gate:
         ):
             return await error(403, "origin_denied")
         public = req.method in ("GET", "HEAD") and (
-            path in PUBLIC or path.startswith("/v1/calculators/")
+            path in PUBLIC or path.startswith("/v2/calculators/")
         )
         if path == "/metrics" and (not cfg.metrics or not cfg.operators):
             return await error(404, "disabled")
@@ -187,7 +189,7 @@ class Gate:
                     if len(body) + len(part) > cfg.body:
                         return await error(413, "too_large")
                     body.extend(part)
-                if path == "/v1/batch":
+                if path == "/v2/batch":
                     try:
                         items = json.loads(body)
                     except (ValueError, RecursionError):

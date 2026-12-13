@@ -1,6 +1,6 @@
 # Growth calculations
 
-BioMathKit 1.0.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 2.0.0rc1 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -10,11 +10,13 @@ Source: CDC/NCHS. The [2022 extended BMI data](https://www.cdc.gov/growthcharts/
 
 ## bmi-for-age
 
-`POST /v1/calculate/bmi-for-age` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/bmi-for-age` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **bmi-lms** · Revision 1.0.0 · Birth to under 20 years, depending on reference
 
 **Calculation**
+
+Evidence type `reference_lookup`
 
 z = ((x/M)^L − 1)/(L S). Linear interpolation between reference knots. WHO weight-based tails use adjacent SD spacing beyond ±3. CDC uses the extended half-normal distribution above P95.
 
@@ -43,7 +45,7 @@ Sources include [who-2006](../references.md#who-2006), [who-2007](../references.
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | BmiForAgeResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -53,12 +55,19 @@ Sources include [who-2006](../references.md#who-2006), [who-2007](../references.
 | `result.z_score` | number | Yes | Standard deviation score relative to the selected growth reference. |
 | `result.percentile` | number | Yes | Percentile in the reference distribution on a 0 to 100 scale. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/bmi-for-age \
+curl -fsS http://127.0.0.1:8000/v2/calculate/bmi-for-age \
   -H 'Content-Type: application/json' \
   -d '{
   "sex": "male",
@@ -95,21 +104,34 @@ print(calculate("bmi-for-age", **inputs))
   "warnings": [
     "WHO results require local reference files. For term children. Use recumbent length before 24 months and standing height thereafter. A single measurement cannot establish growth trajectory."
   ],
-  "references": [
-    "who-2006",
-    "who-2007",
-    "cdc-2022"
-  ]
+  "evidence": {
+    "type": "reference_lookup",
+    "references": [
+      "who-2006",
+      "who-2007",
+      "cdc-2022"
+    ],
+    "datasets": {
+      "bfa.json": "da712bd9fbe4c0f71ce2f01b7ce3019b185785c59ca39631bc9e1ac299376722"
+    }
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## head-circumference-for-age
 
-`POST /v1/calculate/head-circumference-for-age` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/head-circumference-for-age` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **who-lms** · Revision 1.0.0 · Birth through day 1826
 
 **Calculation**
+
+Evidence type `reference_lookup`
 
 z = ((x/M)^L − 1)/(L S). Linear interpolation between reference knots. WHO weight-based tails use adjacent SD spacing beyond ±3.
 
@@ -135,7 +157,7 @@ Sources include [who-2006](../references.md#who-2006).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | HeadCircumferenceForAgeResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -143,12 +165,19 @@ Sources include [who-2006](../references.md#who-2006).
 | `result.z_score` | number | Yes | Standard deviation score relative to the selected growth reference. |
 | `result.percentile` | number | Yes | Percentile in the reference distribution on a 0 to 100 scale. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/head-circumference-for-age \
+curl -fsS http://127.0.0.1:8000/v2/calculate/head-circumference-for-age \
   -H 'Content-Type: application/json' \
   -d '{
   "sex": "male",
@@ -177,19 +206,32 @@ print(calculate("head-circumference-for-age", **inputs))
   "warnings": [
     "Birth through day 1826."
   ],
-  "references": [
-    "who-2006"
-  ]
+  "evidence": {
+    "type": "reference_lookup",
+    "references": [
+      "who-2006"
+    ],
+    "datasets": {
+      "hc.json": "fff413a734dcd85eea76eafd796f48dececcbd9f35c5c90ea3d18befa67a356e"
+    }
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## height-for-age
 
-`POST /v1/calculate/height-for-age` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/height-for-age` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **who-lms** · Revision 1.0.0 · Birth through completed month 228
 
 **Calculation**
+
+Evidence type `reference_lookup`
 
 z = ((x/M)^L − 1)/(L S). Linear interpolation between reference knots. WHO weight-based tails use adjacent SD spacing beyond ±3.
 
@@ -216,7 +258,7 @@ Sources include [who-2006](../references.md#who-2006), [who-2007](../references.
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | HeightForAgeResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -224,12 +266,19 @@ Sources include [who-2006](../references.md#who-2006), [who-2007](../references.
 | `result.z_score` | number | Yes | Standard deviation score relative to the selected growth reference. |
 | `result.percentile` | number | Yes | Percentile in the reference distribution on a 0 to 100 scale. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/height-for-age \
+curl -fsS http://127.0.0.1:8000/v2/calculate/height-for-age \
   -H 'Content-Type: application/json' \
   -d '{
   "sex": "male",
@@ -258,20 +307,33 @@ print(calculate("height-for-age", **inputs))
   "warnings": [
     "WHO results require local reference files. For term children. Use recumbent length before 24 months and standing height thereafter. A single measurement cannot establish growth trajectory."
   ],
-  "references": [
-    "who-2006",
-    "who-2007"
-  ]
+  "evidence": {
+    "type": "reference_lookup",
+    "references": [
+      "who-2006",
+      "who-2007"
+    ],
+    "datasets": {
+      "len.json": "aa04c54dd29adc7144b5602c3c6ef1a31d1efd7867766ab05989f6c546c982d0"
+    }
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## weight-for-age
 
-`POST /v1/calculate/weight-for-age` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/weight-for-age` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **who-lms** · Revision 1.0.0 · Birth through completed month 120
 
 **Calculation**
+
+Evidence type `reference_lookup`
 
 z = ((x/M)^L − 1)/(L S). Linear interpolation between reference knots. WHO weight-based tails use adjacent SD spacing beyond ±3.
 
@@ -297,7 +359,7 @@ Sources include [who-2006](../references.md#who-2006), [who-2007](../references.
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | WeightForAgeResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -305,12 +367,19 @@ Sources include [who-2006](../references.md#who-2006), [who-2007](../references.
 | `result.z_score` | number | Yes | Standard deviation score relative to the selected growth reference. |
 | `result.percentile` | number | Yes | Percentile in the reference distribution on a 0 to 100 scale. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/weight-for-age \
+curl -fsS http://127.0.0.1:8000/v2/calculate/weight-for-age \
   -H 'Content-Type: application/json' \
   -d '{
   "sex": "male",
@@ -339,20 +408,33 @@ print(calculate("weight-for-age", **inputs))
   "warnings": [
     "WHO weight-for-age covers through completed month 120."
   ],
-  "references": [
-    "who-2006",
-    "who-2007"
-  ]
+  "evidence": {
+    "type": "reference_lookup",
+    "references": [
+      "who-2006",
+      "who-2007"
+    ],
+    "datasets": {
+      "wei.json": "b864fb5769a56d9a8df2e0fc2d7a03eecc68f09929244b88b334fd7ee7c6c1fe"
+    }
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## weight-for-length-height
 
-`POST /v1/calculate/weight-for-length-height` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/weight-for-length-height` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **who-lms** · Revision 1.0.0 · Birth through day 1826
 
 **Calculation**
+
+Evidence type `reference_lookup`
 
 z = ((x/M)^L − 1)/(L S). Linear interpolation between reference knots. WHO weight-based tails use adjacent SD spacing beyond ±3.
 
@@ -380,7 +462,7 @@ Sources include [who-2006](../references.md#who-2006).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | WeightForLengthHeightResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -389,12 +471,19 @@ Sources include [who-2006](../references.md#who-2006).
 | `result.z_score` | number | Yes | Standard deviation score relative to the selected growth reference. |
 | `result.percentile` | number | Yes | Percentile in the reference distribution on a 0 to 100 scale. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/weight-for-length-height \
+curl -fsS http://127.0.0.1:8000/v2/calculate/weight-for-length-height \
   -H 'Content-Type: application/json' \
   -d '{
   "sex": "male",
@@ -428,8 +517,19 @@ print(calculate("weight-for-length-height", **inputs))
   "warnings": [
     "WHO results require local reference files. For term children. Use recumbent length before 24 months and standing height thereafter. A single measurement cannot establish growth trajectory."
   ],
-  "references": [
-    "who-2006"
-  ]
+  "evidence": {
+    "type": "reference_lookup",
+    "references": [
+      "who-2006"
+    ],
+    "datasets": {
+      "wfl.json": "abfe51a8839754806968e60bf09fd091e9d1ac530f3cbd1c6f8d9b008dd469d2"
+    }
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```

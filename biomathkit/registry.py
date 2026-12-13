@@ -7,17 +7,60 @@ from typing import Any
 
 from pydantic import create_model
 
-from .core import Contract, Data
+from .core import USED_TABLES, Contract, Data
 from .references import SOURCES
 
 # Discovery bands overlap where individual published protocols do.
-POPULATIONS = {
+POPULATIONS: dict[str, tuple[float, float]] = {
     "infant": (0, 1),
     "child": (1, 10),
     "adolescent": (10, 18),
     "pediatric": (0, 18),
     "adult": (18, 125),
     "older_adult": (65, 125),
+}
+
+
+class Evidence(Contract):
+    type: str
+    references: list[str]
+    datasets: dict[str, str]
+
+
+class Quality(Contract):
+    complete: bool
+    missing_inputs: list[str]
+    estimated_inputs: list[str]
+
+
+KINDS = {
+    **dict.fromkeys(
+        (
+            "height-for-age",
+            "weight-for-age",
+            "head-circumference-for-age",
+            "weight-for-length-height",
+            "bmi-for-age",
+            "dietary-reference",
+        ),
+        "reference_lookup",
+    ),
+    **dict.fromkeys(
+        ("blood-pressure", "waist-ratios", "free-sugars", "metabolic-criteria"), "guideline_comparison"
+    ),
+    **dict.fromkeys(("ada-risk", "findrisc", "frailty-index"), "published_score"),
+    **dict.fromkeys(
+        (
+            "concentration",
+            "salt-sodium",
+            "macronutrients",
+            "meal-energy",
+            "lipid-ratios",
+            "ankle-brachial-index",
+        ),
+        "arithmetic",
+    ),
+    "heart-rate-variability": "descriptive_statistic",
 }
 
 
@@ -35,6 +78,7 @@ class Method:
     request: type[Contract]
     response: type[Contract]
     fn: Callable[..., Data]
+    evidence_type: str
     version: str = "1.0.0"
 
     def supports(self, population: str | None) -> bool:
@@ -46,6 +90,7 @@ class Method:
     def info(self) -> Data:
         return dict(
             id=self.slug,
+            evidence_type=self.evidence_type,
             method=self.method,
             category=self.category,
             population=self.population,
@@ -59,16 +104,23 @@ class Method:
         )
 
     def evaluate(self, request: Contract) -> Data:
+        datasets: dict[str, str] = {}
+        token = USED_TABLES.set(datasets)
         try:
             result = self.fn(request)
         except ArithmeticError as exc:
             raise ValueError("Invalid mathematical domain") from exc
+        finally:
+            USED_TABLES.reset(token)
+        missing = sorted(set(result.pop("_missing", [])))
+        estimated = sorted(set(result.pop("_estimated", [])))
         return self.response.model_validate(
             dict(
                 calculator=self.slug,
                 method=self.method,
                 method_version=self.version,
-                references=self.references,
+                evidence=dict(type=self.evidence_type, references=self.references, datasets=datasets),
+                quality=dict(complete=not missing, missing_inputs=missing, estimated_inputs=estimated),
                 result=result,
                 warnings=[self.limitation] if self.limitation else [],
             )
@@ -87,6 +139,7 @@ def register(
     *,
     ages: tuple[float, float] = (18, 125),
     version: str = "1.0.0",
+    kind: str | None = None,
     **outputs: Any,
 ) -> Callable[[Callable[..., Data]], Callable[..., Data]]:
     def bind(fn: Callable[..., Data]) -> Callable[..., Data]:
@@ -104,7 +157,8 @@ def register(
                 method_version=str,
                 result=result,
                 warnings=list[str],
-                references=list[str],
+                evidence=Evidence,
+                quality=Quality,
             ).items()
         }
         response = create_model(ident + "Response", __base__=Contract, **wrapper)
@@ -121,6 +175,7 @@ def register(
             request,
             response,
             fn,
+            evidence_type=kind or KINDS.get(slug, "published_equation"),
             version=version,
         )
         return fn

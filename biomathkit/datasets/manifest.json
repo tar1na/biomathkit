@@ -50,6 +50,13 @@
       "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/lenanthro.txt"
     ]
   },
+  "retention.json": {
+    "sha256": "8a0065f113782f9648125854aa974b2d04edfe3349f6c5bbaa826731c49eee9e",
+    "sources": [
+      "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/retn/retn06.txt",
+      "https://catalog.data.gov/dataset/usda-table-of-nutrient-retention-factors-release-6-2007"
+    ]
+  },
   "wei.json": {
     "sha256": "b864fb5769a56d9a8df2e0fc2d7a03eecc68f09929244b88b334fd7ee7c6c1fe",
     "sources": [

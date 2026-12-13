@@ -7,7 +7,7 @@ root=$(pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
-for mode in base api mcp api,mcp source; do
+for mode in base api mcp api,mcp,optimization source; do
   uv venv --python "$python_version" "$mode"
   bin="$tmp/$mode/bin"
   case "$mode" in
@@ -19,5 +19,6 @@ for mode in base api mcp api,mcp source; do
   args=()
   if [[ "$mode" == *api* ]]; then args+=(api); fi
   if [[ "$mode" == *mcp* ]]; then args+=(mcp); fi
+  if [[ "$mode" == *optimization* ]]; then args+=(optimization); fi
   "$bin/python" -I "$root/scripts/installed.py" ${args[@]+"${args[@]}"}
 done

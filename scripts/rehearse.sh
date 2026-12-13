@@ -17,12 +17,12 @@ chmod 444 secrets/*
 docker compose -f compose.proxy.yaml config -q
 "${local_stack[@]}" up -d --wait --wait-timeout 120
 body='{"age_years":30,"weight_kg":70,"height_cm":175}'
-curl -fsS -H 'Content-Type: application/json' -d "$body" http://127.0.0.1:8000/v1/calculate/bmi | grep -q '22.857'
+curl -fsS -H 'Content-Type: application/json' -d "$body" http://127.0.0.1:8000/v2/calculate/bmi | grep -q '22.857'
 # Recreate after a configuration change and restore the original settings.
 # The first public release has no earlier binary to upgrade from.
 for cap in 30 120; do
   BIOMATHKIT_RATE_LIMIT=$cap "${local_stack[@]}" up -d --force-recreate --wait --wait-timeout 120
-  curl -fsS -H 'Content-Type: application/json' -d "$body" http://127.0.0.1:8000/v1/calculate/bmi | grep -q '22.857'
+  curl -fsS -H 'Content-Type: application/json' -d "$body" http://127.0.0.1:8000/v2/calculate/bmi | grep -q '22.857'
 done
 "${local_stack[@]}" down
 "${shared[@]}" run --rm --no-deps biomathkit biomathkit preflight --require-auth
@@ -32,7 +32,7 @@ for i in {1..30}; do
   if "${shared[@]}" cp proxy:/data/caddy/pki/authorities/local/root.crt ./root.crt 2>/dev/null && curl -fsS --cacert root.crt https://localhost/ready;then break;fi
   sleep 1
 done
-req=(curl -sS --cacert root.crt -H 'Content-Type: application/json' -d "$body" https://localhost/v1/calculate/bmi)
+req=(curl -sS --cacert root.crt -H 'Content-Type: application/json' -d "$body" https://localhost/v2/calculate/bmi)
 test "$("${req[@]}" -o /dev/null -w '%{http_code}')" = 401
 { printf 'Authorization: Bearer '; head -1 secrets/api_keys; } | "${req[@]}" -f -H @- -H "Origin: $BIOMATHKIT_CORS_ORIGINS" -D response.headers | grep -q '22.857'
 grep -iq '^access-control-allow-origin: https://client.example' response.headers

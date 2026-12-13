@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0rc1",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -7,10 +7,8 @@
       "evidence": "On 2026-12-12 Teemu Arina confirmed control of the original code rights and requested author credit. The owner selected AGPL-3.0-only for BioMathKit. Scope excludes third-party material."
     },
     "scientific_review": {
-      "decision": "waived",
-      "reviewer": "Teemu Arina",
-      "version": "1.0.0",
-      "evidence": "On 2026-12-13 the project owner authorized the 1.0.0 software release without independent scientific review. See docs/methods.md for the automated comparisons and limitations. No clinical validation is claimed."
+      "decision": "pending",
+      "evidence": "Source comparison and reproducible test results are recorded separately from independent scientific review."
     },
     "who_growth": {
       "decision": "cleared",
@@ -46,6 +44,10 @@
       "decision": "cleared",
       "reviewer": "Codex (automated distribution scope review)",
       "evidence": "Independent standard equation implementation, including its numerical factors. Johns Hopkins states the equations have no IP restrictions. No publisher figure, workbook or software reproduced. See THIRD_PARTY.md for the basis and scope."
+    },
+    "nutrition_and_lifestyle": {
+      "decision": "pending",
+      "evidence": "Review the 2.0 source list, independently implemented numeric coefficients and distribution inventory in THIRD_PARTY.md. Verification downloads and food records are outside the package."
     }
   }
 }

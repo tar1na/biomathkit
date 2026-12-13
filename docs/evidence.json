@@ -1,0 +1,2533 @@
+{
+  "datasets": {
+    "aap.json": {
+      "bundled": false,
+      "calculators": [
+        "blood-pressure"
+      ],
+      "edition": "AAP 2017",
+      "sha256": "8b094b825b61d8792afd3f5c46a33168147ec5c54fe52e090ab137932de7befc",
+      "sources": [
+        "https://raw.githubusercontent.com/cran/pedbp/0f52b99d1a25ae41fd4bc0dbdb560db641d0f107/data/flynn2017.rda",
+        "https://doi.org/10.1542/peds.2017-1904"
+      ]
+    },
+    "bfa.json": {
+      "bundled": false,
+      "calculators": [
+        "bmi-for-age"
+      ],
+      "edition": "WHO 2007",
+      "sha256": "da712bd9fbe4c0f71ce2f01b7ce3019b185785c59ca39631bc9e1ac299376722",
+      "sources": [
+        "https://raw.githubusercontent.com/WorldHealthOrganization/anthroplus/7cfcdb39026e9a55de55732bc3cf14c82261bcf7/data-raw/growthstandards/bfawho2007.txt"
+      ]
+    },
+    "bmi.json": {
+      "bundled": false,
+      "calculators": [
+        "bmi-for-age"
+      ],
+      "edition": "WHO 2006",
+      "sha256": "6da826a0333f5b49acacaf6e19317db38fe3f41a5add0e802a8540c1c36a446b",
+      "sources": [
+        "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/bmianthro.txt"
+      ]
+    },
+    "cdc.json": {
+      "bundled": true,
+      "calculators": [
+        "bmi-for-age"
+      ],
+      "edition": "CDC 2022",
+      "sha256": "0cb1ed000ab21c4d3123f0003e27526192aa245cc09ce97c3e459204800a53dc",
+      "sources": [
+        "https://www.cdc.gov/growthcharts/data/extended-bmi/bmi-age-2022.csv"
+      ]
+    },
+    "dri.json": {
+      "bundled": false,
+      "calculators": [
+        "dietary-reference",
+        "nutrient-adequacy",
+        "supplement-exposure"
+      ],
+      "edition": "Health Canada DRI (2026-12-12 snapshot)",
+      "sha256": "9121fd1132cd6ed9f7ac8d4b3269284758fd7b34d2571228c72550fcfa3693fa",
+      "sources": [
+        "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html",
+        "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html",
+        "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html"
+      ]
+    },
+    "hc.json": {
+      "bundled": false,
+      "calculators": [
+        "head-circumference-for-age"
+      ],
+      "edition": "WHO 2006",
+      "sha256": "fff413a734dcd85eea76eafd796f48dececcbd9f35c5c90ea3d18befa67a356e",
+      "sources": [
+        "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/hcanthro.txt"
+      ]
+    },
+    "hfa.json": {
+      "bundled": false,
+      "calculators": [
+        "height-for-age"
+      ],
+      "edition": "WHO 2007",
+      "sha256": "3c9f8afa9608f9d90f49b89d2983d547158bfebac2c8da0e5e3d70ab8a6dc0f0",
+      "sources": [
+        "https://raw.githubusercontent.com/WorldHealthOrganization/anthroplus/7cfcdb39026e9a55de55732bc3cf14c82261bcf7/data-raw/growthstandards/hfawho2007.txt"
+      ]
+    },
+    "len.json": {
+      "bundled": false,
+      "calculators": [
+        "height-for-age"
+      ],
+      "edition": "WHO 2006",
+      "sha256": "aa04c54dd29adc7144b5602c3c6ef1a31d1efd7867766ab05989f6c546c982d0",
+      "sources": [
+        "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/lenanthro.txt"
+      ]
+    },
+    "retention.json": {
+      "bundled": true,
+      "calculators": [
+        "nutrient-retention",
+        "recipe-nutrients"
+      ],
+      "edition": "USDA Release 6 (2007)",
+      "sha256": "8a0065f113782f9648125854aa974b2d04edfe3349f6c5bbaa826731c49eee9e",
+      "sources": [
+        "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/retn/retn06.txt",
+        "https://catalog.data.gov/dataset/usda-table-of-nutrient-retention-factors-release-6-2007"
+      ]
+    },
+    "wei.json": {
+      "bundled": false,
+      "calculators": [
+        "weight-for-age"
+      ],
+      "edition": "WHO 2006",
+      "sha256": "b864fb5769a56d9a8df2e0fc2d7a03eecc68f09929244b88b334fd7ee7c6c1fe",
+      "sources": [
+        "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/weianthro.txt"
+      ]
+    },
+    "wfa.json": {
+      "bundled": false,
+      "calculators": [
+        "weight-for-age"
+      ],
+      "edition": "WHO 2007",
+      "sha256": "ece3d6f3eb7579d1efa10ac0b38fec6c34eecaf8a4c12aa71be33ef762d7650e",
+      "sources": [
+        "https://raw.githubusercontent.com/WorldHealthOrganization/anthroplus/7cfcdb39026e9a55de55732bc3cf14c82261bcf7/data-raw/growthstandards/wfawho2007.txt"
+      ]
+    },
+    "wfh.json": {
+      "bundled": false,
+      "calculators": [
+        "weight-for-length-height"
+      ],
+      "edition": "WHO 2006",
+      "sha256": "9a4eac3c3fa192001ee4581af85a0a9932acfeef6307dc51c2d3554262026146",
+      "sources": [
+        "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/wfhanthro.txt"
+      ]
+    },
+    "wfl.json": {
+      "bundled": false,
+      "calculators": [
+        "weight-for-length-height"
+      ],
+      "edition": "WHO 2006",
+      "sha256": "abfe51a8839754806968e60bf09fd091e9d1ac530f3cbd1c6f8d9b008dd469d2",
+      "sources": [
+        "https://raw.githubusercontent.com/WorldHealthOrganization/anthro/b776d8a12b1c97369c748b561159fd2ec4f4db58/data-raw/growthstandards/wflanthro.txt"
+      ]
+    }
+  },
+  "methods": {
+    "ada-risk": {
+      "category": "metabolism",
+      "evidence_type": "published_score",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 5,
+        "field": "points"
+      },
+      "formula": "Add age, sex, history, activity and weight points. Flag scores of five or more.",
+      "id": "ada-risk",
+      "limitations": "Adults without diagnosed diabetes. Supply weight points from the ADA chart. Screening only. The original Bang model excluded gestational diabetes.",
+      "max_years_exclusive": 125,
+      "method": "ada-seven-item",
+      "method_version": "1.1.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ada-risk"
+      ],
+      "sources": {
+        "ada-risk": "https://professional.diabetes.org/sites/dpro/files/2023-12/type_2_diabetes_risk_test.pdf"
+      },
+      "verification": "synthetic_example"
+    },
+    "ankle-brachial-index": {
+      "category": "cardiovascular",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 0.9,
+        "field": "ratio"
+      },
+      "formula": "Higher ankle systolic pressure / higher brachial systolic pressure.",
+      "id": "ankle-brachial-index",
+      "limitations": "Calculate each leg separately. Requires compressible arteries.",
+      "max_years_exclusive": 125,
+      "method": "aha-abi",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "abi-2012"
+      ],
+      "sources": {
+        "abi-2012": "https://pubmed.ncbi.nlm.nih.gov/23159553/"
+      },
+      "verification": "synthetic_example"
+    },
+    "aortic-valve-area": {
+      "category": "cardiovascular",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 1.570796327,
+        "field": "area_cm2"
+      },
+      "formula": "π × (LVOT diameter / 2)² × LVOT VTI / aortic VTI",
+      "id": "aortic-valve-area",
+      "limitations": "Assumes a circular LVOT and valid Doppler measurements.",
+      "max_years_exclusive": 125,
+      "method": "continuity",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "ase-2017"
+      ],
+      "sources": {
+        "ase-2017": "https://pubmed.ncbi.nlm.nih.gov/28385280/"
+      },
+      "verification": "synthetic_example"
+    },
+    "blood-pressure": {
+      "category": "cardiovascular",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": "stage_1",
+        "field": "category"
+      },
+      "formula": "Classify by the higher systolic or diastolic band. Before 13 use AAP Tables 3–5.",
+      "id": "blood-pressure",
+      "limitations": "Single reading only. Ages 1–12 require a local aap.json, sex and a published height percentile column.",
+      "max_years_exclusive": 125,
+      "method": "bp-category",
+      "method_version": "1.0.0",
+      "min_years": 1,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "aap-2017",
+        "aha-2025"
+      ],
+      "sources": {
+        "aap-2017": "https://doi.org/10.1542/peds.2017-1904",
+        "aha-2025": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings"
+      },
+      "verification": "synthetic_example"
+    },
+    "bmi": {
+      "category": "anthropometry",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 25,
+        "field": "bmi_kg_m2"
+      },
+      "formula": "BMI = kg / m². Class boundaries 18.5, 25, 30, 35, 40.",
+      "id": "bmi",
+      "limitations": "CDC adult categories from age 20. Use bmi-for-age for younger people.",
+      "max_years_exclusive": 125,
+      "method": "quetelet",
+      "method_version": "1.0.0",
+      "min_years": 20,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cdc-adult"
+      ],
+      "sources": {
+        "cdc-adult": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"
+      },
+      "verification": "synthetic_example"
+    },
+    "bmi-for-age": {
+      "category": "growth",
+      "evidence_type": "reference_lookup",
+      "fixture": {
+        "absolute_tolerance": 0.005,
+        "expected": 0.94,
+        "field": "z_score"
+      },
+      "formula": "z = ((x/M)^L − 1)/(L S). Linear interpolation between reference knots. WHO weight-based tails use adjacent SD spacing beyond ±3. CDC uses the extended half-normal distribution above P95.",
+      "id": "bmi-for-age",
+      "limitations": "WHO results require local reference files. For term children. Use recumbent length before 24 months and standing height thereafter. A single measurement cannot establish growth trajectory.",
+      "max_years_exclusive": 20,
+      "method": "bmi-lms",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "pediatric",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult"
+      ],
+      "references": [
+        "who-2006",
+        "who-2007",
+        "cdc-2022"
+      ],
+      "sources": {
+        "cdc-2022": "https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm",
+        "who-2006": "https://www.who.int/tools/child-growth-standards/standards",
+        "who-2007": "https://www.who.int/toolkits/growth-reference-data-for-5to19-years"
+      },
+      "verification": "synthetic_example"
+    },
+    "body-adiposity-index": {
+      "category": "anthropometry",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-07,
+        "expected": 23.40866625,
+        "field": "bai"
+      },
+      "formula": "hip_cm / height_m^1.5 − 18",
+      "id": "body-adiposity-index",
+      "limitations": "Population dependent estimate from adult cohorts.",
+      "max_years_exclusive": 125,
+      "method": "bergman",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "bergman-2011"
+      ],
+      "sources": {
+        "bergman-2011": "https://pubmed.ncbi.nlm.nih.gov/21372804/"
+      },
+      "verification": "synthetic_example"
+    },
+    "body-fat": {
+      "category": "anthropometry",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-06,
+        "expected": 18.36749515,
+        "field": "body_fat_percent"
+      },
+      "formula": "Fat % = 495/density − 450. Density uses sex-specific log10 circumference and height in cm.",
+      "id": "body-fat",
+      "limitations": "Adult US Navy cohorts. Men measure abdomen at navel. Women measure natural waist and hips.",
+      "max_years_exclusive": 125,
+      "method": "hodgdon-beckett-siri",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "navy-1984"
+      ],
+      "sources": {
+        "navy-1984": "Hodgdon & Beckett, Naval Health Research Center reports 84-11 and 84-29 (1984), Siri density conversion"
+      },
+      "verification": "synthetic_example"
+    },
+    "body-shape": {
+      "category": "anthropometry",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 3.3588030217,
+        "field": "bri"
+      },
+      "formula": "ABSI = waist_m / (BMI^(2/3) √height_m). BRI = 364.2 − 365.5 √(1 − (waist/(π height))²). Conicity = waist_m / (0.109 √(kg/m)).",
+      "id": "body-shape",
+      "limitations": "Raw indices only. Follow each study's waist measurement protocol.",
+      "max_years_exclusive": 125,
+      "method": "absi-bri-conicity",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "krakauer-2012",
+        "thomas-2013",
+        "valdez-1993"
+      ],
+      "sources": {
+        "krakauer-2012": "https://pubmed.ncbi.nlm.nih.gov/22815707/",
+        "thomas-2013": "https://pubmed.ncbi.nlm.nih.gov/23519954/",
+        "valdez-1993": "https://pubmed.ncbi.nlm.nih.gov/8384168/"
+      },
+      "verification": "synthetic_example"
+    },
+    "body-surface-area": {
+      "category": "anthropometry",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 2,
+        "field": "area_m2"
+      },
+      "formula": "√(height_cm × weight_kg / 3600)",
+      "id": "body-surface-area",
+      "limitations": "Geometric estimate only.",
+      "max_years_exclusive": 125,
+      "method": "mosteller",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "mosteller-1987"
+      ],
+      "sources": {
+        "mosteller-1987": "https://pubmed.ncbi.nlm.nih.gov/3657876/"
+      },
+      "verification": "synthetic_example"
+    },
+    "caffeine-exposure": {
+      "category": "diet",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 220,
+        "field": "total_mg"
+      },
+      "formula": "Sum doses over one day. Compare total and largest single occasion to EFSA reference levels.",
+      "id": "caffeine-exposure",
+      "limitations": "Healthy populations. Pediatric reference from age three is weight based. Combine simultaneous sources. No intake recommendation.",
+      "max_years_exclusive": 125,
+      "method": "efsa-2015",
+      "method_version": "1.0.0",
+      "min_years": 3,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "efsa-caffeine"
+      ],
+      "sources": {
+        "efsa-caffeine": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
+      },
+      "verification": "synthetic_example"
+    },
+    "caffeine-timing": {
+      "category": "lifestyle",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 65,
+        "field": "within_window_mg"
+      },
+      "formula": "Sum recorded caffeine from bedtime minus window_hours through bedtime, including both endpoints.",
+      "id": "caffeine-timing",
+      "limitations": "Logged doses during the preceding 24 hours only. No metabolic clearance or sleep effect is estimated.",
+      "max_years_exclusive": 125,
+      "method": "pre-bed-window",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "efsa-caffeine"
+      ],
+      "sources": {
+        "efsa-caffeine": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
+      },
+      "verification": "synthetic_example"
+    },
+    "concentration": {
+      "category": "conversion",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 5.55,
+        "field": "value"
+      },
+      "formula": "mg/dL × analyte factor → mmol/L. Inverse divides by the same factor.",
+      "id": "concentration",
+      "limitations": "Factors are specific to the named analyte.",
+      "max_years_exclusive": 125,
+      "method": "si-conversion",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "si"
+      ],
+      "sources": {
+        "si": "https://www.amamanualofstyle.com/page/si-conversion-calculator"
+      },
+      "verification": "synthetic_example"
+    },
+    "cooking-yield": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 0.7,
+        "field": "yield_factor"
+      },
+      "formula": "Yield = final edible grams / initial edible grams.",
+      "id": "cooking-yield",
+      "limitations": "Include all ingredients before cooking. Mass changes do not imply nutrient retention.",
+      "max_years_exclusive": 125,
+      "method": "mass-yield",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "faorecipe"
+      ],
+      "sources": {
+        "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm"
+      },
+      "verification": "synthetic_example"
+    },
+    "diet-optimization": {
+      "category": "optimization",
+      "evidence_type": "optimization",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 3,
+        "field": "cost"
+      },
+      "formula": "Minimize daily cost or absolute gram changes from current intake, plus optional per-100 g penalties. Limits and min/max weights apply per day.",
+      "id": "diet-optimization",
+      "limitations": "Requires the optimization extra. Supply all constraints and exclusions. No dietary suitability or allergen detection is inferred.",
+      "max_years_exclusive": 125,
+      "method": "bounded-diet",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cost-diet",
+        "linear-diet",
+        "highs"
+      ],
+      "sources": {
+        "cost-diet": "https://pubmed.ncbi.nlm.nih.gov/32153808/",
+        "highs": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
+        "linear-diet": "https://pubmed.ncbi.nlm.nih.gov/34870073/"
+      },
+      "verification": "synthetic_example"
+    },
+    "dietary-intake-summary": {
+      "category": "lifestyle",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 3,
+        "field": "calendar_days"
+      },
+      "formula": "Mean and population SD across reported days per nutrient. Include null placeholders for missing days.",
+      "id": "dietary-intake-summary",
+      "limitations": "One daily total per consecutive local calendar day. Recording variability is not an estimate of physiological requirement.",
+      "max_years_exclusive": 125,
+      "method": "recorded-days",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "dri-assessment"
+      ],
+      "sources": {
+        "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/"
+      },
+      "verification": "synthetic_example"
+    },
+    "dietary-reference": {
+      "category": "nutrition",
+      "evidence_type": "reference_lookup",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": "female14",
+        "field": "group"
+      },
+      "formula": "Select by completed age, sex and life stage. AMDR in percent of energy.",
+      "id": "dietary-reference",
+      "limitations": "Requires a local dri.json for US/Canada reference values. Optional energy_kcal yields gram ranges from age one and separate WHO fat limits from age two. ND omitted. Check nutrient forms and UL exceptions.",
+      "max_years_exclusive": 125,
+      "method": "dri-tables",
+      "method_version": "1.1.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "dri-tables",
+        "atwater",
+        "who-fats-2023"
+      ],
+      "sources": {
+        "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm",
+        "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
+        "who-fats-2023": "https://www.who.int/publications/i/item/9789240073630"
+      },
+      "verification": "synthetic_example"
+    },
+    "edible-portion": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 200,
+        "field": "edible_g"
+      },
+      "formula": "Edible grams = purchased grams × edible percent / 100.",
+      "id": "edible-portion",
+      "limitations": "Use an externally verified fraction for this preparation.",
+      "max_years_exclusive": 125,
+      "method": "edible-fraction",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "usda-portion"
+      ],
+      "sources": {
+        "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
+      },
+      "verification": "synthetic_example"
+    },
+    "energy-requirement": {
+      "category": "energy",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-06,
+        "expected": 427.26,
+        "field": "kcal_day"
+      },
+      "formula": "EER = intercept + a × years + b × cm + c × kg + growth or life-stage cost.",
+      "id": "energy-requirement",
+      "limitations": "Supply activity or PAL from age three and neither before three. Under two use recumbent length in height_cm. Term infants only.",
+      "max_years_exclusive": 125,
+      "method": "dri-2023",
+      "method_version": "1.1.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "dri-energy-2023"
+      ],
+      "sources": {
+        "dri-energy-2023": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html"
+      },
+      "verification": "synthetic_example"
+    },
+    "estimated-average-glucose": {
+      "category": "metabolism",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 125.5,
+        "field": "mg_dl"
+      },
+      "formula": "28.7 × HbA1c − 46.7 mg/dL. SI regression 1.59 × HbA1c − 2.59.",
+      "id": "estimated-average-glucose",
+      "limitations": "Adult ADAG estimate. Altered erythrocyte turnover may invalidate it.",
+      "max_years_exclusive": 125,
+      "method": "adag",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "adag-2008"
+      ],
+      "sources": {
+        "adag-2008": "https://pubmed.ncbi.nlm.nih.gov/18540046/"
+      },
+      "verification": "synthetic_example"
+    },
+    "fat-free-mass-index": {
+      "category": "anthropometry",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 20,
+        "field": "ffmi_kg_m2"
+      },
+      "formula": "FFM / height_m²",
+      "id": "fat-free-mass-index",
+      "limitations": "Unadjusted index. Requires an independent body fat estimate.",
+      "max_years_exclusive": 125,
+      "method": "ffmi",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "kouri-1995"
+      ],
+      "sources": {
+        "kouri-1995": "https://pubmed.ncbi.nlm.nih.gov/7496846/"
+      },
+      "verification": "synthetic_example"
+    },
+    "fiber-density": {
+      "category": "diet",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 3,
+        "field": "g_per_mj"
+      },
+      "formula": "Natural fiber in g divided by MJ of dietary energy.",
+      "id": "fiber-density",
+      "limitations": "NNR planning guidance from age two. The child range is not a safety ceiling.",
+      "max_years_exclusive": 125,
+      "method": "nnr-2023",
+      "method_version": "1.0.0",
+      "min_years": 2,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "nnr-fibre"
+      ],
+      "sources": {
+        "nnr-fibre": "https://pub.norden.org/nord2023-003/dietary-fibre.html"
+      },
+      "verification": "synthetic_example"
+    },
+    "findrisc": {
+      "category": "metabolism",
+      "evidence_type": "published_score",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 3,
+        "field": "points"
+      },
+      "formula": "Sum eight questionnaire items, bands at 7, 12, 15, 21.",
+      "id": "findrisc",
+      "limitations": "Eight-item screening score for adults without diagnosed diabetes. The original 2003 study evaluated a different version. No individual probability is inferred.",
+      "max_years_exclusive": 125,
+      "method": "finnish-eight-item",
+      "method_version": "1.1.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "findrisc-form",
+        "findrisc-guidance",
+        "findrisc-2003"
+      ],
+      "sources": {
+        "findrisc-2003": "https://pubmed.ncbi.nlm.nih.gov/12610029/",
+        "findrisc-form": "https://media.idf.org/media/uploads/sites/2/2026/11/Finrisk-questionnaire.pdf",
+        "findrisc-guidance": "https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/"
+      },
+      "verification": "synthetic_example"
+    },
+    "food-label-energy": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 146,
+        "field": "kcal"
+      },
+      "formula": "Sum the EU Annex XIV energy contributions separately in kcal and kJ.",
+      "id": "food-label-energy",
+      "limitations": "Enter mutually exclusive components. Exclude all polyols from carbohydrate, erythritol from polyols, and salatrims from fat. Omitted components mean zero.",
+      "max_years_exclusive": 125,
+      "method": "eu-annex-xiv",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "eu-1169"
+      ],
+      "sources": {
+        "eu-1169": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20250401"
+      },
+      "verification": "synthetic_example"
+    },
+    "food-portion": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": {
+          "energy_kcal": 444
+        },
+        "field": "amounts"
+      },
+      "formula": "Amount = value per 100 g × edible grams / 100. Consumed values pass through.",
+      "id": "food-portion",
+      "limitations": "Supply edible weight in the same preparation state as the nutrient data.",
+      "max_years_exclusive": 125,
+      "method": "edible-weight",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "usda-portion"
+      ],
+      "sources": {
+        "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
+      },
+      "verification": "synthetic_example"
+    },
+    "food-substitution": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 200,
+        "field": "alternative_g"
+      },
+      "formula": "Change = alternative amount − original amount at matched energy, weight or supplied portions.",
+      "id": "food-substitution",
+      "limitations": "No recommendation is inferred. Energy matching requires both energy amounts to be positive.",
+      "max_years_exclusive": 125,
+      "method": "portion-delta",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "usda-portion"
+      ],
+      "sources": {
+        "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
+      },
+      "verification": "synthetic_example"
+    },
+    "frailty-index": {
+      "category": "longevity",
+      "evidence_type": "published_score",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 0.2,
+        "field": "index"
+      },
+      "formula": "Mean of observed deficit scores in [0,1].",
+      "id": "frailty-index",
+      "limitations": "Use a validated multidomain deficit set with at least 30 observed items. No universal categories.",
+      "max_years_exclusive": 125,
+      "method": "deficit-accumulation",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "searle-2008"
+      ],
+      "sources": {
+        "searle-2008": "https://pubmed.ncbi.nlm.nih.gov/18826625/"
+      },
+      "verification": "synthetic_example"
+    },
+    "framingham-cvd": {
+      "category": "cardiovascular",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-07,
+        "expected": 7.23699613346,
+        "field": "ten_year_percent"
+      },
+      "formula": "10-year risk = 1 − S₀ ^ exp(βX − mean), lipid-based sex-specific coefficients.",
+      "id": "framingham-cvd",
+      "limitations": "Primary prevention in the original age band. General CVD outcome, calibration varies by population.",
+      "max_years_exclusive": 75,
+      "method": "general-cvd-2008",
+      "method_version": "1.0.0",
+      "min_years": 30,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "framingham-2008"
+      ],
+      "sources": {
+        "framingham-2008": "https://pubmed.ncbi.nlm.nih.gov/18212285/"
+      },
+      "verification": "synthetic_example"
+    },
+    "free-sugars": {
+      "category": "nutrition",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 50,
+        "field": "ten_percent_g"
+      },
+      "formula": "Daily energy × 0.10 or 0.05 divided by 4 kcal/g.",
+      "id": "free-sugars",
+      "limitations": "Thresholds for free sugars. The lower threshold is conditional.",
+      "max_years_exclusive": 125,
+      "method": "who-free-sugars",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "who-sugars-2015",
+        "atwater"
+      ],
+      "sources": {
+        "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm",
+        "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028"
+      },
+      "verification": "synthetic_example"
+    },
+    "friedewald": {
+      "category": "metabolism",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 120,
+        "field": "ldl_mg_dl"
+      },
+      "formula": "VLDL-C = TG/5. LDL-C = TC − HDL-C − VLDL-C.",
+      "id": "friedewald",
+      "limitations": "Fasting sample, TG below 400 mg/dL. Unreliable at low LDL and high TG. Exclude dysbetalipoproteinemia.",
+      "max_years_exclusive": 125,
+      "method": "friedewald-1972",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "friedewald-1972"
+      ],
+      "sources": {
+        "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/"
+      },
+      "verification": "synthetic_example"
+    },
+    "fruit-vegetable-intake": {
+      "category": "diet",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 60,
+        "field": "gap_g"
+      },
+      "formula": "Compare daily fruit and vegetable grams to the WHO age-specific minimum.",
+      "id": "fruit-vegetable-intake",
+      "limitations": "Exclude starchy roots and juice. Record edible amounts.",
+      "max_years_exclusive": 125,
+      "method": "who-2023",
+      "method_version": "1.0.0",
+      "min_years": 2,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "who-carb"
+      ],
+      "sources": {
+        "who-carb": "https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates"
+      },
+      "verification": "synthetic_example"
+    },
+    "glucose-monitoring": {
+      "category": "lifestyle",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 100,
+        "field": "mean_mg_dl"
+      },
+      "formula": "Weight each reading by elapsed time to the next reading or exclusive end, capped by max_gap_minutes. Report population SD, CV and percentages of observed time.",
+      "id": "glucose-monitoring",
+      "limitations": "Descriptive nonpregnancy bands in mg/dL. The window starts at the first reading. Unobserved time is excluded. No individual treatment targets.",
+      "max_years_exclusive": 125,
+      "method": "duration-weighted",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cgm-consensus"
+      ],
+      "sources": {
+        "cgm-consensus": "https://doi.org/10.2337/dci19-0028"
+      },
+      "verification": "synthetic_example"
+    },
+    "glycemic-load": {
+      "category": "diet",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 12.5,
+        "field": "glycemic_load"
+      },
+      "formula": "GL = GI × available carbohydrate grams in the portion / 100.",
+      "id": "glycemic-load",
+      "limitations": "Supply a measured GI on the glucose = 100 scale for the same preparation. No personalized glucose prediction.",
+      "max_years_exclusive": 125,
+      "method": "glucose-scale",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "glycemic-load"
+      ],
+      "sources": {
+        "glycemic-load": "https://glycemicindex.com/2021/11/glycemic-load-and-diabetes/"
+      },
+      "verification": "synthetic_example"
+    },
+    "head-circumference-for-age": {
+      "category": "growth",
+      "evidence_type": "reference_lookup",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 0,
+        "field": "z_score"
+      },
+      "formula": "z = ((x/M)^L − 1)/(L S). Linear interpolation between reference knots. WHO weight-based tails use adjacent SD spacing beyond ±3.",
+      "id": "head-circumference-for-age",
+      "limitations": "Birth through day 1826.",
+      "max_years_exclusive": 5.000684462696783,
+      "method": "who-lms",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "pediatric",
+      "populations": [
+        "infant",
+        "child",
+        "pediatric"
+      ],
+      "references": [
+        "who-2006"
+      ],
+      "sources": {
+        "who-2006": "https://www.who.int/tools/child-growth-standards/standards"
+      },
+      "verification": "synthetic_example"
+    },
+    "healthy-eating-index": {
+      "category": "diet",
+      "evidence_type": "published_score",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 100,
+        "field": "score"
+      },
+      "formula": "Sum 13 clipped, proportional component scores. Use food-pattern equivalents per intake period and energy over the same period.",
+      "id": "healthy-eating-index",
+      "limitations": "Supply FPED-compatible equivalents including legumes in both relevant food groups. Ounces and cups are equivalents, not raw measurements.",
+      "max_years_exclusive": 125,
+      "method": "hei-2020",
+      "method_version": "1.0.0",
+      "min_years": 2,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "hei-2020",
+        "hei-macro"
+      ],
+      "sources": {
+        "hei-2020": "https://epi.grants.cancer.gov/hei/hei-2020-table1.html",
+        "hei-macro": "https://epi.grants.cancer.gov/hei/sas-code.html"
+      },
+      "verification": "synthetic_example"
+    },
+    "healthy-eating-index-toddler": {
+      "category": "diet",
+      "evidence_type": "published_score",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 100,
+        "field": "score"
+      },
+      "formula": "Sum 13 clipped, proportional component scores. Use food-pattern equivalents per intake period and energy over the same period.",
+      "id": "healthy-eating-index-toddler",
+      "limitations": "Supply FPED-compatible equivalents including legumes in both relevant food groups. Ounces and cups are equivalents, not raw measurements.",
+      "max_years_exclusive": 2,
+      "method": "hei-toddlers-2020",
+      "method_version": "1.0.0",
+      "min_years": 1,
+      "population": "pediatric",
+      "populations": [
+        "child",
+        "pediatric"
+      ],
+      "references": [
+        "hei-2020"
+      ],
+      "sources": {
+        "hei-2020": "https://epi.grants.cancer.gov/hei/hei-2020-table1.html"
+      },
+      "verification": "synthetic_example"
+    },
+    "heart-rate-variability": {
+      "category": "cardiovascular",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 50,
+        "field": "pnn50_percent"
+      },
+      "formula": "Sample SD of NN, RMS successive difference, percentage of adjacent differences >50 ms.",
+      "id": "heart-rate-variability",
+      "limitations": "Use artifact-corrected normal-to-normal intervals of comparable recording duration.",
+      "max_years_exclusive": 125,
+      "method": "time-domain",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "hrv-1996",
+        "pnn50"
+      ],
+      "sources": {
+        "hrv-1996": "https://pubmed.ncbi.nlm.nih.gov/8598068/",
+        "pnn50": "https://physionet.org/physiotools/wag/pnnlis-1.htm"
+      },
+      "verification": "synthetic_example"
+    },
+    "height-for-age": {
+      "category": "growth",
+      "evidence_type": "reference_lookup",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 0,
+        "field": "z_score"
+      },
+      "formula": "z = ((x/M)^L − 1)/(L S). Linear interpolation between reference knots. WHO weight-based tails use adjacent SD spacing beyond ±3.",
+      "id": "height-for-age",
+      "limitations": "WHO results require local reference files. For term children. Use recumbent length before 24 months and standing height thereafter. A single measurement cannot establish growth trajectory.",
+      "max_years_exclusive": 19.083333333333332,
+      "method": "who-lms",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "pediatric",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult"
+      ],
+      "references": [
+        "who-2006",
+        "who-2007"
+      ],
+      "sources": {
+        "who-2006": "https://www.who.int/tools/child-growth-standards/standards",
+        "who-2007": "https://www.who.int/toolkits/growth-reference-data-for-5to19-years"
+      },
+      "verification": "synthetic_example"
+    },
+    "homa1": {
+      "category": "metabolism",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 133.3333333333,
+        "field": "beta_percent"
+      },
+      "formula": "IR = GI/405, %S = 100/IR, %B = 360I/(G−63).",
+      "id": "homa1",
+      "limitations": "Fasting steady state only. HOMA1 approximation. Beta unavailable at glucose ≤63 mg/dL.",
+      "max_years_exclusive": 125,
+      "method": "matthews-homa1",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "matthews-1985"
+      ],
+      "sources": {
+        "matthews-1985": "https://pubmed.ncbi.nlm.nih.gov/3899825/"
+      },
+      "verification": "synthetic_example"
+    },
+    "kdm": {
+      "category": "longevity",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 55,
+        "field": "kdm_years"
+      },
+      "formula": "[Σ((x−q)k/s²)+age/variance] / [Σ(k/s)²+1/variance]",
+      "id": "kdm",
+      "limitations": "Requires externally fitted cohort parameters in matching units. No default calibration.",
+      "max_years_exclusive": 125,
+      "method": "klemera-doubal",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "klemera-2006"
+      ],
+      "sources": {
+        "klemera-2006": "https://pubmed.ncbi.nlm.nih.gov/16318865/"
+      },
+      "verification": "synthetic_example"
+    },
+    "lean-body-mass": {
+      "category": "anthropometry",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 61.827,
+        "field": "lean_mass_kg"
+      },
+      "formula": "Male 0.407 kg + 0.267 cm − 19.2. Female 0.252 kg + 0.473 cm − 48.3.",
+      "id": "lean-body-mass",
+      "limitations": "Adult regression estimate.",
+      "max_years_exclusive": 125,
+      "method": "boer",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "boer-1984"
+      ],
+      "sources": {
+        "boer-1984": "https://pubmed.ncbi.nlm.nih.gov/6496691/"
+      },
+      "verification": "synthetic_example"
+    },
+    "lipid-panel": {
+      "category": "metabolism",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 163.84615384615384,
+        "field": "ldl_mg_dl"
+      },
+      "formula": "Non-HDL = TC − HDL. Martin–Hopkins uses TG / stratum factor. Sampson uses the NIH quadratic regression. All concentrations in mg/dL.",
+      "id": "lipid-panel",
+      "limitations": "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories.",
+      "max_years_exclusive": 125,
+      "method": "lipid-panel",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "acc-lipids-2026",
+        "sampson-2020",
+        "martin-2013",
+        "friedewald-1972",
+        "lipid-ratios"
+      ],
+      "sources": {
+        "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
+        "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/",
+        "lipid-ratios": "https://doi.org/10.2147/VHRM.S6269",
+        "martin-2013": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/#F2",
+        "sampson-2020": "https://pubmed.ncbi.nlm.nih.gov/32101259/"
+      },
+      "verification": "synthetic_example"
+    },
+    "lipid-ratios": {
+      "category": "metabolism",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": {
+          "tc_hdl": 4
+        },
+        "field": "ratios"
+      },
+      "formula": "Divide each supplied lipid concentration by HDL-C.",
+      "id": "lipid-ratios",
+      "limitations": "TG/HDL depends on concentration units. Use mg/dL.",
+      "max_years_exclusive": 125,
+      "method": "lipid-ratios",
+      "method_version": "1.1.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "lipid-ratios",
+        "acc-lipids-2026"
+      ],
+      "sources": {
+        "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
+        "lipid-ratios": "https://doi.org/10.2147/VHRM.S6269"
+      },
+      "verification": "synthetic_example"
+    },
+    "macronutrients": {
+      "category": "nutrition",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 250,
+        "field": "carbohydrate_g"
+      },
+      "formula": "Grams = kcal × fraction / energy per gram (4, 4, 9).",
+      "id": "macronutrients",
+      "limitations": "Caller-selected split. Excludes alcohol, polyols and special fiber factors.",
+      "max_years_exclusive": 125,
+      "method": "general-atwater",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "atwater"
+      ],
+      "sources": {
+        "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm"
+      },
+      "verification": "synthetic_example"
+    },
+    "meal-energy": {
+      "category": "nutrition",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 210,
+        "field": "energy_kcal"
+      },
+      "formula": "4 × available carbohydrate + 4 × protein + 9 × fat",
+      "id": "meal-energy",
+      "limitations": "Excludes alcohol, polyols and special fiber factors.",
+      "max_years_exclusive": 125,
+      "method": "general-atwater",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "atwater"
+      ],
+      "sources": {
+        "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm"
+      },
+      "verification": "synthetic_example"
+    },
+    "meal-nutrients": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 200,
+        "field": "weight_g"
+      },
+      "formula": "Sum each nutrient after converting to consumed amounts. Missing ingredients produce null totals and known subtotals.",
+      "id": "meal-nutrients",
+      "limitations": "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy.",
+      "max_years_exclusive": 125,
+      "method": "edible-meal",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "usda-portion",
+        "faorecipe"
+      ],
+      "sources": {
+        "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm",
+        "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
+      },
+      "verification": "synthetic_example"
+    },
+    "meal-plan-optimization": {
+      "category": "optimization",
+      "evidence_type": "optimization",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 6,
+        "field": "cost"
+      },
+      "formula": "Optimize multiple days with optional serving increments, meal constraints, minimum variety per meal and total appearance caps. Allocations are ordered by day then meal.",
+      "id": "meal-plan-optimization",
+      "limitations": "Requires the optimization extra. Supply all constraints and exclusions. No dietary suitability or allergen detection is inferred.",
+      "max_years_exclusive": 125,
+      "method": "bounded-meals",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "cost-diet",
+        "linear-diet",
+        "highs"
+      ],
+      "sources": {
+        "cost-diet": "https://pubmed.ncbi.nlm.nih.gov/32153808/",
+        "highs": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
+        "linear-diet": "https://pubmed.ncbi.nlm.nih.gov/34870073/"
+      },
+      "verification": "synthetic_example"
+    },
+    "metabolic-criteria": {
+      "category": "metabolism",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 3,
+        "field": "criteria_met"
+      },
+      "formula": "Count waist, TG ≥150, low HDL, BP ≥130 or ≥85, glucose ≥100 including applicable treatment.",
+      "id": "metabolic-criteria",
+      "limitations": "Provide the population- and sex-specific waist threshold from your guideline. Criteria count only.",
+      "max_years_exclusive": 125,
+      "method": "harmonized-2009",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "metabolic-2009"
+      ],
+      "sources": {
+        "metabolic-2009": "https://pubmed.ncbi.nlm.nih.gov/19805654/"
+      },
+      "verification": "synthetic_example"
+    },
+    "nordic-diet-adherence": {
+      "category": "diet",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": {
+          "fatty_fish": true,
+          "fish": true,
+          "produce": true,
+          "red_meat": true,
+          "whole_grain": true
+        },
+        "field": "meets"
+      },
+      "formula": "Selected adult components. Daily produce ≥500 g and whole grain ≥90 g. Weekly fish 300–450 g, fatty fish ≥200 g, red meat ≤350 g.",
+      "id": "nordic-diet-adherence",
+      "limitations": "Produce excludes potatoes, pulses and juice. Whole grain is dry weight. Fish and red meat are ready-to-eat weights. No composite score.",
+      "max_years_exclusive": 125,
+      "method": "nnr-2023",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "nnr-2023"
+      ],
+      "sources": {
+        "nnr-2023": "https://pub.norden.org/nord2023-003/recommendations.html"
+      },
+      "verification": "synthetic_example"
+    },
+    "nutrient-adequacy": {
+      "category": "assessment",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 900,
+        "field": "mean"
+      },
+      "formula": "Mean of complete daily totals and ratio to each applicable EAR, AI or RDA in the same unit.",
+      "id": "nutrient-adequacy",
+      "limitations": "Observed intake only. A value below an AI cannot establish inadequacy. EFSA supports adults for magnesium and vitamin D.",
+      "max_years_exclusive": 125,
+      "method": "recorded-intake",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "dri-tables",
+        "dri-assessment",
+        "efsa-d",
+        "efsa-mg",
+        "efsa-ul"
+      ],
+      "sources": {
+        "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/",
+        "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
+        "efsa-d": "https://doi.org/10.2903/j.efsa.2016.4547",
+        "efsa-mg": "https://doi.org/10.2903/j.efsa.2015.4186",
+        "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf"
+      },
+      "verification": "synthetic_example"
+    },
+    "nutrient-conversion": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 20,
+        "field": "value"
+      },
+      "formula": "Multiply a single form by its conversion factor. EU label salt = sodium × 2.5 by mass.",
+      "id": "nutrient-conversion",
+      "limitations": "Use mcg for folate and vitamin A forms, mg for niacin, tryptophan and sodium, g for salt. Do not add a converted value to its source.",
+      "max_years_exclusive": 125,
+      "method": "nutrient-equivalents",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "eu-1169",
+        "ods-retinol",
+        "ods-folate",
+        "ods-niacin",
+        "ods-vitd"
+      ],
+      "sources": {
+        "eu-1169": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20250401",
+        "ods-folate": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "ods-niacin": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
+        "ods-retinol": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+        "ods-vitd": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+      },
+      "verification": "synthetic_example"
+    },
+    "nutrient-coverage": {
+      "category": "food",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": {
+          "protein_g": 0.75
+        },
+        "field": "coverage"
+      },
+      "formula": "Reported edible grams divided by total edible grams, independently for each requested nutrient.",
+      "id": "nutrient-coverage",
+      "limitations": "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy.",
+      "max_years_exclusive": 125,
+      "method": "mass-coverage",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "usda-portion"
+      ],
+      "sources": {
+        "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
+      },
+      "verification": "synthetic_example"
+    },
+    "nutrient-density": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": {
+          "energy_kcal": 200,
+          "fiber_g": 5
+        },
+        "field": "per_100g"
+      },
+      "formula": "Scale to 100 g, one supplied serving, 1,000 kcal or 1 MJ. One kcal = 4.184 kJ.",
+      "id": "nutrient-density",
+      "limitations": "Energy densities require positive reported energy. Units follow the nutrient identifier.",
+      "max_years_exclusive": 125,
+      "method": "edible-density",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "usda-portion",
+        "nnr-fibre"
+      ],
+      "sources": {
+        "nnr-fibre": "https://pub.norden.org/nord2023-003/dietary-fibre.html",
+        "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
+      },
+      "verification": "synthetic_example"
+    },
+    "nutrient-retention": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": {
+          "vitamin_c_mg": 40
+        },
+        "field": "amounts"
+      },
+      "formula": "Retained quantity = original amount × USDA or caller-supplied retention fraction.",
+      "id": "nutrient-retention",
+      "limitations": "Supply nutrient-specific fractions in [0,1] for the actual process. An unknown fraction gives a null result.",
+      "max_years_exclusive": 125,
+      "method": "true-retention",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "usda-retention",
+        "faorecipe"
+      ],
+      "sources": {
+        "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm",
+        "usda-retention": "https://www.ars.usda.gov/northeast-area/beltsville-md-bhnrc/beltsville-human-nutrition-research-center/methods-and-application-of-food-composition-laboratory/mafcl-site-pages/nutrient-retention-factors/"
+      },
+      "verification": "synthetic_example"
+    },
+    "phenoage": {
+      "category": "longevity",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-07,
+        "expected": 42.6343561826,
+        "field": "phenoage_years"
+      },
+      "formula": "141.50225 + (xb + ln(0.00553 × 1.51714 / 0.0076927)) / 0.090165",
+      "id": "phenoage",
+      "limitations": "Blood chemistry estimate, distinct from DNA methylation. CRP in mg/dL. The difference is arithmetic, not a residual.",
+      "max_years_exclusive": 85,
+      "method": "phenoage-090165",
+      "method_version": "1.0.0",
+      "min_years": 20,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "liu-2018",
+        "phenoage-coefficients"
+      ],
+      "sources": {
+        "liu-2018": "https://pubmed.ncbi.nlm.nih.gov/30596641/",
+        "phenoage-coefficients": "https://doi.org/10.3389/fendo.2026.1995443"
+      },
+      "verification": "synthetic_example"
+    },
+    "physical-activity-adherence": {
+      "category": "lifestyle",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": true,
+        "field": "aerobic_minimum_met"
+      },
+      "formula": "Ages 5–17 average ≥60 moderate-to-vigorous minutes daily. Adults ≥150 moderate-equivalent minutes weekly plus strength on two days.",
+      "id": "physical-activity-adherence",
+      "limitations": "One complete week. For youth supply vigorous and bone-strengthening days. From 65 supply multicomponent balance and strength days. General population minimums only.",
+      "max_years_exclusive": 125,
+      "method": "who-2020",
+      "method_version": "1.0.0",
+      "min_years": 5,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "who-activity"
+      ],
+      "sources": {
+        "who-activity": "https://www.who.int/publications/i/item/9789240015128"
+      },
+      "verification": "synthetic_example"
+    },
+    "portion-conversion": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 90,
+        "field": "weight_g"
+      },
+      "formula": "Mass = portions × portion weight or volume × density. Divide mass by the same factors for inverse measures.",
+      "id": "portion-conversion",
+      "limitations": "Supply food-specific conversion factors. No assumed density.",
+      "max_years_exclusive": 125,
+      "method": "mass-equivalents",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "fndds-2023"
+      ],
+      "sources": {
+        "fndds-2023": "https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_At_A_Glance.pdf"
+      },
+      "verification": "synthetic_example"
+    },
+    "protein-requirement": {
+      "category": "diet",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 58.8,
+        "field": "g_day"
+      },
+      "formula": "Population reference intake = reference kg × age and sex coefficient + stage increment in g/day.",
+      "id": "protein-requirement",
+      "limitations": "From six months. Select the most recent completed age knot. Use reference body weight, pre-pregnancy for pregnancy. Healthy populations only.",
+      "max_years_exclusive": 125,
+      "method": "efsa-pri",
+      "method_version": "1.0.0",
+      "min_years": 0.5,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "efsa-protein"
+      ],
+      "sources": {
+        "efsa-protein": "https://doi.org/10.2903/j.efsa.2012.2557"
+      },
+      "verification": "synthetic_example"
+    },
+    "qtc": {
+      "category": "cardiovascular",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 410,
+        "field": "hodges_ms"
+      },
+      "formula": "QT / √RR, QT / ∛RR, QT + 154(1 − RR), QT + 1.75(HR − 60). QT in ms and RR in seconds internally.",
+      "id": "qtc",
+      "limitations": "Rate corrections only. No risk interpretation.",
+      "max_years_exclusive": 125,
+      "method": "qt-correction",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "qtc-comparison"
+      ],
+      "sources": {
+        "qtc-comparison": "https://pubmed.ncbi.nlm.nih.gov/39009079/"
+      },
+      "verification": "synthetic_example"
+    },
+    "quicki": {
+      "category": "metabolism",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 0.3333333333333333,
+        "field": "quicki"
+      },
+      "formula": "1 / (log10 fasting insulin + log10 fasting glucose)",
+      "id": "quicki",
+      "limitations": "Use µIU/mL and mg/dL.",
+      "max_years_exclusive": 125,
+      "method": "katz",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "katz-2000"
+      ],
+      "sources": {
+        "katz-2000": "https://pubmed.ncbi.nlm.nih.gov/10902785/"
+      },
+      "verification": "synthetic_example"
+    },
+    "recipe-nutrients": {
+      "category": "food",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": {
+          "protein_g": 9
+        },
+        "field": "per_serving"
+      },
+      "formula": "Apply retention once to raw ingredients, sum amounts, divide by final weight or serving count.",
+      "id": "recipe-nutrients",
+      "limitations": "Include additions explicitly. Account for discarded liquid or fat in the supplied retention fractions. Coverage uses initial ingredient weights.",
+      "max_years_exclusive": 125,
+      "method": "recipe-yield",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "faorecipe",
+        "usda-retention"
+      ],
+      "sources": {
+        "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm",
+        "usda-retention": "https://www.ars.usda.gov/northeast-area/beltsville-md-bhnrc/beltsville-human-nutrition-research-center/methods-and-application-of-food-composition-laboratory/mafcl-site-pages/nutrient-retention-factors/"
+      },
+      "verification": "synthetic_example"
+    },
+    "reference-weight": {
+      "category": "anthropometry",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 45.5,
+        "field": "weight_kg"
+      },
+      "formula": "50 (male) or 45.5 (female) + 2.3 kg per inch above 60 inches.",
+      "id": "reference-weight",
+      "limitations": "Historical adult equation. No target weight or dosing advice.",
+      "max_years_exclusive": 125,
+      "method": "devine",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "devine-1974"
+      ],
+      "sources": {
+        "devine-1974": "Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650–655."
+      },
+      "verification": "synthetic_example"
+    },
+    "resting-energy": {
+      "category": "energy",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-06,
+        "expected": 1690,
+        "field": "kcal_day"
+      },
+      "formula": "Sex-specific linear equations of weight (kg), height (cm) and age (years).",
+      "id": "resting-energy",
+      "limitations": "Resting energy only. Mifflin derivation cohort ages 19–78.",
+      "max_years_exclusive": 125,
+      "method": "resting-energy-regression",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "mifflin-1990",
+        "roza-1984"
+      ],
+      "sources": {
+        "mifflin-1990": "https://pubmed.ncbi.nlm.nih.gov/2305711/",
+        "roza-1984": "https://pubmed.ncbi.nlm.nih.gov/6741850/"
+      },
+      "verification": "synthetic_example"
+    },
+    "salt-sodium": {
+      "category": "conversion",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 22990,
+        "field": "sodium_mg"
+      },
+      "formula": "Sodium mg = NaCl g × 1000 × 22.99 / 58.44",
+      "id": "salt-sodium",
+      "limitations": "Pure sodium chloride only.",
+      "max_years_exclusive": 125,
+      "method": "nacl",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "salt"
+      ],
+      "sources": {
+        "salt": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Chloride"
+      },
+      "verification": "synthetic_example"
+    },
+    "six-minute-walk": {
+      "category": "cardiovascular",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-06,
+        "expected": 660.04,
+        "field": "predicted_m"
+      },
+      "formula": "Male 7.57H − 5.02A − 1.76W − 309. Female 2.11H − 2.29W − 5.78A + 667.",
+      "id": "six-minute-walk",
+      "limitations": "Healthy reference sample aged 40–80.",
+      "max_years_exclusive": 81,
+      "method": "enright-sherrill",
+      "method_version": "1.0.0",
+      "min_years": 40,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "enright-1998"
+      ],
+      "sources": {
+        "enright-1998": "https://pubmed.ncbi.nlm.nih.gov/9817683/"
+      },
+      "verification": "synthetic_example"
+    },
+    "sleep-regularity-index": {
+      "category": "lifestyle",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 100,
+        "field": "score"
+      },
+      "formula": "SRI = 200 × fraction of equal valid state pairs 24 elapsed hours apart − 100.",
+      "id": "sleep-regularity-index",
+      "limitations": "One state per equally spaced epoch. Use 1 for sleep, 0 for wake and ? for missing. Raw score without a minimum recording duration. Short series are illustrative.",
+      "max_years_exclusive": 125,
+      "method": "sri",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "sri-2017"
+      ],
+      "sources": {
+        "sri-2017": "https://doi.org/10.1038/s41598-017-03171-4"
+      },
+      "verification": "synthetic_example"
+    },
+    "sleep-variability": {
+      "category": "lifestyle",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 7.5,
+        "field": "mean_hours"
+      },
+      "formula": "Elapsed sleep intervals with population SD. Clock SD in hours is 12/π × sqrt(−2 ln mean resultant length).",
+      "id": "sleep-variability",
+      "limitations": "One main sleep interval per night in chronological order. Duration spans onset to wake. Opposing clock times with no resultant direction return null.",
+      "max_years_exclusive": 125,
+      "method": "circular-clock",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "sleep-variability"
+      ],
+      "sources": {
+        "sleep-variability": "https://doi.org/10.1093/sleep/zsab103"
+      },
+      "verification": "synthetic_example"
+    },
+    "supplement-exposure": {
+      "category": "assessment",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 265,
+        "field": "compared"
+      },
+      "formula": "Sum separate daily sources. Compare only the forms and sources covered by the applicable upper limit.",
+      "id": "supplement-exposure",
+      "limitations": "Habitual daily exposure. No UL means no comparison. Use preformed retinol, synthetic folic acid or added niacin where relevant. EFSA magnesium covers added dissociable salts and MgO including water.",
+      "max_years_exclusive": 125,
+      "method": "daily-exposure",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "dri-tables",
+        "dri-assessment",
+        "efsa-d",
+        "efsa-mg",
+        "efsa-ul"
+      ],
+      "sources": {
+        "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/",
+        "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
+        "efsa-d": "https://doi.org/10.2903/j.efsa.2016.4547",
+        "efsa-mg": "https://doi.org/10.2903/j.efsa.2015.4186",
+        "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf"
+      },
+      "verification": "synthetic_example"
+    },
+    "target-heart-rate": {
+      "category": "cardiovascular",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 120,
+        "field": "target_bpm"
+      },
+      "formula": "Maximum = measured or 208 − 0.7 × age. Reserve target = resting + fraction × reserve. Maximum target = fraction × maximum.",
+      "id": "target-heart-rate",
+      "limitations": "Adult estimates. Percent of reserve and percent of maximum are different intensity scales. The caller chooses percentages.",
+      "max_years_exclusive": 125,
+      "method": "heart-rate-intensity",
+      "method_version": "1.1.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "tanaka-2001",
+        "karvonen",
+        "aspc-exercise"
+      ],
+      "sources": {
+        "aspc-exercise": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9586849/",
+        "karvonen": "Karvonen MJ et al. The effects of training on heart rate. Ann Med Exp Biol Fenn 1957;35:307–315.",
+        "tanaka-2001": "https://pubmed.ncbi.nlm.nih.gov/11153730/"
+      },
+      "verification": "synthetic_example"
+    },
+    "tdee": {
+      "category": "energy",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-08,
+        "expected": 2969.75,
+        "field": "tdee_kcal_day"
+      },
+      "formula": "TEE (kcal/day) = basal energy (kcal/day) × physical activity level.",
+      "id": "tdee",
+      "limitations": "Habitual adult activity at energy balance. Supply a basal estimate or measurement and an explicit PAL. No growth, pregnancy or lactation costs.",
+      "max_years_exclusive": 125,
+      "method": "fao-pal",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "fao-pal"
+      ],
+      "sources": {
+        "fao-pal": "https://www.fao.org/4/Y5686e/y5686e07.htm"
+      },
+      "verification": "synthetic_example"
+    },
+    "waist-ratios": {
+      "category": "anthropometry",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 0.8,
+        "field": "waist_hip"
+      },
+      "formula": "Waist divided by hip or height in the same units. NICE waist-to-height boundaries at 0.4, 0.5 and 0.6.",
+      "id": "waist-ratios",
+      "limitations": "NICE central adiposity bands apply from age five. Adult BMI must be below 35. Below 0.4 the ratio is unclassified.",
+      "max_years_exclusive": 125,
+      "method": "circumference-ratios",
+      "method_version": "1.1.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "who-waist",
+        "ashwell-2012",
+        "nice-ng246"
+      ],
+      "sources": {
+        "ashwell-2012": "https://pubmed.ncbi.nlm.nih.gov/22106927/",
+        "nice-ng246": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+        "who-waist": "https://www.who.int/publications/i/item/9789241501491"
+      },
+      "verification": "synthetic_example"
+    },
+    "weight-for-age": {
+      "category": "growth",
+      "evidence_type": "reference_lookup",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 0,
+        "field": "z_score"
+      },
+      "formula": "z = ((x/M)^L − 1)/(L S). Linear interpolation between reference knots. WHO weight-based tails use adjacent SD spacing beyond ±3.",
+      "id": "weight-for-age",
+      "limitations": "WHO weight-for-age covers through completed month 120.",
+      "max_years_exclusive": 10.083333333333334,
+      "method": "who-lms",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "pediatric",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric"
+      ],
+      "references": [
+        "who-2006",
+        "who-2007"
+      ],
+      "sources": {
+        "who-2006": "https://www.who.int/tools/child-growth-standards/standards",
+        "who-2007": "https://www.who.int/toolkits/growth-reference-data-for-5to19-years"
+      },
+      "verification": "synthetic_example"
+    },
+    "weight-for-length-height": {
+      "category": "growth",
+      "evidence_type": "reference_lookup",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 0,
+        "field": "z_score"
+      },
+      "formula": "z = ((x/M)^L − 1)/(L S). Linear interpolation between reference knots. WHO weight-based tails use adjacent SD spacing beyond ±3.",
+      "id": "weight-for-length-height",
+      "limitations": "WHO results require local reference files. For term children. Use recumbent length before 24 months and standing height thereafter. A single measurement cannot establish growth trajectory.",
+      "max_years_exclusive": 5.000684462696783,
+      "method": "who-lms",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "pediatric",
+      "populations": [
+        "infant",
+        "child",
+        "pediatric"
+      ],
+      "references": [
+        "who-2006"
+      ],
+      "sources": {
+        "who-2006": "https://www.who.int/tools/child-growth-standards/standards"
+      },
+      "verification": "synthetic_example"
+    },
+    "who-diet-adherence": {
+      "category": "diet",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": {
+          "fiber": true,
+          "free_sugar": true,
+          "produce": true,
+          "saturated_fat": true,
+          "trans_fat": true
+        },
+        "field": "meets"
+      },
+      "formula": "Age-specific fruit, vegetable and fiber minimums. Compare free sugars below 10%, saturated fat at most 10% and trans fat at most 1% of energy.",
+      "id": "who-diet-adherence",
+      "limitations": "Complete daily intake from age two. Use naturally occurring fiber and free sugars. No composite score.",
+      "max_years_exclusive": 125,
+      "method": "who-components",
+      "method_version": "1.0.0",
+      "min_years": 2,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "references": [
+        "who-carb",
+        "who-diet",
+        "who-sugars-2015",
+        "who-fats-2023"
+      ],
+      "sources": {
+        "who-carb": "https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates",
+        "who-diet": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+        "who-fats-2023": "https://www.who.int/publications/i/item/9789240073630",
+        "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028"
+      },
+      "verification": "synthetic_example"
+    }
+  },
+  "package_version": "2.0.0rc1"
+}

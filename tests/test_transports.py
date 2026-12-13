@@ -19,7 +19,7 @@ NEXT = "b" * 64
 OPS = "o" * 64
 ORIGIN = "https://app.example.org"
 AUTH = {"Authorization": "Bearer " + KEY}
-BMI = "/v1/calculate/bmi"
+BMI = "/v2/calculate/bmi"
 
 
 def cfg(**env):
@@ -37,11 +37,11 @@ def api():
 
 
 def test_inventory(api):
-    assert set(CASES) == set(REGISTRY) == {i["id"] for i in api.get("/v1/calculators").json()}
+    assert set(CASES) == set(REGISTRY) == {i["id"] for i in api.get("/v2/calculators").json()}
     spec = api.get("/openapi.json").json()
     assert spec["paths"][BMI]["post"]["security"]
     assert spec["paths"][BMI]["post"]["requestBody"]["content"]["application/json"]["schema"]["$ref"]
-    assert not any(i["id"] == "bmi" for i in api.get("/v1/calculators?age_years=9").json())
+    assert not any(i["id"] == "bmi" for i in api.get("/v2/calculators?age_years=9").json())
 
 
 @pytest.mark.parametrize("slug", CASES)
@@ -50,9 +50,9 @@ def test_reference_and_http(slug, api):
     result = calculate(slug, **inputs)
     got = result["result"][key]
     assert got == (pytest.approx(expected, abs=tol) if tol else expected)
-    assert api.post("/v1/calculate/" + slug, json=inputs, headers=AUTH).json() == result
-    assert api.post("/v1/calculate/" + slug, json=inputs).status_code == 401
-    assert api.get("/v1/calculators/" + slug).status_code == 200
+    assert api.post("/v2/calculate/" + slug, json=inputs, headers=AUTH).json() == result
+    assert api.post("/v2/calculate/" + slug, json=inputs).status_code == 401
+    assert api.get("/v2/calculators/" + slug).status_code == 200
 
 
 def transport_cases():
@@ -61,12 +61,12 @@ def transport_cases():
 
 def test_additional_modes(api):
     batch = [{"calculator": slug, "inputs": inputs} for slug, inputs in MODES]
-    results = api.post("/v1/batch", json=batch, headers=AUTH).json()
+    results = api.post("/v2/batch", json=batch, headers=AUTH).json()
     assert len(results) == len(MODES)
     for (slug, inputs), item in zip(MODES, results, strict=True):
         expected = calculate(slug, **inputs)
         assert item == expected
-        assert api.post("/v1/calculate/" + slug, json=inputs, headers=AUTH).json() == expected
+        assert api.post("/v2/calculate/" + slug, json=inputs, headers=AUTH).json() == expected
 
 
 def test_mcp():
@@ -156,8 +156,8 @@ def test_limits():
         assert c.post(BMI, content="x", headers=AUTH).status_code == 415
         assert c.post(BMI, json={"x": "x" * 800}, headers=AUTH).status_code == 413
         item = dict(calculator="bmi", inputs=BODY)
-        assert c.post("/v1/batch", json=[item] * 3, headers=AUTH).status_code == 422
-        r = c.post("/v1/batch", json=[item, dict(item, inputs={})], headers=AUTH)
+        assert c.post("/v2/batch", json=[item] * 3, headers=AUTH).status_code == 422
+        r = c.post("/v2/batch", json=[item, dict(item, inputs={})], headers=AUTH)
         assert r.json()[0] == calculate("bmi", **BODY)
         assert r.json()[1]["error"]
         assert c.post(BMI, json=BODY, headers=AUTH).status_code == 200

@@ -5,10 +5,26 @@ from ..core import Age, Contract, Data, Nonnegative, Percent, Positive, Sex, req
 from ..registry import register
 
 
-class Dietary(Age):
+class LifeStage(Age):
     sex: Sex
-    energy_kcal: Positive | None = None
     stage: Literal["standard", "pregnant", "lactating"] = "standard"
+
+    def group(self) -> str:
+        age = self.months / 12
+        if self.stage != "standard":
+            require(14 <= age < 51 and self.sex == "female", "Unsupported life stage")
+            key = self.stage + str(14 if age < 19 else 19 if age < 31 else 31)
+        elif age < 1:
+            key = "infant0" if self.months < 7 else "infant7"
+        elif age < 9:
+            key = "child1" if age < 4 else "child4"
+        else:
+            key = self.sex + str(max(i for i in (9, 14, 19, 31, 51, 71) if i <= age))
+        return key
+
+
+class Dietary(LifeStage):
+    energy_kcal: Positive | None = None
 
 
 @register(
@@ -27,15 +43,7 @@ class Dietary(Age):
 )
 def dietary(x: Dietary) -> Data:
     age = x.months / 12
-    if x.stage != "standard":
-        require(14 <= age < 51 and x.sex == "female", "Unsupported life stage")
-        key = x.stage + str(14 if age < 19 else 19 if age < 31 else 31)
-    elif age < 1:
-        key = "infant0" if x.months < 7 else "infant7"
-    elif age < 9:
-        key = "child1" if age < 4 else "child4"
-    else:
-        key = x.sex + str(max(i for i in (9, 14, 19, 31, 51, 71) if i <= age))
+    key = x.group()
     amdr: dict[str, list[float]] = {}
     if age >= 1:
         amdr = dict(

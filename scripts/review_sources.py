@@ -14,7 +14,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from biomathkit import calculate
-from biomathkit.core import MANIFEST, ROOT, table
+from biomathkit.core import MANIFEST, table
 
 
 def cdc(path):
@@ -188,12 +188,13 @@ def rebuild(source):
             cwd=work,
             check=True,
         )
-        names = set(MANIFEST) | {"manifest.json"}
+        reference = {k: v for k, v in MANIFEST.items() if k != "retention.json"}
+        names = set(reference) | {"manifest.json"}
         assert {file.name for file in folder.iterdir()} == names
-        assert (folder / "manifest.json").read_bytes() == (ROOT / "manifest.json").read_bytes()
-        for name, entry in MANIFEST.items():
+        assert json.loads((folder / "manifest.json").read_text()) == reference
+        for name, entry in reference.items():
             assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == entry["sha256"], name
-        return len(MANIFEST)
+        return len(reference)
 
 
 if __name__ == "__main__":

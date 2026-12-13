@@ -28,7 +28,7 @@ function display(){
   $("#eyebrow").textContent=m.category+" / "+m.method+" / "+m.method_version;
   $("h1").textContent=title(m.id);
   document.title=title(m.id)+" · BioMathKit";
-  $("#path code").textContent="/v1/calculate/"+m.id;
+  $("#path code").textContent="/v2/calculate/"+m.id;
   for(const [sel,key] of [["#formula","formula"],["#limit","limitations"]])$(sel).textContent=m[key];
   $("#conditions").textContent=m.conditions;
   const extension = document.body.dataset.pages ? "html" : "md";

@@ -36,7 +36,7 @@ Caddy renews certificates, redirects HTTP and enforces the request size limit. P
 Confirm that a missing key produces 401, then test with a key read through standard input.
 
 ```sh
-url=https://api.example.org/v1/calculate/bmi
+url=https://api.example.org/v2/calculate/bmi
 curl -sS -o /dev/null -w '%{http_code}\n' -X POST "$url"
 { printf 'Authorization: Bearer '; head -1 secrets/api_keys; } | \
   curl -fsS -H @- -H 'Content-Type: application/json' \
@@ -119,4 +119,4 @@ services:
       - /srv/biomathkit/references:/references:ro
 ```
 
-Check that UID 10001 can read the files. Recreate the service and check GET /v1/datasets. Keep optional files out of images, release artifacts and source archives.
+Check that UID 10001 can read the files. Recreate the service and check GET /v2/datasets. Keep optional files out of images, release artifacts and source archives.

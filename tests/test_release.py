@@ -28,7 +28,11 @@ def test_gate():
 def test_snapshot(tmp_path):
     tree = tmp_path / "review"
     export(tree)
-    assert {f.name for f in (tree / "biomathkit/datasets").iterdir()} == {"manifest.json", "cdc.json"}
+    assert {f.name for f in (tree / "biomathkit/datasets").iterdir()} == {
+        "manifest.json",
+        "cdc.json",
+        "retention.json",
+    }
     assert (tree / "docs/api.md").is_file()
     assert (tree / ".github/workflows/check.yml").is_file()
     assert (tree / "tests/test_reference.py").is_file()

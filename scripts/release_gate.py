@@ -7,7 +7,7 @@ import tomllib
 from pathlib import Path
 
 CHECKS = set(
-    "original_code_and_agpl scientific_review who_growth cdc_growth aap_blood_pressure health_canada_references ada_and_findrisc nice_guidance martin_hopkins".split()
+    "original_code_and_agpl scientific_review who_growth cdc_growth aap_blood_pressure health_canada_references ada_and_findrisc nice_guidance martin_hopkins nutrition_and_lifestyle".split()
 )
 
 
@@ -31,6 +31,7 @@ def still_present(key):
         "aap_blood_pressure": {"aap"},
     }
     reference_ids = {
+        "nutrition_and_lifestyle": {"usda-portion", "hei-2020", "sri-2017", "cost-diet"},
         "nice_guidance": {"nice-ng246"},
         "ada_and_findrisc": {"ada-risk", "findrisc-form"},
         "martin_hopkins": {"martin-2013"},
@@ -47,10 +48,12 @@ def still_present(key):
 
 def distribution_issues():
     root = Path("biomathkit/datasets")
-    allowed = {"manifest.json", "cdc.json"}
+    allowed = {"manifest.json", "cdc.json", "retention.json"}
     files = {f.name for f in root.iterdir() if f.name != "__pycache__"}
     if files != allowed or any((root / name).is_symlink() for name in allowed):
-        return ["The release must include only the data manifest and CDC coefficients"]
+        return [
+            "The release must include only the manifest, CDC coefficients and USDA retention factors"
+        ]
     return []
 
 

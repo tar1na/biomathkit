@@ -1,6 +1,6 @@
 # Longevity calculations
 
-BioMathKit 1.0.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 2.0.0rc1 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -8,11 +8,13 @@ Use these synthetic examples with a local server. On a shared service add a clie
 
 ## frailty-index
 
-`POST /v1/calculate/frailty-index` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/frailty-index` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **deficit-accumulation** · Revision 1.0.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_score`
 
 Mean of observed deficit scores in [0,1].
 
@@ -33,18 +35,25 @@ Sources include [searle-2008](../references.md#searle-2008).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | FrailtyIndexResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.index` | number | Yes | Mean deficit score on a 0 to 1 scale. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/frailty-index \
+curl -fsS http://127.0.0.1:8000/v2/calculate/frailty-index \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 76,
@@ -131,19 +140,30 @@ print(calculate("frailty-index", **inputs))
   "warnings": [
     "Use a validated multidomain deficit set with at least 30 observed items. No universal categories."
   ],
-  "references": [
-    "searle-2008"
-  ]
+  "evidence": {
+    "type": "published_score",
+    "references": [
+      "searle-2008"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## kdm
 
-`POST /v1/calculate/kdm` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/kdm` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **klemera-doubal** · Revision 1.0.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 [Σ((x−q)k/s²)+age/variance] / [Σ(k/s)²+1/variance]
 
@@ -169,19 +189,26 @@ Sources include [klemera-2006](../references.md#klemera-2006).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | KdmResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.kdm_years` | number | Yes | Klemera–Doubal age estimate in years. |
 | `result.difference_years` | number | Yes | Estimated age minus chronological age in years. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/kdm \
+curl -fsS http://127.0.0.1:8000/v2/calculate/kdm \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -221,19 +248,30 @@ print(calculate("kdm", **inputs))
   "warnings": [
     "Requires externally fitted cohort parameters in matching units. No default calibration."
   ],
-  "references": [
-    "klemera-2006"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "klemera-2006"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## phenoage
 
-`POST /v1/calculate/phenoage` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/phenoage` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **phenoage-090165** · Revision 1.0.0 · 20 ≤ age < 85 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 141.50225 + (xb + ln(0.00553 × 1.51714 / 0.0076927)) / 0.090165
 
@@ -262,19 +300,26 @@ Sources include [liu-2018](../references.md#liu-2018), [phenoage-coefficients](.
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | PhenoageResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.phenoage_years` | number | Yes | Blood chemistry phenotypic age estimate in years. |
 | `result.difference_years` | number | Yes | Estimated age minus chronological age in years. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/phenoage \
+curl -fsS http://127.0.0.1:8000/v2/calculate/phenoage \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -318,9 +363,18 @@ print(calculate("phenoage", **inputs))
   "warnings": [
     "Blood chemistry estimate, distinct from DNA methylation. CRP in mg/dL. The difference is arithmetic, not a residual."
   ],
-  "references": [
-    "liu-2018",
-    "phenoage-coefficients"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "liu-2018",
+      "phenoage-coefficients"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```

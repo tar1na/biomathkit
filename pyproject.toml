@@ -1,12 +1,12 @@
 [project]
 name = "biomathkit"
-version = "1.0.0"
+version = "2.0.0rc1"
 description = "Reproducible, offline health calculations across life stages"
 requires-python = ">=3.12,<3.15"
 dynamic = ["readme"]
 keywords = ["health", "growth", "scientific-computing", "nutrition", "fastapi", "mcp"]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Operating System :: MacOS",
@@ -30,6 +30,7 @@ Repository = "https://github.com/tar1na/biomathkit"
 
 [project.optional-dependencies]
 api = ["fastapi>=0.120,<1","uvicorn[standard]>=0.35","prometheus-client>=0.22","redis>=6"]
+optimization = ["scipy>=1.15,<2"]
 mcp = ["fastmcp>=3.2,<4"]
 [project.scripts]
 biomathkit = "biomathkit.cli:main"

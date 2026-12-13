@@ -22,6 +22,9 @@ GUIDES = [
     "operations",
     "methods",
     "audit",
+    "nutrients",
+    "retention",
+    "verification",
     "release-notes",
 ]
 EXTERNAL = {
@@ -36,6 +39,7 @@ ASSETS = [
     "app.js",
     "style.css",
     "catalog.js",
+    "evidence.json",
     "openapi.json",
     "wordmark.svg",
     "favicon.svg",
@@ -51,6 +55,8 @@ MENU = {
     "api": "HTTP API",
     "mcp": "MCP",
     "methods": "Methods",
+    "audit": "Food",
+    "verification": "Checks",
     "references": "Sources",
     "operations": "Operations",
     "deploy": "Deploy",

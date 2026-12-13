@@ -1,6 +1,6 @@
 # Energy calculations
 
-BioMathKit 1.0.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 2.0.0rc1 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -8,11 +8,13 @@ Use these synthetic examples with a local server. On a shared service add a clie
 
 ## energy-requirement
 
-`POST /v1/calculate/energy-requirement` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/energy-requirement` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **dri-2023** · Revision 1.1.0 · 0 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 EER = intercept + a × years + b × cm + c × kg + growth or life-stage cost.
 
@@ -44,7 +46,7 @@ Sources include [dri-energy-2023](../references.md#dri-energy-2023).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | EnergyRequirementResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -52,12 +54,19 @@ Sources include [dri-energy-2023](../references.md#dri-energy-2023).
 | `result.activity` | string or null | Yes | Activity band for the method and age group. |
 | `result.adjustment_kcal_day` | number | Yes | Growth or life-stage component in kcal/day, already included. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Newborn
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/energy-requirement \
+curl -fsS http://127.0.0.1:8000/v2/calculate/energy-requirement \
   -H 'Content-Type: application/json' \
   -d '{
   "sex": "male",
@@ -90,16 +99,25 @@ print(calculate("energy-requirement", **inputs))
   "warnings": [
     "Supply activity or PAL from age three and neither before three. Under two use recumbent length in height_cm. Term infants only."
   ],
-  "references": [
-    "dri-energy-2023"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "dri-energy-2023"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ### Adolescent with PAL
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/energy-requirement \
+curl -fsS http://127.0.0.1:8000/v2/calculate/energy-requirement \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 13,
@@ -134,19 +152,30 @@ print(calculate("energy-requirement", **inputs))
   "warnings": [
     "Supply activity or PAL from age three and neither before three. Under two use recumbent length in height_cm. Term infants only."
   ],
-  "references": [
-    "dri-energy-2023"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "dri-energy-2023"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## resting-energy
 
-`POST /v1/calculate/resting-energy` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/resting-energy` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **resting-energy-regression** · Revision 1.0.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 Sex-specific linear equations of weight (kg), height (cm) and age (years).
 
@@ -170,19 +199,26 @@ Sources include [mifflin-1990](../references.md#mifflin-1990), [roza-1984](../re
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | RestingEnergyResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.equation` | string | Yes | Resting energy regression used. |
 | `result.kcal_day` | number | Yes | Estimated daily energy in kcal/day. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/resting-energy \
+curl -fsS http://127.0.0.1:8000/v2/calculate/resting-energy \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -216,20 +252,31 @@ print(calculate("resting-energy", **inputs))
   "warnings": [
     "Resting energy only. Mifflin derivation cohort ages 19–78."
   ],
-  "references": [
-    "mifflin-1990",
-    "roza-1984"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "mifflin-1990",
+      "roza-1984"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## tdee
 
-`POST /v1/calculate/tdee` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/tdee` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **fao-pal** · Revision 1.0.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 TEE (kcal/day) = basal energy (kcal/day) × physical activity level.
 
@@ -251,7 +298,7 @@ Sources include [fao-pal](../references.md#fao-pal).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | TdeeResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -259,12 +306,19 @@ Sources include [fao-pal](../references.md#fao-pal).
 | `result.activity` | string | Yes | Activity band for the method and age group. |
 | `result.pal` | number | Yes | Dimensionless physical activity level for the selected method. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/tdee \
+curl -fsS http://127.0.0.1:8000/v2/calculate/tdee \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 38,
@@ -293,8 +347,17 @@ print(calculate("tdee", **inputs))
   "warnings": [
     "Habitual adult activity at energy balance. Supply a basal estimate or measurement and an explicit PAL. No growth, pregnancy or lactation costs."
   ],
-  "references": [
-    "fao-pal"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "fao-pal"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```

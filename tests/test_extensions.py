@@ -194,12 +194,12 @@ def test_dri_discovery():
     with TestClient(
         create_app(Settings({"BIOMATHKIT_API_KEYS": "a" * 64})), base_url="http://localhost"
     ) as api:
-        res = api.get("/v1/activity-levels")
+        res = api.get("/v2/activity-levels")
         assert res.status_code == 200
         d = res.json()
         assert d["fao"]["bands"][-1]["upper_inclusive"]
         assert d["fao"]["bands"][-1]["upper"] == 2.4
-        assert api.post("/v1/calculate/tdee", json={}).status_code == 401
+        assert api.post("/v2/calculate/tdee", json={}).status_code == 401
     for group, (lo, hi, limits) in zip(
         d["dri"]["age_groups"],
         [

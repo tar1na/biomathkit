@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 def run(_: int) -> float:
     start = time.monotonic()
     request = Request(
-        "http://127.0.0.1:8000/v1/calculate/bmi",
+        "http://127.0.0.1:8000/v2/calculate/bmi",
         data=b'{"age_years":35,"weight_kg":70,"height_cm":175}',
         headers={"Content-Type": "application/json"},
     )

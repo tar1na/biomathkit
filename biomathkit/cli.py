@@ -3,11 +3,14 @@ import json
 import logging
 import os
 import secrets
+import sys
 from typing import Any
 
 from . import REGISTRY, __version__, calculate
+from .calculators.optimization import SolverUnavailable
 from .config import ConfigurationError, Settings
 from .core import MANIFEST, DatasetUnavailable, dataset_path, verify_data
+from .quantities import NUTRIENTS
 from .registry import POPULATIONS
 
 
@@ -21,7 +24,7 @@ def value(raw: str) -> Any:
 def main() -> None:
     parser = argparse.ArgumentParser(prog="biomathkit")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("version", "mcp", "verify"):
+    for name in ("version", "mcp", "verify", "nutrients", "populations"):
         sub.add_parser(name)
     sub.add_parser("key").add_argument("action", choices=["generate"])
     sub.add_parser("preflight").add_argument("--require-auth", action="store_true")
@@ -37,6 +40,8 @@ def main() -> None:
     try:
         if args.cmd == "version":
             print(__version__)
+        elif args.cmd in ("nutrients", "populations"):
+            print(json.dumps(NUTRIENTS if args.cmd == "nutrients" else POPULATIONS, indent=2))
         elif args.cmd == "key":
             print(secrets.token_hex(32))
         elif args.cmd == "list":
@@ -56,6 +61,12 @@ def main() -> None:
                 )
             )
         elif args.cmd == "calculate":
+            if args.fields == ["--stdin"]:
+                payload = json.load(sys.stdin)
+                if not isinstance(payload, dict):
+                    raise ValueError("JSON object required")
+                print(json.dumps(calculate(args.calculator, **payload), indent=2))
+                return
             if len(args.fields) % 2 or any(not key.startswith("--") for key in args.fields[::2]):
                 parser.error("Use --field-name value pairs")
             inputs = {
@@ -102,7 +113,7 @@ def main() -> None:
                 forwarded_allow_ips=cfg.proxies,
                 root_path=cfg.root,
             )
-    except (ConfigurationError, DatasetUnavailable) as exc:
+    except (ConfigurationError, DatasetUnavailable, SolverUnavailable) as exc:
         parser.error(str(exc))
     except ValueError:
         parser.error("Invalid input or configuration. Check the method schema.")

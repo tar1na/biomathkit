@@ -7,7 +7,9 @@
 
 <p align="center"><strong>Health calculations you can run locally and trace back to the equation.</strong></p>
 
-[Quick start](#quick-start) · [Documentation site](https://tar1na.github.io/biomathkit/) · [43 calculators](docs/calculators.md) · [Methods](docs/methods.md) · [HTTP API](docs/api.md) · [MCP](docs/mcp.md)
+[Quick start](#quick-start) · [Documentation site](https://tar1na.github.io/biomathkit/) · [74 calculators](docs/calculators.md) · [Methods](docs/methods.md) · [HTTP API](docs/api.md) · [MCP](docs/mcp.md)
+
+**2.0 release candidate.** The HTTP API uses `/v2`. This checkout includes nutrient, recipe, diet quality, wearable and meal planning calculations. Start with the [input guide](docs/audit.md) or [reference checks](docs/verification.md).
 
 ## One lipid panel, three LDL estimates
 
@@ -25,31 +27,43 @@ Friedewald reproduces the lab’s estimate. Martin–Hopkins gives me **13.85 mg
 
 If I leave out the equation, BioMathKit still calculates non-HDL cholesterol (210 mg/dL here). It leaves LDL empty until I choose a method.
 
-BioMathKit is an offline Python library with 43 health calculators. Each result includes the method, its revision, reference IDs and any warnings. You can also use the command line, HTTP API or MCP.
+BioMathKit is an offline Python library with 74 health calculators. Each result includes the method, its revision, reference IDs and any warnings. You can also use the command line, HTTP API or MCP.
 
 > **For research and education.** BioMathKit has automated tests. It hasn’t undergone independent scientific review or clinical validation. The examples use synthetic data. Results can’t diagnose a condition or recommend treatment.
 
 ## Quick start
 
-Use Python 3.12–3.14 on Linux or macOS. The library runs without a server. In a virtual environment, install [BioMathKit from PyPI](https://pypi.org/project/biomathkit/).
+Use Python 3.12–3.14 on Linux or macOS. In a virtual environment, install from this checkout.
 
 ```sh
-python -m pip install "biomathkit==1.0.0"
-```
-
-<details>
-<summary>Install from the tagged source instead</summary>
-
-
-```sh
-git clone --depth 1 --branch v1.0.0 https://github.com/tar1na/biomathkit.git
-cd biomathkit
-python3 -m venv .venv
-. .venv/bin/activate
 python -m pip install .
+biomathkit verify
 ```
 
-</details>
+For meal planning, install `python -m pip install ".[optimization]"`. The [published package](https://pypi.org/project/biomathkit/) and [documentation site](https://tar1na.github.io/biomathkit/) track stable releases.
+
+### Sum a meal even when some values are unknown
+
+```python
+from biomathkit import calculate
+
+answer = calculate(
+    "meal-nutrients",
+    items=[
+        {
+            "id": "a",
+            "weight_g": 150,
+            "basis": "per_100g",
+            "nutrients": {"energy_kcal": 160, "fiber_g": 4},
+        },
+        {"id": "b", "weight_g": 50, "basis": "consumed", "nutrients": {"energy_kcal": 60}},
+    ],
+)
+print(answer["result"]["amounts"])
+print(answer["quality"]["missing_inputs"])
+```
+
+The two portions supply 300 kcal. The first provides 6 g of fiber. The second has no fiber entry, so the meal’s fiber total is null. The response preserves the known 6 g separately. Run `biomathkit nutrients` for the supported units.
 
 ### Compare the equations
 
@@ -91,12 +105,17 @@ biomathkit list --population adolescent
 biomathkit verify
 ```
 
-On a fresh install of 1.0.0, `43 contracts and 1/12 datasets verified` means the check passed. The contracts describe the inputs and outputs of all 43 calculators. The one bundled dataset is the CDC BMI-for-age reference.
+On a fresh install of 2.0.0rc1, `74 contracts and 2/13 datasets verified` means the check passed. The contracts describe the inputs and outputs of all 74 calculators. The package includes the CDC BMI-for-age reference and USDA cooking retention factors.
 
 ## What can I calculate?
 
 | Area | Examples |
 |---|---|
+| [Food](docs/api/food.md) | Portions, cooking yield, recipes, missing nutrients and food swaps |
+| [Assessment](docs/api/assessment.md) | Intake comparisons and supplement exposure |
+| [Diet](docs/api/diet.md) | HEI, regional comparisons, caffeine and protein |
+| [Lifestyle](docs/api/lifestyle.md) | Sleep, activity, glucose and intake summaries |
+| [Optimization](docs/api/optimization.md) | Constrained diet and meal plans |
 | [Metabolism](docs/api/metabolism.md) | LDL estimates, HOMA1, QUICKI, ADA and FINDRISC scores |
 | [Growth](docs/api/growth.md) | BMI, height, weight and head circumference for age |
 | [Cardiovascular](docs/api/cardiovascular.md) | Heart rate variability, QT correction, blood pressure categories |
@@ -106,7 +125,7 @@ On a fresh install of 1.0.0, `43 contracts and 1/12 datasets verified` means the
 | [Nutrition](docs/api/nutrition.md) | Meal energy, macronutrient amounts and dietary reference values |
 | [Unit conversions](docs/api/conversion.md) | Glucose and other blood markers, salt and sodium |
 
-**Which files do I need?** The examples here run with the bundled data. WHO growth, blood pressure for ages 1–12 and dietary reference values need [additional files](docs/methods.md#optional-reference-files). If a file is missing, Python raises `DatasetUnavailable`. BioMathKit never downloads a table or substitutes another reference.
+**Which files do I need?** The quick start runs with the bundled data. WHO growth, blood pressure for ages 1–12 and dietary reference values need [additional files](docs/methods.md#optional-reference-files). If a file is missing, Python raises `DatasetUnavailable`. BioMathKit never downloads a table or substitutes another reference.
 
 **Source: CDC/NCHS.** The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 
@@ -182,7 +201,7 @@ answer = calculate(
 print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
 ```
 
-The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 1.0.0** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.0.0rc1** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
 
 For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](docs/methods.md#optional-reference-files).
 
@@ -196,12 +215,12 @@ From the repository root on Linux, start the server with Docker Compose.
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install "biomathkit[api]==1.0.0"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install ".[api]"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/bmi \
+curl -fsS http://127.0.0.1:8000/v2/calculate/bmi \
   -H 'Content-Type: application/json' \
   -d '{"age_years":35,"height_cm":175,"weight_kg":70}'
 ```
@@ -211,9 +230,25 @@ curl -fsS http://127.0.0.1:8000/v1/calculate/bmi \
   "calculator": "bmi",
   "method": "quetelet",
   "method_version": "1.0.0",
-  "references": ["cdc-adult"],
-  "result": {"bmi_kg_m2": 22.857142857142858, "category": "normal"},
-  "warnings": ["CDC adult categories from age 20. Use bmi-for-age for younger people."]
+  "result": {
+    "bmi_kg_m2": 22.857142857142858,
+    "category": "normal"
+  },
+  "warnings": [
+    "CDC adult categories from age 20. Use bmi-for-age for younger people."
+  ],
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "cdc-adult"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
@@ -223,7 +258,7 @@ The warning tells you where the method applies. The reference ID points to [the 
 <summary>Calculate two heart rate ranges</summary>
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/target-heart-rate \
+curl -fsS http://127.0.0.1:8000/v2/calculate/target-heart-rate \
   -H 'Content-Type: application/json' \
   -d '{"age_years":40,"resting_bpm":60,"measured_max_bpm":190,"basis":"reserve","zones":[{"lower_percent":50,"upper_percent":70},{"lower_percent":70,"upper_percent":85}]}'
 ```
@@ -236,7 +271,7 @@ The two ranges are **125–151** and **151–170.5 beats/min**. The caller choos
 <summary>Send two calculations in one request</summary>
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/batch \
+curl -fsS http://127.0.0.1:8000/v2/batch \
   -H 'Content-Type: application/json' \
   -d '[{"calculator":"bmi","inputs":{"age_years":35,"weight_kg":70,"height_cm":175}},{"calculator":"qtc","inputs":{"qt_ms":410,"rr_ms":1000}}]'
 ```
@@ -249,7 +284,7 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 ## Connect an AI agent
 
-Run `python -m pip install "biomathkit[mcp]==1.0.0"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
+Run `python -m pip install ".[mcp]"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
 
 ```json
 {
@@ -269,7 +304,7 @@ Local MCP tools call Python directly. Your AI client or model provider may still
 
 - [Calculator index](docs/calculators.md) · [Method notes](docs/methods.md) · [Sources](docs/references.md)
 - [Usage guide](docs/usage.md) · [HTTP API](docs/api.md) · [OpenAPI](docs/openapi.json) · [MCP](docs/mcp.md)
-- [Deployment](deploy/README.md) · [Operations](docs/operations.md) · [Migration guide](docs/audit.md)
+- [Deployment](deploy/README.md) · [Operations](docs/operations.md) · [Nutrient and planning guide](docs/audit.md)
 - [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Open `docs/index.html` to explore the catalog offline. Interactive API docs load external assets. The calculations make no network requests.

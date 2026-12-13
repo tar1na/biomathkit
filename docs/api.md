@@ -1,8 +1,8 @@
 # HTTP API reference
 
-Generated for BioMathKit 1.0.0 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 2.0.0rc1 from the registered methods and [OpenAPI](openapi.json).
 
-The service has 56 HTTP operations, including 43 typed calculator endpoints. Start with the [calculator index](calculators.md), [usage guide](usage.md) or [MCP guide](mcp.md).
+The service has 89 HTTP operations, including 74 typed calculator endpoints. Start with the [calculator index](calculators.md), [usage guide](usage.md) or [MCP guide](mcp.md).
 
 ## Authentication
 
@@ -98,19 +98,20 @@ HTTP 200 · `application/json` · Source
 | `license` | string | Yes | SPDX identifier for the service code. |
 | `source` | string | Yes | Corresponding source archive or relative source route. |
 
-### GET `/v1/calculators`
+### GET `/v2/calculators`
 
 Public. List the enabled methods. Filters combine by intersection. Age ranges are discovery hints. Each request still checks its own population and input requirements.
 
 - `category` (query, string or null) Exact category, for example growth.
 - `population` (query, string or null) Population name, for example adolescent or older_adult.
 - `age_years` (query, number or null) Age in years, matched to the catalog age interval.
-- `reference` (query, string or null) Exact source ID from /v1/references.
+- `reference` (query, string or null) Exact source ID from /v2/references.
 
 HTTP 200 · `application/json` · array of Record
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
+| `evidence_type` | string | Yes | Scientific basis of the calculation. |
 | `id` | string | Yes | Stable calculator ID. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `category` | string | Yes | Calculator category used by the discovery filter. |
@@ -121,9 +122,9 @@ HTTP 200 · `application/json` · array of Record
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `formula` | string | Yes | Equation or calculation rule. |
 | `limitations` | string | Yes | Conditions and population limits. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
 
-### GET `/v1/calculators/{calculator}`
+### GET `/v2/calculators/{calculator}`
 
 Public. Read one method and its complete request and response JSON Schemas.
 
@@ -133,6 +134,7 @@ HTTP 200 · `application/json` · RecordDetail
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
+| `evidence_type` | string | Yes | Scientific basis of the calculation. |
 | `id` | string | Yes | Stable calculator ID. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `category` | string | Yes | Calculator category used by the discovery filter. |
@@ -143,17 +145,17 @@ HTTP 200 · `application/json` · RecordDetail
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `formula` | string | Yes | Equation or calculation rule. |
 | `limitations` | string | Yes | Conditions and population limits. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
 | `inputs` | Data | Yes | Input object or its JSON Schema in calculator discovery. |
 | `outputs` | Data | Yes | JSON Schema of the full response envelope. |
 
-### GET `/v1/references`
+### GET `/v2/references`
 
 Public. Resolve scientific source IDs to URLs or bibliographic citations.
 
 HTTP 200 · `application/json` · map of string
 
-### GET `/v1/datasets`
+### GET `/v2/datasets`
 
 Public. List reference files with availability, SHA-256 checksums and source URLs.
 
@@ -161,11 +163,14 @@ HTTP 200 · `application/json` · map of Dataset
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
+| `edition` | string | Yes | Reference edition for this table. |
+| `calculators` | array of string | Yes | Calculation IDs that can use this file. |
+| `bundled` | boolean | Yes | Whether the package includes this file. |
 | `available` | boolean | Yes | Whether this server has the reference file installed. |
 | `sha256` | string | Yes | Expected SHA-256 of the normalized file. |
 | `sources` | array of string | Yes | Upstream source URLs. |
 
-### GET `/v1/activity-levels`
+### GET `/v2/activity-levels`
 
 Public. Read the distinct FAO and DRI physical activity bands and age boundaries.
 
@@ -174,7 +179,7 @@ HTTP 200 · `application/json` · ActivityLevels
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
 | `fao` | AdultLevels | Yes | FAO adult activity levels. |
-| `fao.calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `fao.calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `fao.reference` | string | Yes | Source identifier for adult PAL. |
 | `fao.min_age_years` | integer | Yes | Inclusive lower endpoint in years. |
 | `fao.bands` | array of ActivityBand | Yes | Ordered activity levels. |
@@ -183,7 +188,7 @@ HTTP 200 · `application/json` · ActivityLevels
 | `fao.bands[].upper` | number | Yes | Upper PAL bound. |
 | `fao.bands[].upper_inclusive` | boolean | Yes | Whether the upper PAL bound is included. |
 | `dri` | DriLevels | Yes | Dietary reference intake activity levels. |
-| `dri.calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `dri.calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `dri.reference` | string | Yes | Source identifier for age-specific PAL. |
 | `dri.age_groups` | array of AgeGroup | Yes | Age-specific activity thresholds. |
 | `dri.age_groups[].min_age_years` | integer | Yes | Inclusive lower endpoint in years. |
@@ -194,7 +199,19 @@ HTTP 200 · `application/json` · ActivityLevels
 | `dri.age_groups[].bands[].upper` | number | Yes | Upper PAL bound. |
 | `dri.age_groups[].bands[].upper_inclusive` | boolean | Yes | Whether the upper PAL bound is included. |
 
-### GET `/v1/units`
+### GET `/v2/nutrients`
+
+Public. Canonical nutrient identifiers and units for caller-supplied amounts.
+
+HTTP 200 · `application/json` · map of string
+
+### GET `/v2/populations`
+
+Public. Population discovery ranges in years, inclusive start and exclusive end. Methods validate their exact boundaries.
+
+HTTP 200 · `application/json` · map of [number, number]
+
+### GET `/v2/units`
 
 Public. List common units and analyte-specific concentration factors. Use each method’s exact field names.
 
@@ -216,9 +233,9 @@ Operator key. Read aggregate Prometheus metrics with an operator key. Disabled o
 
 HTTP 200 · `text/plain` · string
 
-### POST `/v1/batch`
+### POST `/v2/batch`
 
-Shared client key. Send an ordered JSON array. Each entry consumes one calculation. Invalid envelopes fail as a whole. A failed calculation inside a valid envelope returns an error in its original position.
+Shared client key. Send an ordered JSON array. Each entry consumes one calculation. Include at most one optimization. Invalid envelopes fail as a whole. A failed calculation inside a valid envelope returns an error in its original position.
 
 HTTP 200 · `application/json` · array of BatchSuccess or ApiError
 
@@ -249,46 +266,77 @@ Each link includes input and output types, measurement units, defaults, populati
 
 | Operation | Reference |
 |---|---|
-| `POST /v1/calculate/ada-risk` | [ada-risk](api/metabolism.md#ada-risk) |
-| `POST /v1/calculate/ankle-brachial-index` | [ankle-brachial-index](api/cardiovascular.md#ankle-brachial-index) |
-| `POST /v1/calculate/aortic-valve-area` | [aortic-valve-area](api/cardiovascular.md#aortic-valve-area) |
-| `POST /v1/calculate/blood-pressure` | [blood-pressure](api/cardiovascular.md#blood-pressure) |
-| `POST /v1/calculate/bmi` | [bmi](api/anthropometry.md#bmi) |
-| `POST /v1/calculate/bmi-for-age` | [bmi-for-age](api/growth.md#bmi-for-age) |
-| `POST /v1/calculate/body-adiposity-index` | [body-adiposity-index](api/anthropometry.md#body-adiposity-index) |
-| `POST /v1/calculate/body-fat` | [body-fat](api/anthropometry.md#body-fat) |
-| `POST /v1/calculate/body-shape` | [body-shape](api/anthropometry.md#body-shape) |
-| `POST /v1/calculate/body-surface-area` | [body-surface-area](api/anthropometry.md#body-surface-area) |
-| `POST /v1/calculate/concentration` | [concentration](api/conversion.md#concentration) |
-| `POST /v1/calculate/dietary-reference` | [dietary-reference](api/nutrition.md#dietary-reference) |
-| `POST /v1/calculate/energy-requirement` | [energy-requirement](api/energy.md#energy-requirement) |
-| `POST /v1/calculate/estimated-average-glucose` | [estimated-average-glucose](api/metabolism.md#estimated-average-glucose) |
-| `POST /v1/calculate/fat-free-mass-index` | [fat-free-mass-index](api/anthropometry.md#fat-free-mass-index) |
-| `POST /v1/calculate/findrisc` | [findrisc](api/metabolism.md#findrisc) |
-| `POST /v1/calculate/frailty-index` | [frailty-index](api/longevity.md#frailty-index) |
-| `POST /v1/calculate/framingham-cvd` | [framingham-cvd](api/cardiovascular.md#framingham-cvd) |
-| `POST /v1/calculate/free-sugars` | [free-sugars](api/nutrition.md#free-sugars) |
-| `POST /v1/calculate/friedewald` | [friedewald](api/metabolism.md#friedewald) |
-| `POST /v1/calculate/head-circumference-for-age` | [head-circumference-for-age](api/growth.md#head-circumference-for-age) |
-| `POST /v1/calculate/heart-rate-variability` | [heart-rate-variability](api/cardiovascular.md#heart-rate-variability) |
-| `POST /v1/calculate/height-for-age` | [height-for-age](api/growth.md#height-for-age) |
-| `POST /v1/calculate/homa1` | [homa1](api/metabolism.md#homa1) |
-| `POST /v1/calculate/kdm` | [kdm](api/longevity.md#kdm) |
-| `POST /v1/calculate/lean-body-mass` | [lean-body-mass](api/anthropometry.md#lean-body-mass) |
-| `POST /v1/calculate/lipid-panel` | [lipid-panel](api/metabolism.md#lipid-panel) |
-| `POST /v1/calculate/lipid-ratios` | [lipid-ratios](api/metabolism.md#lipid-ratios) |
-| `POST /v1/calculate/macronutrients` | [macronutrients](api/nutrition.md#macronutrients) |
-| `POST /v1/calculate/meal-energy` | [meal-energy](api/nutrition.md#meal-energy) |
-| `POST /v1/calculate/metabolic-criteria` | [metabolic-criteria](api/metabolism.md#metabolic-criteria) |
-| `POST /v1/calculate/phenoage` | [phenoage](api/longevity.md#phenoage) |
-| `POST /v1/calculate/qtc` | [qtc](api/cardiovascular.md#qtc) |
-| `POST /v1/calculate/quicki` | [quicki](api/metabolism.md#quicki) |
-| `POST /v1/calculate/reference-weight` | [reference-weight](api/anthropometry.md#reference-weight) |
-| `POST /v1/calculate/resting-energy` | [resting-energy](api/energy.md#resting-energy) |
-| `POST /v1/calculate/salt-sodium` | [salt-sodium](api/conversion.md#salt-sodium) |
-| `POST /v1/calculate/six-minute-walk` | [six-minute-walk](api/cardiovascular.md#six-minute-walk) |
-| `POST /v1/calculate/target-heart-rate` | [target-heart-rate](api/cardiovascular.md#target-heart-rate) |
-| `POST /v1/calculate/tdee` | [tdee](api/energy.md#tdee) |
-| `POST /v1/calculate/waist-ratios` | [waist-ratios](api/anthropometry.md#waist-ratios) |
-| `POST /v1/calculate/weight-for-age` | [weight-for-age](api/growth.md#weight-for-age) |
-| `POST /v1/calculate/weight-for-length-height` | [weight-for-length-height](api/growth.md#weight-for-length-height) |
+| `POST /v2/calculate/ada-risk` | [ada-risk](api/metabolism.md#ada-risk) |
+| `POST /v2/calculate/ankle-brachial-index` | [ankle-brachial-index](api/cardiovascular.md#ankle-brachial-index) |
+| `POST /v2/calculate/aortic-valve-area` | [aortic-valve-area](api/cardiovascular.md#aortic-valve-area) |
+| `POST /v2/calculate/blood-pressure` | [blood-pressure](api/cardiovascular.md#blood-pressure) |
+| `POST /v2/calculate/bmi` | [bmi](api/anthropometry.md#bmi) |
+| `POST /v2/calculate/bmi-for-age` | [bmi-for-age](api/growth.md#bmi-for-age) |
+| `POST /v2/calculate/body-adiposity-index` | [body-adiposity-index](api/anthropometry.md#body-adiposity-index) |
+| `POST /v2/calculate/body-fat` | [body-fat](api/anthropometry.md#body-fat) |
+| `POST /v2/calculate/body-shape` | [body-shape](api/anthropometry.md#body-shape) |
+| `POST /v2/calculate/body-surface-area` | [body-surface-area](api/anthropometry.md#body-surface-area) |
+| `POST /v2/calculate/caffeine-exposure` | [caffeine-exposure](api/diet.md#caffeine-exposure) |
+| `POST /v2/calculate/caffeine-timing` | [caffeine-timing](api/lifestyle.md#caffeine-timing) |
+| `POST /v2/calculate/concentration` | [concentration](api/conversion.md#concentration) |
+| `POST /v2/calculate/cooking-yield` | [cooking-yield](api/food.md#cooking-yield) |
+| `POST /v2/calculate/diet-optimization` | [diet-optimization](api/optimization.md#diet-optimization) |
+| `POST /v2/calculate/dietary-intake-summary` | [dietary-intake-summary](api/lifestyle.md#dietary-intake-summary) |
+| `POST /v2/calculate/dietary-reference` | [dietary-reference](api/nutrition.md#dietary-reference) |
+| `POST /v2/calculate/edible-portion` | [edible-portion](api/food.md#edible-portion) |
+| `POST /v2/calculate/energy-requirement` | [energy-requirement](api/energy.md#energy-requirement) |
+| `POST /v2/calculate/estimated-average-glucose` | [estimated-average-glucose](api/metabolism.md#estimated-average-glucose) |
+| `POST /v2/calculate/fat-free-mass-index` | [fat-free-mass-index](api/anthropometry.md#fat-free-mass-index) |
+| `POST /v2/calculate/fiber-density` | [fiber-density](api/diet.md#fiber-density) |
+| `POST /v2/calculate/findrisc` | [findrisc](api/metabolism.md#findrisc) |
+| `POST /v2/calculate/food-label-energy` | [food-label-energy](api/food.md#food-label-energy) |
+| `POST /v2/calculate/food-portion` | [food-portion](api/food.md#food-portion) |
+| `POST /v2/calculate/food-substitution` | [food-substitution](api/food.md#food-substitution) |
+| `POST /v2/calculate/frailty-index` | [frailty-index](api/longevity.md#frailty-index) |
+| `POST /v2/calculate/framingham-cvd` | [framingham-cvd](api/cardiovascular.md#framingham-cvd) |
+| `POST /v2/calculate/free-sugars` | [free-sugars](api/nutrition.md#free-sugars) |
+| `POST /v2/calculate/friedewald` | [friedewald](api/metabolism.md#friedewald) |
+| `POST /v2/calculate/fruit-vegetable-intake` | [fruit-vegetable-intake](api/diet.md#fruit-vegetable-intake) |
+| `POST /v2/calculate/glucose-monitoring` | [glucose-monitoring](api/lifestyle.md#glucose-monitoring) |
+| `POST /v2/calculate/glycemic-load` | [glycemic-load](api/diet.md#glycemic-load) |
+| `POST /v2/calculate/head-circumference-for-age` | [head-circumference-for-age](api/growth.md#head-circumference-for-age) |
+| `POST /v2/calculate/healthy-eating-index` | [healthy-eating-index](api/diet.md#healthy-eating-index) |
+| `POST /v2/calculate/healthy-eating-index-toddler` | [healthy-eating-index-toddler](api/diet.md#healthy-eating-index-toddler) |
+| `POST /v2/calculate/heart-rate-variability` | [heart-rate-variability](api/cardiovascular.md#heart-rate-variability) |
+| `POST /v2/calculate/height-for-age` | [height-for-age](api/growth.md#height-for-age) |
+| `POST /v2/calculate/homa1` | [homa1](api/metabolism.md#homa1) |
+| `POST /v2/calculate/kdm` | [kdm](api/longevity.md#kdm) |
+| `POST /v2/calculate/lean-body-mass` | [lean-body-mass](api/anthropometry.md#lean-body-mass) |
+| `POST /v2/calculate/lipid-panel` | [lipid-panel](api/metabolism.md#lipid-panel) |
+| `POST /v2/calculate/lipid-ratios` | [lipid-ratios](api/metabolism.md#lipid-ratios) |
+| `POST /v2/calculate/macronutrients` | [macronutrients](api/nutrition.md#macronutrients) |
+| `POST /v2/calculate/meal-energy` | [meal-energy](api/nutrition.md#meal-energy) |
+| `POST /v2/calculate/meal-nutrients` | [meal-nutrients](api/food.md#meal-nutrients) |
+| `POST /v2/calculate/meal-plan-optimization` | [meal-plan-optimization](api/optimization.md#meal-plan-optimization) |
+| `POST /v2/calculate/metabolic-criteria` | [metabolic-criteria](api/metabolism.md#metabolic-criteria) |
+| `POST /v2/calculate/nordic-diet-adherence` | [nordic-diet-adherence](api/diet.md#nordic-diet-adherence) |
+| `POST /v2/calculate/nutrient-adequacy` | [nutrient-adequacy](api/assessment.md#nutrient-adequacy) |
+| `POST /v2/calculate/nutrient-conversion` | [nutrient-conversion](api/food.md#nutrient-conversion) |
+| `POST /v2/calculate/nutrient-coverage` | [nutrient-coverage](api/food.md#nutrient-coverage) |
+| `POST /v2/calculate/nutrient-density` | [nutrient-density](api/food.md#nutrient-density) |
+| `POST /v2/calculate/nutrient-retention` | [nutrient-retention](api/food.md#nutrient-retention) |
+| `POST /v2/calculate/phenoage` | [phenoage](api/longevity.md#phenoage) |
+| `POST /v2/calculate/physical-activity-adherence` | [physical-activity-adherence](api/lifestyle.md#physical-activity-adherence) |
+| `POST /v2/calculate/portion-conversion` | [portion-conversion](api/food.md#portion-conversion) |
+| `POST /v2/calculate/protein-requirement` | [protein-requirement](api/diet.md#protein-requirement) |
+| `POST /v2/calculate/qtc` | [qtc](api/cardiovascular.md#qtc) |
+| `POST /v2/calculate/quicki` | [quicki](api/metabolism.md#quicki) |
+| `POST /v2/calculate/recipe-nutrients` | [recipe-nutrients](api/food.md#recipe-nutrients) |
+| `POST /v2/calculate/reference-weight` | [reference-weight](api/anthropometry.md#reference-weight) |
+| `POST /v2/calculate/resting-energy` | [resting-energy](api/energy.md#resting-energy) |
+| `POST /v2/calculate/salt-sodium` | [salt-sodium](api/conversion.md#salt-sodium) |
+| `POST /v2/calculate/six-minute-walk` | [six-minute-walk](api/cardiovascular.md#six-minute-walk) |
+| `POST /v2/calculate/sleep-regularity-index` | [sleep-regularity-index](api/lifestyle.md#sleep-regularity-index) |
+| `POST /v2/calculate/sleep-variability` | [sleep-variability](api/lifestyle.md#sleep-variability) |
+| `POST /v2/calculate/supplement-exposure` | [supplement-exposure](api/assessment.md#supplement-exposure) |
+| `POST /v2/calculate/target-heart-rate` | [target-heart-rate](api/cardiovascular.md#target-heart-rate) |
+| `POST /v2/calculate/tdee` | [tdee](api/energy.md#tdee) |
+| `POST /v2/calculate/waist-ratios` | [waist-ratios](api/anthropometry.md#waist-ratios) |
+| `POST /v2/calculate/weight-for-age` | [weight-for-age](api/growth.md#weight-for-age) |
+| `POST /v2/calculate/weight-for-length-height` | [weight-for-length-height](api/growth.md#weight-for-length-height) |
+| `POST /v2/calculate/who-diet-adherence` | [who-diet-adherence](api/diet.md#who-diet-adherence) |

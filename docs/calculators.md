@@ -1,6 +1,6 @@
 # Calculator index
 
-Generated for BioMathKit 1.0.0 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 2.0.0rc1 from the registered methods and [OpenAPI](openapi.json).
 
 [HTTP guide](api.md) · [Scientific conventions](methods.md) · [Bibliography](references.md)
 
@@ -17,6 +17,13 @@ Generated for BioMathKit 1.0.0 from the registered methods and [OpenAPI](openapi
 | [lean-body-mass](api/anthropometry.md#lean-body-mass) | boer | adult |
 | [reference-weight](api/anthropometry.md#reference-weight) | devine | adult |
 | [waist-ratios](api/anthropometry.md#waist-ratios) | circumference-ratios | all |
+
+## Assessment
+
+| Calculator | Method | Population |
+|---|---|---|
+| [nutrient-adequacy](api/assessment.md#nutrient-adequacy) | recorded-intake | all |
+| [supplement-exposure](api/assessment.md#supplement-exposure) | daily-exposure | all |
 
 ## Cardiovascular
 
@@ -38,6 +45,20 @@ Generated for BioMathKit 1.0.0 from the registered methods and [OpenAPI](openapi
 | [concentration](api/conversion.md#concentration) | si-conversion | all |
 | [salt-sodium](api/conversion.md#salt-sodium) | nacl | all |
 
+## Diet
+
+| Calculator | Method | Population |
+|---|---|---|
+| [caffeine-exposure](api/diet.md#caffeine-exposure) | efsa-2015 | all |
+| [fiber-density](api/diet.md#fiber-density) | nnr-2023 | all |
+| [fruit-vegetable-intake](api/diet.md#fruit-vegetable-intake) | who-2023 | all |
+| [glycemic-load](api/diet.md#glycemic-load) | glucose-scale | all |
+| [healthy-eating-index](api/diet.md#healthy-eating-index) | hei-2020 | all |
+| [healthy-eating-index-toddler](api/diet.md#healthy-eating-index-toddler) | hei-toddlers-2020 | pediatric |
+| [nordic-diet-adherence](api/diet.md#nordic-diet-adherence) | nnr-2023 | adult |
+| [protein-requirement](api/diet.md#protein-requirement) | efsa-pri | all |
+| [who-diet-adherence](api/diet.md#who-diet-adherence) | who-components | all |
+
 ## Energy
 
 | Calculator | Method | Population |
@@ -45,6 +66,23 @@ Generated for BioMathKit 1.0.0 from the registered methods and [OpenAPI](openapi
 | [energy-requirement](api/energy.md#energy-requirement) | dri-2023 | all |
 | [resting-energy](api/energy.md#resting-energy) | resting-energy-regression | adult |
 | [tdee](api/energy.md#tdee) | fao-pal | adult |
+
+## Food
+
+| Calculator | Method | Population |
+|---|---|---|
+| [cooking-yield](api/food.md#cooking-yield) | mass-yield | all |
+| [edible-portion](api/food.md#edible-portion) | edible-fraction | all |
+| [food-label-energy](api/food.md#food-label-energy) | eu-annex-xiv | all |
+| [food-portion](api/food.md#food-portion) | edible-weight | all |
+| [food-substitution](api/food.md#food-substitution) | portion-delta | all |
+| [meal-nutrients](api/food.md#meal-nutrients) | edible-meal | all |
+| [nutrient-conversion](api/food.md#nutrient-conversion) | nutrient-equivalents | all |
+| [nutrient-coverage](api/food.md#nutrient-coverage) | mass-coverage | all |
+| [nutrient-density](api/food.md#nutrient-density) | edible-density | all |
+| [nutrient-retention](api/food.md#nutrient-retention) | true-retention | all |
+| [portion-conversion](api/food.md#portion-conversion) | mass-equivalents | all |
+| [recipe-nutrients](api/food.md#recipe-nutrients) | recipe-yield | all |
 
 ## Growth
 
@@ -55,6 +93,17 @@ Generated for BioMathKit 1.0.0 from the registered methods and [OpenAPI](openapi
 | [height-for-age](api/growth.md#height-for-age) | who-lms | pediatric |
 | [weight-for-age](api/growth.md#weight-for-age) | who-lms | pediatric |
 | [weight-for-length-height](api/growth.md#weight-for-length-height) | who-lms | pediatric |
+
+## Lifestyle
+
+| Calculator | Method | Population |
+|---|---|---|
+| [caffeine-timing](api/lifestyle.md#caffeine-timing) | pre-bed-window | all |
+| [dietary-intake-summary](api/lifestyle.md#dietary-intake-summary) | recorded-days | all |
+| [glucose-monitoring](api/lifestyle.md#glucose-monitoring) | duration-weighted | all |
+| [physical-activity-adherence](api/lifestyle.md#physical-activity-adherence) | who-2020 | all |
+| [sleep-regularity-index](api/lifestyle.md#sleep-regularity-index) | sri | all |
+| [sleep-variability](api/lifestyle.md#sleep-variability) | circular-clock | all |
 
 ## Longevity
 
@@ -86,3 +135,10 @@ Generated for BioMathKit 1.0.0 from the registered methods and [OpenAPI](openapi
 | [free-sugars](api/nutrition.md#free-sugars) | who-free-sugars | all |
 | [macronutrients](api/nutrition.md#macronutrients) | general-atwater | all |
 | [meal-energy](api/nutrition.md#meal-energy) | general-atwater | all |
+
+## Optimization
+
+| Calculator | Method | Population |
+|---|---|---|
+| [diet-optimization](api/optimization.md#diet-optimization) | bounded-diet | all |
+| [meal-plan-optimization](api/optimization.md#meal-plan-optimization) | bounded-meals | all |

@@ -4,6 +4,7 @@ import calendar
 import hashlib
 import json
 import os
+from contextvars import ContextVar
 from datetime import date
 from functools import cache
 from pathlib import Path
@@ -91,8 +92,49 @@ class DatasetUnavailable(RuntimeError):
     """This reference requires an operator-provided data file."""
 
 
+BUNDLED = frozenset({"cdc.json", "retention.json"})
+
+
+_USERS = {
+    "bmi": ["bmi-for-age"],
+    "bfa": ["bmi-for-age"],
+    "cdc": ["bmi-for-age"],
+    "hfa": ["height-for-age"],
+    "len": ["height-for-age"],
+    "wfa": ["weight-for-age"],
+    "wei": ["weight-for-age"],
+    "wfl": ["weight-for-length-height"],
+    "wfh": ["weight-for-length-height"],
+    "hc": ["head-circumference-for-age"],
+    "aap": ["blood-pressure"],
+    "dri": ["dietary-reference", "nutrient-adequacy", "supplement-exposure"],
+    "retention": ["nutrient-retention", "recipe-nutrients"],
+}
+_EDITIONS = {
+    "cdc": "CDC 2022",
+    "retention": "USDA Release 6 (2007)",
+    "aap": "AAP 2017",
+    "dri": "Health Canada DRI (2026-12-12 snapshot)",
+}
+
+
+def dataset_info() -> Data:
+    records = {}
+    for filename, meta in MANIFEST.items():
+        key = filename.removesuffix(".json")
+        edition = _EDITIONS.get(key, "WHO 2007" if key in {"bfa", "hfa", "wfa"} else "WHO 2006")
+        records[filename] = dict(
+            meta,
+            edition=edition,
+            calculators=_USERS[key],
+            bundled=filename in BUNDLED,
+            available=dataset_path(filename) is not None,
+        )
+    return records
+
+
 def dataset_path(name: str) -> Path | None:
-    if name == "cdc.json":
+    if name in BUNDLED:
         return ROOT / name
     directory = os.getenv("BIOMATHKIT_DATA_DIR")
     if directory:
@@ -102,22 +144,32 @@ def dataset_path(name: str) -> Path | None:
     return None
 
 
-@cache
+USED_TABLES: ContextVar[dict[str, str] | None] = ContextVar("used_tables", default=None)
+
+
 def table(name: str) -> Data:
     filename = name + ".json"
     expected = MANIFEST[filename]["sha256"]
     path = dataset_path(filename)
     if path is None:
         raise DatasetUnavailable(f"{filename} requires a verified file in BIOMATHKIT_DATA_DIR")
+    tracking = USED_TABLES.get()
+    if tracking is not None:
+        tracking[filename] = expected
+    return _load(path, expected)
+
+
+@cache
+def _load(path: Path, expected: str) -> Data:
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected:
-        raise RuntimeError(f"Dataset integrity check failed for {name}")
+        raise RuntimeError(f"Dataset integrity check failed for {path.name}")
     result: Data = json.loads(raw)
     return result
 
 
 def verify_data() -> None:
-    table.cache_clear()
+    _load.cache_clear()
     for name in MANIFEST:
         if dataset_path(name) is not None:
             table(name.removesuffix(".json"))

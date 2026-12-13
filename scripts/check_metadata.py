@@ -21,6 +21,7 @@ with zipfile.ZipFile(wheel) as z, tarfile.open(sdist) as t:
         assert {Path(f).name for f in source if "biomathkit/datasets/" in f and f.endswith(".json")} == {
             "manifest.json",
             "cdc.json",
+            "retention.json",
         }
         assert not any(
             "/.git/" in f
@@ -37,7 +38,7 @@ with zipfile.ZipFile(wheel) as z, tarfile.open(sdist) as t:
     ]:
         meta = BytesParser().parsebytes(payload)
         assert meta["Name"] == "biomathkit" and meta["Version"] == version
-        assert set(meta.get_all("Provides-Extra")) == {"api", "mcp"}
+        assert set(meta.get_all("Provides-Extra")) == {"api", "mcp", "optimization"}
         assert meta["License-Expression"] == "AGPL-3.0-only"
         desc = meta.get_payload(decode=True).decode("utf-8")
         assert "raw.githubusercontent.com/tar1na/biomathkit/" in desc

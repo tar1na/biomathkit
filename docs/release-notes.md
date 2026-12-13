@@ -1,6 +1,6 @@
 # Releases and migration
 
-Get [BioMathKit 1.0.0](https://github.com/tar1na/biomathkit/releases/tag/v1.0.0) or install it from [PyPI](https://pypi.org/project/biomathkit/). This research software has not undergone independent scientific review or clinical validation. See the [changelog](../CHANGELOG.md) for versioned changes, [migration register](audit.md) for old routes and [maintainer checklist](../CONTRIBUTING.md) for release gates.
+BioMathKit 2.0.0rc1 is available for local evaluation. Use the [changelog](../CHANGELOG.md), [input guide](audit.md), [verification results](verification.md) and [maintainer checklist](../CONTRIBUTING.md). The reference examples are synthetic.
 
 ## Upgrade and rollback
 

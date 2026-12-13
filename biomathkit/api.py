@@ -18,14 +18,16 @@ from . import REGISTRY, __version__, calculate
 from . import http_contracts as http
 from .calculators.conversion import FACTORS
 from .calculators.energy import activity_levels
+from .calculators.optimization import SolverUnavailable
 from .config import Settings
-from .core import MANIFEST, Contract, Data, DatasetUnavailable, dataset_path
+from .core import Contract, Data, DatasetUnavailable, dataset_info
+from .quantities import NUTRIENTS
 from .references import CDC_NOTICE, SOURCES
-from .registry import Method
+from .registry import POPULATIONS, Method
 from .security import Gate, Limiter, Stats
 
 
-class Item(Contract):
+class BatchItem(Contract):
     calculator: str
     inputs: Data
 
@@ -92,6 +94,10 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
             expose_headers=["Retry-After", "X-Request-ID"],
         )
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=cfg.hosts, www_redirect=False)
+
+    @app.exception_handler(SolverUnavailable)
+    async def unavailable_solver(_: Request, exc: SolverUnavailable) -> JSONResponse:
+        return JSONResponse({"error": {"code": "solver_unavailable"}}, 503)
 
     @app.exception_handler(DatasetUnavailable)
     async def unavailable(_: Request, exc: DatasetUnavailable) -> JSONResponse:
@@ -176,7 +182,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
         )
 
     @app.get(
-        "/v1/calculators",
+        "/v2/calculators",
         response_model=list[http.Record],
         description="List the enabled methods. Filters combine by intersection. Age ranges are discovery hints. Each request still checks its own population and input requirements.",
         responses=http.errors(422),
@@ -190,7 +196,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
             float | None, Query(description="Age in years, matched to the catalog age interval.")
         ] = None,
         reference: Annotated[
-            str | None, Query(description="Exact source ID from /v1/references.")
+            str | None, Query(description="Exact source ID from /v2/references.")
         ] = None,
     ) -> list[Data]:
         return [
@@ -203,7 +209,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
         ]
 
     @app.get(
-        "/v1/calculators/{calculator}",
+        "/v2/calculators/{calculator}",
         response_model=http.RecordDetail,
         description="Read one method and its complete request and response JSON Schemas.",
         responses=http.errors(404, 422),
@@ -219,7 +225,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
         )
 
     @app.get(
-        "/v1/references",
+        "/v2/references",
         response_model=dict[str, str],
         description="Resolve scientific source IDs to URLs or bibliographic citations.",
     )
@@ -227,15 +233,15 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
         return SOURCES
 
     @app.get(
-        "/v1/datasets",
+        "/v2/datasets",
         response_model=dict[str, http.Dataset],
         description="List reference files with availability, SHA-256 checksums and source URLs.",
     )
     def datasets() -> Data:
-        return {k: dict(v, available=dataset_path(k) is not None) for k, v in MANIFEST.items()}
+        return dataset_info()
 
     app.add_api_route(
-        "/v1/activity-levels",
+        "/v2/activity-levels",
         activity_levels,
         methods=["GET"],
         response_model=http.ActivityLevels,
@@ -243,16 +249,30 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
     )
 
     @app.get(
-        "/v1/units",
+        "/v2/nutrients",
+        description="Canonical nutrient identifiers and units for caller-supplied amounts.",
+    )
+    def nutrients() -> dict[str, str]:
+        return NUTRIENTS
+
+    @app.get(
+        "/v2/populations",
+        description="Population discovery ranges in years, inclusive start and exclusive end. Methods validate their exact boundaries.",
+    )
+    def populations() -> dict[str, tuple[float, float]]:
+        return POPULATIONS
+
+    @app.get(
+        "/v2/units",
         response_model=http.Units,
         description="List common units and analyte-specific concentration factors. Use each method’s exact field names.",
     )
     def units() -> Data:
         return dict(
-            mass=["kg", "g", "mg"],
+            mass=["kg", "g", "mg", "mcg"],
             length=["cm", "m"],
             age=["days", "months", "years"],
-            energy=["kcal"],
+            energy=["kcal", "kJ", "MJ"],
             pressure=["mmHg"],
             interval=["ms"],
             mg_dl_to_mmol_l=FACTORS,
@@ -296,18 +316,22 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
         return Response(generate_latest(stats.registry), media_type=CONTENT_TYPE_LATEST)
 
     @app.post(
-        "/v1/batch",
+        "/v2/batch",
         dependencies=auth if cfg.keys else [],
         responses=post_errors,
         response_model=list[http.BatchSuccess | http.ApiError],
         response_model_exclude_unset=True,
-        description="Send an ordered JSON array. Each entry consumes one calculation. Invalid envelopes fail as a whole. A failed calculation inside a valid envelope returns an error in its original position.",
+        description="Send an ordered JSON array. Each entry consumes one calculation. Include at most one optimization. Invalid envelopes fail as a whole. A failed calculation inside a valid envelope returns an error in its original position.",
     )
-    def batch(items: Annotated[list[Item], Body(min_length=1, max_length=cfg.batch)]) -> list[Data]:
+    def batch(items: Annotated[list[BatchItem], Body(min_length=1, max_length=cfg.batch)]) -> list[Data]:
+        if sum(item.calculator in {"diet-optimization", "meal-plan-optimization"} for item in items) > 1:
+            raise HTTPException(422, "Only one optimization per batch")
         output: list[Data] = []
         for item in items:
             try:
                 output.append(calculate(item.calculator, **item.inputs))
+            except SolverUnavailable:
+                output.append({"error": {"code": "solver_unavailable"}})
             except DatasetUnavailable:
                 output.append({"error": {"code": "dataset_unavailable"}})
             except ValueError:
@@ -324,7 +348,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
 
     for spec in REGISTRY.values():
         app.add_api_route(
-            f"/v1/calculate/{spec.slug}",
+            f"/v2/calculate/{spec.slug}",
             route_for(spec),
             methods=["POST"],
             name=spec.slug,

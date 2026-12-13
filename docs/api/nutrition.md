@@ -1,6 +1,6 @@
 # Nutrition calculations
 
-BioMathKit 1.0.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 2.0.0rc1 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -8,11 +8,13 @@ Use these synthetic examples with a local server. On a shared service add a clie
 
 ## dietary-reference
 
-`POST /v1/calculate/dietary-reference` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/dietary-reference` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **dri-tables** · Revision 1.1.0 · 0 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `reference_lookup`
 
 Select by completed age, sex and life stage. AMDR in percent of energy.
 
@@ -32,14 +34,14 @@ Sources include [dri-tables](../references.md#dri-tables), [atwater](../referenc
 | `birth_date` | string or null | No | ISO calendar date of birth (YYYY-MM-DD). Requires measurement_date. pattern `^\d{4}-\d{2}-\d{2}$`, default `null` |
 | `measurement_date` | string or null | No | ISO measurement date (YYYY-MM-DD). Requires birth_date. pattern `^\d{4}-\d{2}-\d{2}$`, default `null` |
 | `sex` | `female`, `male` | Yes | Sex category used by the source equation or reference table. |
-| `energy_kcal` | number or null | No | Energy in kcal for the meal or daily reference calculation. ≤ `10000000.0`, > `0`, default `null` |
 | `stage` | `standard`, `pregnant`, `lactating` | No | Dietary life stage. Pregnancy and lactation tables require ages 14 through 50. default `"standard"` |
+| `energy_kcal` | number or null | No | Energy in kcal for the meal or daily reference calculation. ≤ `10000000.0`, > `0`, default `null` |
 
 ### Response
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | DietaryReferenceResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -49,12 +51,19 @@ Sources include [dri-tables](../references.md#dri-tables), [atwater](../referenc
 | `result.amdr_grams_day` | map of array of number or null | Yes | Independent daily gram ranges when energy is supplied from age one. |
 | `result.who_fat_limits_grams_day` | map of number or null | Yes | Saturated and trans fat limits in g/day when energy is supplied from age two. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example with nutrient values omitted
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/dietary-reference \
+curl -fsS http://127.0.0.1:8000/v2/calculate/dietary-reference \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 15,
@@ -130,21 +139,34 @@ print(calculate("dietary-reference", **inputs))
   "warnings": [
     "Requires a local dri.json for US/Canada reference values. Optional energy_kcal yields gram ranges from age one and separate WHO fat limits from age two. ND omitted. Check nutrient forms and UL exceptions."
   ],
-  "references": [
-    "dri-tables",
-    "atwater",
-    "who-fats-2023"
-  ]
+  "evidence": {
+    "type": "reference_lookup",
+    "references": [
+      "dri-tables",
+      "atwater",
+      "who-fats-2023"
+    ],
+    "datasets": {
+      "dri.json": "9121fd1132cd6ed9f7ac8d4b3269284758fd7b34d2571228c72550fcfa3693fa"
+    }
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## free-sugars
 
-`POST /v1/calculate/free-sugars` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/free-sugars` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **who-free-sugars** · Revision 1.0.0 · No age parameter
 
 **Calculation**
+
+Evidence type `guideline_comparison`
 
 Daily energy × 0.10 or 0.05 divided by 4 kcal/g.
 
@@ -164,19 +186,26 @@ Sources include [who-sugars-2015](../references.md#who-sugars-2015), [atwater](.
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | FreeSugarsResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.ten_percent_g` | number | Yes | Free sugar equivalent of 10% of energy, in grams. |
 | `result.five_percent_g` | number | Yes | Free sugar equivalent of 5% of energy, in grams. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/free-sugars \
+curl -fsS http://127.0.0.1:8000/v2/calculate/free-sugars \
   -H 'Content-Type: application/json' \
   -d '{
   "energy_kcal": 2000
@@ -202,20 +231,31 @@ print(calculate("free-sugars", **inputs))
   "warnings": [
     "Thresholds for free sugars. The lower threshold is conditional."
   ],
-  "references": [
-    "who-sugars-2015",
-    "atwater"
-  ]
+  "evidence": {
+    "type": "guideline_comparison",
+    "references": [
+      "who-sugars-2015",
+      "atwater"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## macronutrients
 
-`POST /v1/calculate/macronutrients` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/macronutrients` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **general-atwater** · Revision 1.0.0 · No age parameter
 
 **Calculation**
+
+Evidence type `arithmetic`
 
 Grams = kcal × fraction / energy per gram (4, 4, 9).
 
@@ -238,7 +278,7 @@ Sources include [atwater](../references.md#atwater).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | MacronutrientsResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -246,12 +286,19 @@ Sources include [atwater](../references.md#atwater).
 | `result.protein_g` | number | Yes | Protein mass in grams. |
 | `result.fat_g` | number | Yes | Fat mass in grams. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/macronutrients \
+curl -fsS http://127.0.0.1:8000/v2/calculate/macronutrients \
   -H 'Content-Type: application/json' \
   -d '{
   "energy_kcal": 2000,
@@ -284,19 +331,30 @@ print(calculate("macronutrients", **inputs))
   "warnings": [
     "Caller-selected split. Excludes alcohol, polyols and special fiber factors."
   ],
-  "references": [
-    "atwater"
-  ]
+  "evidence": {
+    "type": "arithmetic",
+    "references": [
+      "atwater"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## meal-energy
 
-`POST /v1/calculate/meal-energy` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/meal-energy` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **general-atwater** · Revision 1.0.0 · No age parameter
 
 **Calculation**
+
+Evidence type `arithmetic`
 
 4 × available carbohydrate + 4 × protein + 9 × fat
 
@@ -318,18 +376,25 @@ Sources include [atwater](../references.md#atwater).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | MealEnergyResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.energy_kcal` | number | Yes | Energy in kcal for the meal or daily reference calculation. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/meal-energy \
+curl -fsS http://127.0.0.1:8000/v2/calculate/meal-energy \
   -H 'Content-Type: application/json' \
   -d '{
   "available_carbohydrate_g": 10,
@@ -356,8 +421,17 @@ print(calculate("meal-energy", **inputs))
   "warnings": [
     "Excludes alcohol, polyols and special fiber factors."
   ],
-  "references": [
-    "atwater"
-  ]
+  "evidence": {
+    "type": "arithmetic",
+    "references": [
+      "atwater"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```

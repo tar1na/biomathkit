@@ -3,6 +3,7 @@
 from typing import Any
 
 from .core import Contract, Data
+from .registry import Evidence, Quality
 
 
 class Root(Contract):
@@ -31,6 +32,7 @@ class Source(Contract):
 
 
 class Record(Contract):
+    evidence_type: str
     id: str
     method: str
     category: str
@@ -50,6 +52,9 @@ class RecordDetail(Record):
 
 
 class Dataset(Contract):
+    edition: str
+    calculators: list[str]
+    bundled: bool
     available: bool
     sha256: str
     sources: list[str]
@@ -109,7 +114,8 @@ class BatchSuccess(Contract):
     calculator: str
     method: str
     method_version: str
-    references: list[str]
+    evidence: Evidence
+    quality: Quality
     warnings: list[str]
     result: Data
 

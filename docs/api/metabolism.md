@@ -1,6 +1,6 @@
 # Metabolism calculations
 
-BioMathKit 1.0.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 2.0.0rc1 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -8,11 +8,13 @@ Use these synthetic examples with a local server. On a shared service add a clie
 
 ## ada-risk
 
-`POST /v1/calculate/ada-risk` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/ada-risk` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **ada-seven-item** · Revision 1.1.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_score`
 
 Add age, sex, history, activity and weight points. Flag scores of five or more.
 
@@ -38,19 +40,26 @@ Sources include [ada-risk](../references.md#ada-risk).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | AdaRiskResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.points` | integer | Yes | Total screening score. |
 | `result.increased_risk` | boolean | Yes | Whether the screening score reaches the instrument threshold. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/ada-risk \
+curl -fsS http://127.0.0.1:8000/v2/calculate/ada-risk \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -88,19 +97,30 @@ print(calculate("ada-risk", **inputs))
   "warnings": [
     "Adults without diagnosed diabetes. Supply weight points from the ADA chart. Screening only. The original Bang model excluded gestational diabetes."
   ],
-  "references": [
-    "ada-risk"
-  ]
+  "evidence": {
+    "type": "published_score",
+    "references": [
+      "ada-risk"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## estimated-average-glucose
 
-`POST /v1/calculate/estimated-average-glucose` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/estimated-average-glucose` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **adag** · Revision 1.0.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 28.7 × HbA1c − 46.7 mg/dL. SI regression 1.59 × HbA1c − 2.59.
 
@@ -121,19 +141,26 @@ Sources include [adag-2008](../references.md#adag-2008).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | EstimatedAverageGlucoseResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.mg_dl` | number | Yes | Estimated average glucose in mg/dL. |
 | `result.mmol_l` | number | Yes | Estimated average glucose in mmol/L. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/estimated-average-glucose \
+curl -fsS http://127.0.0.1:8000/v2/calculate/estimated-average-glucose \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -160,19 +187,30 @@ print(calculate("estimated-average-glucose", **inputs))
   "warnings": [
     "Adult ADAG estimate. Altered erythrocyte turnover may invalidate it."
   ],
-  "references": [
-    "adag-2008"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "adag-2008"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## findrisc
 
-`POST /v1/calculate/findrisc` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/findrisc` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **finnish-eight-item** · Revision 1.1.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_score`
 
 Sum eight questionnaire items, bands at 7, 12, 15, 21.
 
@@ -201,19 +239,26 @@ Sources include [findrisc-form](../references.md#findrisc-form), [findrisc-guida
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | FindriscResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.points` | integer | Yes | Total screening score. |
 | `result.band` | string | Yes | FINDRISC screening band. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/findrisc \
+curl -fsS http://127.0.0.1:8000/v2/calculate/findrisc \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -257,21 +302,32 @@ print(calculate("findrisc", **inputs))
   "warnings": [
     "Eight-item screening score for adults without diagnosed diabetes. The original 2003 study evaluated a different version. No individual probability is inferred."
   ],
-  "references": [
-    "findrisc-form",
-    "findrisc-guidance",
-    "findrisc-2003"
-  ]
+  "evidence": {
+    "type": "published_score",
+    "references": [
+      "findrisc-form",
+      "findrisc-guidance",
+      "findrisc-2003"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## friedewald
 
-`POST /v1/calculate/friedewald` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/friedewald` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **friedewald-1972** · Revision 1.0.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 VLDL-C = TG/5. LDL-C = TC − HDL-C − VLDL-C.
 
@@ -294,7 +350,7 @@ Sources include [friedewald-1972](../references.md#friedewald-1972).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | FriedewaldResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -302,12 +358,19 @@ Sources include [friedewald-1972](../references.md#friedewald-1972).
 | `result.vldl_mg_dl` | number | Yes | Estimated VLDL cholesterol in mg/dL, when calculated. |
 | `result.non_hdl_mg_dl` | number | Yes | Total minus HDL cholesterol in mg/dL, if both were supplied. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/friedewald \
+curl -fsS http://127.0.0.1:8000/v2/calculate/friedewald \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 45,
@@ -340,19 +403,30 @@ print(calculate("friedewald", **inputs))
   "warnings": [
     "Fasting sample, TG below 400 mg/dL. Unreliable at low LDL and high TG. Exclude dysbetalipoproteinemia."
   ],
-  "references": [
-    "friedewald-1972"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "friedewald-1972"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## homa1
 
-`POST /v1/calculate/homa1` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/homa1` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **matthews-homa1** · Revision 1.0.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 IR = GI/405, %S = 100/IR, %B = 360I/(G−63).
 
@@ -374,7 +448,7 @@ Sources include [matthews-1985](../references.md#matthews-1985).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | Homa1Result | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -382,12 +456,19 @@ Sources include [matthews-1985](../references.md#matthews-1985).
 | `result.sensitivity_percent` | number | Yes | HOMA1 sensitivity as a percentage. |
 | `result.beta_percent` | number or null | Yes | HOMA1 beta-cell function percentage, null when glucose is at most 63 mg/dL. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/homa1 \
+curl -fsS http://127.0.0.1:8000/v2/calculate/homa1 \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -418,19 +499,30 @@ print(calculate("homa1", **inputs))
   "warnings": [
     "Fasting steady state only. HOMA1 approximation. Beta unavailable at glucose ≤63 mg/dL."
   ],
-  "references": [
-    "matthews-1985"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "matthews-1985"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## lipid-panel
 
-`POST /v1/calculate/lipid-panel` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/lipid-panel` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **lipid-panel** · Revision 1.0.0 · No age parameter
 
 **Calculation**
+
+Evidence type `published_equation`
 
 Non-HDL = TC − HDL. Martin–Hopkins uses TG / stratum factor. Sampson uses the NIH quadratic regression. All concentrations in mg/dL.
 
@@ -454,7 +546,7 @@ Sources include [acc-lipids-2026](../references.md#acc-lipids-2026), [sampson-20
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | LipidPanelResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -465,12 +557,19 @@ Sources include [acc-lipids-2026](../references.md#acc-lipids-2026), [sampson-20
 | `result.martin_factor` | number or null | Yes | TG to VLDL-C factor from the selected stratum, only for Martin–Hopkins. |
 | `result.ratios` | map of number | Yes | Ratios to HDL computed from the available concentrations in mg/dL. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Martin–Hopkins
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/lipid-panel \
+curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
   -H 'Content-Type: application/json' \
   -d '{
   "total_cholesterol_mg_dl": 250,
@@ -510,20 +609,29 @@ print(calculate("lipid-panel", **inputs))
   "warnings": [
     "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
   ],
-  "references": [
-    "acc-lipids-2026",
-    "sampson-2020",
-    "martin-2013",
-    "friedewald-1972",
-    "lipid-ratios"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "acc-lipids-2026",
+      "sampson-2020",
+      "martin-2013",
+      "friedewald-1972",
+      "lipid-ratios"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ### Non-HDL only
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/lipid-panel \
+curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
   -H 'Content-Type: application/json' \
   -d '{
   "total_cholesterol_mg_dl": 250,
@@ -556,20 +664,29 @@ print(calculate("lipid-panel", **inputs))
   "warnings": [
     "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
   ],
-  "references": [
-    "acc-lipids-2026",
-    "sampson-2020",
-    "martin-2013",
-    "friedewald-1972",
-    "lipid-ratios"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "acc-lipids-2026",
+      "sampson-2020",
+      "martin-2013",
+      "friedewald-1972",
+      "lipid-ratios"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ### Sampson–NIH
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/lipid-panel \
+curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
   -H 'Content-Type: application/json' \
   -d '{
   "total_cholesterol_mg_dl": 250,
@@ -609,20 +726,29 @@ print(calculate("lipid-panel", **inputs))
   "warnings": [
     "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
   ],
-  "references": [
-    "acc-lipids-2026",
-    "sampson-2020",
-    "martin-2013",
-    "friedewald-1972",
-    "lipid-ratios"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "acc-lipids-2026",
+      "sampson-2020",
+      "martin-2013",
+      "friedewald-1972",
+      "lipid-ratios"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ### Friedewald
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/lipid-panel \
+curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-panel \
   -H 'Content-Type: application/json' \
   -d '{
   "total_cholesterol_mg_dl": 250,
@@ -664,23 +790,34 @@ print(calculate("lipid-panel", **inputs))
   "warnings": [
     "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
   ],
-  "references": [
-    "acc-lipids-2026",
-    "sampson-2020",
-    "martin-2013",
-    "friedewald-1972",
-    "lipid-ratios"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "acc-lipids-2026",
+      "sampson-2020",
+      "martin-2013",
+      "friedewald-1972",
+      "lipid-ratios"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## lipid-ratios
 
-`POST /v1/calculate/lipid-ratios` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/lipid-ratios` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **lipid-ratios** · Revision 1.1.0 · No age parameter
 
 **Calculation**
+
+Evidence type `arithmetic`
 
 Divide each supplied lipid concentration by HDL-C.
 
@@ -703,19 +840,26 @@ Sources include [lipid-ratios](../references.md#lipid-ratios), [acc-lipids-2026]
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | LipidRatiosResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.non_hdl_mg_dl` | number or null | Yes | Total minus HDL cholesterol in mg/dL, if both were supplied. |
 | `result.ratios` | map of number | Yes | Ratios to HDL computed from the available concentrations in mg/dL. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/lipid-ratios \
+curl -fsS http://127.0.0.1:8000/v2/calculate/lipid-ratios \
   -H 'Content-Type: application/json' \
   -d '{
   "hdl_mg_dl": 50,
@@ -744,20 +888,31 @@ print(calculate("lipid-ratios", **inputs))
   "warnings": [
     "TG/HDL depends on concentration units. Use mg/dL."
   ],
-  "references": [
-    "lipid-ratios",
-    "acc-lipids-2026"
-  ]
+  "evidence": {
+    "type": "arithmetic",
+    "references": [
+      "lipid-ratios",
+      "acc-lipids-2026"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## metabolic-criteria
 
-`POST /v1/calculate/metabolic-criteria` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/metabolic-criteria` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **harmonized-2009** · Revision 1.0.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `guideline_comparison`
 
 Count waist, TG ≥150, low HDL, BP ≥130 or ≥85, glucose ≥100 including applicable treatment.
 
@@ -789,19 +944,26 @@ Sources include [metabolic-2009](../references.md#metabolic-2009).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | MetabolicCriteriaResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.criteria_met` | integer | Yes | Number of criteria met out of five. |
 | `result.criteria` | map of boolean | Yes | Flags for individual metabolic criteria. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/metabolic-criteria \
+curl -fsS http://127.0.0.1:8000/v2/calculate/metabolic-criteria \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -857,19 +1019,30 @@ print(calculate("metabolic-criteria", **inputs))
   "warnings": [
     "Provide the population- and sex-specific waist threshold from your guideline. Criteria count only."
   ],
-  "references": [
-    "metabolic-2009"
-  ]
+  "evidence": {
+    "type": "guideline_comparison",
+    "references": [
+      "metabolic-2009"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## quicki
 
-`POST /v1/calculate/quicki` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/quicki` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **katz** · Revision 1.0.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 1 / (log10 fasting insulin + log10 fasting glucose)
 
@@ -891,18 +1064,25 @@ Sources include [katz-2000](../references.md#katz-2000).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | QuickiResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.quicki` | number | Yes | Quantitative insulin sensitivity check index. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/quicki \
+curl -fsS http://127.0.0.1:8000/v2/calculate/quicki \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -931,8 +1111,17 @@ print(calculate("quicki", **inputs))
   "warnings": [
     "Use µIU/mL and mg/dL."
   ],
-  "references": [
-    "katz-2000"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "katz-2000"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```

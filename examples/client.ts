@@ -2,7 +2,7 @@
 export async function calculateBMI(
   baseURL: string, key: string, age_years: number, height_cm: number, weight_kg: number,
 ): Promise<{ bmi_kg_m2: number; category: string }> {
-  const url = new URL("v1/calculate/bmi", baseURL.replace(/\/?$/, "/"))
+  const url = new URL("v2/calculate/bmi", baseURL.replace(/\/?$/, "/"))
   if (url.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(url.hostname))
     throw new Error("Shared endpoints require HTTPS")
   const response = await fetch(url, {

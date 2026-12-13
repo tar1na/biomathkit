@@ -78,3 +78,41 @@ SOURCES.update(
 )
 
 CDC_NOTICE = "Source: CDC/NCHS. The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government."
+
+SOURCES.update(
+    {
+        "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/",
+        "fndds-2023": "https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_At_A_Glance.pdf",
+        "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm",
+        "usda-retention": "https://www.ars.usda.gov/northeast-area/beltsville-md-bhnrc/beltsville-human-nutrition-research-center/methods-and-application-of-food-composition-laboratory/mafcl-site-pages/nutrient-retention-factors/",
+        "eu-1169": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20250401",
+        "ods-folate": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "ods-retinol": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+        "ods-niacin": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
+        "ods-vitd": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+        "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/",
+        "nnr-fibre": "https://pub.norden.org/nord2023-003/dietary-fibre.html",
+        "who-diet": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+        "who-carb": "https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates",
+        "nnr-2023": "https://pub.norden.org/nord2023-003/recommendations.html",
+        "efsa-protein": "https://doi.org/10.2903/j.efsa.2012.2557",
+        "efsa-caffeine": "https://www.efsa.europa.eu/en/topics/topic/caffeine",
+        "glycemic-load": "https://glycemicindex.com/2021/11/glycemic-load-and-diabetes/",
+        "hei-2020": "https://epi.grants.cancer.gov/hei/hei-2020-table1.html",
+        "hei-macro": "https://epi.grants.cancer.gov/hei/sas-code.html",
+        "sri-2017": "https://doi.org/10.1038/s41598-017-03171-4",
+        "sleep-variability": "https://doi.org/10.1093/sleep/zsab103",
+        "who-activity": "https://www.who.int/publications/i/item/9789240015128",
+        "cgm-consensus": "https://doi.org/10.2337/dci19-0028",
+        "cost-diet": "https://pubmed.ncbi.nlm.nih.gov/32153808/",
+        "linear-diet": "https://pubmed.ncbi.nlm.nih.gov/34870073/",
+        "highs": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
+    }
+)
+SOURCES.update(
+    {
+        "efsa-d": "https://doi.org/10.2903/j.efsa.2016.4547",
+        "efsa-mg": "https://doi.org/10.2903/j.efsa.2015.4186",
+        "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+    }
+)

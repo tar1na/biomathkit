@@ -55,6 +55,8 @@ def typename(s):
         return " or ".join(typename(k) for k in s["anyOf"])
     if "enum" in s:
         return ", ".join(f"`{x}`" for x in s["enum"])
+    if "prefixItems" in s:
+        return "[" + ", ".join(typename(k) for k in s["prefixItems"]) + "]"
     if s.get("type") == "array":
         return "array of " + typename(s["items"])
     if s.get("type") == "object" and isinstance(s.get("additionalProperties"), dict):
@@ -87,11 +89,18 @@ def fields(schema, defs, prefix=""):
         if bounds:
             desc += " " + ", ".join(bounds)
         yield f"| `{label}` | {typename(node)} | {required} | {desc.replace('|', '&#124;')} |"
-        sub = node.get("items", node)
+        sub = node.get("items", node.get("additionalProperties", node))
+        if not isinstance(sub, dict):
+            continue
         if "$ref" in sub:
             inner = defs[sub["$ref"].split("/")[-1]]
             if "properties" in inner:
-                yield from fields(inner, defs, label + ("[]." if sub != node else "."))
+                yield from fields(
+                    inner,
+                    defs,
+                    label
+                    + ("[]." if "items" in node else "{}." if "additionalProperties" in node else "."),
+                )
 
 
 def table(schema):
@@ -124,11 +133,13 @@ def endpoint(m):
     lines = [
         f"## {slug}",
         " ",
-        f"`POST /v1/calculate/{slug}` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)",
+        f"`POST /v2/calculate/{slug}` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)",
         "",
         f"**{m['method']}** · Revision {m['method_version']} · {limit}",
         "",
         "**Calculation**",
+        "",
+        "Evidence type `" + m["evidence_type"] + "`",
         "",
         m["formula"],
         "",
@@ -255,7 +266,7 @@ def generate(spec, methods, sources):
         "",
     ]
     for path, entries in spec["paths"].items():
-        if path.startswith("/v1/calculate/"):
+        if path.startswith("/v2/calculate/"):
             continue
         for verb, op in entries.items():
             auth = (
@@ -287,7 +298,7 @@ def generate(spec, methods, sources):
                         "",
                     ]
                 )
-            if path == "/v1/batch":
+            if path == "/v2/batch":
                 api.extend(
                     [
                         "Use 1 to 100 items by default, each with a string `calculator` ID and its `inputs` object. A bad item produces `invalid_inputs` or `unknown_calculator`. Bad envelopes return HTTP 422.",
@@ -316,5 +327,5 @@ def generate(spec, methods, sources):
             "|---|---|",
         ]
     )
-    api.extend(f"| `POST /v1/calculate/{m['id']}` | {link(m)} |" for m in methods)
+    api.extend(f"| `POST /v2/calculate/{m['id']}` | {link(m)} |" for m in methods)
     write("api.md", api)

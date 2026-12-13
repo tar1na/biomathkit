@@ -27,6 +27,7 @@ jobs:
           uv run --no-sync mypy --cache-dir=/dev/null biomathkit
           export BIOMATHKIT_DATA_DIR="$RUNNER_TEMP/references"
           uv run --locked --all-extras --with pyreadr==0.5.9 --with pandas python -m scripts.prepare_data "$BIOMATHKIT_DATA_DIR" --download
+          uv run --locked --all-extras --with openpyxl python -m scripts.verify_food > "$RUNNER_TEMP/verification.json"
           uv run --no-sync python -m scripts.docs
           uv run --no-sync python scripts/deployment.py --out .
           test -z "$(git status --porcelain -- docs compose.yaml)"
@@ -47,7 +48,7 @@ jobs:
           uv run --no-sync python scripts/check_metadata.py "$stage"
           git archive --prefix=biomathkit-source/ -o "$stage/source-$GITHUB_SHA.tar.gz" "$GITHUB_SHA"
           tar -czf "$stage/website.tar.gz" -C "$RUNNER_TEMP/site" .
-          cp docs/{api.md,openapi.json,methods.md,audit.md} CHANGELOG.md "$stage"
+          cp docs/{api.md,openapi.json,methods.md,audit.md,evidence.json,verification.md} CHANGELOG.md "$RUNNER_TEMP/verification.json" "$stage"
           (cd "$stage" && sha256sum ./* > SHA256SUMS)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -81,7 +82,7 @@ jobs:
           export BIOMATHKIT_DATA_DIR="$RUNNER_TEMP/references"
           uv run --locked --all-extras --with pyreadr==0.5.9 --with pandas python -m scripts.prepare_data "$BIOMATHKIT_DATA_DIR" --download
           uv run --no-sync pytest -q --cov=biomathkit --cov-report=term-missing
-          uv run --no-sync coverage report --include='biomathkit/core.py,biomathkit/registry.py,biomathkit/calculators/*' --fail-under=100
+          uv run --no-sync coverage report --include='biomathkit/core.py,biomathkit/registry.py,biomathkit/quantities.py,biomathkit/statistics.py,biomathkit/calculators/*' --fail-under=100
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24'
@@ -213,4 +214,4 @@ jobs:
           find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           sha256sum -c SHA256SUMS
           sed '/^# BioMathKit .*rc/,$d' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "BioMathKit ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md" ./*
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "BioMathKit ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md" ./*

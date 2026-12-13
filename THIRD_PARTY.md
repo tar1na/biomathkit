@@ -1,6 +1,6 @@
 # Reference data and dependencies
 
-Copyright © 2026 Teemu Arina. The [AGPL-3.0-only licence](LICENSE) covers BioMathKit code. Teemu Arina confirmed control of the original code and selected this licence for the rebuild. Third-party material retains its own terms. Version 1.0.0 is research software released without independent scientific review.
+Copyright © 2026 Teemu Arina. The [AGPL-3.0-only licence](LICENSE) covers BioMathKit code. Teemu Arina confirmed control of the original code and selected this licence for the rebuild. Third-party material retains its own terms. Version 2.0.0rc1 is research software awaiting independent scientific review.
 
 **Source: CDC/NCHS.** The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 
@@ -10,10 +10,11 @@ See [release-review.json](release-review.json) for the version, decisions and ou
 
 ### Reference tables
 
-The [dataset manifest](biomathkit/datasets/manifest.json) lists expected hashes and sources for all twelve normalized files. Only cdc.json is bundled. The other eleven references are optional local inputs. Users must establish their own rights for retrieval, use and any redistribution.
+The [dataset manifest](biomathkit/datasets/manifest.json) lists expected hashes and sources for all thirteen normalized files. The bundled references are cdc.json and retention.json. The other eleven references are optional local inputs. Users must establish their own rights for retrieval, use and any redistribution.
 
 | Source | What ships | Review as of 2026-12-12 |
 |---|---|---|
+| USDA retention | Numeric fractions and preparation labels for nutrient retention and recipe calculations. Empty entries are omitted. | [USDA Release 6, 2007](https://catalog.data.gov/dataset/usda-table-of-nutrient-retention-factors-release-6-2007), CC0. [Source text](https://www.ars.usda.gov/ARSUserFiles/80400535/Data/retn/retn06.txt). [Conversion script](scripts/retention.py). |
 | WHO 2006 and 2007 | Import code only. Nine LMS files remain external | The pinned [anthro](https://github.com/WorldHealthOrganization/anthro/blob/b776d8a12b1c97369c748b561159fd2ec4f4db58/DESCRIPTION) and [anthroplus](https://github.com/WorldHealthOrganization/anthroplus/blob/7cfcdb39026e9a55de55732bc3cf14c82261bcf7/DESCRIPTION) packages specify GPL-3 and GPL version 3 or later respectively. For use beyond this code, consult [WHO policy](https://www.who.int/about/policies/publishing/copyright). |
 | CDC/NCHS | 438 sex and age rows with unchanged LMS and sigma values from the [2022 CSV](https://www.cdc.gov/growthcharts/data/extended-bmi/bmi-age-2022.csv) | [NCHS](https://www.cdc.gov/nchs/products/citations.htm) states a public domain default with identified exceptions. No contrary notice found for these coefficients. The [agency reuse guidance](https://www.cdc.gov/other/agencymaterials.html) specifies attribution, free access, disclaimers and international caveats. Retain the notice above. The review relies on the published terms for these unchanged numeric fields only. Local law may differ. |
 | AAP | Import code only. The optional file contains 336 systolic and diastolic pairs from [Flynn et al.](https://doi.org/10.1542/peds.2017-1904), tables 4 and 5, ages 1–12, seven height columns, P90 and P95 | [pedbp 2.1.0](https://github.com/cran/pedbp/blob/0f52b99d1a25ae41fd4bc0dbdb560db641d0f107/DESCRIPTION) specifies GPL-2. Confirm underlying table rights with [AAP permissions](https://publications.aap.org/journals/pages/faq) before redistribution. |
@@ -39,8 +40,20 @@ uv run --locked --with pyreadr --with pandas --with xlrd python -m scripts.revie
 uv run --locked python -m scripts.compare_growth DIRECTORY/check.csv
 ```
 
-The first command runs [the importer](scripts/import_tables.py) in a temporary directory, compares the manifest and all twelve SHA-256 checksums and checks CDC percentiles, estimated energy requirements and Framingham risk. The second compares WHO growth z-scores. Keep downloaded inputs private. These checks cover selected results. No independent scientific validation is claimed.
+The first command runs [the importer](scripts/import_tables.py) in a temporary directory, checks the twelve growth, blood pressure and dietary files against the manifest and checks CDC percentiles, estimated energy requirements and Framingham risk. The second compares WHO growth z-scores. Keep downloaded inputs private. These checks cover selected results. No independent scientific validation is claimed.
 
 ## Software and artwork
 
 Dependencies are locked in uv.lock. Release CI requires a software bill of materials for each container architecture. Interactive API documentation uses Swagger UI and ReDoc from their default CDNs. The static catalog has no CDN dependency. Only the approved BioMathKit Crescent artwork is included. Design studies and third-party project artwork are excluded.
+
+## Nutrition and longitudinal verification inputs
+
+Food composition, food identity, prices, portions, yield, retention and GI values come from the caller. No general food database is shipped. The [verification program](scripts/verify_food.py) downloads public inputs only on explicit invocation and checks each digest. Keep verification files outside the distribution.
+
+- [USDA Food Surveys Research Group](https://www.ars.usda.gov/northeast-area/beltsville-md-bhnrc/beltsville-human-nutrition-research-center/food-surveys-research-group/docs/fndds-download-databases/), FNDDS 2021–2023. Only independent numerical comparisons are distributed.
+- [Thames et al., Nutrition5k, CVPR 2021](https://github.com/google-research-datasets/Nutrition5k), CC BY 4.0. Verification derives aggregate errors from the test split and ingredient-level metadata.
+- [National Cancer Institute](https://epi.grants.cancer.gov/hei/hei-2020-table1.html), HEI-2020 and HEI-Toddlers-2020. Original implementations of the mathematical rules. The NCI macro is used to check numerical thresholds locally.
+- [Sleep regularity example](https://github.com/dpwindred/sleepreg). Only aggregate counts and a computed result are recorded.
+- [SciPy](https://scipy.org/) supplies the optional mathematical solver. The wheel declares a dependency. See the [milp documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html) for HiGHS status semantics.
+
+The dietary comparisons cite the relevant EFSA, Nordic, WHO and US/Canada source editions. See the [method bibliography](docs/references.md) for calculation-specific citations. No source organization endorses this project.

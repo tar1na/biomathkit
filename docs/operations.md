@@ -21,3 +21,9 @@ The first command reads the packaged tables and checks schemas. The second requi
 ## Scaling
 
 The default process holds fixed-minute counters in memory. For replicas configure BIOMATHKIT_REDIS_URL to point to a shared private Redis instance. Test that two replicas consume one budget and deny requests when Redis is unavailable. Use synthetic traffic when benchmarking. The [benchmark script](../scripts/benchmark.py) sends 100 requests to loopback with eight concurrent clients.
+
+## Workload limits
+
+Meals and recipes accept up to 250 ingredients. A glucose series accepts 20,000 readings, a sleep regularity record 500,000 epochs and a diary 366 days. The HTTP request size limit still applies. CLI clients can use `--stdin` for large JSON inputs.
+
+The container includes the optimization extra. A service process accepts one active solve at a time. Multiple worker processes have separate solver capacity. Each model allows at most 64 candidate foods, 48 constrained nutrient identifiers, seven days, six meals per day and 384 candidate slots. HiGHS uses a three-second solve limit and a 20,000-node limit. These limits apply to solving, excluding imports and model assembly. Always check the returned solver status. A busy solver returns `solver_unavailable`.

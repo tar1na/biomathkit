@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 from pprint import pformat
 
-from biomathkit import REGISTRY, __version__, calculate
+from biomathkit import NUTRIENTS, REGISTRY, __version__, calculate
 from biomathkit.api import create_app
 from biomathkit.calculators.energy import activity_levels
 from biomathkit.config import Settings
+from biomathkit.core import dataset_info, table
 from biomathkit.references import SOURCES
 from examples.cases import CASES, MODES
 from scripts.reference import conditions, generate
@@ -35,7 +36,7 @@ def scenario(slug, request):
     examples = dict(
         json=body,
         python=f'from biomathkit import calculate\n\ninputs = {pformat(request, width=64)}\nprint(calculate("{slug}", **inputs))',
-        curl=f"curl -fsS http://127.0.0.1:8000/v1/calculate/{slug} \\\n  -H 'Content-Type: application/json' \\\n  -d '{body}'",
+        curl=f"curl -fsS http://127.0.0.1:8000/v2/calculate/{slug} \\\n  -H 'Content-Type: application/json' \\\n  -d '{body}'",
     )
     response = calculate(slug, **request)
     if slug == "dietary-reference":
@@ -69,3 +70,57 @@ for method in methods:
     + ";\n"
 )
 generate(spec, methods, SOURCES)
+
+evidence = {}
+for slug, specification in sorted(REGISTRY.items()):
+    _, field, expected, tolerance = CASES[slug]
+    evidence[slug] = dict(
+        **specification.info(),
+        sources={name: SOURCES[name] for name in specification.references},
+        fixture=dict(field=field, expected=expected, absolute_tolerance=tolerance),
+        verification="synthetic_example",
+    )
+(out / "evidence.json").write_text(
+    json.dumps(
+        dict(
+            package_version=__version__,
+            methods=evidence,
+            datasets={
+                k: {field: v for field, v in row.items() if field != "available"}
+                for k, row in dataset_info().items()
+            },
+        ),
+        sort_keys=True,
+        ensure_ascii=False,
+        indent=2,
+    )
+    + "\n"
+)
+(out / "nutrients.md").write_text(
+    "\n".join(
+        [
+            "# Nutrient identifiers",
+            "",
+            "Use these keys in composition maps. A missing entry is unknown. Use explicit zeros for measured zeros. Equivalent forms and their components overlap and must never be added together. See the [food input guide](audit.md).",
+            "",
+            "| ID | Unit |",
+            "|---|---|",
+            *[f"| `{k}` | {v} |" for k, v in sorted(NUTRIENTS.items())],
+            "",
+        ]
+    )
+)
+(out / "retention.md").write_text(
+    "\n".join(
+        [
+            "# USDA cooking retention codes",
+            "",
+            "These are preparation-specific factors from [USDA Release 6](../THIRD_PARTY.md). Use a four-digit string in `retention_code` for raw inputs. If a nutrient has no factor its retained amount is unknown. Use `retention` for caller-supplied fractions instead. See [recipe calculations](api/food.md#recipe-nutrients).",
+            "",
+            "| Code | Preparation | Factors available |",
+            "|---|---|---:|",
+            *[f"| `{k}` | {v['label']} | {len(v['factors'])} |" for k, v in table("retention").items()],
+            "",
+        ]
+    )
+)

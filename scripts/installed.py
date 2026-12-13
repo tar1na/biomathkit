@@ -49,7 +49,7 @@ def web():
             raise RuntimeError("Readiness timeout")
         with urlopen(
             Request(
-                url + "/v1/calculate/bmi",
+                url + "/v2/calculate/bmi",
                 json.dumps(example).encode(),
                 {"Content-Type": "application/json"},
             ),
@@ -77,6 +77,15 @@ async def stdio():
         assert response.structured_content == reference
 
 
+if "optimization" in sys.argv:
+    r = calculate(
+        "diet-optimization",
+        candidates=[dict(id="a", max_g=400, cost_per_100g=1, nutrients={"energy_kcal": 100})],
+        limits={"energy_kcal": {"minimum": 150}},
+    )
+    assert r["result"]["cost"] == 1.5
+else:
+    assert find_spec("scipy") is None
 if "api" in sys.argv:
     web()
 if "mcp" in sys.argv:

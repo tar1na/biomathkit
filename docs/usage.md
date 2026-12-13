@@ -19,16 +19,16 @@ biomathkit calculate concentration --analyte glucose --value 100 --unit mg/dL
 The public catalog returns calculator IDs, age intervals, categories, revisions and reference IDs. Filters intersect. A matching age is an initial check. Individual methods may also require a specific reference, measurement protocol, life stage or other input.
 
 ```sh
-curl -fsS 'http://127.0.0.1:8000/v1/calculators?category=growth&age_years=11'
-curl -fsS http://127.0.0.1:8000/v1/calculators/bmi-for-age
-curl -fsS http://127.0.0.1:8000/v1/activity-levels
+curl -fsS 'http://127.0.0.1:8000/v2/calculators?category=growth&age_years=11'
+curl -fsS http://127.0.0.1:8000/v2/calculators/bmi-for-age
+curl -fsS http://127.0.0.1:8000/v2/activity-levels
 ```
 
 Use the exact field names and units in the [reference](api.md). Omit optional measurements you do not have. An unknown property, an unsupported age or a string in a numeric field can return HTTP 422. For a shared service supply the client bearer header over HTTPS. See [server configuration](../deploy/README.md).
 
 ## Batch requests
 
-Send one JSON array to POST /v1/batch with between 1 and 100 items by default. Each item must have a string calculator ID and an inputs object. A bad envelope returns HTTP 422. The application charges each accepted entry against the rate budget, including invalid calculations.
+Send one JSON array to POST /v2/batch with between 1 and 100 items by default. Each item must have a string calculator ID and an inputs object. A bad envelope returns HTTP 422. The application charges each accepted entry against the rate budget, including invalid calculations.
 
 ```json
 [{"calculator":"qtc","inputs":{"qt_ms":410,"rr_ms":1000}},{"calculator":"qtc","inputs":{}}]
@@ -38,4 +38,18 @@ This request returns HTTP 200. Its first entry contains four QT corrections of 4
 
 ## Reproduce a result
 
-Keep the method ID, method version, reference IDs, build revision and applicable dataset checksums with your own test fixtures. Round at display time. GET /version identifies the build, GET /v1/datasets reports SHA-256 values and GET /v1/references resolves citations.
+Keep the method ID, method version, reference IDs, build revision and applicable dataset checksums with your own test fixtures. Round at display time. GET /version identifies the build, GET /v2/datasets reports SHA-256 values and GET /v2/references resolves citations.
+
+## Evidence and quality
+
+Every successful result carries `calculator`, `method`, `method_version`, `result`, `evidence`, `quality` and `warnings`. Source IDs are in `evidence.references`. The `evidence.datasets` map records only reference files read by that calculation, including cached reads. Save your supplied measurement values, assumptions and provenance alongside this record.
+
+The [nutrient catalog](nutrients.md) defines accepted composition keys. Check [the worked food examples](audit.md) before interpreting a partial total. The [evidence registry](evidence.json) identifies the expected example field and comparison tolerance for each method.
+
+For larger requests pipe one JSON object into the CLI. This example uses synthetic data.
+
+```sh
+printf '%s' '{"weight_g":150,"basis":"per_100g","nutrients":{"energy_kcal":296}}' | biomathkit calculate food-portion --stdin
+```
+
+Include at most one optimizer call in an HTTP batch. The Python package requires the optimization extra for solver requests. A missing or busy solver returns HTTP 503 with `solver_unavailable` or the corresponding per-item error. An infeasible set of constraints is a mathematical result with status `infeasible` and no allocation.

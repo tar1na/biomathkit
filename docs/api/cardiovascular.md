@@ -1,6 +1,6 @@
 # Cardiovascular calculations
 
-BioMathKit 1.0.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 2.0.0rc1 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -8,11 +8,13 @@ Use these synthetic examples with a local server. On a shared service add a clie
 
 ## ankle-brachial-index
 
-`POST /v1/calculate/ankle-brachial-index` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/ankle-brachial-index` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **aha-abi** · Revision 1.0.0 · No age parameter
 
 **Calculation**
+
+Evidence type `arithmetic`
 
 Higher ankle systolic pressure / higher brachial systolic pressure.
 
@@ -35,18 +37,25 @@ Sources include [abi-2012](../references.md#abi-2012).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | AnkleBrachialIndexResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.ratio` | number | Yes | Ankle-to-brachial pressure ratio. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/ankle-brachial-index \
+curl -fsS http://127.0.0.1:8000/v2/calculate/ankle-brachial-index \
   -H 'Content-Type: application/json' \
   -d '{
   "left_arm_mmhg": 110,
@@ -77,19 +86,30 @@ print(calculate("ankle-brachial-index", **inputs))
   "warnings": [
     "Calculate each leg separately. Requires compressible arteries."
   ],
-  "references": [
-    "abi-2012"
-  ]
+  "evidence": {
+    "type": "arithmetic",
+    "references": [
+      "abi-2012"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## aortic-valve-area
 
-`POST /v1/calculate/aortic-valve-area` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/aortic-valve-area` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **continuity** · Revision 1.0.0 · No age parameter
 
 **Calculation**
+
+Evidence type `published_equation`
 
 π × (LVOT diameter / 2)² × LVOT VTI / aortic VTI
 
@@ -111,18 +131,25 @@ Sources include [ase-2017](../references.md#ase-2017).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | AorticValveAreaResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.area_cm2` | number | Yes | Estimated valve area in square centimetres. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/aortic-valve-area \
+curl -fsS http://127.0.0.1:8000/v2/calculate/aortic-valve-area \
   -H 'Content-Type: application/json' \
   -d '{
   "lvot_diameter_cm": 2,
@@ -149,19 +176,30 @@ print(calculate("aortic-valve-area", **inputs))
   "warnings": [
     "Assumes a circular LVOT and valid Doppler measurements."
   ],
-  "references": [
-    "ase-2017"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "ase-2017"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## blood-pressure
 
-`POST /v1/calculate/blood-pressure` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/blood-pressure` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **bp-category** · Revision 1.0.0 · 1 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `guideline_comparison`
 
 Classify by the higher systolic or diastolic band. Before 13 use AAP Tables 3–5.
 
@@ -185,19 +223,26 @@ Sources include [aap-2017](../references.md#aap-2017), [aha-2025](../references.
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | BloodPressureResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.category` | string | Yes | Classification in the cited method’s population. |
 | `result.guideline` | string | Yes | Identifier of the classification guideline used. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/blood-pressure \
+curl -fsS http://127.0.0.1:8000/v2/calculate/blood-pressure \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 1,
@@ -231,20 +276,33 @@ print(calculate("blood-pressure", **inputs))
   "warnings": [
     "Single reading only. Ages 1–12 require a local aap.json, sex and a published height percentile column."
   ],
-  "references": [
-    "aap-2017",
-    "aha-2025"
-  ]
+  "evidence": {
+    "type": "guideline_comparison",
+    "references": [
+      "aap-2017",
+      "aha-2025"
+    ],
+    "datasets": {
+      "aap.json": "8b094b825b61d8792afd3f5c46a33168147ec5c54fe52e090ab137932de7befc"
+    }
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## framingham-cvd
 
-`POST /v1/calculate/framingham-cvd` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/framingham-cvd` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **general-cvd-2008** · Revision 1.0.0 · 30 ≤ age < 75 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 10-year risk = 1 − S₀ ^ exp(βX − mean), lipid-based sex-specific coefficients.
 
@@ -272,18 +330,25 @@ Sources include [framingham-2008](../references.md#framingham-2008).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | FraminghamCvdResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.ten_year_percent` | number | Yes | Estimated probability of a first general cardiovascular event over ten years, in percent. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/framingham-cvd \
+curl -fsS http://127.0.0.1:8000/v2/calculate/framingham-cvd \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -324,19 +389,30 @@ print(calculate("framingham-cvd", **inputs))
   "warnings": [
     "Primary prevention in the original age band. General CVD outcome, calibration varies by population."
   ],
-  "references": [
-    "framingham-2008"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "framingham-2008"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## heart-rate-variability
 
-`POST /v1/calculate/heart-rate-variability` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/heart-rate-variability` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **time-domain** · Revision 1.0.0 · No age parameter
 
 **Calculation**
+
+Evidence type `descriptive_statistic`
 
 Sample SD of NN, RMS successive difference, percentage of adjacent differences >50 ms.
 
@@ -356,7 +432,7 @@ Sources include [hrv-1996](../references.md#hrv-1996), [pnn50](../references.md#
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | HeartRateVariabilityResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -364,12 +440,19 @@ Sources include [hrv-1996](../references.md#hrv-1996), [pnn50](../references.md#
 | `result.sdnn_ms` | number | Yes | Sample standard deviation of NN intervals in milliseconds. |
 | `result.pnn50_percent` | number | Yes | Percentage of adjacent intervals differing by more than 50 ms. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/heart-rate-variability \
+curl -fsS http://127.0.0.1:8000/v2/calculate/heart-rate-variability \
   -H 'Content-Type: application/json' \
   -d '{
   "nn_ms": [
@@ -400,20 +483,31 @@ print(calculate("heart-rate-variability", **inputs))
   "warnings": [
     "Use artifact-corrected normal-to-normal intervals of comparable recording duration."
   ],
-  "references": [
-    "hrv-1996",
-    "pnn50"
-  ]
+  "evidence": {
+    "type": "descriptive_statistic",
+    "references": [
+      "hrv-1996",
+      "pnn50"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## qtc
 
-`POST /v1/calculate/qtc` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/qtc` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **qt-correction** · Revision 1.0.0 · No age parameter
 
 **Calculation**
+
+Evidence type `published_equation`
 
 QT / √RR, QT / ∛RR, QT + 154(1 − RR), QT + 1.75(HR − 60). QT in ms and RR in seconds internally.
 
@@ -434,7 +528,7 @@ Sources include [qtc-comparison](../references.md#qtc-comparison).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | QtcResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -443,12 +537,19 @@ Sources include [qtc-comparison](../references.md#qtc-comparison).
 | `result.framingham_ms` | number | Yes | Framingham corrected QT interval in milliseconds. |
 | `result.hodges_ms` | number | Yes | Hodges corrected QT interval in milliseconds. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/qtc \
+curl -fsS http://127.0.0.1:8000/v2/calculate/qtc \
   -H 'Content-Type: application/json' \
   -d '{
   "qt_ms": 410,
@@ -477,19 +578,30 @@ print(calculate("qtc", **inputs))
   "warnings": [
     "Rate corrections only. No risk interpretation."
   ],
-  "references": [
-    "qtc-comparison"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "qtc-comparison"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## six-minute-walk
 
-`POST /v1/calculate/six-minute-walk` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/six-minute-walk` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **enright-sherrill** · Revision 1.0.0 · 40 ≤ age < 81 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 Male 7.57H − 5.02A − 1.76W − 309. Female 2.11H − 2.29W − 5.78A + 667.
 
@@ -513,19 +625,26 @@ Sources include [enright-1998](../references.md#enright-1998).
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | SixMinuteWalkResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.predicted_m` | number | Yes | Predicted distance in metres. |
 | `result.percent_predicted` | number | Yes | Observed distance as a percentage of predicted distance. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Example
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/six-minute-walk \
+curl -fsS http://127.0.0.1:8000/v2/calculate/six-minute-walk \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 50,
@@ -559,19 +678,30 @@ print(calculate("six-minute-walk", **inputs))
   "warnings": [
     "Healthy reference sample aged 40–80."
   ],
-  "references": [
-    "enright-1998"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "enright-1998"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ## target-heart-rate
 
-`POST /v1/calculate/target-heart-rate` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+`POST /v2/calculate/target-heart-rate` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
 **heart-rate-intensity** · Revision 1.1.0 · 18 ≤ age < 125 years
 
 **Calculation**
+
+Evidence type `published_equation`
 
 Maximum = measured or 208 − 0.7 × age. Reserve target = resting + fraction × reserve. Maximum target = fraction × maximum.
 
@@ -598,7 +728,7 @@ Sources include [tanaka-2001](../references.md#tanaka-2001), [karvonen](../refer
 
 | Field | Type or choices | Required | Meaning and constraints |
 |---|---|---|---|
-| `calculator` | string | Yes | Registry ID used in /v1/calculate/{id}. |
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `method` | string | Yes | Scientific method or family of equations used. |
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | TargetHeartRateResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
@@ -614,12 +744,19 @@ Sources include [tanaka-2001](../references.md#tanaka-2001), [karvonen](../refer
 | `result.zones[].lower_bpm` | number | Yes | Lower heart rate boundary in beats/min. |
 | `result.zones[].upper_bpm` | number | Yes | Upper heart rate boundary in beats/min. |
 | `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
-| `references` | array of string | Yes | Source identifiers resolved by GET /v1/references. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
 
 ### Predicted maximum and reserve
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/target-heart-rate \
+curl -fsS http://127.0.0.1:8000/v2/calculate/target-heart-rate \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 40,
@@ -679,18 +816,27 @@ print(calculate("target-heart-rate", **inputs))
   "warnings": [
     "Adult estimates. Percent of reserve and percent of maximum are different intensity scales. The caller chooses percentages."
   ],
-  "references": [
-    "tanaka-2001",
-    "karvonen",
-    "aspc-exercise"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "tanaka-2001",
+      "karvonen",
+      "aspc-exercise"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```
 
 ### Measured maximum
 
 ```sh
-curl -fsS http://127.0.0.1:8000/v1/calculate/target-heart-rate \
+curl -fsS http://127.0.0.1:8000/v2/calculate/target-heart-rate \
   -H 'Content-Type: application/json' \
   -d '{
   "age_years": 35,
@@ -739,10 +885,19 @@ print(calculate("target-heart-rate", **inputs))
   "warnings": [
     "Adult estimates. Percent of reserve and percent of maximum are different intensity scales. The caller chooses percentages."
   ],
-  "references": [
-    "tanaka-2001",
-    "karvonen",
-    "aspc-exercise"
-  ]
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "tanaka-2001",
+      "karvonen",
+      "aspc-exercise"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
 }
 ```

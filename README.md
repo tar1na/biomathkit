@@ -8,7 +8,8 @@
 <p align="center"><strong>Health calculations you can run locally and trace back to the equation.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/tar1na/biomathkit/blob/main/examples/biomathkit-tour.ipynb"><strong>Open the notebook</strong></a> ·
+  <a href="https://biomathkit.com/"><strong>Website</strong></a> ·
+  <a href="https://github.com/tar1na/biomathkit/blob/main/examples/biomathkit-tour.ipynb">Open the notebook</a> ·
   <a href="#quick-start">Install with Python</a> ·
   <a href="#connect-an-ai-agent">Connect an AI agent</a> ·
   <a href="https://tar1na.github.io/biomathkit/">Explore 74 calculators</a>
@@ -21,6 +22,8 @@ For health and bioinformatics questions that depend on a calculation, [giving an
 BioMathKit 2.0.1 provides 74 calculations to Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
 
 **BioMathKit is especially useful with local AI models.** A model running on your own machine can hand the arithmetic and table lookups to [a local calculator](#connect-an-ai-agent). In our benchmark, a quantized Gemma 4 model answered **17 of 60** questions correctly on its own and **54 of 60** with BioMathKit.
+
+[Try the interactive examples](https://biomathkit.com/#examples) with a synthetic cholesterol panel, a meal with missing fiber data or two bedtimes across midnight. The [articles](https://biomathkit.com/articles/) explain the math and show how to connect a local model or host the API yourself.
 
 ## How often did calculator access improve the answer?
 

@@ -18,7 +18,7 @@ People use AI to make sense of lab results, food logs and wearable data. But an 
 
 For health and bioinformatics questions that depend on a calculation, [giving an AI access to a dedicated calculator can improve accuracy](https://pubmed.ncbi.nlm.nih.gov/40097720/). [Connect your AI to BioMathKit](#connect-an-ai-agent) and ask it to run the numbers, show the inputs and units, and name the equation it used. You can then reproduce the result yourself.
 
-BioMathKit 2.0.0 brings 74 calculations to Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
+BioMathKit 2.0.1 provides 74 calculations to Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
 
 **BioMathKit is especially useful with local AI models.** A model running on your own machine can hand the arithmetic and table lookups to [a local calculator](#connect-an-ai-agent). In our benchmark, a quantized Gemma 4 model answered **17 of 60** questions correctly on its own and **54 of 60** with BioMathKit.
 
@@ -81,7 +81,7 @@ Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL.
 Use Python 3.12–3.14 on Linux or macOS in a virtual environment. The [Python package](https://pypi.org/project/biomathkit/) includes everything needed for the three [notebook examples](examples/biomathkit-tour.ipynb).
 
 ```sh
-python -m pip install "biomathkit==2.0.0"
+python -m pip install "biomathkit==2.0.1"
 biomathkit verify
 ```
 
@@ -355,23 +355,23 @@ answer = calculate(
 print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
 ```
 
-The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.0.0** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.0.1** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
 
 For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](docs/methods.md#optional-reference-files).
 
 </details>
 
-For constrained planning, install `python -m pip install "biomathkit[optimization]==2.0.0"` and try the [minimum-cost example](docs/audit.md#optimization).
+For constrained planning, install `python -m pip install "biomathkit[optimization]==2.0.1"` and try the [minimum-cost example](docs/audit.md#optimization).
 
 ## Use the HTTP API
 
-From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.0.0) includes the tested deployment kit for AMD64 and ARM64.
+From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.0.1) includes the tested deployment kit for AMD64 and ARM64.
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install "biomathkit[api]==2.0.0"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install "biomathkit[api]==2.0.1"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 
@@ -440,7 +440,7 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 ## Connect an AI agent
 
-Run `python -m pip install "biomathkit[mcp]==2.0.0"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
+Run `python -m pip install "biomathkit[mcp]==2.0.1"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
 
 ```json
 {

@@ -35,11 +35,11 @@ done
 # On a release verification host, upgrade and roll back using immutable digests.
 if [[ -n "${BIOMATHKIT_PREVIOUS_IMAGE:-}" ]]; then
   printf 'services:\n  biomathkit:\n    image: %s\n' "$BIOMATHKIT_PREVIOUS_IMAGE" > previous.yaml
-  for major in 1 2 1; do
+  for revision in previous current previous; do
     override=()
-    if [[ "$major" == 1 ]]; then override=(-f previous.yaml); fi
+    if [[ "$revision" == previous ]]; then override=(-f previous.yaml); fi
     "${local_stack[@]}" "${override[@]}" up -d --force-recreate --wait --wait-timeout 120
-    curl -fsS -H 'Content-Type: application/json' -d "$body" "http://127.0.0.1:8000/v$major/calculate/bmi" | grep -q '22.857'
+    curl -fsS -H 'Content-Type: application/json' -d "$body" "http://127.0.0.1:8000/v2/calculate/bmi" | grep -q '22.857'
   done
 fi
 "${local_stack[@]}" down

@@ -1,6 +1,8 @@
 # Releases and migration
 
-[BioMathKit 2.0.0](https://github.com/tar1na/biomathkit/releases/tag/v2.0.0) is the stable software release. Install with `python -m pip install "biomathkit==2.0.0"`. It has not undergone independent scientific review or clinical validation. See [the input guide](audit.md), [verification results](verification.md) and [maintainer checklist](../CONTRIBUTING.md).
+[BioMathKit 2.0.1](https://github.com/tar1na/biomathkit/releases/tag/v2.0.1) is the stable software release. Install with `python -m pip install "biomathkit==2.0.1"`. It has not undergone independent scientific review or clinical validation. See [the input guide](audit.md), [verification results](verification.md) and [maintainer checklist](../CONTRIBUTING.md).
+
+Version 2.0.1 supports FastMCP 4 alongside FastMCP 3. The MCP adapter now supplies typed results to the serializer. The calculator formulas, reference data and HTTP API are unchanged from 2.0.0.
 
 For the HTTP API, update clients to `/v2`. Read source IDs in `evidence.references` and input completeness in `quality`. [Version 1 documentation](https://tar1na.github.io/biomathkit/v1/) remains available for earlier installations.
 

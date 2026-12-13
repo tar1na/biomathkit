@@ -1,3 +1,13 @@
+# BioMathKit 2.0.1
+
+Install with `python -m pip install --upgrade "biomathkit==2.0.1"`. For a local MCP server use `python -m pip install --upgrade "biomathkit[mcp]==2.0.1"`.
+
+- Support FastMCP 4 alongside 3.x. MCP tools pass validated response models to the serializer, preventing warnings when returning structured results.
+- Update the locked environment to FastMCP 4.2.9 and MCP 2.3.0. Check the generated SDK with TypeScript 5.9.3 and 7.0.2.
+- Publish [the paired model benchmark](https://github.com/tar1na/biomathkit/tree/v2.0.1/benchmarks/calculations) and verify its original 2.0.0 results during builds.
+
+The 74 calculator methods, numerical rules, reference data and HTTP endpoints are unchanged. This software release is for research and education. It has not undergone independent scientific review or clinical validation.
+
 # BioMathKit 2.0.0
 
 One fasting lipid panel, three estimates. A meal with a blank fiber field. Bedtimes either side of midnight. [Run all three examples](https://github.com/tar1na/biomathkit/blob/v2.0.0/examples/biomathkit-tour.ipynb) with the base Python package.

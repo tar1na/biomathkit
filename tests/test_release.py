@@ -117,8 +117,11 @@ def test_stable_v2_science_decision_cannot_waive_other_reviews():
     )
     record = dict(version="2.0.0", review=reviews)
     assert not blockers("v2.0.0", "2.0.0", record)
-    reviews["scientific_review"]["version"] = "2.0.1"
     assert blockers("v2.0.1", "2.0.1", record | {"version": "2.0.1"})
+    reviews["scientific_review"]["version"] = "2.0.1"
+    assert not blockers("v2.0.1", "2.0.1", record | {"version": "2.0.1"})
+    reviews["scientific_review"]["version"] = "2.0.2"
+    assert blockers("v2.0.2", "2.0.2", record | {"version": "2.0.2"})
     reviews["scientific_review"]["version"] = "2.0.0"
     reviews["nutrition_and_lifestyle"] = reviews["scientific_review"].copy()
     assert blockers("v2.0.0", "2.0.0", record)

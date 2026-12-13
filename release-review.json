@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.1",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -9,8 +9,8 @@
     "scientific_review": {
       "decision": "waived",
       "reviewer": "Teemu Arina",
-      "version": "2.0.0",
-      "evidence": "On 2026-12-13 the project owner expressly authorized the 2.0.0 software release without independent scientific review. See docs/verification.md for software checks. No independent review or clinical validation is claimed."
+      "version": "2.0.1",
+      "evidence": "On 2026-12-13 the project owner expressly authorized publication of 2.0.1 without independent scientific review. This dependency and integration update leaves the numerical methods and reference files unchanged. See docs/verification.md for software checks. No clinical validation is claimed."
     },
     "who_growth": {
       "decision": "cleared",

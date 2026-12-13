@@ -22,7 +22,7 @@ license-files = ["LICENSE","THIRD_PARTY.md","licenses/*"]
 dependencies = ["pydantic>=2.11,<3"]
 
 [project.urls]
-Documentation = "https://tar1na.github.io/biomathkit/"
+Documentation = "https://tar1na.github.io/biomathkit/v2/"
 Changelog = "https://github.com/tar1na/biomathkit/blob/main/CHANGELOG.md"
 Issues = "https://github.com/tar1na/biomathkit/issues"
 

@@ -57,15 +57,29 @@ def distribution_issues():
     return []
 
 
-def blockers(tag, version, record):
+def blockers(tag, version, record, *, preview=False):
     reasons = distribution_issues()
-    if tag != "v" + version or not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+    if preview:
+        if tag != "v2.0.0rc1" or version != tag[1:] or record.get("channel") != "prerelease":
+            reasons.append("Preview publication is restricted to the reviewed candidate")
+    elif tag != "v" + version or not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
         reasons.append("A stable vX.Y.Z tag must match the package")
     if record.get("version") != version:
         reasons.append("Release reviews must name this exact version")
     entries = record.get("review", {})
     for k in sorted(CHECKS):
         entry = entries.get(k)
+        # Only the explicitly identified research preview can show an open scientific review.
+        if (
+            preview
+            and k == "scientific_review"
+            and isinstance(entry, dict)
+            and entry.get("decision") == "pending"
+            and isinstance(entry.get("evidence"), str)
+            and entry["evidence"].strip()
+            and "independent scientific review" in Path("README.md").read_text()
+        ):
+            continue
         # Owner decision for the first software release only. Never waive data rights.
         if (
             k == "scientific_review"
@@ -94,6 +108,11 @@ def blockers(tag, version, record):
 
 if __name__ == "__main__":
     version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
-    issues = blockers(sys.argv[1], version, json.loads(Path("release-review.json").read_text()))
+    issues = blockers(
+        sys.argv[1],
+        version,
+        json.loads(Path("release-review.json").read_text()),
+        preview=sys.argv[2:] == ["--preview"],
+    )
     if issues:
         sys.exit("\n".join(issues))

@@ -19,11 +19,21 @@ docker compose -f compose.proxy.yaml config -q
 body='{"age_years":30,"weight_kg":70,"height_cm":175}'
 curl -fsS -H 'Content-Type: application/json' -d "$body" http://127.0.0.1:8000/v2/calculate/bmi | grep -q '22.857'
 # Recreate after a configuration change and restore the original settings.
-# The first public release has no earlier binary to upgrade from.
+
 for cap in 30 120; do
   BIOMATHKIT_RATE_LIMIT=$cap "${local_stack[@]}" up -d --force-recreate --wait --wait-timeout 120
   curl -fsS -H 'Content-Type: application/json' -d "$body" http://127.0.0.1:8000/v2/calculate/bmi | grep -q '22.857'
 done
+# On a release verification host, upgrade and roll back using immutable digests.
+if [[ -n "${BIOMATHKIT_PREVIOUS_IMAGE:-}" ]]; then
+  printf 'services:\n  biomathkit:\n    image: %s\n' "$BIOMATHKIT_PREVIOUS_IMAGE" > previous.yaml
+  for major in 1 2 1; do
+    override=()
+    if [[ "$major" == 1 ]]; then override=(-f previous.yaml); fi
+    "${local_stack[@]}" "${override[@]}" up -d --force-recreate --wait --wait-timeout 120
+    curl -fsS -H 'Content-Type: application/json' -d "$body" "http://127.0.0.1:8000/v$major/calculate/bmi" | grep -q '22.857'
+  done
+fi
 "${local_stack[@]}" down
 "${shared[@]}" run --rm --no-deps biomathkit biomathkit preflight --require-auth
 "${shared[@]}" up -d --wait --wait-timeout 120

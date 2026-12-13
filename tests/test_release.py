@@ -91,3 +91,17 @@ def test_science_waiver_is_scoped_to_the_owner_and_first_release():
     record["version"] = "1.0.1"
     reviews["scientific_review"] = waiver | {"version": "1.0.1"}
     assert blockers("v1.0.1", "1.0.1", record)
+
+
+def test_preview_policy():
+    v = "2.0.0rc1"
+    reviews = {k: dict(reviewer="test", evidence="fixture", decision="cleared") for k in CHECKS}
+    reviews["scientific_review"] = dict(decision="pending", evidence="Under review")
+    record = dict(version=v, channel="prerelease", review=reviews)
+    assert not blockers("v" + v, v, record, preview=True)
+    assert blockers("v" + v, v, record)
+    assert blockers("v2.0.0", "2.0.0", record | {"version": "2.0.0"})
+    assert blockers("v2.0.0", "2.0.0", record | {"version": "2.0.0"}, preview=True)
+    assert blockers("v" + v, v, record | {"channel": "stable"}, preview=True)
+    reviews["nutrition_and_lifestyle"]["decision"] = "pending"
+    assert blockers("v" + v, v, record, preview=True)

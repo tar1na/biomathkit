@@ -40,12 +40,14 @@ Before publication resolve each entry in release-review.json. Record the version
 - Target tar1na/biomathkit. Suggested description: Reproducible health calculations for Python, HTTP and MCP, with published methods, age-specific references and self-hosted deployment.
 - Suggested topics include health, nutrition, biomarkers, longevity, growth, pediatrics, python, fastapi, mcp and self-hosted.
 - Set required checks for the protected default branch. Configure private security advisories, secret scanning and dependency alerts. Use docs/brand/social.png as the GitHub social preview. Enable GitHub Pages from Actions with the github-pages environment. The expected site root is https://tar1na.github.io/biomathkit/.
-- Protect the release and pypi environments with reviewers. Configure a [PyPI pending trusted publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) for biomathkit, owner tar1na, repository biomathkit, workflow pypi.yml, environment pypi. Check name availability before release. Releases and retries are restricted to stable tags.
+- Protect the release and pypi environments with reviewers. Configure a [PyPI pending trusted publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) for biomathkit, owner tar1na, repository biomathkit, workflow pypi.yml, environment pypi. Check name availability before release. The default release channel requires a reviewed stable tag.
 - Inspect the tested registry index, per-platform inventories and deployment proof before approving a draft. Confirm anonymous GHCR pulls on both architectures. Publish the draft from a maintainer account to trigger release workflows. The PyPI and Pages workflows accept an approved stable release tag for a manual retry. Reuse its exact artifacts. Exercise the PyPI install and Pages links after release.
 
 ## Local checks and container isolation
 
 Run Python builds, tests and documentation checks directly on macOS. Leave Docker to the native Linux CI jobs or use a disposable Linux VM for a local rehearsal. Disable shared folders, SSH agent forwarding and forwarding of guest application ports. Transfer only the clean review snapshot. Run Docker, Compose and the smoke tests inside the guest, using throwaway keys. Stop the VM after testing. The CI jobs repeat the rehearsal on AMD64 and ARM64 and check the merged image by digest.
+
+The v2.0.0rc1 research prerelease has a dedicated review path. The stable policy stays in force for all stable versions. The preview tag must match the prerelease record, all distribution decisions must be complete, and the documentation must disclose the pending scientific review. GitHub must mark the release as a prerelease. Pages serves it under `/v2/` while retaining the latest stable site at the root.
 
 Both Pages and PyPI check the review record at the selected tag against the default branch release policy before publication, including manual retries.
 

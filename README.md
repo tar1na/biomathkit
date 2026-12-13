@@ -7,9 +7,9 @@
 
 <p align="center"><strong>Health calculations you can run locally and trace back to the equation.</strong></p>
 
-[Quick start](#quick-start) · [Documentation site](https://tar1na.github.io/biomathkit/) · [74 calculators](docs/calculators.md) · [Methods](docs/methods.md) · [HTTP API](docs/api.md) · [MCP](docs/mcp.md)
+[Quick start](#quick-start) · [2.0 documentation](https://tar1na.github.io/biomathkit/v2/) · [74 calculators](docs/calculators.md) · [Methods](docs/methods.md) · [HTTP API](docs/api.md) · [MCP](docs/mcp.md)
 
-**2.0 release candidate.** The HTTP API uses `/v2`. This checkout includes nutrient, recipe, diet quality, wearable and meal planning calculations. Start with the [input guide](docs/audit.md) or [reference checks](docs/verification.md).
+**2.0.0rc1 · Research preview.** The HTTP API uses `/v2`. This checkout includes nutrient, recipe, diet quality, wearable and meal planning calculations. Start with the [input guide](docs/audit.md) or [reference checks](docs/verification.md).
 
 ## One lipid panel, three LDL estimates
 
@@ -33,14 +33,14 @@ BioMathKit is an offline Python library with 74 health calculators. Each result 
 
 ## Quick start
 
-Use Python 3.12–3.14 on Linux or macOS. In a virtual environment, install from this checkout.
+Use Python 3.12–3.14 on Linux or macOS. In a virtual environment, explicitly select the preview to use this guide. Unpinned stable installs use the 1.x API.
 
 ```sh
-python -m pip install .
+python -m pip install "biomathkit==2.0.0rc1"
 biomathkit verify
 ```
 
-For meal planning, install `python -m pip install ".[optimization]"`. The [published package](https://pypi.org/project/biomathkit/) and [documentation site](https://tar1na.github.io/biomathkit/) track stable releases.
+For meal planning, install `python -m pip install "biomathkit[optimization]==2.0.0rc1"`. The [published package](https://pypi.org/project/biomathkit/) and [documentation site](https://tar1na.github.io/biomathkit/) track stable releases.
 
 ### Sum a meal even when some values are unknown
 
@@ -209,13 +209,13 @@ For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nut
 
 ## Use the HTTP API
 
-From the repository root on Linux, start the server with Docker Compose.
+From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.0.0rc1) includes the tested deployment kit for AMD64 and ARM64.
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install ".[api]"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install "biomathkit[api]==2.0.0rc1"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 
@@ -284,7 +284,7 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 ## Connect an AI agent
 
-Run `python -m pip install ".[mcp]"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
+Run `python -m pip install "biomathkit[mcp]==2.0.0rc1"` in your virtual environment. Add this configuration to your MCP client, using the full path to `biomathkit` if needed.
 
 ```json
 {

@@ -200,7 +200,9 @@ class Panel(Contract):
     measurements: Annotated[list[LabValue], Field(min_length=1, max_length=128)]
     target: Target = "si"
     age_years: Annotated[float, Field(ge=0, lt=125)] | None = None
-    equation: Literal["friedewald", "martin-hopkins", "sampson"] | None = None
+    # Keep this panel's published enum order distinct from LipidPanel. Python
+    # 3.12 and 3.13 can reuse equal Literal unions with different ordering.
+    equation: Annotated[Literal["friedewald", "martin-hopkins", "sampson"], Field()] | None = None
 
 
 @register(

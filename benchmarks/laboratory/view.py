@@ -46,7 +46,7 @@ PAGE = r"""<!doctype html>
 *{box-sizing:border-box}body{margin:0 auto;padding:0 clamp(16px,5vw,58px) 60px;max-width:1180px;background:var(--paper);color:var(--ink)}
 header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header{height:80px;border-bottom:1px solid var(--line);font-size:.87rem;color:var(--sub)}
-header svg{width:181px;max-width:46%}h1,h2{line-height:1.13;letter-spacing:-.032em}h1{font-size:clamp(1.75rem,4vw,2.65rem);margin:38px 0 15px}
+header a{width:181px;max-width:46%}header svg{width:100%;display:block}h1,h2{line-height:1.13;letter-spacing:-.032em}h1{font-size:clamp(1.75rem,4vw,2.65rem);margin:38px 0 15px}
 h2{font-size:1.45rem;margin:32px 0 14px}p{max-width:78ch;margin:.5em 0 1.15em;color:var(--sub)}
 label{display:grid;gap:4px;font-size:.81rem;font-weight:650}input,select,button{font:inherit;line-height:1.25;min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:8px 10px;max-width:100%;min-width:0}
 select,button,summary{cursor:pointer}button{border:0;text-align:left;background:transparent;font-weight:620;padding:9px 5px}button:hover,summary:hover{color:var(--green)}:focus-visible{outline:3px solid var(--check);outline-offset:2px}
@@ -59,9 +59,9 @@ details{border-top:1px solid var(--line);padding:0 2px}summary{font-weight:600;p
 .panel{padding:0 0 14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:17px 0}.grid>div{background:var(--wash);padding:14px;min-width:0}.grid b{display:block;font-size:.84rem;margin-bottom:8px}.grid p{font-size:.87rem;color:var(--ink);overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;max-height:380px;overflow:auto}code{overflow-wrap:anywhere}
 .good{color:var(--green)}.bad{color:var(--bad)}.question{overflow-wrap:anywhere;font-weight:550;white-space:pre-wrap}
 footer{padding-top:25px;border-top:1px solid var(--line);margin-top:20px}
-@media(max-width:720px){header{height:65px;font-size:.76rem}h1{margin-top:26px}.controls,.grid{grid-template-columns:minmax(0,1fr);gap:10px}th,td{padding:9px 4px}th{font-size:.72rem}td{font-size:.86rem}th:first-child{width:33%}tbody th{padding-left:0}button{font-size:.8rem;overflow-wrap:anywhere}select,input{width:100%}header svg{max-width:48%}.line label{width:100%}}
+@media(max-width:720px){header{height:65px;font-size:.76rem}h1{margin-top:26px}.controls,.grid{grid-template-columns:minmax(0,1fr);gap:10px}th,td{padding:9px 4px}th{font-size:.72rem}td{font-size:.86rem}th:first-child{width:33%}tbody th{padding-left:0}button{font-size:.8rem;overflow-wrap:anywhere}select,input{width:100%}header a{max-width:48%}.line label{width:100%}}
 </style></head>
-<body><header>@@LOGO@@<span>2.5 · Laboratory benchmark</span></header>
+<body><header><a href="https://biomathkit.com/">@@LOGO@@</a><span>2.5 · Laboratory benchmark</span></header>
 <main><h1>Did a calculator help?</h1>
 <p>Each model answered the same synthetic questions three ways. A correct answer needs the right number, unit and qualifier. For example, “less than 0.5” and “0.5” mean different things.</p>
 <div class="line"><label>Question type<select id="group"></select></label><label>Scoring set<select id="basis"><option value="shared">Shared by all models</option><option value="individual">All paired per model</option></select></label><span id="count" class="small" role="status"></span></div>
@@ -143,8 +143,17 @@ function refresh(){summary();list()}
 group.add(new Option("All question types",""));
 for(const [k,v] of Object.entries(groups))group.add(new Option(v,k));
 for(const [k,v] of Object.entries(models))model.add(new Option(v,k));
-if(models["qwen4-35b-a3b"])model.value="qwen4-35b-a3b";
-basis.onchange=group.onchange=model.onchange=refresh;filter.onchange=search.oninput=list;refresh();
+if(models["gemma27-3-27b"])model.value="gemma27-3-27b";
+basis.onchange=group.onchange=model.onchange=refresh;filter.onchange=search.oninput=list;
+function jump(){
+ const id=location.hash.slice(1);
+ if(questions.some(q=>q.id===id)){
+  group.value="";filter.value="all";search.value=id;refresh();
+  const entry=byId("items").firstElementChild;
+  entry.open=true;entry.scrollIntoView({block:"start"});
+ }else refresh()
+}
+window.addEventListener("hashchange",jump);jump();
 </script></body></html>
 """
 

@@ -19,42 +19,29 @@ People use AI to make sense of lab results, food logs and wearable data. But an 
 
 For health and bioinformatics questions that depend on a calculation, [giving an AI access to a dedicated calculator can improve accuracy](https://pubmed.ncbi.nlm.nih.gov/40097720/). [Connect your AI to BioMathKit](#connect-an-ai-agent) and ask it to run the numbers, show the inputs and units, and name the equation it used. You can then reproduce the result yourself.
 
-This BioMathKit 2.5.0 checkout provides 95 tools to Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
+BioMathKit 2.5.0 provides 95 tools for Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
 
-**BioMathKit is especially useful with local AI models.** A model running on your own machine can hand the arithmetic and table lookups to [a local calculator](#connect-an-ai-agent). In our benchmark, a quantized Gemma 4 model’s accuracy rose from **28.3%** on its own to **90.0%** with BioMathKit.
+**Running a local AI model?** A quantized Gemma 4 model answered 18.7% of the shared laboratory questions correctly on its own, 40.4% with BioMathKit and 45.5% with the agent skill and draft verification. You can [run the tools locally](#connect-an-ai-agent) and inspect the underlying arithmetic.
 
-[Try the interactive examples](https://biomathkit.com/#examples) with a synthetic cholesterol panel, a meal with missing fiber data or two bedtimes across midnight. The [articles](https://biomathkit.com/articles/) explain the math and show how to connect a local model or host the API yourself.
+[Try the interactive examples](https://biomathkit.com/#examples) with a synthetic cholesterol panel, a meal with missing fiber data or two bedtimes across midnight.
 
 ## How often did calculator access improve the answer?
 
-**11 of 12 models answered more questions correctly with BioMathKit.**
+**All three models answered more questions correctly with BioMathKit.** We tested 200 synthetic laboratory questions in three conditions. Only models that completed **more than 90%** of their 600 scheduled trials qualified. Each score below uses the same 198 questions with all three conditions recorded for every qualifying model.
 
-> **AI can still hallucinate after using a tool correctly.** Claude Opus 5.5 was the only model whose accuracy fell, from **98.3%** to **96.7%**. On [the LDL divisor question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md#q48--laboratory), Claude answered **7.0** on its own. It then supplied the correct inputs to BioMathKit in a separate trial. BioMathKit returned **7.0**, but Claude reported **6.9**. That single reporting error accounts for the entire drop of **1.7 percentage points**. Claude could report 7.0 on another run.
+| Model | AI alone | With BioMathKit | With BioMathKit, skill and verification | Completion |
+|---|---:|---:|---:|---:|
+| GPT‑6.2 Sol | 74.2% | 97.0% | **100.0%** | 100.0% |
+| Claude Opus 5.5 | 59.6% | **91.9%** | 89.4% | 99.8% |
+| Gemma 4 26B A4B IT (AWQ) | 18.7% | 40.4% | **45.5%** | 99.8% |
 
-We gave each model the same 60 synthetic questions twice, once without tools and once with access to BioMathKit 2.0.0. We scored the model’s final answer, even when it ignored the tool or reported a different number.
+**One example from Gemma 4.** When asked to convert creatinine from 1.25 mg/dL, the model reported 1,104.38 µmol/L on its own and **110.5 µmol/L** after calling BioMathKit. You can [inspect both responses](https://tar1na.github.io/biomathkit/benchmark-explorer.html#L007) and check the arithmetic using the [CDC factor](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm). Multiplying 1.25 by 88.4 gives 110.5.
 
-| Model | Without tools | With BioMathKit | Change |
-|---|---:|---:|---:|
-| GPT-6.2 Sol | 90.0% | 98.3% | +8.3 pp |
-| Claude Opus 5.5 | 98.3% | 96.7% | -1.7 pp |
-| Gemini 4 Argon | 88.3% | 100.0% | +11.7 pp |
-| Gemma 4 26B A4B IT (AWQ) | 28.3% | 90.0% | +61.7 pp |
-| Qwen4 Max | 80.0% | 95.0% | +15.0 pp |
-| Qwen4 35B A3B | 56.7% | 95.0% | +38.3 pp |
-| Qwen3.8 Omni Flash | 71.2% | 98.3% | +27.1 pp |
-| Qwen3.5 Omni Plus | 36.7% | 100.0% | +63.3 pp |
-| GLM-5.4 | 75.0% | 85.0% | +10.0 pp |
-| Kimi K3.1 Pro | 81.7% | 100.0% | +18.3 pp |
-| Grok 4.6 | 94.7% | 100.0% | +5.3 pp |
-| GPT-OSS 120B | 73.3% | 85.0% | +11.7 pp |
+For unit conversions, accuracy across the three models rose from **30.8% to 76.1%** with tools. For requests that could not be converted safely, accuracy fell from **66.7% to 63.3%**. The scorer checked the number, unit and qualifier together. A reply that lost the less-than sign in a lab result failed. Differences in conversion factors and rounding can also affect scores.
 
-Accuracy is the percentage of matched questions answered correctly. After timeouts, Qwen3.8 Omni Flash had 59 matched questions and Grok 4.6 had 57. All other models had 60. [See which questions timed out](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/timeouts.json).
+The third condition combined the agent skill with an automatic draft check. Of 478 drafts that could be checked, one changed from wrong to right and one from right to wrong. Always compare the submitted inputs with the original report. The benchmark cannot establish clinical validity.
 
-On [a synthetic cholesterol question](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/additional.md#q49--laboratory), Gemma 4 answered 119 mg/dL on its own. With BioMathKit it returned the correct estimate of **114.2 mg/dL**. You can check the calculation by hand with `194 − 56 − 119 / 5 = 114.2`.
-
-We tested 45 calculators through LiteLLM on 13 December 2026, once per question and condition. Changes are in percentage points (pp), calculated before rounding. Models with calculator access received a shortlist of methods and could take extra turns. We allowed 1% numerical error with a minimum tolerance of 0.001 and required exact answers on three questions. A completed response with no usable answer counted as a miss. These results apply to the tested deployments and do not establish clinical validity.
-
-[Original three models](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md) · [Nine more models and error breakdowns](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/additional.md) · [Methods, limitations and reproducible data](https://github.com/tar1na/biomathkit/tree/main/benchmarks/calculations)
+[Read the results and limitations](docs/benchmark.md) · [Inspect each answer](https://tar1na.github.io/biomathkit/benchmark-explorer.html) · [Replay the study](https://github.com/tar1na/biomathkit/tree/main/benchmarks/laboratory)
 
 ## Can you reproduce the number?
 
@@ -118,11 +105,9 @@ print(check["result"]["expected"], check["result"]["reason"])
 # 7.0 numeric_mismatch
 ```
 
-The verifier recomputes the original equation. It can catch a reporting mistake even when the agent made a successful tool call. Always check the source measurements and choice of method too. The [200-question laboratory benchmark](https://github.com/tar1na/biomathkit/tree/main/benchmarks/laboratory) has an offline replay. The model results above belong to the earlier 60-question study.
+The verifier recomputes the original equation. It can catch a reporting mistake even when the agent made a successful tool call. Always check the source measurements and choice of method too. The [200-question laboratory benchmark](https://github.com/tar1na/biomathkit/tree/main/benchmarks/laboratory) has an offline replay. An [earlier LDL test](https://github.com/tar1na/biomathkit/blob/v2.0.2/benchmarks/calculations/results.md#q48--laboratory) shows why this matters. BioMathKit returned 7.0 and Claude reported 6.9.
 
 ## Quick start
-
-**2.5.0 is a local development build.** Run these installation commands from the repository root. The [published 2.0.2 release](https://github.com/tar1na/biomathkit/releases/tag/v2.0.2) has 74 tools.
 
 **Want to use BioMathKit with an AI agent?** Install it once on your computer, then [connect your client](#connect-an-ai-agent). The same installation gives you a terminal command and an optional local HTTP server. No Docker or API key is needed for local MCP.
 
@@ -131,7 +116,7 @@ The verifier recomputes the original equation. It can catch a reporting mistake 
 In Terminal, install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don’t already have it. On a Mac with Homebrew, run `brew install uv`. For macOS or Linux without Homebrew, use the [standalone installer](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer). Open a new terminal, then run
 
 ```sh
-uv tool install --python 3.13 --with tzdata ".[api,mcp]"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.5.0"
 biomathkit verify
 ```
 
@@ -148,7 +133,7 @@ winget install --id astral-sh.uv -e
 Reopen PowerShell, then run
 
 ```powershell
-uv tool install --python 3.13 --with tzdata ".[api,mcp]"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.5.0"
 biomathkit verify
 ```
 
@@ -169,7 +154,7 @@ To explore the HTTP API, run `biomathkit serve` and open [the interactive docume
 For Python code or the [notebook examples](examples/biomathkit-tour.ipynb), install the [package](https://pypi.org/project/biomathkit/) in your project’s own Python 3.12–3.14 environment. The isolated uv tool installation does not make the library importable in a notebook.
 
 ```sh
-python -m pip install "." tzdata
+python -m pip install "biomathkit==2.5.0" tzdata
 biomathkit verify
 ```
 
@@ -455,17 +440,17 @@ For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nut
 
 </details>
 
-For constrained planning, install `python -m pip install ".[optimization]"` and try the [minimum-cost example](docs/audit.md#optimization).
+For constrained planning, install `python -m pip install "biomathkit[optimization]==2.5.0"` and try the [minimum-cost example](docs/audit.md#optimization).
 
 ## Use the HTTP API
 
-From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.0.2) includes the tested deployment kit for AMD64 and ARM64.
+From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.5.0) includes the tested deployment kit for AMD64 and ARM64.
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install ".[api]"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install "biomathkit[api]==2.5.0"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 

@@ -6,7 +6,7 @@ BioMathKit is a local [Model Context Protocol](https://modelcontextprotocol.io/)
 
 ## Install once
 
-For the unreleased 2.5.0 build, run the install command from the checkout root. Use the installed executable for MCP. The registry and uvx examples below refer to the published 2.0.2 package with 74 tools.
+The commands below install BioMathKit 2.5.0 with 95 local tools. See [the laboratory benchmark](benchmark.md) for examples of what an agent can get wrong after a tool call.
 
 Choose one operating system and one client below. The commands use [uv](https://docs.astral.sh/uv/getting-started/installation/) to manage Python and a separate environment for BioMathKit. Installation requires a network connection. The installed calculator runs offline with the data available on your machine.
 
@@ -21,7 +21,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 Start a new Terminal window and run the following. On Intel Macs, see [Troubleshooting](#troubleshooting) if the first install takes several minutes.
 
 ```sh
-uv tool install --python 3.13 --with tzdata ".[api,mcp]"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.5.0"
 biomathkit verify
 command -v biomathkit
 ```
@@ -39,12 +39,12 @@ winget install --id astral-sh.uv -e
 Reopen PowerShell before continuing. Use the quotes around the package name.
 
 ```powershell
-uv tool install --python 3.13 --with tzdata ".[api,mcp]"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.5.0"
 biomathkit verify
 (Get-Command biomathkit).Source
 ```
 
-The final line prints the full path to `biomathkit.exe`. BioMathKit 2.0.2 includes `tzdata` on Windows so [Python can resolve named time zones](https://docs.python.org/3/library/zoneinfo.html#data-sources) such as Europe/Tallinn. If your client runs inside WSL, install BioMathKit in that Linux environment and use its Linux executable path.
+The final line prints the full path to `biomathkit.exe`. BioMathKit 2.5.0 includes `tzdata` on Windows so [Python can resolve named time zones](https://docs.python.org/3/library/zoneinfo.html#data-sources) such as Europe/Tallinn. If your client runs inside WSL, install BioMathKit in that Linux environment and use its Linux executable path.
 
 ### Check the installation
 
@@ -166,7 +166,7 @@ Look for a real tool invocation. Compare `result.bmi_kg_m2` with the terminal ex
 For an isolated launch without a persistent tool installation, use this command in an MCP client. It also works as a first-run test in a terminal. The process waits for input until the client disconnects or you press Ctrl+C.
 
 ```sh
-uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==2.0.2 mcp
+uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==2.5.0 mcp
 ```
 
 The base package leaves the MCP dependency optional. Keep the `--with` argument. The first launch downloads dependencies and may exceed the client timeout. To prepare the environment, run the same command with `verify` in place of `mcp` first.
@@ -178,7 +178,7 @@ The base package leaves the MCP dependency optional. Keep the `--with` argument.
 | Command not found | Run `uv tool update-shell` and open a new terminal. Check `uv tool dir --bin`. Use an absolute executable path in a desktop app. |
 | macOS builds a dependency | On Intel Macs, a dependency such as [cryptography](https://cryptography.io/en/latest/installation/) may need a source build. Install Apple’s command line tools with `xcode-select --install` if missing. With Homebrew install `brew install rust openssl@3 pkgconf`. Set `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and retry. |
 | A blank terminal after starting MCP | Stdio is waiting for a client. Stop it with Ctrl+C and let the client start its own process. |
-| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata ".[api,mcp,optimization]"`. Restart the client. |
+| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==2.5.0"`. Restart the client. |
 | A method needs a reference file | Follow the [optional data guide](methods.md#optional-reference-files). Set `BIOMATHKIT_DATA_DIR` to the verified folder in the MCP client’s server environment. A desktop app may not inherit shell variables. |
 | A client shows only some tools | Check its tool limits, permissions and server selection. Try the BMI tool first. |
 | The Python import fails | uv tools live outside your notebook’s Python environment. Install BioMathKit in the interpreter that runs your code. |

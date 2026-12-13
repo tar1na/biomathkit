@@ -55,6 +55,8 @@ patterns = [
     "benchmarks/__init__.py",
     "benchmarks/laboratory/*.py",
     "benchmarks/laboratory/README.md",
+    "benchmarks/laboratory/trials.jsonl",
+    "docs/benchmark-explorer.html",
     "biomathkit/*.py",
     "biomathkit/calculators/*.py",
     "tests/test_*.py",

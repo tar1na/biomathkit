@@ -1,5 +1,9 @@
 # Can an agent report the right number in the right unit?
 
+[BioMathKit 2.5.0 results](../../docs/benchmark.md) · [Interactive comparison](https://tar1na.github.io/biomathkit/benchmark-explorer.html) · [Saved trial records](trials.jsonl)
+
+Only deployments completing more than 90% of the scheduled trials enter the published comparison. The threshold was applied after collection. Run `python -m benchmarks.laboratory.published` from the 2.5.0 checkout to replay the 1,798 retained trials and regenerate the public report and interactive explorer. The historical protocol lists candidate routes. Only the three qualifying deployments appear in the published data.
+
 This 2.5 experiment uses 200 synthetic questions. No human records enter model prompts. The published 60-question benchmark is a separate experiment.
 
 | Question type | Cases |

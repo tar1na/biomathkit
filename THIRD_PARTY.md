@@ -1,6 +1,6 @@
 # Reference data and dependencies
 
-Copyright © 2026 Teemu Arina. The [AGPL-3.0-only licence](LICENSE) covers BioMathKit code. Teemu Arina confirmed control of the original code and selected this licence for the rebuild. Third-party material retains its own terms. Version 2.0.2 is research software released without independent scientific review or clinical validation.
+Copyright © 2026 Teemu Arina. The [AGPL-3.0-only licence](LICENSE) covers BioMathKit code. Teemu Arina confirmed control of the original code and selected this licence for the rebuild. Third-party material retains its own terms. Version 2.5.0 is research software released without independent scientific review or clinical validation.
 
 **Source: CDC/NCHS.** The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 

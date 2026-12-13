@@ -1,6 +1,6 @@
 # Scientific verification for 2.5.0
 
-This version includes 95 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. The [release record](../release-review.json) marks independent scientific review as pending. These software tests do not establish clinical validity.
+This version includes 95 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. The [release record](../release-review.json) records the owner’s decision to publish 2.5.0 without independent scientific review. These software tests do not establish clinical validity.
 
 ## Comparisons
 
@@ -32,6 +32,8 @@ The [tests](../tests) check units, method applicability, missing data, clock tra
 
 ## Laboratory and agent checks
 
+Read the [AI benchmark](benchmark.md) or [inspect the synthetic answers](benchmark-explorer.html).
+
 The [laboratory guide](laboratory.md) lists the measurement conventions. These tests check implementations and reporting. They do not measure clinical sensitivity, specificity or patient outcomes.
 
 | Stage | External comparison | Check |
@@ -45,7 +47,7 @@ The [laboratory guide](laboratory.md) lists the measurement conventions. These t
 | 2.4 | [CIAAW weights](references.md#ciaaw), [NIH vitamin E](references.md#ods-e), [EFSA equivalents](references.md#efsa-re) and [NIST energy](references.md#nist-energy) | Formula masses, ionic charge, hydration and nutrient forms tested using fixed arithmetic examples |
 | 2.5 | [HL7 observation](references.md#fhir-r4) and [the earlier reporting discrepancy](https://github.com/tar1na/biomathkit/blob/main/benchmarks/calculations/results.md#q48--laboratory) | Check supported messages, reject conflicts, replay the 7.0 versus 6.9 error and verify 200 synthetic answers offline |
 
-NHANES 2021–23 uses rounded lipid multipliers. For those two analytes the script uses the 2007–08 lipid file, which specifies 0.02586 and 0.01129. The comparison covers matched non-null rows and checks fixed file hashes. These datasets contain derived columns, so agreement checks arithmetic and reporting conventions. Other conversions have source-based examples and inverse checks, without a population-level comparison. The 200 benchmark targets are separate from the older live model results.
+NHANES 2021–23 uses rounded lipid multipliers. For those two analytes the script uses the 2007–08 lipid file, which specifies 0.02586 and 0.01129. The comparison covers matched non-null rows and checks fixed file hashes. These datasets contain derived columns, so agreement checks arithmetic and reporting conventions. Other conversions have source-based examples and inverse checks, without a population-level comparison. The 200 laboratory questions use a different task set and scoring rule from the earlier 60-question comparison.
 
 ```sh
 uv run --locked --all-extras --with pandas python -m scripts.verify_labs

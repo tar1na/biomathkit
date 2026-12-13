@@ -7,10 +7,10 @@
       "evidence": "On 2026-12-12 Teemu Arina confirmed control of the original code rights and requested author credit. The owner selected AGPL-3.0-only for BioMathKit. Scope excludes third-party material."
     },
     "scientific_review": {
-      "decision": "pending",
-      "reviewer": "",
+      "decision": "waived",
+      "reviewer": "Teemu Arina",
       "version": "2.5.0",
-      "evidence": "Source comparisons and automated numerical checks are documented in docs/verification.md. Independent scientific review of the 2.5.0 methods is pending."
+      "evidence": "On 2026-12-14 the owner authorized publication of BioMathKit 2.5.0 without independent scientific review. See docs/verification.md for software checks and limitations. This decision applies only to 2.5.0."
     },
     "who_growth": {
       "decision": "cleared",

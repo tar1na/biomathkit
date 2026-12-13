@@ -2,6 +2,7 @@
 
 import argparse
 import html
+import json
 import os
 import shutil
 from pathlib import Path
@@ -18,6 +19,7 @@ REPO = "https://github.com/tar1na/biomathkit"
 GUIDES = [
     "api",
     "calculators",
+    "benchmark",
     "references",
     "usage",
     "mcp",
@@ -43,6 +45,7 @@ ASSETS = [
     "app.js",
     "style.css",
     "catalog.js",
+    "benchmark-explorer.html",
     "evidence.json",
     "openapi.json",
     "wordmark.svg",
@@ -60,6 +63,7 @@ MENU = {
     "start": "Quick start",
     "usage": "Usage",
     "calculators": "Calculators",
+    "benchmark": "AI benchmark",
     "api": "HTTP API",
     "mcp": "MCP",
     "methods": "Methods",
@@ -148,6 +152,10 @@ def validate(dest):
                 and target.name != "index.html"
                 and not pages[target].find(id=link.fragment)
             ):
+                if target.name == "benchmark-explorer.html":
+                    payload = json.loads(pages[target].select_one("#data").string)
+                    if any(q["id"] == link.fragment for q in payload["questions"]):
+                        continue
                 raise ValueError((page, link.fragment))
     print(f"Validated local links in {len(pages)} pages")
 

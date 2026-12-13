@@ -51,3 +51,9 @@ Suppose an agent is about to write “CRP was 0.05 mg/dL” from a synthetic rep
 ```
 
 The check returns `comparator_mismatch`. The converted result is **<0.05 mg/dL**. Preserve that inequality and repeat verification with the corrected comparator. If the task requires an exact number, explain that the source provides only a bound.
+
+### Check the reason for a panel issue
+
+A panel with total cholesterol 192 mg/dL, HDL 50 mg/dL and non-HDL 142 mg/dL balances arithmetically. If the source identifies all three measurements as sample A, preserve that ID on every row. Omitting it can produce `unconfirmed_draw`. An issue count alone cannot identify an arithmetic error. Inspect `issues` and compare every submitted input with the source. When the collection context is unknown, ask for it before combining samples. If the source already establishes the context, restore it and rerun the calculation.
+
+When verification returns a mismatch, check `resolved_field`, `original_quality` and the underlying calculation's warnings. A successful replay can still reflect a missing source field or a changed unit. Never revise an answer solely to match a count of unrelated warnings.

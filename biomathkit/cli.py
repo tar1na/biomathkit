@@ -24,8 +24,16 @@ def value(raw: str) -> Any:
 def main() -> None:
     parser = argparse.ArgumentParser(prog="biomathkit")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("version", "mcp", "verify", "nutrients", "populations"):
+    for name in ("version", "verify", "nutrients", "populations"):
         sub.add_parser(name)
+    mcp = sub.add_parser("mcp", help="Start the local MCP server")
+    mcp.add_argument(
+        "--mode",
+        "--model",
+        choices=("grouped", "full", "compact", "search"),
+        default="grouped",
+        help="Tool discovery layout. Use full for one tool per calculator (default: grouped).",
+    )
     sub.add_parser("key").add_argument("action", choices=["generate"])
     sub.add_parser("preflight").add_argument("--require-auth", action="store_true")
     serve = sub.add_parser("serve")
@@ -78,7 +86,7 @@ def main() -> None:
             from .mcp import build_mcp
 
             verify_data()
-            build_mcp().run(transport="stdio", show_banner=False)
+            build_mcp(mode=args.mode).run(transport="stdio", show_banner=False)
         elif args.cmd == "verify":
             try:
                 checked = verify_data()

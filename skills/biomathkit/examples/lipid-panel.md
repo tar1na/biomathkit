@@ -6,10 +6,13 @@ The units, fasting status and requested method are explicit. If the units were a
 
 ## Synthetic MCP request
 
+This call uses grouped mode. For full mode use `lipid_panel` as the tool name and omit `method`.
+
 ```json
 {
-  "name": "lipid_panel",
+  "name": "calculate_lipids",
   "arguments": {
+    "method": "lipid_panel",
     "inputs": {
       "total_cholesterol_mg_dl": 241,
       "hdl_mg_dl": 67,

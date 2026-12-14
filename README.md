@@ -535,9 +535,19 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 [Install BioMathKit](#install-biomathkit-for-mcp) · [Codex](#codex) · [Claude](#claude) · [Grok Build](#grok-build) · [Test a calculation](#mcp-examples)
 
+### Preview grouped tools from the checkout
+
+The source version advertises **18 MCP tools covering all 95 calculators**. Each domain lists its methods and fields up front. For example, call `calculate_lipids` with `method="lipid_panel"` and the panel under `inputs`. Use `find_calculator` for exact schemas and age-specific options. No search is needed when you know the method.
+
+```sh
+uv run --locked --extra mcp biomathkit mcp
+```
+
+For **direct access to all 95 individual tools**, add `--mode full` or `--model full`. To start with fewer tools, use `--mode compact` (five tools) or `--mode search` (two). [See the mode guide and examples](docs/mcp.md#choose-a-tool-layout).
+
 ### Install BioMathKit for MCP
 
-The Model Context Protocol (MCP) lets an AI client call BioMathKit’s 95 tools. The client starts a local process when it needs one. You don’t need Docker, a web server or a BioMathKit API key.
+The published 2.5.0 package below exposes 95 individual tools through the Model Context Protocol (MCP). The client starts a local process when it needs one. You don’t need Docker, a web server or a BioMathKit API key.
 
 **Already installed with the MCP extra?** Skip to [Codex](#codex), [Claude](#claude) or [Grok Build](#grok-build). Otherwise, install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. On macOS with Homebrew run `brew install uv`. In Windows PowerShell run `winget install --id astral-sh.uv -e`. Open a new terminal and run these commands on either platform or Linux.
 
@@ -613,6 +623,8 @@ For Claude Desktop or the Grok Build Agents Window, merge the `biomathkit` entry
 Your AI client or model provider may still store prompts and tool calls. Keep personal measurements out of prompts, issues, screenshots and shell history.
 
 ### MCP examples
+
+These prompts use 2.5.0 or full mode. For grouped mode, use `convert_lab_units` with method `lab_conversion` and `calculate_lipids` with method `lipid_panel`.
 
 > Use `lab_conversion` to convert a synthetic creatinine result of 1.1 mg/dL to µmol/L. Use `verify_answer` on the original inputs and your proposed number. Include the unit, method revision and warnings.
 

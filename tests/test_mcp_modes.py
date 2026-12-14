@@ -1,0 +1,238 @@
+"""Offline regression tests for initial visibility, discovery and strict dispatch."""
+
+import asyncio
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from fastmcp import Client
+from fastmcp.client.transports import StdioTransport
+from jsonschema import Draft202012Validator
+
+from biomathkit import REGISTRY, calculate
+from biomathkit.mcp import build_mcp
+from biomathkit.mcp_catalog import GROUPS, HINTS, ROUTES, describe, search
+from examples.cases import CASES, MODES
+
+
+def test_catalog_is_total_and_disjoint():
+    keys = [key for g in GROUPS for key in g.methods] + ["verify-answer"]
+    assert len(keys) == len(set(keys)) == len(REGISTRY)
+    assert set(ROUTES) == set(HINTS) == set(REGISTRY)
+    assert len({g.name for g in GROUPS}) == 16
+    with pytest.raises(ValueError):
+        build_mcp("other")
+
+
+@pytest.mark.parametrize("mode,count", [("grouped", 18), ("compact", 5), ("search", 2)])
+def test_mcp_modes(mode, count):
+    async def verify():
+        async with Client(build_mcp(mode)) as mcp:
+            tools = {t.name: t for t in await mcp.list_tools()}
+            assert len(tools) == count
+            assert "find_calculator" in tools
+            for slug, inputs in [(name, case[0]) for name, case in CASES.items()] + MODES:
+                spec = REGISTRY[slug]
+                match = describe(spec, mode, include_schema=False)
+                assert match["tool"] in tools
+                result = await mcp.call_tool(match["tool"], dict(**match["selectors"], inputs=inputs))
+                assert result.structured_content == calculate(slug, **inputs), slug
+            if mode == "grouped":
+                for group in GROUPS:
+                    schema = tools[group.name].model_dump(mode="json", by_alias=True)["inputSchema"][
+                        "properties"
+                    ]
+                    for key in group.methods:
+                        Draft202012Validator(schema["inputs"]).validate(CASES[key][0])
+                        fields = REGISTRY[key].request.model_fields
+                        assert set(fields) <= schema["inputs"]["properties"].keys()
+                        name = key.replace("-", "_")
+                        assert name in schema["method"]["enum"]
+                        assert name + "(" in schema["inputs"]["description"]
+                        assert HINTS[key] in tools[group.name].description
+            else:
+                for key in ("bmi", "egfr-u25", "lab-conversion", "verify-answer"):
+                    r = await mcp.call_tool("find_calculator", dict(query=key))
+                    match = r.structured_content["matches"][0]
+                    assert match["calculator"] == key
+                    assert match["input_schema"] == REGISTRY[key].request.model_json_schema()
+                    actual = await mcp.call_tool(
+                        match["tool"], dict(**match["selectors"], inputs=CASES[key][0])
+                    )
+                    assert actual.structured_content == calculate(key, **CASES[key][0])
+                if mode == "compact":
+                    out = await mcp.call_tool("describe_calculator", dict(calculator="egfr_u25"))
+                    assert (
+                        out.structured_content["output_schema"]
+                        == REGISTRY["egfr-u25"].response.model_json_schema()
+                    )
+
+    asyncio.run(verify())
+
+
+@pytest.mark.parametrize(
+    "query,age,expected",
+    [
+        ("total daily energy expenditure", None, "tdee"),
+        ("corrected QT interval", None, "qtc"),
+        ("plan meals for a week", None, "meal-plan-optimization"),
+        ("single day minimum cost diet", None, "diet-optimization"),
+        ("daily caffeine exposure", None, "caffeine-exposure"),
+        ("caffeine before bed", None, "caffeine-timing"),
+        ("HOMA IR", None, "homa1"),
+        ("QUICKI", None, "quicki"),
+        ("Klemera Doubal", None, "kdm"),
+        ("healthy eating index", 1, "healthy-eating-index-toddler"),
+        ("healthy eating index", 2, "healthy-eating-index"),
+        ("kidney function", 12, "egfr-u25"),
+        ("kidney function", 26, "egfr"),
+        ("BMI", 10, "bmi-for-age"),
+        ("Martin Hopkins divisor", None, "lipid-panel"),
+        ("lipid ratios", None, "lipid-ratios"),
+        ("serum creatinine conversion", None, "lab-conversion"),
+    ],
+)
+def test_search(query, age, expected):
+    assert search(query, age, 3)[0].slug == expected
+
+
+def test_find_and_dispatch():
+    async def verify():
+        async with Client(build_mcp()) as c:
+            for age, expected in [(18, "healthy-eating-index-toddler"), (24, "healthy-eating-index")]:
+                r = await c.call_tool(
+                    "find_calculator", {"query": "Healthy Eating Index", "age_months": age}
+                )
+                (match,) = r.structured_content["matches"]
+                assert match["calculator"] == expected
+                assert match["tool"] == "calculate_nutrition"
+                assert match["selectors"] == dict(method=expected.replace("-", "_"))
+            toddler = await c.call_tool(
+                "find_calculator", dict(query="healthy eating index for 16-month-old")
+            )
+            assert [r["calculator"] for r in toddler.structured_content["matches"]] == [
+                "healthy-eating-index-toddler"
+            ]
+            for payload in [dict(query="abcxyz"), dict(query="HEI", age_months=11)]:
+                r = await c.call_tool("find_calculator", payload)
+                assert r.structured_content["matches"] == []
+            both = await c.call_tool(
+                "find_calculator",
+                dict(query="kidney function", age_years=20, limit=2, include_schema=False),
+            )
+            assert {r["calculator"] for r in both.structured_content["matches"]} == {"egfr", "egfr-u25"}
+            assert all("input_schema" not in r for r in both.structured_content["matches"])
+            pediatric = await c.call_tool("find_calculator", dict(query="BMI", population="pediatric"))
+            assert pediatric.structured_content["matches"][0]["calculator"] == "bmi-for-age"
+            for bad in [
+                dict(query=" "),
+                dict(query="BMI for 1 year old and 5 year old"),
+                dict(query="healthy eating index for 18-month-old", age_months=25),
+                dict(query="BMI for 300 year old"),
+                dict(query="bmi", age_years=1, age_months=12),
+                dict(query="BMI", age_years=7, population="adult"),
+                dict(query="bmi", limit=0),
+            ]:
+                assert (await c.call_tool("find_calculator", bad, raise_on_error=False)).is_error
+            panel = {k: v for k, v in CASES["lipid-panel"][0].items() if k != "equation"}
+            for method, eq in [
+                ("martin_hopkins", "martin-hopkins"),
+                ("sampson", "sampson"),
+                ("non_hdl", None),
+            ]:
+                req = dict(method=method, inputs=panel)
+                assert (await c.call_tool("calculate_lipids", req)).structured_content == calculate(
+                    "lipid-panel", **panel, equation=eq
+                )
+            for req in [
+                dict(method="bmi", inputs=CASES["bmi"][0]),
+                dict(method="sampson", inputs=CASES["lipid-panel"][0]),
+                dict(method="non_hdl", inputs={"hdl_mg_dl": 100, "total_cholesterol_mg_dl": 20}),
+                dict(method="lipid_ratios", inputs=dict(hdl_mg_dl="SECRET_VALUE")),
+            ]:
+                r = await c.call_tool("calculate_lipids", req, raise_on_error=False)
+                assert r.is_error and "SECRET_VALUE" not in str(r.content)
+
+    asyncio.run(verify())
+
+
+def test_executable_aliases():
+    exe = Path(sys.executable).with_name("biomathkit.exe" if sys.platform == "win32" else "biomathkit")
+
+    async def cli(args, n):
+        async with Client(StdioTransport(command=str(exe), args=["mcp", *args])) as c:
+            assert len(await c.list_tools()) == n
+
+    for args, n in [
+        ([], 18),
+        (["--model", "full"], 95),
+        (["--mode", "full"], 95),
+        (["--mode", "compact"], 5),
+        (["--mode", "search"], 2),
+    ]:
+        asyncio.run(cli(args, n))
+    assert (
+        subprocess.run([exe, "mcp", "--mode", "unknown"], capture_output=True, timeout=10).returncode
+        == 2
+    )
+
+
+def test_no_measurements_in_tool_errors():
+    async def verify():
+        payload = {"age_years": 35, "height_cm": 175, "weight_kg": "PRIVATE_MEASUREMENT"}
+        for mode, tool, options in [
+            ("full", "bmi", {}),
+            ("grouped", "calculate_body_composition", {"method": "bmi"}),
+            ("compact", "calculate", {"calculator": "bmi"}),
+            ("search", "calculate", {"calculator": "bmi"}),
+        ]:
+            async with Client(build_mcp(mode)) as c:
+                result = await c.call_tool(tool, dict(inputs=payload, **options), raise_on_error=False)
+                assert result.is_error
+                assert "PRIVATE_MEASUREMENT" not in str(result.content)
+
+    asyncio.run(verify())
+
+
+def test_error_paths(monkeypatch):
+    from dataclasses import replace
+
+    from fastmcp.exceptions import ToolError
+
+    from biomathkit.calculators.optimization import SolverUnavailable
+    from biomathkit.core import DatasetUnavailable
+    from biomathkit.mcp import _execute
+
+    spec = REGISTRY["bmi"]
+    for exc in (SolverUnavailable, DatasetUnavailable):
+
+        def unavailable(*_, error=exc):
+            raise error("PRIVATE_MEASUREMENT")
+
+        with pytest.raises(ToolError) as caught:
+            _execute(replace(spec, fn=unavailable), CASES["bmi"][0])
+        assert "PRIVATE_MEASUREMENT" not in str(caught.value)
+
+    async def verify():
+        async with Client(build_mcp()) as c:
+            for inputs in [
+                dict(method="bmi", **CASES["bmi"][0]),
+                dict(unknown="PRIVATE_MEASUREMENT", **CASES["bmi"][0]),
+            ]:
+                result = await c.call_tool(
+                    "calculate_body_composition", dict(method="bmi", inputs=inputs), raise_on_error=False
+                )
+                assert result.is_error and "PRIVATE_MEASUREMENT" not in str(result.content)
+        async with Client(build_mcp("search")) as c:
+            result = await c.call_tool(
+                "calculate", dict(calculator="unregistered", inputs={}), raise_on_error=False
+            )
+            assert result.is_error
+
+    asyncio.run(verify())
+    assert describe(spec, "full", include_schema=False)["tool"] == "bmi"
+    assert search("general-atwater", None, 2)[0].slug in {"macronutrients", "meal-energy"}
+    monkeypatch.delitem(REGISTRY, "bmi")
+    with pytest.raises(RuntimeError, match="catalog"):
+        build_mcp()

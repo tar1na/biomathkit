@@ -6,10 +6,13 @@ Food A uses a per-100-g label. Food B already gives the consumed amount. Leave i
 
 ## Synthetic MCP request
 
+This call uses grouped mode. For full mode use `meal_nutrients` as the tool name and omit `method`.
+
 ```json
 {
-  "name": "meal_nutrients",
+  "name": "calculate_food_and_recipes",
   "arguments": {
+    "method": "meal_nutrients",
     "inputs": {
       "items": [
         {

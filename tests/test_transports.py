@@ -72,7 +72,7 @@ def test_additional_modes(api):
 @pytest.mark.filterwarnings("error:Pydantic serializer warnings:UserWarning")
 def test_mcp():
     async def verify():
-        async with Client(build_mcp()) as mcp:
+        async with Client(build_mcp(mode="full")) as mcp:
             assert len(await mcp.list_tools()) == len(CASES)
             for slug, inputs in transport_cases():
                 res = await mcp.call_tool(slug.replace("-", "_"), {"inputs": inputs})

@@ -6,10 +6,13 @@ Use the named zone and both calendar dates. These are main sleep intervals, so u
 
 ## Synthetic MCP request
 
+This call uses grouped mode. For full mode use `sleep_variability` as the tool name and omit `method`.
+
 ```json
 {
-  "name": "sleep_variability",
+  "name": "calculate_sleep",
   "arguments": {
+    "method": "sleep_variability",
     "inputs": {
       "timezone": "Europe/Tallinn",
       "episodes": [

@@ -36,8 +36,8 @@ MODELS = (
     "gpt-oss-120b",
 )
 ARMS = ("direct", "assisted", "verified")
-ROOT = Path(__file__).resolve().parents[2]
-SKILL = (ROOT / "skills/biomathkit/SKILL.md").read_text()
+# Preserve the exact instruction set used in the published comparison.
+SKILL = Path(__file__).with_name("skill-2.5.0.md").read_text()
 SYSTEM = """Solve the synthetic measurement problem. Use only provided information and available tools. No diagnosis or treatment. Respond only with JSON {"answer":number,"unit":"requested unit","comparator":"="}. Preserve at least six significant figures where possible. Use 1 as the unit string for ratios and scores. Preserve <, <=, >, >=. For missing or not_detected, answer null and retain the target unit and comparator. If the requested conversion is impossible return {"answer":null,"unit":null,"comparator":"unsupported"}. Use exactly the spelling of units in the question."""
 ALLOWED = (
     "lab-conversion",

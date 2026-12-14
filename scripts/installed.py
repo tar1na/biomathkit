@@ -73,20 +73,27 @@ async def stdio():
     from fastmcp.client.transports import StdioTransport
 
     async with Client(StdioTransport(command=str(exe), args=["mcp"])) as client:
-        assert len(await client.list_tools()) == 95
+        assert len(await client.list_tools()) == 18
         sleep = await client.call_tool(
-            "sleep_variability",
+            "calculate_sleep",
             {
+                "method": "sleep_variability",
                 "inputs": {
                     "timezone": "Europe/Tallinn",
                     "episodes": [
                         {"start": "2026-12-01T23:50:00+02:00", "end": "2026-12-02T07:50:00+02:00"},
                         {"start": "2026-12-03T00:10:00+02:00", "end": "2026-12-03T08:10:00+02:00"},
                     ],
-                }
+                },
             },
         )
         assert sleep.structured_content["result"]["mean_hours"] == 8
+        response = await client.call_tool(
+            "calculate_body_composition", {"method": "bmi", "inputs": example}
+        )
+        assert response.structured_content == reference
+    async with Client(StdioTransport(command=str(exe), args=["mcp", "--mode", "full"])) as client:
+        assert len(await client.list_tools()) == 95
         response = await client.call_tool("bmi", {"inputs": example})
         assert response.structured_content == reference
 

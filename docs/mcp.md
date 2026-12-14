@@ -2,7 +2,88 @@
 
 BioMathKit is a local [Model Context Protocol](https://modelcontextprotocol.io/) server. Your agent starts `biomathkit mcp`, sends structured requests over stdio and reads the returned values. It does not need a listening port, a BioMathKit account or an API key. The AI client may have its own account requirements.
 
-[Mac](#mac) · [Windows](#windows) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude Desktop](#claude-desktop) · [Grok Build](#grok-build) · [Test the connection](#test-the-connection) · [Troubleshooting](#troubleshooting)
+[Tool layouts](#choose-a-tool-layout) · [Mac](#mac) · [Windows](#windows) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude Desktop](#claude-desktop) · [Grok Build](#grok-build) · [Test the connection](#test-the-connection) · [Troubleshooting](#troubleshooting)
+
+## Choose a tool layout
+
+**Source preview.** The checkout groups all 95 calculators into 18 visible tools by default. Its optional MCP extra requires FastMCP 4.2.9 or later in the 4.x series. An earlier SDK configuration echoed an invalid argument in the tool error during testing. Published BioMathKit 2.5.0 still exposes 95 tools and does not accept the new mode flags. To try the preview without replacing an installation, start the server from the checkout with uv.
+
+```sh
+uv run --locked --extra mcp biomathkit mcp --mode grouped
+```
+
+For a client that starts the process from another directory, use `uv` as the command and pass `run`, `--directory`, the absolute checkout path, `--locked`, `--extra`, `mcp`, `biomathkit`, `mcp`, `--mode`, and the mode as separate arguments. The process waits for input when run manually. Restart the client after changing modes.
+
+| Mode | Visible tools | How the agent calls a calculator |
+|---|---:|---|
+| `grouped` | 18 | Choose a domain and a method. Use `find_calculator` only if needed. |
+| `full` | 95 | Call the original typed tool directly with `inputs`. Useful when the client can handle a large catalog or already uses individual names. |
+| `compact` | 5 | Use `find_calculator`, `describe_calculator` and `calculate`. Single lab conversions and answer verification also have dedicated tools. |
+| `search` | 2 | Find a registered calculator, then use `calculate` with its ID and inputs. |
+
+Use `biomathkit mcp --mode full` or the equivalent spelling `biomathkit mcp --model full` after installing the preview. The layouts change discovery only. They are not access controls. Every layout can run the same calculators, subject to the same input requirements, reference files and optional dependencies.
+
+For a limited comparison of tool selection, input accuracy, final numbers, latency and token use, see the [four-mode pilot](../benchmarks/mcp/README.md). Full mode gave the highest final-number accuracy in that single-model run. The two search-based layouts used the fewest prompt tokens.
+
+### Make a direct call
+
+The initial `tools/list` response includes each domain's methods, their field lists and the allowed input properties. Put `method` beside `inputs`. Each domain describes the combined set of possible fields. Send only the fields for the selected method. The method's original schema validates the request. A question mark in a signature indicates an optional field.
+
+```json
+{
+  "name": "calculate_lipids",
+  "arguments": {
+    "method": "lipid_panel",
+    "inputs": {
+      "total_cholesterol_mg_dl": 241,
+      "hdl_mg_dl": 67,
+      "triglycerides_mg_dl": 359,
+      "fasting": true,
+      "equation": "martin-hopkins"
+    }
+  }
+}
+```
+
+Read `result.martin_factor` for the divisor, **7.0**. For a single lab result use `convert_lab_units` with method `lab_conversion`. To verify a proposed answer, call `verify_answer` with its ordinary `inputs` object and use the exact calculator ID from the previous response. Use the complete equation inputs for replay.
+
+### Ask for help when the choice is unclear
+
+```json
+{
+  "name": "find_calculator",
+  "arguments": {
+    "query": "healthy eating index",
+    "age_months": 18,
+    "limit": 2
+  }
+}
+```
+
+The toddler method appears for 12 to under 24 months. From 24 months use the standard method. Supply one age in years or months, or a broad population such as `pediatric`. An age filter narrows discovery. It never fills the calculation's age field. Review the method limits before using any match.
+
+Use the returned `tool`, copy the key-value pairs in `selectors` directly into its arguments, then add `inputs` according to `input_schema`. An exact calculator ID returns the matching contract when eligible. Broad keywords can match multiple methods. For example, adults aged 18 through 25 may need to compare both kidney estimates. An empty list means no suitable match was found. Ask for clarification instead of guessing.
+
+### Domain guide
+
+| Tool | What to use it for |
+|---|---|
+| `convert_lab_units` | Single lab value and reference interval, preserving qualifiers |
+| `analyze_lab_panel` | Mixed-unit panels, consistency checks and FHIR observations |
+| `calculate_lipids` | LDL equations, non-HDL and ratios. Use `lipid_ratios` for measured lipids and `lipid_panel` for an estimate. |
+| `calculate_kidney_function` | Adult CKD-EPI, CKiD U25 and urine albumin-to-creatinine ratio |
+| `calculate_blood_markers` | Blood counts, iron, serum protein, liver and electrolyte calculations |
+| `calculate_glucose_metabolism` | Fasting insulin indices, HbA1c estimates, CGM and diabetes scores |
+| `calculate_body_composition` | Body mass, circumference and composition measurements |
+| `calculate_energy` | Resting metabolic rate, total daily energy expenditure and estimated energy requirement |
+| `calculate_nutrition` | Dietary targets, diet scores, caffeine exposure and intake summaries |
+| `calculate_food_and_recipes` | Food portions, meals, recipes, labels and cooking changes |
+| `calculate_supplements` | Nutrient forms, minerals, salt and supplement exposure |
+| `calculate_cardiovascular` | Blood pressure, ECG, exercise and heart rate |
+| `calculate_sleep` | Sleep variability, regularity and caffeine consumed before bedtime |
+| `calculate_child_growth` | Pediatric growth and BMI for age |
+| `calculate_biomarker_trends` | Trends, reference change, biological age and frailty |
+| `optimize_diet` | One daily allocation with `diet_optimization` or multiple meal slots with `meal_plan_optimization` |
 
 ## Install once
 
@@ -268,7 +349,7 @@ If your client can render a structured response directly, show that object along
 
 ## Tool requests
 
-Use the standard tools/list operation to discover input schemas. Tool names correspond to the [calculator IDs](calculators.md) with underscores replacing hyphens. Each tool takes a single object named inputs.
+Use the standard `tools/list` operation to discover input schemas. With 2.5.0 or preview **full mode**, individual tool names correspond to the [calculator IDs](calculators.md) with underscores replacing hyphens. Each takes a single object named `inputs`. See [the grouped example](#make-a-direct-call) for the new layout.
 
 ```json
 {"name":"bmi","arguments":{"inputs":{"age_years":35,"weight_kg":70,"height_cm":175}}}

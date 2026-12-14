@@ -1,3 +1,19 @@
+# BioMathKit 2.6.1
+
+Agents can now see how to choose a calculation, which units to supply and how to interpret warnings before making a call.
+
+- All four MCP modes identify read-only, non-destructive, idempotent tools that run locally without network requests.
+- The 18 grouped tools include descriptions for all 439 named input fields, including fields inside panels and other nested inputs.
+- The guide explains when to use a related tool, how invalid inputs are handled and what an MCP client may log or forward.
+
+The 95 calculation methods and reference data are unchanged from 2.6.0.
+
+Update with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.1"` and restart your MCP client.
+
+[MCP guide](https://tar1na.github.io/biomathkit/mcp.html) · [Software verification](https://tar1na.github.io/biomathkit/verification.html)
+
+For research and education. This release has not undergone independent scientific review or clinical validation.
+
 # BioMathKit 2.6.0
 
 BioMathKit 2.6.0 groups 95 calculators into 18 MCP tools. Each domain advertises its methods and input fields before the first call.

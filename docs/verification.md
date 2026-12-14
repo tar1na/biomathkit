@@ -1,6 +1,6 @@
-# Scientific verification for 2.6.0
+# Scientific verification for 2.6.1
 
-This version includes 95 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. The [release record](../release-review.json) records the owner’s decision to publish 2.6.0 without independent scientific review. These software tests do not establish clinical validity.
+This version includes 95 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. The [release record](../release-review.json) records the owner’s decision to publish 2.6.1 without independent scientific review. These software tests do not establish clinical validity.
 
 ## MCP compatibility
 

@@ -86,7 +86,7 @@ def blockers(tag, version, record, *, preview=False):
             and isinstance(entry, dict)
             and entry.get("decision") == "waived"
             and version == entry.get("version")
-            and version in {"1.0.0", "2.0.0", "2.0.1", "2.0.2", "2.5.0", "2.6.0"}
+            and version in {"1.0.0", "2.0.0", "2.0.1", "2.0.2", "2.5.0", "2.6.0", "2.6.1"}
             and not preview
             and entry.get("reviewer") == "Teemu Arina"
             and isinstance(entry.get("evidence"), str)

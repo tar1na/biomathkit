@@ -218,7 +218,7 @@ jobs:
           python-version: '3.14'
       - env:
           IMAGE: ${{ needs.publish.outputs.image }}
-          BIOMATHKIT_PREVIOUS_IMAGE: ghcr.io/tar1na/biomathkit@sha256:ed238414e4c4fdc3660077803e4163eda436894edfe86af428d2de6a3038f246
+          BIOMATHKIT_PREVIOUS_IMAGE: ghcr.io/tar1na/biomathkit@sha256:e0e84bc5193a6ff46dafd2e8c19d96aad17aa9367688a39d3e21022fe9da462b
         run: |
           docker pull "$IMAGE"
           uv run --locked python scripts/deployment.py --image "$IMAGE" --out "$RUNNER_TEMP/kit"

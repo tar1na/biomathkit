@@ -1,5 +1,5 @@
 {
-  "version": "2.6.0",
+  "version": "2.6.1",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -9,8 +9,8 @@
     "scientific_review": {
       "decision": "waived",
       "reviewer": "Teemu Arina",
-      "version": "2.6.0",
-      "evidence": "On 2026-12-14 the owner authorized publication of BioMathKit 2.6.0 without independent scientific review. This release changes MCP discovery and client support. Calculation implementations and reference files are unchanged from 2.5.0. The waiver applies only to 2.6.0."
+      "version": "2.6.1",
+      "evidence": "On 2026-12-14 the owner authorized publication of BioMathKit 2.6.1 without independent scientific review. This patch updates MCP guidance, tool annotations and input descriptions. Calculation implementations and reference files are unchanged from 2.6.0. The waiver applies only to 2.6.1."
     },
     "who_growth": {
       "decision": "cleared",

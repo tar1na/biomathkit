@@ -36,7 +36,7 @@ def read_cohorts(paths):
     return rows, hashlib.sha256(frozen.encode()).hexdigest()
 
 
-def comparisons(rows):
+def comparisons(rows, *, matched_only=False):
     indexed = {(r["model"], r["arm"], r["id"]): r for r in rows}
     if len(indexed) != len(rows):
         raise ValueError("Duplicate trial")
@@ -70,26 +70,29 @@ def comparisons(rows):
         "",
         "Differences are percentage points computed before rounding. Invalid model output counts as incorrect. The shared comparison omits any question missing a completed condition for any model.",
         "",
-        "## What changed after a draft check?",
-        "",
-        "The counts below refer only to drafts the verifier could recompute on the shared questions. They compare each draft with its own final answer, using the independent answer key for both. The verifier only sees model-selected inputs. A wrong input can produce a numerically consistent but incorrect answer.",
-        "",
-        "| Model | Drafts checked | Wrong to correct | Correct to wrong | Net change |",
-        "|---|---:|---:|---:|---:|",
     ]
-    for m in models:
-        transitions = Counter()
-        for k in common:
-            r = indexed[m, "verified", k]
-            if "matches" in (r["verification"] or {}):
-                before = score(QUESTIONS[k]["expected"], r["draft"])["correct"]
-                transitions[before, r["correct"]] += 1
-        up, down = transitions[False, True], transitions[True, False]
-        lines.append(
-            f"| {LABELS.get(m, m)} | {sum(transitions.values())} | {up} | {down} | {up - down:+d} |"
-        )
+    if not matched_only:
+        lines += [
+            "## What changed after a draft check?",
+            "",
+            "The counts below refer only to drafts the verifier could recompute on the shared questions. They compare each draft with its own final answer, using the independent answer key for both. The verifier only sees model-selected inputs. A wrong input can produce a numerically consistent but incorrect answer.",
+            "",
+            "| Model | Drafts checked | Wrong to correct | Correct to wrong | Net change |",
+            "|---|---:|---:|---:|---:|",
+        ]
+        for m in models:
+            transitions = Counter()
+            for k in common:
+                r = indexed[m, "verified", k]
+                if "matches" in (r["verification"] or {}):
+                    before = score(QUESTIONS[k]["expected"], r["draft"])["correct"]
+                    transitions[before, r["correct"]] += 1
+            up, down = transitions[False, True], transitions[True, False]
+            lines.append(
+                f"| {LABELS.get(m, m)} | {sum(transitions.values())} | {up} | {down} | {up - down:+d} |"
+            )
+        lines.append("")
     lines += [
-        "",
         "## Results by question type",
         "",
         "These percentages pool model answers on the shared questions. Several items are variations of the same problem. This is a development benchmark and cannot establish clinical performance.",
@@ -105,6 +108,8 @@ def comparisons(rows):
                 percent(sum(values), len(keys) * len(models)) for values in zip(*pooled, strict=True)
             )
             lines.append(f"| {label} | {len(keys)} | {cells} |")
+    if matched_only:
+        return "\n".join(lines) + "\n"
     lines += [
         "",
         "## Coverage and sensitivity",

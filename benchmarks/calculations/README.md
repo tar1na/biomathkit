@@ -11,11 +11,13 @@ We asked each model to solve the same 60 synthetic problems in two conditions. A
 
 Both runs use the same [questions and protocol](protocol.json) and [reference calculations](cases.py). The [additional model list](additional.py) replaces only the three route IDs in the original protocol.
 
+## Gemma 4 with MCP
+
+On these 60 questions, Gemma 4 scored 25.0% alone, 83.3% with BioMathKit 2.6.1 in full MCP mode and 88.3% in compact mode. On [Q15](results.md#q15--diet-and-energy), Gemma answered 182 alone. It answered 132 in all four MCP modes. [Compare layouts](../../docs/benchmark.md#gemma-4-across-mcp-layouts) · [Inspect the answers](../mcp/gemma-2.6.1.jsonl)
+
 ## What changed with calculator access?
 
 **The same score can hide very different failure modes.** Qwen3.5 Omni Plus and Kimi K3.1 Pro both reached 100.0% accuracy with calculator access. Qwen had returned 38 wrong values without it. Kimi had run out of tokens on 11 questions and answered the other 49 correctly. The [error breakdown](additional.md#why-answers-missed) separates wrong values, token limits, malformed answers and invalid tool sequences.
-
-**For local AI, the quantized Gemma 4 run is a useful example.** Its accuracy rose from 28.3% to 90.0%. On 39 questions a miss became a pass. On two, a pass became a miss. In both [Q08](additional.md#q08--food) and [Q16](additional.md#q16--diet-and-energy), Gemma supplied invalid tool arguments twice and returned no usable final answer. Four questions missed in both conditions. This single deployment cannot predict how other local models or quantizations will perform.
 
 **A correct answer can come from the model even when the tool didn’t supply it.** In [Q06](additional.md#q06--food), Qwen4 35B A3B sent the serving’s protein content but left out its calories. BioMathKit could calculate protein per serving and had no value for protein per 1,000 kcal. Qwen still answered 78.6096, which passed. The [tool-use table](additional.md#tool-use-and-answer-format) counts a valid call and gives no credit for the requested field in the replay column.
 

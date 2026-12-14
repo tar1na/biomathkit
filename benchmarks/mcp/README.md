@@ -1,4 +1,18 @@
-# MCP discovery comparison
+# Gemma 4 with BioMathKit MCP
+
+[Compare the four layouts](../../docs/benchmark.md#gemma-4-across-mcp-layouts) · [Saved results](gemma-2.6.1.jsonl) · [Scoring code](scores.py)
+
+On 198 shared laboratory questions, local Gemma 4 26B A4B IT (AWQ) scored 16.7% alone, 74.2% with BioMathKit 2.6.1 in full MCP mode and 78.3% with the skill and verification. On the separate 60-question health benchmark it scored 25.0% alone, 83.3% with full MCP and 88.3% with compact MCP.
+
+### How to read the records
+
+The file contains 2,082 synthetic trials from 14–15 December 2026. Each question has one direct answer shared across layouts and one assisted answer per layout. Laboratory questions also have one answer per layout with the 2.6.1 skill and draft verification available. The lab set uses the original shared IDs, excluding L011 and L185. The Q and L prefixes identify the [health](../calculations/protocol.json) and [lab](../laboratory/cases.py) answer keys.
+
+The model received the local FastMCP server instructions and function descriptions and schemas for each layout. It could make up to two discovery calls, two laboratory calculation attempts or one successful health calculation with a retry on invalid input. The router used its default sampling and a 4,096-token cap per completion. In the skill condition the model could supply a result path in its draft. The host attempted to verify the last successful calculation. The check status records whether the host obtained a verification result. It does not say whether the draft matched. The saved records contain final answers, call summaries and check status. They omit raw arguments and draft text.
+
+Run `python -m benchmarks.laboratory.published` to rescore these records. Health scores use the published numerical tolerance and exact-match exceptions. An unparseable response always fails, even for an expected null. Laboratory scores require the number, unit and qualifier together.
+
+## Separate 28-question MCP discovery pilot
 
 Run `uv run --locked --all-extras python -m benchmarks.mcp.compare` to validate the synthetic targets and measure each tool list without contacting a model. The first size is the UTF-8 size of the listed MCP tool objects in compact JSON, including output schemas. The second counts just the function definitions sent to a chat model. A client may add instructions, cache or filter tools, and charge tokens differently.
 
@@ -12,7 +26,7 @@ The same synthetic prompts run in grouped, full, compact and search modes. Each 
 
 The first 16 questions were used during development. Twelve additional questions form a separate transfer set. Each model condition runs once per comparison with temperature zero. Small samples, a single deployment and sequential execution make this an engineering check. They cannot establish clinical validity, general agent rankings or a universal best mode.
 
-## Local pilot, 14 December 2026
+## BioMathKit 2.6.0 pilot, 14 December 2026
 
 One Gemma 4 26B A4B IT (AWQ) deployment answered 28 questions in each layout. All tools came from the local FastMCP client. The model received descriptions, input schemas and server instructions. A correct number and a correct tool call are different checks.
 

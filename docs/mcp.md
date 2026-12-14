@@ -18,6 +18,8 @@ The local stdio server runs calculations in memory and can read installed refere
 
 BioMathKit 2.6.1 groups all 95 calculators into **18 visible tools** by default. It requires FastMCP 4.2.9 or later in the 4.x series. The installation commands below include this dependency.
 
+**Using a local model?** On 198 laboratory questions, Gemma 4 scored 16.7% alone and 74.2% with full mode. With the skill and verification available, it reached 78.3%. Compact mode scored highest on the separate health questions. [Compare all four layouts](benchmark.md#gemma-4-across-mcp-layouts).
+
 **Upgrading from 2.5.0?** For clients that already call `bmi`, `lipid_panel` or other individual tools, keep the old names by setting the command to `biomathkit` and the arguments to `["mcp", "--mode", "full"]`. The default grouped layout uses different tool names and an explicit method. Restart the client and refresh its tool list after changing versions or modes.
 
 | Mode | Visible tools | How the agent calls a calculator |

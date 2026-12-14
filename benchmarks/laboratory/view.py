@@ -11,7 +11,7 @@ from .run import ARMS, MODELS
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def render(rows, digest):
+def render(rows, digest, *, mcp_digest=None):
     models = {m: LABELS.get(m, m) for m in MODELS if any(r["model"] == m for r in rows)}
     data = dict(
         models=models,
@@ -22,14 +22,34 @@ def render(rows, digest):
         ],
         results={
             f"{r['model']}/{r['id']}/{r['arm']}": {
-                k: r[k] for k in ("correct", "answer", "draft", "error", "calls", "verification")
+                k: r[k]
+                for k in (
+                    "correct",
+                    "answer",
+                    "draft",
+                    "error",
+                    "calls",
+                    "verification",
+                    "checked",
+                    "mode",
+                )
+                if k in r
             }
             for r in rows
         },
     )
     payload = json.dumps(data, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
+    note = (
+        "Gemma 4 used BioMathKit 2.6.1 in full MCP mode on the 198 shared questions. GPT and Claude used the 2.5.0 tool interface. Gemma records include final answers, tool names and check status. Draft changes are available only for GPT and Claude."
+        if mcp_digest
+        else ""
+    )
     return (
-        PAGE.replace("@@LOGO@@", (ROOT / "docs/wordmark.svg").read_text())
+        PAGE.replace("@@NOTE@@", note)
+        .replace(
+            "@@MCP@@", f"<br>Gemma MCP records SHA-256 <code>{mcp_digest}</code>" if mcp_digest else ""
+        )
+        .replace("@@LOGO@@", (ROOT / "docs/wordmark.svg").read_text())
         .replace("@@DIGEST@@", digest)
         .replace("@@PAYLOAD@@", payload)
     )
@@ -61,22 +81,23 @@ details{border-top:1px solid var(--line);padding:0 2px}summary{font-weight:600;p
 footer{padding-top:25px;border-top:1px solid var(--line);margin-top:20px}
 @media(max-width:720px){header{height:65px;font-size:.76rem}h1{margin-top:26px}.controls,.grid{grid-template-columns:minmax(0,1fr);gap:10px}th,td{padding:9px 4px}th{font-size:.72rem}td{font-size:.86rem}th:first-child{width:33%}tbody th{padding-left:0}button{font-size:.8rem;overflow-wrap:anywhere}select,input{width:100%}header a{max-width:48%}.line label{width:100%}}
 </style></head>
-<body><header><a href="https://biomathkit.com/">@@LOGO@@</a><span>2.5 · Laboratory benchmark</span></header>
+<body><header><a href="https://biomathkit.com/">@@LOGO@@</a><span>Laboratory benchmark</span></header>
 <main><h1>Did a calculator help?</h1>
 <p>Each model answered the same synthetic questions three ways. A correct answer needs the right number, unit and qualifier. For example, “less than 0.5” and “0.5” mean different things.</p>
+<p class="small">@@NOTE@@</p>
 <div class="line"><label>Question type<select id="group"></select></label><label>Scoring set<select id="basis"><option value="shared">Shared by all models</option><option value="individual">All paired per model</option></select></label><span id="count" class="small" role="status"></span></div>
 <table id="overview" aria-label="Percentage correct on fully matched questions">
 <thead><tr><th scope="col">Model</th><th scope="col">Direct</th><th scope="col">Tools</th><th scope="col">Skill + check</th></tr></thead><tbody></tbody></table>
-<p class="small">Select a model to see its replies below. Each question needs a recorded reply in all three conditions. Choose the shared set for a fair comparison or inspect all available pairs for one model.</p>
+<p class="small">Select a model to see its replies below. Each question needs a recorded reply in all three conditions. Choose the shared set to compare the same questions or inspect all available pairs for one model.</p>
 <details><summary>How to read these scores</summary>
 <p>Direct answers had no tool access. Tools allowed up to two calculation calls. Skill + check added the BioMathKit agent skill and replay of a draft when the host could verify it. Each model chose its own inputs and could skip the tools. These differences cannot isolate a single feature’s effect.</p>
 <p>The scorer checks exact unit spelling and qualifiers, with a relative tolerance of 0.00001 or absolute tolerance of 0.00000001 for numbers. Invalid responses count as misses. Unavailable replies include transport failures and questions skipped when a provider ran out of free quota. They are excluded from paired scores. For impossible transformations the model must report a null value and unit with the unsupported qualifier. A reported bound must retain its direction.</p>
-<p>These questions reuse templates. The results describe specific runs and do not establish clinical accuracy. The frozen protocol followed an exploratory Gemma pilot. Only the later run is included.</p></details>
+<p>These questions reuse templates. The results describe specific runs and do not establish clinical accuracy.</p></details>
 <h2>Inspect the answers</h2>
 <div class="controls"><label>Model<select id="model"></select></label><label>Show<select id="filter"><option value="all">All replies</option><option value="help">Tools corrected a miss</option><option value="hurt">Tools lost a correct answer</option><option value="better">Corrected after replay</option><option value="worse">Worse after replay</option><option value="missing">Unavailable response</option><option value="error">Invalid model output</option></select></label>
 <label>Question or ID<input type="search" id="search" placeholder="Try HbA1c or L178"></label></div>
 <p class="small" id="hits" role="status"></p><div id="items"></div></main>
-<footer>BioMathKit · Offline report · Synthetic data only<br>Protocol SHA-256 <code>@@DIGEST@@</code></footer>
+<footer>BioMathKit · Offline report · Synthetic data only<br>Laboratory protocol SHA-256 <code>@@DIGEST@@</code>@@MCP@@</footer>
 <script type="application/json" id="data">@@PAYLOAD@@</script>
 <script>
 "use strict";
@@ -126,6 +147,7 @@ function details(q,rs){
   if(!r)panel.append(node("span","Unavailable"));
   else{
    panel.append(node("strong",r.correct?"Pass":"Miss",r.correct?"good":"bad"),node("p",r.error?"Invalid output":show(r.answer)));
+   if(i===2 && typeof r.checked==="boolean")panel.append(node("p",r.checked?"Draft checked":"No completed draft check"));
    if(r.draft)panel.append(node("p","Draft · "+show(r.draft)));
    if(r.verification)panel.append(node("p","Replay · "+(r.verification.reason||r.verification.error)));
    const raw=node("details");raw.append(node("summary","Structured record"),node("pre",JSON.stringify(r,null,2)));panel.append(raw)}
@@ -139,7 +161,12 @@ function list(){
   const rs=replies(model.value,q),entry=node("details");
   const line=node("summary",q.id+" · "+groups[q.group]+" · "+q.question.slice(0,72)+(q.question.length>72?"…":""));
   entry.append(line);entry.ontoggle=()=>{if(entry.open&&entry.childElementCount===1)entry.append(details(q,rs))};items.append(entry)}}
-function refresh(){summary();list()}
+function refresh(){
+ const hasDrafts=questions.some(q=>replies(model.value,q)[2]?.draft);
+ for(const opt of filter.options)if(["better","worse"].includes(opt.value))opt.disabled=!hasDrafts;
+ if(filter.selectedOptions[0]?.disabled)filter.value="all";
+ summary();list()
+}
 group.add(new Option("All question types",""));
 for(const [k,v] of Object.entries(groups))group.add(new Option(v,k));
 for(const [k,v] of Object.entries(models))model.add(new Option(v,k));

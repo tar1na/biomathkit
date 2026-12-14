@@ -1,8 +1,12 @@
 # Can an agent report the right number in the right unit?
 
-[BioMathKit 2.5.0 results](../../docs/benchmark.md) · [Interactive comparison](https://tar1na.github.io/biomathkit/benchmark-explorer.html) · [Saved trial records](trials.jsonl)
+[Current results](../../docs/benchmark.md) · [Interactive comparison](https://tar1na.github.io/biomathkit/benchmark-explorer.html) · [Gemma MCP records](../mcp/gemma-2.6.1.jsonl)
 
-Only deployments completing more than 90% of the scheduled trials enter the published comparison. The threshold was applied after collection. Run `python -m benchmarks.laboratory.published` from the 2.5.0 checkout to replay the 1,798 retained trials and regenerate the public report and interactive explorer. The historical protocol lists candidate routes. Only the three qualifying deployments appear in the published data.
+Run `python -m benchmarks.laboratory.published` to regenerate the tables and explorer offline. The generator audits [the original protocol and records](trials.jsonl), keeps GPT and Claude’s 2.5.0 results and scores Gemma 4’s 2.6.1 [MCP answers](../mcp/README.md) against the same 198 shared questions. Gemma scored 16.7% alone, 74.2% with full MCP and 78.3% with the skill and draft verification. The results describe each model with its interface.
+
+## Original 2.5.0 protocol
+
+Only deployments completing more than 90% of the scheduled trials entered the comparison. The threshold was applied after collection. The 1,798 retained trials are available in [the original study](https://github.com/tar1na/biomathkit/tree/v2.5.0/benchmarks/laboratory).
 
 This 2.5 experiment uses 200 synthetic questions. No human records enter model prompts. The published 60-question benchmark is a separate experiment.
 

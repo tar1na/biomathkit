@@ -69,7 +69,7 @@ jobs:
               python3 scripts/pages_ui.py site "$TAG"
               uv run --no-project --python 3.14 --with markdown==3.11.4 --with beautifulsoup4==4.15.0 \
                 python -m scripts.site "$RUNNER_TEMP/guides"
-              cp "$RUNNER_TEMP/guides"/{start,usage,mcp,benchmark}.html site/
+              cp "$RUNNER_TEMP/guides"/{start,usage,mcp,benchmark,benchmark-explorer,verification}.html site/
             fi
             if [[ "$TAG" == v2.* ]]; then
               # Preserve published deep links and the version 1 reference.

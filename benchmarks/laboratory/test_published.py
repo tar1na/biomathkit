@@ -35,3 +35,19 @@ def test_readme_and_illustrations():
             answers["assisted"]["faithful"]
             and answers["assisted"]["calls"][0]["calculator"] == "lab-conversion"
         )
+
+
+def test_headline_scores_match_the_retained_trials():
+    from .published import ROOT, featured, headline
+
+    rows, _ = replay()
+    table = featured(rows)
+    assert [(r["n"], r["direct"], r["assisted"], r["verified"]) for r in table] == [
+        (117, 36, 89, 95),
+        (75, 21, 55, 54),
+        (57, 15, 30, 33),
+        (60, 45, 53, 58),
+        (60, 37, 60, 47),
+    ]
+    for path in (ROOT / "README.md", ROOT / "docs/benchmark.md"):
+        assert headline(rows) in path.read_text()

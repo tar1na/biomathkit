@@ -20,7 +20,7 @@ def eligible(completed):
     return completed * 100 > 90 * len(CASES) * len(ARMS)
 
 
-def results(rows):
+def cohort(rows):
     counts = Counter(r["model"] for r in rows)
     models = [m for m in MODELS if eligible(counts[m])]
     if not models:
@@ -30,6 +30,48 @@ def results(rows):
     )
     if not shared:
         raise ValueError("No shared questions")
+    return counts, models, shared
+
+
+FEATURED = {
+    "conversion": "Unit conversions",
+    "mixed_panel": "Mixed units",
+    "multi_step": "Multiple calculations",
+    "trend": "Changes over time",
+    "nutrient": "Nutrient forms",
+}
+
+
+def featured(rows):
+    """Pool only answers to questions completed in all conditions by every eligible model."""
+    _, models, shared = cohort(rows)
+    table = []
+    for group, label in FEATURED.items():
+        subset = [r for r in rows if r["model"] in models and r["id"] in shared and r["group"] == group]
+        n = len(subset) // len(ARMS)
+        table.append(
+            dict(
+                label=label,
+                n=n,
+                **{arm: sum(r["correct"] for r in subset if r["arm"] == arm) for arm in ARMS},
+            )
+        )
+    return table
+
+
+def headline(rows):
+    lines = [
+        "| Question type | AI alone | With BioMathKit | With skill and verification |",
+        "|---|---:|---:|---:|",
+    ]
+    for row in featured(rows):
+        values = [f"{100 * row[a] / row['n']:.1f}%" for a in ARMS]
+        lines.append("| " + row["label"] + " | " + " | ".join(values) + " |")
+    return "\n".join(lines)
+
+
+def results(rows):
+    counts, models, shared = cohort(rows)
     return [
         dict(
             name=LABELS.get(m, m),
@@ -62,23 +104,22 @@ def replay():
 def generate():
     rows, summary = replay()
     report = comparisons(rows)
-    intro = """# Can an AI report the right laboratory result?
+    intro = (
+        """# Can an AI report the right laboratory result?
 
-**All three qualifying models answered more questions correctly with BioMathKit.** The biggest improvement was on unit conversions. Across those questions, accuracy went from 30.8% without tools to 76.1% with tools and 81.2% with the skill and verification.
+**Unit conversion accuracy rose from 30.8% to 81.2%.** We gave GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 the same 39 conversion questions. Out of 117 answers per condition, the models got 36 right alone, 89 with BioMathKit and 95 with the skill and verification.
 
-[Inspect the questions and model replies](benchmark-explorer.html) · [Laboratory guide](laboratory.md) · [Reproduce the comparison](https://github.com/tar1na/biomathkit/tree/v2.5.0/benchmarks/laboratory)
+## Accuracy by question type
 
-## Why six decimal places?
+These five categories come from the 198 shared synthetic questions. Each percentage pools the three models’ answers. The last column includes BioMathKit, the agent skill and a draft check when possible.
 
-We asked GPT‑6.2 Sol to convert a synthetic 25-hydroxyvitamin D result of **80 nmol/L** to ng/mL. It answered **32.051282 ng/mL** on its own and **32 ng/mL** after calling BioMathKit. Under the [NIH convention](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/), divide by 2.5. The difference is small, but the extra digits suggest a precision absent from the source measurement. [Inspect trial L010](benchmark-explorer.html#L010).
+"""
+        + headline(rows)
+        + """
 
-## Same question, nearly a tenfold difference
+The extra steps helped on questions about changes over time. On nutrient forms, the models scored 100.0% with tools and 78.3% with the skill and verification. The conditions differed in more than one way, so these results cannot isolate the effect of any single step.
 
-We asked Gemma 4 to convert a synthetic creatinine result of **1.25 mg/dL** to µmol/L. In trial L007 the model reported **1,104.38 µmol/L** on its own. In a separate conversation it called `lab-conversion` with the correct analyte and units, then reported **110.5 µmol/L**.
-
-Check the arithmetic with the [CDC conversion factor](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm). Multiplying 1.25 by 88.4 gives 110.5. [Inspect both replies and the tool arguments](benchmark-explorer.html#L007).
-
-The scoring rule is strict. Some other answers missed by a small amount because they used different rounding or conversion factors. A benchmark miss alone says nothing about the clinical importance of a difference.
+[All nine categories and sample sizes](#results-by-question-type) · [Inspect individual replies](benchmark-explorer.html) · [Reproduce the comparison](https://github.com/tar1na/biomathkit/tree/v2.5.0/benchmarks/laboratory)
 
 ## Which results count?
 
@@ -89,10 +130,19 @@ Invalid model answers count as completed attempts and score as misses. Infrastru
 | Model | Completed trials |
 |---|---:|
 """
+    )
     intro += "".join(
         f"| {m['name']} | {100 * m['completed'] / (len(CASES) * len(ARMS)):.1f}% |\n" for m in summary
     )
     details = """
+## Same question, nearly a tenfold difference
+
+We asked Gemma 4 to convert a synthetic creatinine result of **1.25 mg/dL** to µmol/L. In trial L007 the model reported **1,104.38 µmol/L** on its own. In a separate conversation it called `lab-conversion` with the correct analyte and units, then reported **110.5 µmol/L**.
+
+Check the arithmetic with the [CDC conversion factor](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm). Multiplying 1.25 by 88.4 gives 110.5. [Inspect both replies and the tool arguments](benchmark-explorer.html#L007).
+
+The scoring rule is strict. Some other answers missed by a small amount because they used different rounding or conversion factors. A benchmark miss alone says nothing about the clinical importance of a difference.
+
 ## What the verifier can miss
 
 A successful replay means the proposed number agrees with the selected calculation and inputs. It cannot establish that the agent copied the original report correctly. In question L178, Gemma omitted the shared sample ID. The panel checker flagged uncertainty about whether the values came from one draw. Gemma treated the issue as an arithmetic contradiction and changed a correct answer to an incorrect one.

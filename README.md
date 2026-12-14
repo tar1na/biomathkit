@@ -21,6 +21,20 @@ For health and bioinformatics questions that depend on a calculation, [giving an
 
 BioMathKit 2.5.0 provides 95 tools for Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
 
+## Where did AI make fewer mistakes?
+
+**Unit conversion accuracy rose from 30.8% to 81.2%.** We gave GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 the same 39 unit conversions. Across the three models, correct answers increased from 36 to 89 with BioMathKit and to 95 with the agent skill and verification, out of 117 answers per condition.
+
+| Question type | AI alone | With BioMathKit | With skill and verification |
+|---|---:|---:|---:|
+| Unit conversions | 30.8% | 76.1% | 81.2% |
+| Mixed units | 28.0% | 73.3% | 72.0% |
+| Multiple calculations | 26.3% | 52.6% | 57.9% |
+| Changes over time | 75.0% | 88.3% | 96.7% |
+| Nutrient forms | 61.7% | 100.0% | 78.3% |
+
+These five categories pool answers across the three models. The last column includes BioMathKit, the agent skill and a draft check when possible. The extra steps didn’t improve every score. On nutrient forms, tools alone scored highest. [See all nine categories and sample sizes](docs/benchmark.md#results-by-question-type).
+
 **Running a local AI model?** A quantized Gemma 4 model answered 18.7% of the shared laboratory questions correctly on its own, 40.4% with BioMathKit and 45.5% with the agent skill and draft verification. You can [run the tools locally](#connect-an-ai-agent) and inspect the underlying arithmetic.
 
 [Try the interactive examples](https://biomathkit.com/#examples) with a synthetic cholesterol panel, a meal with missing fiber data or two bedtimes across midnight.
@@ -37,7 +51,7 @@ BioMathKit 2.5.0 provides 95 tools for Python, the command line, HTTP and MCP. T
 
 **Why six extra decimals?** We asked GPT‑6.2 Sol to convert a 25-hydroxyvitamin D result of 80 nmol/L into ng/mL. [GPT reported 32.051282 on its own and 32 with BioMathKit](https://tar1na.github.io/biomathkit/benchmark-explorer.html#L010). The [NIH conversion convention](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/) gives 80 ÷ 2.5 = 32. The difference is small, but the original result doesn’t support six decimal places.
 
-For unit conversions, accuracy across the three models rose from **30.8% to 76.1%** with tools. For requests that could not be converted safely, accuracy fell from **66.7% to 63.3%**. The scorer checked the number, unit and qualifier together. A reply that lost the less-than sign in a lab result failed. Differences in conversion factors and rounding can also affect scores.
+For requests that could not be converted safely, accuracy fell from **66.7% to 63.3%**. The scorer checked the number, unit and qualifier together. A reply that lost the less-than sign in a lab result failed. Differences in conversion factors and rounding can also affect scores.
 
 The third condition combined the agent skill with an automatic draft check. Of 478 drafts that could be checked, one changed from wrong to right and one from right to wrong. Always compare the submitted inputs with the original report. The benchmark cannot establish clinical validity.
 

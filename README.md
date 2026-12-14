@@ -19,7 +19,7 @@ People use AI to make sense of lab results, food logs and wearable data. But an 
 
 For health and bioinformatics questions that depend on a calculation, [giving an AI access to a dedicated calculator can improve accuracy](https://pubmed.ncbi.nlm.nih.gov/40097720/). [Connect your AI to BioMathKit](#connect-an-ai-agent) and ask it to run the numbers, show the inputs and units, and name the equation it used. You can then reproduce the result yourself.
 
-BioMathKit 2.5.0 provides 95 tools for Python, the command line, HTTP and MCP. The calculations run offline. Each result includes the method revision, references and warnings.
+BioMathKit 2.6.0 provides 95 calculators for Python, the command line, HTTP and MCP. The default MCP interface groups them into 18 tools. For the individual tool names from 2.5.0, use `biomathkit mcp --mode full`. The calculations run offline. Each result includes the method revision, references and warnings.
 
 ## Where did AI make fewer mistakes?
 
@@ -41,7 +41,7 @@ These five categories pool answers across the three models. The last column incl
 
 ## How often did calculator access improve the answer?
 
-**All three models answered more questions correctly with BioMathKit.** We tested 200 synthetic laboratory questions in three conditions. Only models that completed **more than 90%** of their 600 scheduled trials qualified. Each score below uses the same 198 questions with all three conditions recorded for every qualifying model.
+**All three models answered more questions correctly with BioMathKit.** The 2.5.0 study tested 200 synthetic laboratory questions in three conditions. It predates the new MCP layouts. Only models that completed **more than 90%** of their 600 scheduled trials qualified. Each score below uses the same 198 questions with all three conditions recorded for every qualifying model.
 
 | Model | AI alone | With BioMathKit | With BioMathKit, skill and verification | Completion |
 |---|---:|---:|---:|---:|
@@ -130,7 +130,7 @@ The verifier recomputes the original equation. It can catch a reporting mistake 
 In Terminal, install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don’t already have it. On a Mac with Homebrew, run `brew install uv`. For macOS or Linux without Homebrew, use the [standalone installer](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer). Open a new terminal, then run
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.5.0"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.0"
 biomathkit verify
 ```
 
@@ -147,7 +147,7 @@ winget install --id astral-sh.uv -e
 Reopen PowerShell, then run
 
 ```powershell
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.5.0"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.0"
 biomathkit verify
 ```
 
@@ -168,7 +168,7 @@ To explore the HTTP API, run `biomathkit serve` and open [the interactive docume
 For Python code or the [notebook examples](examples/biomathkit-tour.ipynb), install the [package](https://pypi.org/project/biomathkit/) in your project’s own Python 3.12–3.14 environment. The isolated uv tool installation does not make the library importable in a notebook.
 
 ```sh
-python -m pip install "biomathkit==2.5.0" tzdata
+python -m pip install "biomathkit==2.6.0" tzdata
 biomathkit verify
 ```
 
@@ -448,23 +448,23 @@ answer = calculate(
 print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
 ```
 
-The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.5.0** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.6.0** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
 
 For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](docs/methods.md#optional-reference-files).
 
 </details>
 
-For constrained planning, install `python -m pip install "biomathkit[optimization]==2.5.0"` and try the [minimum-cost example](docs/audit.md#optimization).
+For constrained planning, install `python -m pip install "biomathkit[optimization]==2.6.0"` and try the [minimum-cost example](docs/audit.md#optimization).
 
 ## Use the HTTP API
 
-From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.5.0) includes the tested deployment kit for AMD64 and ARM64.
+From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.6.0) includes the tested deployment kit for AMD64 and ARM64.
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install "biomathkit[api]==2.5.0"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install "biomathkit[api]==2.6.0"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 
@@ -535,24 +535,20 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 [Install BioMathKit](#install-biomathkit-for-mcp) · [Codex](#codex) · [Claude](#claude) · [Grok Build](#grok-build) · [Test a calculation](#mcp-examples)
 
-### Preview grouped tools from the checkout
+### Choose an MCP layout
 
-The source version advertises **18 MCP tools covering all 95 calculators**. Each domain lists its methods and fields up front. For example, call `calculate_lipids` with `method="lipid_panel"` and the panel under `inputs`. Use `find_calculator` for exact schemas and age-specific options. No search is needed when you know the method.
+BioMathKit 2.6.0 advertises **18 MCP tools covering all 95 calculators**. Each domain lists its methods and fields up front. For example, call `calculate_lipids` with `method="lipid_panel"` and the panel under `inputs`. Use `find_calculator` for exact schemas and age-specific options. No search is needed when you know the method.
 
-```sh
-uv run --locked --extra mcp biomathkit mcp
-```
-
-For **direct access to all 95 individual tools**, add `--mode full` or `--model full`. To start with fewer tools, use `--mode compact` (five tools) or `--mode search` (two). [See the mode guide and examples](docs/mcp.md#choose-a-tool-layout).
+**Upgrading an existing client?** To keep direct access to all 95 individual tools, change the server arguments from `["mcp"]` to `["mcp", "--mode", "full"]`. The command is `biomathkit mcp --mode full`. The spelling `--model full` works too. Restart your client after a change. For smaller tool lists use `--mode compact` (five tools) or `--mode search` (two). [See the mode guide](docs/mcp.md#choose-a-tool-layout) and [the four-mode pilot](benchmarks/mcp/README.md).
 
 ### Install BioMathKit for MCP
 
-The published 2.5.0 package below exposes 95 individual tools through the Model Context Protocol (MCP). The client starts a local process when it needs one. You don’t need Docker, a web server or a BioMathKit API key.
+The Model Context Protocol (MCP) lets your agent call BioMathKit on your computer. The client starts a local process when it needs one. You don’t need Docker, a web server or a BioMathKit API key.
 
-**Already installed with the MCP extra?** Skip to [Codex](#codex), [Claude](#claude) or [Grok Build](#grok-build). Otherwise, install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. On macOS with Homebrew run `brew install uv`. In Windows PowerShell run `winget install --id astral-sh.uv -e`. Open a new terminal and run these commands on either platform or Linux.
+**Already on 2.6.0 with the MCP extra?** Skip to [Codex](#codex), [Claude](#claude) or [Grok Build](#grok-build). Otherwise, install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. On macOS with Homebrew run `brew install uv`. In Windows PowerShell run `winget install --id astral-sh.uv -e`. Open a new terminal and run these commands on either platform or Linux.
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.5.0"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.0"
 biomathkit verify
 ```
 
@@ -599,7 +595,7 @@ grok mcp add biomathkit -- biomathkit mcp
 grok mcp doctor biomathkit
 ```
 
-Look for **handshake OK** and **95 tools discovered**. Start a new `grok` session and try the example below.
+Look for **handshake OK** and **18 tools discovered** by default, or **95** in full mode. Start a new `grok` session and try the example below.
 
 ### Desktop JSON
 
@@ -624,15 +620,15 @@ Your AI client or model provider may still store prompts and tool calls. Keep pe
 
 ### MCP examples
 
-These prompts use 2.5.0 or full mode. For grouped mode, use `convert_lab_units` with method `lab_conversion` and `calculate_lipids` with method `lipid_panel`.
+These prompts use grouped mode. In full mode use `lab_conversion` and `lipid_panel` directly.
 
-> Use `lab_conversion` to convert a synthetic creatinine result of 1.1 mg/dL to µmol/L. Use `verify_answer` on the original inputs and your proposed number. Include the unit, method revision and warnings.
+> Use `convert_lab_units` with method `lab_conversion` to convert a synthetic creatinine result of 1.1 mg/dL to µmol/L. Use `verify_answer` on the original inputs and your proposed number. Include the unit, method revision and warnings.
 
 Look for a real tool call in the client. The synthetic input should return **97.24 µmol/L** in `result.observation.value` and `result.observation.unit`. If you only see a text answer, inspect the tool log.
 
 Try a second example with the [local MCP tools](docs/mcp.md).
 
-> Call `lipid_panel` three times with the same synthetic fasting sample. Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL. Use `martin-hopkins`, `sampson` and `friedewald` in turn. Show the estimated LDL, equation and method version for each call. Include the warnings from the tool.
+> Call `calculate_lipids` with method `lipid_panel` three times with the same synthetic fasting sample. Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL. Use `martin-hopkins`, `sampson` and `friedewald` in turn. Show the estimated LDL, equation and method version for each call. Include the warnings from the tool.
 
 #### Add the optional BioMathKit skill
 

@@ -90,7 +90,7 @@ def results(rows):
 
 def replay():
     check()
-    spec = json.dumps(protocol(), ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    spec = json.dumps(protocol(version="2.5.0"), ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     if hashlib.sha256(spec.encode()).hexdigest() != DIGEST:
         raise ValueError("Use the frozen 2.5.0 checkout to replay this benchmark")
     rows = [json.loads(line) for line in TRIALS.read_text().splitlines()]

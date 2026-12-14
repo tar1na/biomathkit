@@ -2,7 +2,7 @@
 
 Start with the method's population and required units. The [catalog](index.html) includes synthetic results, equations, source links and JSON Schema. [OpenAPI](openapi.json) describes the shared deployment. The [input guide](audit.md) covers food, time series and optimization. See [verification](verification.md) for reproducible checks.
 
-A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 2.5.0 has automated software tests. It has not undergone independent scientific review or clinical validation.
+A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 2.6.0 has automated software tests. It has not undergone independent scientific review or clinical validation.
 
 See [working with laboratory results](laboratory.md) for specimen, unit, age, uncertainty and reporting conventions.
 

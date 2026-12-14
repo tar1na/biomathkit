@@ -112,7 +112,7 @@ def sample_cases():
     return result
 
 
-def protocol():
+def protocol(*, version=__version__):
     return dict(
         models=MODELS,
         arms=ARMS,
@@ -120,7 +120,7 @@ def protocol():
         system=SYSTEM,
         skill=SKILL,
         tools=TOOLS,
-        version=__version__,
+        version=version,
         max_tokens=4096,
         seed=250,
         order=[c["id"] for c in sample_cases()],

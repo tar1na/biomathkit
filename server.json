@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.tar1na/biomathkit",
   "title": "BioMathKit",
-  "description": "Run 95 local health, nutrition, growth and sleep calculations with sources, units and warnings.",
+  "description": "Run 95 local health calculators through 18 grouped MCP tools or choose direct access in full mode.",
   "repository": {
     "url": "https://github.com/tar1na/biomathkit",
     "source": "github"
   },
   "websiteUrl": "https://biomathkit.com/",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "icons": [
     {"src": "https://biomathkit.com/assets/brand/symbol-light.svg", "mimeType": "image/svg+xml", "theme": "light", "sizes": ["any"]},
     {"src": "https://biomathkit.com/assets/brand/symbol-dark.svg", "mimeType": "image/svg+xml", "theme": "dark", "sizes": ["any"]}
@@ -18,7 +18,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "biomathkit",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {"type": "named", "name": "--python", "value": "3.13"},

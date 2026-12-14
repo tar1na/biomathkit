@@ -1,6 +1,10 @@
-# Scientific verification for 2.5.0
+# Scientific verification for 2.6.0
 
-This version includes 95 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. The [release record](../release-review.json) records the owner’s decision to publish 2.5.0 without independent scientific review. These software tests do not establish clinical validity.
+This version includes 95 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. The [release record](../release-review.json) records the owner’s decision to publish 2.6.0 without independent scientific review. These software tests do not establish clinical validity.
+
+## MCP compatibility
+
+We started each MCP layout over standard input and output and exercised all 95 calculators and eight additional examples. All 103 structured responses per launch matched the Python API. The default launch and explicit grouped mode listed the same 18 tools. Both spellings of full mode listed 95. Compact and search listed five and two respectively. See [the layout guide](mcp.md) and [the separate local Gemma pilot](../benchmarks/mcp/README.md). The earlier laboratory benchmark used the 2.5.0 protocol.
 
 ## Comparisons
 

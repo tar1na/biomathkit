@@ -69,7 +69,7 @@ jobs:
           uv run --no-sync python scripts/check_metadata.py "$stage"
           git archive --prefix=biomathkit-source/ -o "$stage/source-$GITHUB_SHA.tar.gz" "$GITHUB_SHA"
           tar -czf "$stage/website.tar.gz" -C "$RUNNER_TEMP/site" .
-          cp docs/{api.md,openapi.json,methods.md,audit.md,evidence.json,verification.md,benchmark.md,benchmark-explorer.html,laboratory.md} CHANGELOG.md "$RUNNER_TEMP/verification.json" "$stage"
+          cp docs/{api.md,openapi.json,methods.md,audit.md,evidence.json,verification.md,benchmark.md,benchmark-explorer.html,laboratory.md,mcp.md} CHANGELOG.md "$RUNNER_TEMP/verification.json" "$stage"
           (cd "$stage" && sha256sum ./* > SHA256SUMS)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -218,7 +218,7 @@ jobs:
           python-version: '3.14'
       - env:
           IMAGE: ${{ needs.publish.outputs.image }}
-          BIOMATHKIT_PREVIOUS_IMAGE: ghcr.io/tar1na/biomathkit@sha256:e108c9fcdeb552734bf70a6a4f9e3131cd62a5f6566aac25767c0654e3e9f65d
+          BIOMATHKIT_PREVIOUS_IMAGE: ghcr.io/tar1na/biomathkit@sha256:ed238414e4c4fdc3660077803e4163eda436894edfe86af428d2de6a3038f246
         run: |
           docker pull "$IMAGE"
           uv run --locked python scripts/deployment.py --image "$IMAGE" --out "$RUNNER_TEMP/kit"

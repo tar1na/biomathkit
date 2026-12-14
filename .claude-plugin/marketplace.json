@@ -7,7 +7,7 @@
     {
       "name": "biomathkit",
       "source": "./plugin",
-      "description": "Use BioMathKit's 95 local calculation tools from Claude Code. Requires uv."
+      "description": "Use 95 local calculators through 18 grouped MCP tools in Claude Code. Requires uv."
     }
   ],
   "description": "Local calculator tools for BioMathKit, maintained by Teemu Arina."

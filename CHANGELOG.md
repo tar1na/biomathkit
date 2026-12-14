@@ -1,3 +1,19 @@
+# BioMathKit 2.6.0
+
+BioMathKit 2.6.0 groups 95 calculators into 18 MCP tools. Each domain advertises its methods and input fields before the first call.
+
+**Existing MCP clients** can keep all 95 individual names by launching `biomathkit mcp --mode full` or using `["mcp", "--mode", "full"]` as the server arguments. The alias `--model full` also works. Compact and search modes expose five and two tools.
+
+- Find calculators by purpose, acronym, age or population. Inspect exact schemas and eligibility before supplying measurements.
+- Use FastMCP 4.2.9 or newer in the 4.x series with validation error redaction.
+- The calculation methods, reference files and Python and HTTP interfaces are unchanged from 2.5.0.
+
+Install or update with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.0"`. Restart the client after updating.
+
+[Migration guide](https://tar1na.github.io/biomathkit/mcp.html) · [Local model comparison](https://github.com/tar1na/biomathkit/tree/v2.6.0/benchmarks/mcp) · [Software verification](https://tar1na.github.io/biomathkit/verification.html)
+
+For research and education. This release has not undergone independent scientific review or clinical validation.
+
 # BioMathKit 2.5.0
 
 Install with `python -m pip install "biomathkit==2.5.0"`. The release adds 21 tools for a total of 95. See the [laboratory benchmark](docs/benchmark.md) for the comparison of three models across 198 shared questions.

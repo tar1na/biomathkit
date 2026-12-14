@@ -6,13 +6,9 @@ BioMathKit is a local [Model Context Protocol](https://modelcontextprotocol.io/)
 
 ## Choose a tool layout
 
-**Source preview.** The checkout groups all 95 calculators into 18 visible tools by default. Its optional MCP extra requires FastMCP 4.2.9 or later in the 4.x series. An earlier SDK configuration echoed an invalid argument in the tool error during testing. Published BioMathKit 2.5.0 still exposes 95 tools and does not accept the new mode flags. To try the preview without replacing an installation, start the server from the checkout with uv.
+BioMathKit 2.6.0 groups all 95 calculators into **18 visible tools** by default. It requires FastMCP 4.2.9 or later in the 4.x series. The installation commands below include this dependency.
 
-```sh
-uv run --locked --extra mcp biomathkit mcp --mode grouped
-```
-
-For a client that starts the process from another directory, use `uv` as the command and pass `run`, `--directory`, the absolute checkout path, `--locked`, `--extra`, `mcp`, `biomathkit`, `mcp`, `--mode`, and the mode as separate arguments. The process waits for input when run manually. Restart the client after changing modes.
+**Upgrading from 2.5.0?** For clients that already call `bmi`, `lipid_panel` or other individual tools, keep the old names by setting the command to `biomathkit` and the arguments to `["mcp", "--mode", "full"]`. The default grouped layout uses different tool names and an explicit method. Restart the client and refresh its tool list after changing versions or modes.
 
 | Mode | Visible tools | How the agent calls a calculator |
 |---|---:|---|
@@ -21,7 +17,7 @@ For a client that starts the process from another directory, use `uv` as the com
 | `compact` | 5 | Use `find_calculator`, `describe_calculator` and `calculate`. Single lab conversions and answer verification also have dedicated tools. |
 | `search` | 2 | Find a registered calculator, then use `calculate` with its ID and inputs. |
 
-Use `biomathkit mcp --mode full` or the equivalent spelling `biomathkit mcp --model full` after installing the preview. The layouts change discovery only. They are not access controls. Every layout can run the same calculators, subject to the same input requirements, reference files and optional dependencies.
+Use `biomathkit mcp --mode full` or the equivalent spelling `biomathkit mcp --model full` after installation. For a CLI registration, append the flag to the server command, for example `codex mcp add biomathkit -- biomathkit mcp --mode full`. A server started manually waits for messages on standard input. The layouts change discovery only. They are not access controls. Every layout can run the same calculators, subject to the same input requirements, reference files and optional dependencies.
 
 For a limited comparison of tool selection, input accuracy, final numbers, latency and token use, see the [four-mode pilot](../benchmarks/mcp/README.md). Full mode gave the highest final-number accuracy in that single-model run. The two search-based layouts used the fewest prompt tokens.
 
@@ -87,7 +83,14 @@ Use the returned `tool`, copy the key-value pairs in `selectors` directly into i
 
 ## Install once
 
-The commands below install BioMathKit 2.5.0 with 95 local tools. See [the laboratory benchmark](benchmark.md) for examples of what an agent can get wrong after a tool call.
+For a previous installation made with `uv tool install`, update the pinned package and keep any extras you use. This example includes the API and MCP extras.
+
+```sh
+uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.0"
+biomathkit version
+```
+
+The commands below install BioMathKit 2.6.0 with 18 grouped tools. See [the laboratory benchmark](benchmark.md) for examples of what an agent can get wrong after a tool call.
 
 Choose one operating system and one client below. The commands use [uv](https://docs.astral.sh/uv/getting-started/installation/) to manage Python and a separate environment for BioMathKit. Installation requires a network connection. The installed calculator runs offline with the data available on your machine.
 
@@ -102,7 +105,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 Start a new Terminal window and run the following. On Intel Macs, see [Troubleshooting](#troubleshooting) if the first install takes several minutes.
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.5.0"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.0"
 biomathkit verify
 command -v biomathkit
 ```
@@ -120,12 +123,12 @@ winget install --id astral-sh.uv -e
 Reopen PowerShell before continuing. Use the quotes around the package name.
 
 ```powershell
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.5.0"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.0"
 biomathkit verify
 (Get-Command biomathkit).Source
 ```
 
-The final line prints the full path to `biomathkit.exe`. BioMathKit 2.5.0 includes `tzdata` on Windows so [Python can resolve named time zones](https://docs.python.org/3/library/zoneinfo.html#data-sources) such as Europe/Tallinn. If your client runs inside WSL, install BioMathKit in that Linux environment and use its Linux executable path.
+The final line prints the full path to `biomathkit.exe`. BioMathKit 2.6.0 includes `tzdata` on Windows so [Python can resolve named time zones](https://docs.python.org/3/library/zoneinfo.html#data-sources) such as Europe/Tallinn. If your client runs inside WSL, install BioMathKit in that Linux environment and use its Linux executable path.
 
 ### Check the installation
 
@@ -262,7 +265,7 @@ grok mcp add biomathkit -- biomathkit mcp
 grok mcp doctor biomathkit
 ```
 
-Look for a successful handshake and **95 tools discovered**. Use `grok mcp list` to check for duplicates or `grok mcp remove biomathkit` to remove the entry. Manual configuration in `~/.grok/config.toml` uses the same TOML block as Codex.
+Look for a successful handshake and **18 tools discovered** by default or **95** in full mode. Use `grok mcp list` to check for duplicates or `grok mcp remove biomathkit` to remove the entry. Manual configuration in `~/.grok/config.toml` uses the same TOML block as Codex.
 
 ### Agents Window and Cursor
 
@@ -285,7 +288,7 @@ The terminal can also read Cursor settings. Check for an existing entry before a
 
 Try this in a fresh conversation. The values are synthetic.
 
-> Use the BioMathKit bmi tool for a 35-year-old adult, 175 cm tall and weighing 70 kg. Show the original JSON result, the method version and any warnings.
+> Use BioMathKit’s calculate_body_composition tool with method bmi for a 35-year-old adult, 175 cm tall and weighing 70 kg. Show the original JSON result, the method version and any warnings.
 
 Look for a real tool invocation. Compare `result.bmi_kg_m2` with the terminal example. If the agent only gives prose, check the tool log before relying on the answer. A tool can run successfully and the model can still [report a different number](https://biomathkit.com/articles/when-claude-reported-6-9).
 
@@ -294,7 +297,7 @@ Look for a real tool invocation. Compare `result.bmi_kg_m2` with the terminal ex
 For an isolated launch without a persistent tool installation, use this command in an MCP client. It also works as a first-run test in a terminal. The process waits for input until the client disconnects or you press Ctrl+C.
 
 ```sh
-uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==2.5.0 mcp
+uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==2.6.0 mcp
 ```
 
 The base package leaves the MCP dependency optional. Keep the `--with` argument. The first launch downloads dependencies and may exceed the client timeout. To prepare the environment, run the same command with `verify` in place of `mcp` first.
@@ -306,7 +309,7 @@ The base package leaves the MCP dependency optional. Keep the `--with` argument.
 | Command not found | Run `uv tool update-shell` and open a new terminal. Check `uv tool dir --bin`. Use an absolute executable path in a desktop app. |
 | macOS builds a dependency | On Intel Macs, a dependency such as [cryptography](https://cryptography.io/en/latest/installation/) may need a source build. Install Apple’s command line tools with `xcode-select --install` if missing. With Homebrew install `brew install rust openssl@3 pkgconf`. Set `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and retry. |
 | A blank terminal after starting MCP | Stdio is waiting for a client. Stop it with Ctrl+C and let the client start its own process. |
-| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==2.5.0"`. Restart the client. |
+| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==2.6.0"`. Restart the client. |
 | A method needs a reference file | Follow the [optional data guide](methods.md#optional-reference-files). Set `BIOMATHKIT_DATA_DIR` to the verified folder in the MCP client’s server environment. A desktop app may not inherit shell variables. |
 | A client shows only some tools | Check its tool limits, permissions and server selection. Try the BMI tool first. |
 | The Python import fails | uv tools live outside your notebook’s Python environment. Install BioMathKit in the interpreter that runs your code. |
@@ -349,7 +352,7 @@ If your client can render a structured response directly, show that object along
 
 ## Tool requests
 
-Use the standard `tools/list` operation to discover input schemas. With 2.5.0 or preview **full mode**, individual tool names correspond to the [calculator IDs](calculators.md) with underscores replacing hyphens. Each takes a single object named `inputs`. See [the grouped example](#make-a-direct-call) for the new layout.
+Use the standard `tools/list` operation to discover input schemas. With 2.5.0 or 2.6.0 in **full mode**, individual tool names correspond to the [calculator IDs](calculators.md) with underscores replacing hyphens. Each takes a single object named `inputs`. See [the grouped example](#make-a-direct-call) for the new layout.
 
 ```json
 {"name":"bmi","arguments":{"inputs":{"age_years":35,"weight_kg":70,"height_cm":175}}}

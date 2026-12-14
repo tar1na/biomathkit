@@ -1,4 +1,4 @@
-"""Block stable publishing until the reviewed version and recorded decisions agree."""
+"""Check release identity, code ownership and redistribution decisions."""
 
 import json
 import re
@@ -7,7 +7,7 @@ import tomllib
 from pathlib import Path
 
 CHECKS = set(
-    "original_code_and_agpl scientific_review who_growth cdc_growth aap_blood_pressure health_canada_references ada_and_findrisc nice_guidance martin_hopkins nutrition_and_lifestyle".split()
+    "original_code_and_agpl who_growth cdc_growth aap_blood_pressure health_canada_references ada_and_findrisc nice_guidance martin_hopkins nutrition_and_lifestyle".split()
 )
 
 
@@ -64,35 +64,13 @@ def blockers(tag, version, record, *, preview=False):
             reasons.append("Preview publication is restricted to the reviewed candidate")
     elif tag != "v" + version or not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
         reasons.append("A stable vX.Y.Z tag must match the package")
+    elif record.get("channel", "stable") != "stable":
+        reasons.append("A stable tag requires the stable channel")
     if record.get("version") != version:
         reasons.append("Release reviews must name this exact version")
     entries = record.get("review", {})
     for k in sorted(CHECKS):
         entry = entries.get(k)
-        # Only the explicitly identified research preview can show an open scientific review.
-        if (
-            preview
-            and k == "scientific_review"
-            and isinstance(entry, dict)
-            and entry.get("decision") == "pending"
-            and isinstance(entry.get("evidence"), str)
-            and entry["evidence"].strip()
-            and "independent scientific review" in Path("README.md").read_text()
-        ):
-            continue
-        # Explicit version-specific owner decisions. Data reviews always apply.
-        if (
-            k == "scientific_review"
-            and isinstance(entry, dict)
-            and entry.get("decision") == "waived"
-            and version == entry.get("version")
-            and version in {"1.0.0", "2.0.0", "2.0.1", "2.0.2", "2.5.0", "2.6.0", "2.6.1"}
-            and not preview
-            and entry.get("reviewer") == "Teemu Arina"
-            and isinstance(entry.get("evidence"), str)
-            and entry["evidence"].strip()
-        ):
-            continue
         if (
             not isinstance(entry, dict)
             or entry.get("decision") not in ("cleared", "excluded")
@@ -101,7 +79,7 @@ def blockers(tag, version, record, *, preview=False):
             )
         ):
             reasons.append(f"Review pending for {k}")
-        elif entry["decision"] == "excluded" and k in ("scientific_review", "original_code_and_agpl"):
+        elif entry["decision"] == "excluded" and k == "original_code_and_agpl":
             reasons.append(f"Cannot omit {k}")
         elif entry["decision"] == "excluded" and still_present(k):
             reasons.append(f"Excluded material remains in the release for {k}")

@@ -1,6 +1,6 @@
 # Calculator index
 
-Generated for BioMathKit 2.6.1 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 2.6.2 from the registered methods and [OpenAPI](openapi.json).
 
 [HTTP guide](api.md) · [Scientific conventions](methods.md) · [Bibliography](references.md)
 

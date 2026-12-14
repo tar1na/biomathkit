@@ -1,3 +1,18 @@
+# BioMathKit 2.6.2
+
+The MCP tools now explain how to choose a supplement calculation and when to check a reported answer.
+
+- `calculate_supplements` distinguishes EU label salt from pure sodium chloride and explains how missing amounts and upper limits affect a result.
+- `verify_answer` points to the right tool for a fresh lipid calculation in grouped, full and compact modes. It also explains when a numeric match leaves the unit unchecked.
+- The laboratory benchmark explorer includes the saved full MCP results and keyboard-accessible filters. The study used 2.6.1.
+- The 95 calculation methods and reference files are unchanged from 2.6.1.
+
+Update with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"` and restart your MCP client.
+
+[MCP guide](https://tar1na.github.io/biomathkit/mcp.html) · [Benchmark](https://tar1na.github.io/biomathkit/benchmark.html) · [Software verification](https://tar1na.github.io/biomathkit/verification.html)
+
+For research and education. This release has not undergone independent scientific review or clinical validation.
+
 # BioMathKit 2.6.1
 
 Agents can now see how to choose a calculation, which units to supply and how to interpret warnings before making a call.

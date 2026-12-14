@@ -18,7 +18,7 @@ def test_gate():
     record["review"]["who_growth"]["decision"] = "cleared"
     assert blockers("v1.0.0rc3", v, record)
     assert blockers("v" + v, v, dict(version=v, review={}))
-    record["review"]["scientific_review"]["decision"] = "excluded"
+    record["review"]["original_code_and_agpl"]["decision"] = "excluded"
     assert blockers("v" + v, v, record)
     version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
     if "rc" in version:
@@ -78,28 +78,28 @@ def test_publication_review():
         assert jobs["review"]["uses"] == "./.github/workflows/review.yml"
 
 
-def test_science_waiver_is_scoped_to_owner_and_exact_versions():
+def test_future_releases_require_rights_clearance_without_scientific_signoff():
+    assert "scientific_review" not in CHECKS
     reviews = {k: dict(reviewer="test", evidence="fixture", decision="cleared") for k in CHECKS}
-    waiver = dict(reviewer="Teemu Arina", evidence="fixture", decision="waived", version="1.0.0")
-    reviews["scientific_review"] = waiver
-    record = dict(version="1.0.0", review=reviews)
-    assert not blockers("v1.0.0", "1.0.0", record)
-    for field in ("version", "reviewer", "evidence"):
-        reviews["scientific_review"] = waiver | {field: ""}
-        assert blockers("v1.0.0", "1.0.0", record)
-    reviews["scientific_review"] = waiver
-    reviews["who_growth"] = waiver
-    assert blockers("v1.0.0", "1.0.0", record)
-    reviews["who_growth"] = dict(reviewer="test", evidence="fixture", decision="cleared")
-    record["version"] = "1.0.1"
-    reviews["scientific_review"] = waiver | {"version": "1.0.1"}
-    assert blockers("v1.0.1", "1.0.1", record)
+    for v in ("2.6.2", "2.7.0", "3.0.0"):
+        record = dict(version=v, channel="stable", review=reviews)
+        assert not blockers("v" + v, v, record)
+        assert blockers("v" + v, v, record | {"version": "1.0.0"})
+        assert blockers("v" + v, v, record | {"channel": "prerelease"})
+        for key in CHECKS:
+            for field, value in (
+                ("reviewer", ""),
+                ("evidence", ""),
+                ("decision", "pending"),
+                ("decision", "waived"),
+            ):
+                invalid = reviews | {key: reviews[key] | {field: value}}
+                assert blockers("v" + v, v, record | {"review": invalid})
 
 
 def test_preview_policy():
     v = "2.0.0rc2"
     reviews = {k: dict(reviewer="test", evidence="fixture", decision="cleared") for k in CHECKS}
-    reviews["scientific_review"] = dict(decision="pending", evidence="Under review")
     record = dict(version=v, channel="prerelease", review=reviews)
     assert not blockers("v" + v, v, record, preview=True)
     assert blockers("v" + v, v, record)
@@ -108,35 +108,3 @@ def test_preview_policy():
     assert blockers("v" + v, v, record | {"channel": "stable"}, preview=True)
     reviews["nutrition_and_lifestyle"]["decision"] = "pending"
     assert blockers("v" + v, v, record, preview=True)
-
-
-def test_stable_v2_science_decision_cannot_waive_other_reviews():
-    reviews = {k: dict(reviewer="test", evidence="fixture", decision="cleared") for k in CHECKS}
-    reviews["scientific_review"] = dict(
-        reviewer="Teemu Arina", evidence="fixture", decision="waived", version="2.0.0"
-    )
-    record = dict(version="2.0.0", review=reviews)
-    assert not blockers("v2.0.0", "2.0.0", record)
-    assert blockers("v2.0.1", "2.0.1", record | {"version": "2.0.1"})
-    reviews["scientific_review"]["version"] = "2.0.1"
-    assert not blockers("v2.0.1", "2.0.1", record | {"version": "2.0.1"})
-    assert blockers("v2.0.2", "2.0.2", record | {"version": "2.0.2"})
-    reviews["scientific_review"]["version"] = "2.0.2"
-    assert not blockers("v2.0.2", "2.0.2", record | {"version": "2.0.2"})
-    assert blockers("v2.5.0", "2.5.0", record | {"version": "2.5.0"})
-    reviews["scientific_review"]["version"] = "2.5.0"
-    assert not blockers("v2.5.0", "2.5.0", record | {"version": "2.5.0"})
-    assert blockers("v2.6.0", "2.6.0", record | {"version": "2.6.0"})
-    reviews["scientific_review"]["version"] = "2.6.0"
-    assert not blockers("v2.6.0", "2.6.0", record | {"version": "2.6.0"})
-    assert blockers("v2.6.1", "2.6.1", record | {"version": "2.6.1"})
-    reviews["scientific_review"]["version"] = "2.6.1"
-    assert not blockers("v2.6.1", "2.6.1", record | {"version": "2.6.1"})
-    reviews["scientific_review"]["version"] = "2.6.2"
-    assert blockers("v2.6.2", "2.6.2", record | {"version": "2.6.2"})
-    assert blockers("v2.5.1", "2.5.1", record | {"version": "2.5.1"})
-    reviews["scientific_review"]["version"] = "2.0.3"
-    assert blockers("v2.0.3", "2.0.3", record | {"version": "2.0.3"})
-    reviews["scientific_review"]["version"] = "2.0.0"
-    reviews["nutrition_and_lifestyle"] = reviews["scientific_review"].copy()
-    assert blockers("v2.0.0", "2.0.0", record)

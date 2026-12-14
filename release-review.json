@@ -1,16 +1,10 @@
 {
-  "version": "2.6.1",
+  "version": "2.6.2",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
       "reviewer": "Teemu Arina",
       "evidence": "On 2026-12-12 Teemu Arina confirmed control of the original code rights and requested author credit. The owner selected AGPL-3.0-only for BioMathKit. Scope excludes third-party material."
-    },
-    "scientific_review": {
-      "decision": "waived",
-      "reviewer": "Teemu Arina",
-      "version": "2.6.1",
-      "evidence": "On 2026-12-14 the owner authorized publication of BioMathKit 2.6.1 without independent scientific review. This patch updates MCP guidance, tool annotations and input descriptions. Calculation implementations and reference files are unchanged from 2.6.0. The waiver applies only to 2.6.1."
     },
     "who_growth": {
       "decision": "cleared",

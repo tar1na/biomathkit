@@ -145,3 +145,41 @@
 [data-slot="select-item"] {
   border-radius: 4px;
 }
+.bench-field {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+.bench-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.bench-field [data-slot="select-trigger"],
+.bench-field [data-slot="input"] {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  line-height: 1.35;
+  border-style: solid;
+  font-family: inherit;
+  color: var(--text);
+  border-radius: 5px;
+  background-color: var(--paper);
+  text-align: left;
+  white-space: normal;
+}
+.bench-field [data-slot="select-trigger"] {
+  cursor: pointer;
+}
+.bench-field [data-slot="input"] {
+  appearance: none;
+}
+.bench-field svg {
+  display: block;
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .bench-field [data-slot] {
+    font-size: 16px;
+  }
+}

@@ -1,4 +1,4 @@
-"""Rescore the saved Gemma 4 MCP answers using the two published question sets."""
+"""Rescore the saved MCP answers using the two published question sets."""
 
 import hashlib
 import json
@@ -71,3 +71,41 @@ def layout_scores(records):
         )
         for mode in MODES
     ]
+
+
+CLOUD_RECORDS = RECORDS.with_name("cloud-2.6.1.jsonl")
+CLOUD_DIGEST = "7b0df3aea068294bd6f80fd5c1672b81d2b511c51678d758282030053c5ffc1b"
+ROUTES = {"claude-opus-5-5": "claude-opus-5-5", "gpt-6.2-sol": "openai/gpt-6.2-sol"}
+
+
+def cloud_results(shared):
+    """Require one direct and two full MCP answers per model and shared question."""
+    data = CLOUD_RECORDS.read_bytes()
+    if hashlib.sha256(data).hexdigest() != CLOUD_DIGEST:
+        raise ValueError("Unexpected cloud MCP trial data")
+    labs = {c["id"]: c for c in CASES if c["id"] in shared}
+    required = {
+        (model, key, arm)
+        for model in ROUTES
+        for key in labs
+        for arm in ("direct", "assisted", "verified")
+    }
+    records = []
+    for line in data.splitlines():
+        row = json.loads(line)
+        model, key, arm = row["model"], row["id"], row["arm"]
+        if (model, key, arm) not in required or row["route"] != ROUTES[model]:
+            raise ValueError("Unexpected model, route or duplicate trial")
+        required.remove((model, key, arm))
+        if row["mode"] != (None if arm == "direct" else "full") or (arm == "direct" and row["calls"]):
+            raise ValueError("Wrong tool interface")
+        if row["checked"] and arm != "verified":
+            raise ValueError("Unexpected draft check")
+        if row["error"] and row["answer"] is not None:
+            raise ValueError("Invalid trial contains an answer")
+        question = labs[key]
+        row.update(group=question["group"], **score(question["expected"], row["answer"]))
+        records.append(row)
+    if required:
+        raise ValueError("Missing full MCP trial")
+    return records

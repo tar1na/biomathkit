@@ -1,34 +1,34 @@
 # Can an AI report the right laboratory result?
 
-**Unit conversion accuracy rose from 30.8% to 100.0%.** Each model answered 39 synthetic unit conversions. Across 117 answers per condition, the three models got 36 right alone, 111 with BioMathKit and 117 with the skill and verification.
+**Unit conversion accuracy rose from 33.3% to 100.0%.** Each model answered 39 synthetic unit conversions. Across 117 answers per condition, the three models got 39 right alone, 116 with BioMathKit and 117 with the skill and verification.
 
 [Try the live demo](https://biomathkit.com/demo) to see how a number, a missing inequality or an unreported nutrient can change an answer.
 
 ## Accuracy by question type
 
-These percentages pool GPT‑6.2 Sol and Claude Opus 5.5 using BioMathKit 2.5.0 with Gemma 4 using 2.6.1 in full MCP mode. All three faced the same 198 questions and scoring rules. The interfaces differ, so the results describe each model with its tools.
+GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 answered the same 198 questions. Both tool conditions used BioMathKit 2.6.1 in full MCP mode with all 95 calculators. These percentages pool the three models’ final answers.
 
 | Question type | AI alone | With BioMathKit | With skill and verification |
 |---|---:|---:|---:|
-| Unit conversions | 30.8% | 94.9% | 100.0% |
-| Mixed units | 28.0% | 96.0% | 92.0% |
-| Multiple calculations | 26.3% | 71.9% | 73.7% |
-| Changes over time | 75.0% | 91.7% | 86.7% |
-| Nutrient forms | 61.7% | 98.3% | 96.7% |
+| Unit conversions | 33.3% | 99.1% | 100.0% |
+| Mixed units | 24.0% | 100.0% | 100.0% |
+| Multiple calculations | 24.6% | 86.0% | 82.5% |
+| Changes over time | 73.3% | 91.7% | 86.7% |
+| Nutrient forms | 63.3% | 98.3% | 96.7% |
 
-All three models answered every supported unit conversion correctly with the skill and verification available. Mixed units, changes over time and nutrient forms scored higher with tools alone. Unsupported requests are scored separately from supported conversions.
+The conversion category covers requests with a supported conversion. We scored incompatible requests separately. The last column includes every final reply, including cases with no completed draft check.
 
 [All nine categories and sample sizes](#results-by-question-type) · [Inspect individual replies](benchmark-explorer.html) · [Reproduce the scores](https://github.com/tar1na/biomathkit/tree/main/benchmarks/laboratory)
 
 ## Which results count?
 
-The shared set contains 198 of the original 200 questions. L011 and L185 lacked a complete set of responses in the original comparison. An unusable final answer counts as a miss. Each deployment completed more than 90% of its scheduled trials.
+Each model had 594 scheduled trials across three conditions. We kept the original 198 shared question IDs, excluding L011 and L185. Unusable replies count as misses. The host can check a draft only when it has a valid calculation and a usable result field.
 
-| Model | Interface | Scheduled trials | Completion |
+| Model | Provider | Completion | Draft checks completed |
 |---|---|---:|---:|
-| GPT-6.2 Sol | 2.5.0 calculator menu | 600 | 100.0% |
-| Claude Opus 5.5 | 2.5.0 calculator menu | 600 | 99.8% |
-| Gemma 4 26B A4B IT (AWQ) | 2.6.1 full MCP | 594 | 100.0% |
+| GPT-6.2 Sol | OpenAI | 100.0% | 99 |
+| Claude Opus 5.5 | Anthropic | 100.0% | 188 |
+| Gemma 4 26B A4B IT (AWQ) | Local AWQ | 100.0% | 77 |
 
 ## Shared questions across every model (198)
 
@@ -36,8 +36,8 @@ Direct answers used no tools. The second condition allowed up to two BioMathKit 
 
 | Model | Direct | Tools | Skill and verification | Tools vs direct | Skill and verification vs direct |
 |---|---:|---:|---:|---:|---:|
-| GPT-6.2 Sol | 74.2% | 97.0% | 100.0% | +22.7 pp | +25.8 pp |
-| Claude Opus 5.5 | 59.6% | 91.9% | 89.4% | +32.3 pp | +29.8 pp |
+| GPT-6.2 Sol | 72.7% | 100.0% | 100.0% | +27.3 pp | +27.3 pp |
+| Claude Opus 5.5 | 60.6% | 99.5% | 99.5% | +38.9 pp | +38.9 pp |
 | Gemma 4 26B A4B IT (AWQ) | 16.7% | 74.2% | 78.3% | +57.6 pp | +61.6 pp |
 
 Differences are percentage points computed before rounding. Invalid model output counts as incorrect. The shared comparison omits any question missing a completed condition for any model.
@@ -48,15 +48,15 @@ These percentages pool model answers on the shared questions. Several items are 
 
 | Question type | Questions per model | Direct | Tools | Skill and verification |
 |---|---:|---:|---:|---:|
-| Unit conversions | 39 | 30.8% | 94.9% | 100.0% |
-| Mixed units | 25 | 28.0% | 96.0% | 92.0% |
-| Unsupported requests | 20 | 66.7% | 65.0% | 63.3% |
-| Bounds, missing and zero | 15 | 62.2% | 95.6% | 93.3% |
-| Kidney, liver and iron | 25 | 64.0% | 85.3% | 92.0% |
-| Change over time | 20 | 75.0% | 91.7% | 86.7% |
-| Nutrient forms | 20 | 61.7% | 98.3% | 96.7% |
-| Panel conflicts | 15 | 62.2% | 82.2% | 95.6% |
-| Multiple calculations | 19 | 26.3% | 71.9% | 73.7% |
+| Unit conversions | 39 | 33.3% | 99.1% | 100.0% |
+| Mixed units | 25 | 24.0% | 100.0% | 100.0% |
+| Unsupported requests | 20 | 65.0% | 68.3% | 71.7% |
+| Bounds, missing and zero | 15 | 57.8% | 100.0% | 97.8% |
+| Kidney, liver and iron | 25 | 68.0% | 88.0% | 92.0% |
+| Change over time | 20 | 73.3% | 91.7% | 86.7% |
+| Nutrient forms | 20 | 63.3% | 98.3% | 96.7% |
+| Panel conflicts | 15 | 62.2% | 80.0% | 100.0% |
+| Multiple calculations | 19 | 24.6% | 86.0% | 82.5% |
 
 ## Gemma 4 across MCP layouts
 
@@ -85,12 +85,12 @@ A successful check means the proposed answer agrees with the selected calculatio
 
 ## Method and limitations
 
-The GPT‑6.2 Sol deployment used OpenAI, Claude Opus 5.5 used Anthropic and Gemma 4 used a local AWQ deployment. The scorer allows a numeric tolerance of 0.00001 relative or 0.00000001 absolute. One final answer counts per question and condition. The model chose its own inputs and could attempt two calculations. MCP also allowed up to two discovery calls.
+We pinned GPT‑6.2 Sol to `openai/gpt-6.2-sol` and Claude Opus 5.5 to `claude-opus-5-5` on Anthropic. We checked the deployment ID and returned model for each response. Gemma 4 ran locally with AWQ quantization. The scorer allows a numeric tolerance of 0.00001 relative or 0.00000001 absolute. One final answer counts per question and condition. Each model chose its own inputs and could attempt two calculations. A model could also answer without a tool call.
 
 Questions reuse templates. The results describe these deployments and cannot establish clinical accuracy or isolate the effect of any single feature. The [health and nutrition benchmark](https://github.com/tar1na/biomathkit/tree/main/benchmarks/calculations) uses a separate question set and scoring rule.
 
-[GPT and Claude trials](https://github.com/tar1na/biomathkit/blob/v2.5.0/benchmarks/laboratory/trials.jsonl) · [Scoring rules](https://github.com/tar1na/biomathkit/blob/main/benchmarks/laboratory/replay.py) · [Independent arithmetic checks](verification.md)
+[GPT and Claude MCP records](https://github.com/tar1na/biomathkit/blob/main/benchmarks/mcp/cloud-2.6.1.jsonl) · [Scoring rules](https://github.com/tar1na/biomathkit/blob/main/benchmarks/laboratory/replay.py) · [Independent arithmetic checks](verification.md)
 
-Laboratory protocol SHA-256 `fbddf487820ee409c5c374932931b1ee36c45f7c529d3c2965a4c0cd1ece0aae`
+GPT and Claude MCP records SHA-256 `7b0df3aea068294bd6f80fd5c1672b81d2b511c51678d758282030053c5ffc1b`
 
 Gemma MCP records SHA-256 `c87033a2524f69e81f85906314c1ace95ce9119dd7e0ddc044869929dd1a7feb`

@@ -19,7 +19,7 @@ def test_readme_and_illustrations():
     rows, summary, _, _ = current()
     readme = (ROOT / "README.md").read_text().replace("‑", "-").replace("**", "")
     for model in summary:
-        planned = 594 if model["name"].startswith("Gemma 4") else 600
+        planned = model["n"] * 3
         scores = [f"{100 * model[a] / model['n']:.1f}%" for a in ("direct", "assisted", "verified")]
         assert (
             "| "
@@ -28,20 +28,17 @@ def test_readme_and_illustrations():
             in readme
         )
     for name, q, before, after in [
-        ("gpt-6.2-sol", "L010", 32.051282, 32),
+        ("claude-opus-5-5", "L010", 32.0512, 32),
         ("gemma27-3-27b", "L007", 1104.38, 110.5),
     ]:
         answers = {r["arm"]: r for r in rows if r["id"] == q and r["model"] == name}
         assert answers["direct"]["answer"]["answer"] == before
         assert answers["assisted"]["answer"]["answer"] == after
         assisted = answers["assisted"]
-        if q == "L007":
-            assert assisted["calls"] == [dict(tool="lab_conversion", method="lab-conversion", ok=True)]
-        else:
-            assert assisted["faithful"] and assisted["calls"][0]["calculator"] == "lab-conversion"
+        assert assisted["calls"] == [dict(tool="lab_conversion", method="lab-conversion", ok=True)]
 
 
-def test_current_gemma_records():
+def test_current_full_mcp_records():
     from ..mcp.scores import MODEL
     from .published import cohort
 
@@ -55,11 +52,17 @@ def test_current_gemma_records():
     ]
     baseline, _ = replay()
     assert cohort(rows)[2] == cohort(baseline)[2]
-    assert [r for r in rows if r["model"] != MODEL] == [r for r in baseline if r["model"] != MODEL]
+    assert len(rows) == 3 * 3 * 198
+    assert {r["route"] for r in rows if r["model"] == "gpt-6.2-sol"} == {"openai/gpt-6.2-sol"}
+    assert {r["route"] for r in rows if r["model"] == "claude-opus-5-5"} == {"claude-opus-5-5"}
+    assert all(r["mode"] == (None if r["arm"] == "direct" else "full") for r in rows)
     gemma = [r for r in rows if r["model"] == MODEL]
     assert len(gemma) == 594
-    assert all(r["mode"] == (None if r["arm"] == "direct" else "full") for r in gemma)
-    assert [summary[-1][k] for k in ("direct", "assisted", "verified")] == [33, 147, 155]
+    assert [tuple(m[k] for k in ("direct", "assisted", "verified")) for m in summary] == [
+        (144, 198, 198),
+        (120, 197, 197),
+        (33, 147, 155),
+    ]
 
 
 def test_headline_scores_match_the_retained_trials():
@@ -68,11 +71,11 @@ def test_headline_scores_match_the_retained_trials():
     rows, _, _, _ = current()
     table = featured(rows)
     assert [(r["n"], r["direct"], r["assisted"], r["verified"]) for r in table] == [
-        (117, 36, 111, 117),
-        (75, 21, 72, 69),
-        (57, 15, 41, 42),
-        (60, 45, 55, 52),
-        (60, 37, 59, 58),
+        (117, 39, 116, 117),
+        (75, 18, 75, 75),
+        (57, 14, 49, 47),
+        (60, 44, 55, 52),
+        (60, 38, 59, 58),
     ]
     for path in (ROOT / "README.md", ROOT / "docs/benchmark.md"):
         assert headline(rows) in path.read_text()

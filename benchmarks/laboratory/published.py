@@ -104,12 +104,12 @@ def replay():
 
 
 def current():
-    """Use one Gemma interface for all headline scores, keeping the archived trials intact."""
+    """Use full MCP for every laboratory model and keep the original shared IDs."""
     archived, _ = replay()
     shared = cohort(archived)[2]
     gemma = scores.rescore(shared)
     full = [r for r in gemma if r["mode"] in (None, "full")]
-    rows = [r for r in archived if r["model"] != scores.MODEL]
+    rows = scores.cloud_results(shared)
     rows.extend(r for r in full if r["id"] in shared)
     if cohort(rows)[2] != shared:
         raise ValueError("Mismatched lab question IDs")
@@ -133,28 +133,27 @@ def generate():
 
 ## Accuracy by question type
 
-These percentages pool GPT‑6.2 Sol and Claude Opus 5.5 using BioMathKit 2.5.0 with Gemma 4 using 2.6.1 in full MCP mode. All three faced the same {shared} questions and scoring rules. The interfaces differ, so the results describe each model with its tools.
+GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 answered the same {shared} questions. Both tool conditions used BioMathKit 2.6.1 in full MCP mode with all 95 calculators. These percentages pool the three models’ final answers.
 
 {headline(rows)}
 
-All three models answered every supported unit conversion correctly with the skill and verification available. Mixed units, changes over time and nutrient forms scored higher with tools alone. Unsupported requests are scored separately from supported conversions.
+The conversion category covers requests with a supported conversion. We scored incompatible requests separately. The last column includes every final reply, including cases with no completed draft check.
 
 [All nine categories and sample sizes](#results-by-question-type) · [Inspect individual replies](benchmark-explorer.html) · [Reproduce the scores](https://github.com/tar1na/biomathkit/tree/main/benchmarks/laboratory)
 
 ## Which results count?
 
-The shared set contains 198 of the original 200 questions. L011 and L185 lacked a complete set of responses in the original comparison. An unusable final answer counts as a miss. Each deployment completed more than 90% of its scheduled trials.
+Each model had 594 scheduled trials across three conditions. We kept the original 198 shared question IDs, excluding L011 and L185. Unusable replies count as misses. The host can check a draft only when it has a valid calculation and a usable result field.
 
-| Model | Interface | Scheduled trials | Completion |
+| Model | Provider | Completion | Draft checks completed |
 |---|---|---:|---:|
 """
+    providers = {"gpt-6.2-sol": "OpenAI", "claude-opus-5-5": "Anthropic", scores.MODEL: "Local AWQ"}
     for m in summary:
-        local = m is gemma
-        scheduled = shared * len(ARMS) if local else len(CASES) * len(ARMS)
-        interface = "2.6.1 full MCP" if local else "2.5.0 calculator menu"
-        text += (
-            f"| {m['name']} | {interface} | {scheduled} | {100 * m['completed'] / scheduled:.1f}% |\n"
-        )
+        model = next(key for key in providers if LABELS[key] == m["name"])
+        checked = sum(r["checked"] for r in rows if r["model"] == model)
+        scheduled = shared * len(ARMS)
+        text += f"| {m['name']} | {providers[model]} | {100 * m['completed'] / scheduled:.1f}% | {checked} |\n"
     text += (
         "\n## Shared questions across every model (198)\n"
         + report.split("## Shared questions across every model (198)\n", 1)[1]
@@ -186,16 +185,16 @@ A successful check means the proposed answer agrees with the selected calculatio
 
 ## Method and limitations
 
-The GPT‑6.2 Sol deployment used OpenAI, Claude Opus 5.5 used Anthropic and Gemma 4 used a local AWQ deployment. The scorer allows a numeric tolerance of 0.00001 relative or 0.00000001 absolute. One final answer counts per question and condition. The model chose its own inputs and could attempt two calculations. MCP also allowed up to two discovery calls.
+We pinned GPT‑6.2 Sol to `openai/gpt-6.2-sol` and Claude Opus 5.5 to `claude-opus-5-5` on Anthropic. We checked the deployment ID and returned model for each response. Gemma 4 ran locally with AWQ quantization. The scorer allows a numeric tolerance of 0.00001 relative or 0.00000001 absolute. One final answer counts per question and condition. Each model chose its own inputs and could attempt two calculations. A model could also answer without a tool call.
 
 Questions reuse templates. The results describe these deployments and cannot establish clinical accuracy or isolate the effect of any single feature. The [health and nutrition benchmark](https://github.com/tar1na/biomathkit/tree/main/benchmarks/calculations) uses a separate question set and scoring rule.
 
-[GPT and Claude trials](https://github.com/tar1na/biomathkit/blob/v2.5.0/benchmarks/laboratory/trials.jsonl) · [Scoring rules](https://github.com/tar1na/biomathkit/blob/main/benchmarks/laboratory/replay.py) · [Independent arithmetic checks](verification.md)
+[GPT and Claude MCP records](https://github.com/tar1na/biomathkit/blob/main/benchmarks/mcp/cloud-2.6.1.jsonl) · [Scoring rules](https://github.com/tar1na/biomathkit/blob/main/benchmarks/laboratory/replay.py) · [Independent arithmetic checks](verification.md)
 """
-    text += f"\nLaboratory protocol SHA-256 `{DIGEST}`\n\nGemma MCP records SHA-256 `{scores.DIGEST}`\n"
+    text += f"\nGPT and Claude MCP records SHA-256 `{scores.CLOUD_DIGEST}`\n\nGemma MCP records SHA-256 `{scores.DIGEST}`\n"
     (ROOT / "docs/benchmark.md").write_text(text, encoding="utf-8")
     (ROOT / "docs/benchmark-explorer.html").write_text(
-        render(rows, DIGEST, mcp_digest=scores.DIGEST), encoding="utf-8"
+        render(rows, scores.CLOUD_DIGEST, mcp_digest=scores.DIGEST), encoding="utf-8"
     )
 
 

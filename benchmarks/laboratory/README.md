@@ -2,7 +2,13 @@
 
 [Current results](../../docs/benchmark.md) · [Interactive comparison](https://tar1na.github.io/biomathkit/benchmark-explorer.html) · [Gemma MCP records](../mcp/gemma-2.6.1.jsonl)
 
-Run `python -m benchmarks.laboratory.published` to regenerate the tables and explorer offline. The generator audits [the original protocol and records](trials.jsonl), keeps GPT and Claude’s 2.5.0 results and scores Gemma 4’s 2.6.1 [MCP answers](../mcp/README.md) against the same 198 shared questions. Gemma scored 16.7% alone, 74.2% with full MCP and 78.3% with the skill and draft verification. The results describe each model with its interface.
+## Full MCP comparison · BioMathKit 2.6.1
+
+Run `python -m benchmarks.laboratory.published` to rescore the [GPT and Claude answers](../mcp/cloud-2.6.1.jsonl) and [Gemma answers](../mcp/gemma-2.6.1.jsonl) offline and generate the tables and explorer. The original shared question IDs exclude L011 and L185. Each model contributes 594 records. The checks reject unknown or duplicate IDs, missing conditions, changed record files and unexpected routes.
+
+All three models answered the same 198 synthetic questions alone, with full MCP and with full MCP plus the [agent skill](../../skills/biomathkit/SKILL.md) and draft verification. Each conversation started fresh. The host supplied the same question and JSON answer format across conditions. Both MCP conditions exposed the 95 local tools through their names, descriptions and input schemas. The model chose its arguments with up to two calculation calls. No reference answer was provided. In the skill condition the model could identify a result field in its draft. The host attempted to verify it against the last successful calculation. The check status records whether a check completed. Accuracy always uses the final answer, including invalid replies as misses.
+
+We used the LiteLLM routes `openai/gpt-6.2-sol` on OpenAI, `claude-opus-5-5` on Anthropic and `gemma27-3-27b` on a local Gemma 4 26B A4B IT (AWQ) deployment. The runner checked the model and pinned deployment ID on every response. We used route defaults and a 4,096-token output cap per completion. The published records include parsed answers and tool call summaries. They omit credentials, raw conversations and provider reasoning.
 
 ## Original 2.5.0 protocol
 

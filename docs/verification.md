@@ -4,7 +4,7 @@ This version includes 95 methods. Each has a documented numerical rule, a synthe
 
 ## MCP compatibility
 
-We started each MCP layout over standard input and output and exercised all 95 calculators and eight additional examples. All 103 structured responses per launch matched the Python API. The default launch and explicit grouped mode listed the same 18 tools. Both spellings of full mode listed 95. Compact and search listed five and two respectively. See [the layout guide](mcp.md) and [the separate local Gemma pilot](../benchmarks/mcp/README.md). The [laboratory comparison](benchmark.md) uses full MCP for Gemma 4 and the 2.5.0 calculator menu for GPT and Claude.
+We started each MCP layout over standard input and output and exercised all 95 calculators and eight additional examples. All 103 structured responses per launch matched the Python API. The default launch and explicit grouped mode listed the same 18 tools. Both spellings of full mode listed 95. Compact and search listed five and two respectively. See [the layout guide](mcp.md) and [the separate local Gemma pilot](../benchmarks/mcp/README.md). The [laboratory comparison](benchmark.md) uses 2.6.1 full MCP for GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 on 198 shared synthetic questions.
 
 ## Comparisons
 

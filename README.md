@@ -28,17 +28,17 @@ BioMathKit 2.6.1 provides 95 calculators for Python, the command line, HTTP and 
 
 ## Where did AI make fewer mistakes?
 
-**Unit conversion accuracy rose from 30.8% to 100.0%.** GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 each answered 39 synthetic unit conversions. Across 117 answers per condition, the models got 36 right alone, 111 with BioMathKit and 117 with the skill and verification.
+**Unit conversion accuracy rose from 33.3% to 100.0%.** GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 each answered 39 synthetic unit conversions. Across 117 answers per condition, the models got 39 right alone, 116 with BioMathKit and 117 with the skill and verification.
 
 | Question type | AI alone | With BioMathKit | With skill and verification |
 |---|---:|---:|---:|
-| Unit conversions | 30.8% | 94.9% | 100.0% |
-| Mixed units | 28.0% | 96.0% | 92.0% |
-| Multiple calculations | 26.3% | 71.9% | 73.7% |
-| Changes over time | 75.0% | 91.7% | 86.7% |
-| Nutrient forms | 61.7% | 98.3% | 96.7% |
+| Unit conversions | 33.3% | 99.1% | 100.0% |
+| Mixed units | 24.0% | 100.0% | 100.0% |
+| Multiple calculations | 24.6% | 86.0% | 82.5% |
+| Changes over time | 73.3% | 91.7% | 86.7% |
+| Nutrient forms | 63.3% | 98.3% | 96.7% |
 
-These results pool the three models. GPT and Claude used the 2.5.0 calculator menu. Gemma used 2.6.1 in full MCP mode. The models scored higher with tools alone on mixed units, changes over time and nutrient forms. [See all nine categories and sample sizes](docs/benchmark.md#results-by-question-type).
+Both tool conditions used BioMathKit 2.6.1 in full MCP mode with all 95 calculators. These percentages pool the three models’ answers. [See all nine categories and sample sizes](docs/benchmark.md#results-by-question-type).
 
 **Running a local AI model?** On 198 lab questions, Gemma 4 26B A4B IT (AWQ) went from **16.7%** alone to **74.2%** with full MCP and **78.3%** with the skill and verification. To give your agent direct access to all 95 calculators, start the server with `biomathkit mcp --mode full`. [Compare the four MCP layouts](docs/benchmark.md#gemma-4-across-mcp-layouts).
 
@@ -50,15 +50,13 @@ These results pool the three models. GPT and Claude used the 2.5.0 calculator me
 
 | Model | AI alone | With BioMathKit | With BioMathKit, skill and verification | Completion |
 |---|---:|---:|---:|---:|
-| GPT‑6.2 Sol | 74.2% | 97.0% | **100.0%** | 100.0% |
-| Claude Opus 5.5 | 59.6% | **91.9%** | 89.4% | 99.8% |
+| GPT‑6.2 Sol | 72.7% | **100.0%** | **100.0%** | 100.0% |
+| Claude Opus 5.5 | 60.6% | **99.5%** | **99.5%** | 100.0% |
 | Gemma 4 26B A4B IT (AWQ) | 16.7% | 74.2% | **78.3%** | 100.0% |
 
-**Why six extra decimals?** We asked GPT‑6.2 Sol to convert a 25-hydroxyvitamin D result of 80 nmol/L into ng/mL. [GPT reported 32.051282 on its own and 32 with BioMathKit](https://tar1na.github.io/biomathkit/benchmark-explorer.html#L010). The [NIH conversion convention](https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/) gives 80 ÷ 2.5 = 32. The difference is small, but the original result doesn’t support six decimal places.
+**What happens when conversion is impossible?** On 20 unsupported requests per model, accuracy was **65.0%** alone, **68.3%** with tools and **71.7%** with the skill and verification. The scorer required an explicit unsupported qualifier and a null number and unit.
 
-For requests that could not be converted safely, accuracy fell from **66.7% to 63.3%**. The scorer checked the number, unit and qualifier together. A reply that lost the less-than sign in a lab result failed. Differences in conversion factors and rounding can also affect scores.
-
-The third condition adds the agent skill and checks the draft when the model supplies a usable calculation and result field. In the Gemma run, 77 of 198 drafts could be checked. Always compare the submitted inputs with the original report. The benchmark cannot establish clinical validity.
+The third condition includes every final reply, even when a draft check could not run. A successful check confirms agreement with the selected calculation and inputs. It cannot establish that the agent copied the original report correctly. The benchmark cannot establish clinical validity.
 
 [Read the results and limitations](docs/benchmark.md) · [Inspect each answer](https://tar1na.github.io/biomathkit/benchmark-explorer.html) · [Replay the study](https://github.com/tar1na/biomathkit/tree/main/benchmarks/laboratory)
 

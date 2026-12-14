@@ -36,8 +36,13 @@ function Picker({ id, label, options, value, onSelect }: PickerProps) {
   );
 }
 
-const sidebar = createRoot(document.getElementById("filters")!);
-const scenarios = createRoot(document.getElementById("scenarios")!);
+function root(id: string) {
+  const element = document.getElementById(id);
+  return element ? createRoot(element) : null;
+}
+
+const sidebar = root("filters");
+const scenarios = root("scenarios");
 
 type FilterProps = {
   query: string;
@@ -52,7 +57,7 @@ type FilterProps = {
 };
 
 export function filters(props: FilterProps) {
-  sidebar.render(
+  sidebar?.render(
     <>
       <label htmlFor="query">
         Calculators{" "}
@@ -114,7 +119,7 @@ export function scenario(
   selected: number,
   change: (index: number) => void,
 ) {
-  scenarios.render(
+  scenarios?.render(
     labels.length < 2 ? null : (
       <Picker
         key={method}
@@ -129,4 +134,93 @@ export function scenario(
       />
     ),
   );
+}
+
+type BenchField = "group" | "basis" | "model" | "filter" | "search";
+type BenchValues = Record<BenchField, string>;
+
+export function benchmark(
+  groups: Record<string, string>,
+  models: Record<string, string>,
+  onChange: (field: BenchField, value: string) => void,
+) {
+  const overview = root("score-controls")!;
+  const replies = root("answer-controls")!;
+  const options = (entries: Record<string, string>) =>
+    Object.entries(entries).map(([value, label]) => ({ value, label }));
+  const categories = options({ all: "All question types", ...groups });
+  const bases = options({
+    shared: "Shared by all models",
+    individual: "All paired per model",
+  });
+  const names = options(models);
+  const filters = options({
+    all: "All replies",
+    help: "Tools corrected a miss",
+    hurt: "Tools lost a correct answer",
+    checked: "Draft checked",
+    unchecked: "No completed draft check",
+    better: "Corrected after replay",
+    worse: "Worse after replay",
+    missing: "Unavailable response",
+    error: "Invalid model output",
+  });
+  return (state: BenchValues, hasDrafts: boolean, hasChecks: boolean) => {
+    function field(
+      id: Exclude<BenchField, "search">,
+      label: string,
+      choices: Choice[],
+    ) {
+      return (
+        <div className="bench-field">
+          <label htmlFor={id}>{label}</label>
+          <Picker
+            id={id}
+            label={label}
+            options={choices}
+            value={state[id]}
+            onSelect={(value) => onChange(id, value)}
+          />
+        </div>
+      );
+    }
+    overview.render(
+      <>
+        {field("group", "Question type", categories)}
+        {field("basis", "Scoring set", bases)}
+      </>,
+    );
+    replies.render(
+      <>
+        {field("model", "Model", names)}
+        {field(
+          "filter",
+          "Show",
+          filters.filter(
+            ({ value }) =>
+              (!["better", "worse"].includes(value) || hasDrafts) &&
+              (!["checked", "unchecked"].includes(value) || hasChecks),
+          ),
+        )}
+        <div className="bench-field">
+          <label htmlFor="search">Question or ID</label>
+          <div className="relative min-w-0">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <Input
+              type="search"
+              id="search"
+              aria-controls="items"
+              placeholder="Try HbA1c or L178"
+              className="pl-9"
+              value={state.search}
+              onChange={(e) => onChange("search", e.target.value)}
+            />
+          </div>
+        </div>
+      </>,
+    );
+  };
 }

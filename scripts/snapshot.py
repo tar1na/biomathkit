@@ -60,6 +60,7 @@ patterns = [
     "benchmarks/mcp/README.md",
     "benchmarks/mcp/gemma.json",
     "benchmarks/mcp/gemma-2.6.1.jsonl",
+    "benchmarks/mcp/cloud-2.6.1.jsonl",
     "benchmarks/laboratory/trials.jsonl",
     "docs/benchmark-explorer.html",
     "biomathkit/*.py",

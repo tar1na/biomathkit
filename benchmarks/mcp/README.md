@@ -4,7 +4,9 @@
 
 On 198 shared laboratory questions, local Gemma 4 26B A4B IT (AWQ) scored 16.7% alone, 74.2% with BioMathKit 2.6.1 in full MCP mode and 78.3% with the skill and verification. On the separate 60-question health benchmark it scored 25.0% alone, 83.3% with full MCP and 88.3% with compact MCP.
 
-### How to read the records
+The [laboratory comparison](../laboratory/README.md) also uses full MCP for Claude Opus 5.5 and OpenAI GPT‑6.2 Sol. [Inspect their records](cloud-2.6.1.jsonl).
+
+### How to read the Gemma records
 
 The file contains 2,082 synthetic trials from 14–15 December 2026. Each question has one direct answer shared across layouts and one assisted answer per layout. Laboratory questions also have one answer per layout with the 2.6.1 skill and draft verification available. The lab set uses the original shared IDs, excluding L011 and L185. The Q and L prefixes identify the [health](../calculations/protocol.json) and [lab](../laboratory/cases.py) answer keys.
 

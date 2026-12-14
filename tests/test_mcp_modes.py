@@ -289,6 +289,11 @@ def test_scannable_method_selection():
                 assert all(choice in tool["description"] for choice in args["method"]["enum"])
                 assert "top level" in args["method"]["description"]
                 assert "• " in tool["description"]
+            supplements = tools["calculate_supplements"]["description"]
+            assert supplements.startswith("Convert supplement units")
+            assert "EU label salt" in supplements and "pure NaCl" in supplements
+            assert "convert_lab_units" in supplements and "calculate_nutrition" in supplements
+            assert "No limit means no comparison" in supplements
             growth = tools["calculate_child_growth"]["description"]
             assert all(
                 s in growth for s in ("day 1826", "who-2007", "cdc-2022", "length_cm", "height_cm")
@@ -320,5 +325,34 @@ def test_scannable_method_selection():
                     "description"
                 ]
             )
+
+    asyncio.run(verify())
+
+
+@pytest.mark.parametrize(
+    "mode,fresh,selectors",
+    [
+        ("grouped", "calculate_lipids", {"method": "lipid_panel"}),
+        ("full", "lipid_panel", {}),
+        ("compact", "calculate", {"calculator": "lipid-panel"}),
+    ],
+)
+def test_verify_answer_routes_to_a_working_fresh_calculation(mode, fresh, selectors):
+    async def verify():
+        async with Client(build_mcp(mode)) as client:
+            tools = {t.name: t for t in await client.list_tools()}
+            guidance = tools["verify_answer"].description
+            assert f"call {fresh}" in guidance
+            for key, value in selectors.items():
+                assert f'{key}="{value}"' in guidance
+            assert "inputs.inputs" in guidance and "unit_checked=false" in guidance
+            claim = CASES["verify-answer"][0]
+            panel = await client.call_tool(fresh, {**selectors, "inputs": claim["inputs"]})
+            value = panel.structured_content["result"][claim["field"]]
+            response = await client.call_tool(
+                "verify_answer", {"inputs": {**claim, "reported_value": value}}
+            )
+            result = response.structured_content["result"]
+            assert result["matches"] and not result["unit_checked"]
 
     asyncio.run(verify())

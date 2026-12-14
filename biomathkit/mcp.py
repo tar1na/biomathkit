@@ -25,6 +25,7 @@ from .mcp_catalog import (
     method_name,
     search,
     signature,
+    tool_name,
 )
 from .registry import POPULATIONS, REGISTRY, Method
 
@@ -42,14 +43,6 @@ _LOCAL = "Read-only local stdio. No record changes, network calls, API key or re
 _GUIDANCE = (
     "Invalid inputs return an error. Check quality for gaps and estimates, "
     "warnings for limits and evidence for sources."
-)
-_VERIFY = (
-    "Check a proposed numeric answer against the same calculator and original inputs. "
-    "Use the calculator ID returned by the original call. Put the original calculation fields in inputs.inputs.\n"
-    "Copy the reported comparator, including inequalities. Use missing or not_detected with a null value. "
-    "For an unsupported conversion use unsupported. Omit decimals for exact comparison or specify places for half-up rounding.\n"
-    "Read matches and reason for the comparison, resolved_field for the selected value and unit_checked before trusting units. "
-    "Replay cannot detect incorrect source inputs or compare different equations. Optimization and recursive verification are excluded."
 )
 _INPUT_HELP = {
     (
@@ -189,7 +182,24 @@ def _execute(spec: Method, inputs: Data) -> Data:
         ) from None
 
 
-def _direct(server: FastMCP, spec: Method, name: str) -> None:
+def _verification_description(mode: Mode) -> str:
+    example = describe(REGISTRY["lipid-panel"], mode, include_schema=False)
+    fresh = example["tool"]
+    for key, value in example["selectors"].items():
+        fresh += f' with {key}="{value}"'
+    return (
+        "Check whether a reported answer agrees with the original calculation.\n"
+        f"• For a new lipid panel or a different LDL equation, call {fresh}.\n"
+        "• To verify, reuse the calculator ID and put the original fields in inputs.inputs. "
+        "Pair missing, not_detected or unsupported with a null reported_value.\n"
+        "• Check resolved_field first. If matches is false, read reason. "
+        "A match with unit_checked=false leaves the unit unverified.\n"
+        "Replay cannot detect incorrect source inputs or compare equations. "
+        "Optimization and recursive verification are excluded."
+    )
+
+
+def _direct(server: FastMCP, spec: Method, mode: Mode) -> None:
     def tool(inputs: Contract) -> Contract:
         return spec.evaluate_model(inputs)
 
@@ -199,7 +209,7 @@ def _direct(server: FastMCP, spec: Method, name: str) -> None:
     description = f"{HINTS[spec.slug]}\n{spec.formula}\n{spec.limitation}"
     if spec.slug == "verify-answer":
         input_help = "Claim containing calculator, original inputs, result field and proposed value, unit and comparator."
-        description = _VERIFY
+        description = _verification_description(mode)
         schema = spec.request.model_json_schema()
         claim = _compact(schema, schema.get("$defs", {}))
         claim["description"] = input_help
@@ -217,7 +227,7 @@ def _direct(server: FastMCP, spec: Method, name: str) -> None:
     else:
         tool.__annotations__["inputs"] = Annotated[spec.request, Field(description=input_help)]
     tool.__annotations__["return"] = spec.response
-    _register(server, tool, description, name=name)
+    _register(server, tool, description, name=tool_name(spec, mode))
 
 
 def _compact(node: Data, defs: Data) -> Data:
@@ -455,7 +465,7 @@ def build_mcp(mode: Mode = "grouped") -> FastMCP:
     server.add_middleware(_SafeArguments())
     if mode == "full":
         for spec in REGISTRY.values():
-            _direct(server, spec, method_name(spec))
+            _direct(server, spec, mode)
         return server
     _discovery(server, mode)
     if mode == "grouped":
@@ -464,7 +474,7 @@ def build_mcp(mode: Mode = "grouped") -> FastMCP:
     else:
         _generic(server, mode)
         if mode == "compact":
-            _direct(server, REGISTRY["lab-conversion"], "convert_lab_units")
+            _direct(server, REGISTRY["lab-conversion"], mode)
     if mode != "search":
-        _direct(server, REGISTRY["verify-answer"], "verify_answer")
+        _direct(server, REGISTRY["verify-answer"], mode)
     return server

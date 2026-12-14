@@ -207,10 +207,12 @@ GROUPS = (
     Group(
         "calculate_supplements",
         (
-            "Use label quantities for one named nutrient or chemical form. For blood concentrations use convert_lab_units. For dietary targets use calculate_nutrition.\n"
-            "• mineral_equivalents distinguishes compound and elemental mass. Confirm hydration. nutrient_conversion handles form-specific IU, nutrient equivalents and energy units. salt_sodium assumes pure NaCl.\n"
-            "• daily_intake adds daily amounts across distinct sources. supplement_exposure checks applicable upper limits for the specified form and population.\n"
-            "A missing upper limit means no comparison is available. These results do not recommend a dose."
+            "Convert supplement units, sum daily intake and check upper limits.\n"
+            "• daily_intake totals one nutrient per day and per kg. A missing amount leaves both totals unknown.\n"
+            "• supplement_exposure checks only sources the limit covers. No limit means no comparison.\n"
+            "• mineral_equivalents converts between compound and elemental amounts. Confirm the compound’s hydration state.\n"
+            "• Use nutrient_conversion for vitamin IU, nutrient equivalents, energy or EU label salt. Use salt_sodium for pure NaCl.\n"
+            "Use convert_lab_units for blood levels and calculate_nutrition for dietary targets. No method recommends a dose."
         ),
         {
             "supplement-exposure": "Compare combined supplement, fortified food and dietary exposure with an applicable upper limit.",

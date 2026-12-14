@@ -4,6 +4,14 @@ BioMathKit is a local [Model Context Protocol](https://modelcontextprotocol.io/)
 
 [Tool layouts](#choose-a-tool-layout) · [Mac](#mac) · [Windows](#windows) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude Desktop](#claude-desktop) · [Grok Build](#grok-build) · [Test the connection](#test-the-connection) · [Troubleshooting](#troubleshooting)
 
+## What happens when you call a tool?
+
+The local stdio server runs calculations in memory and can read installed reference files. It does not update records, send data to external services, require an API key or impose a request quota. An AI client may still forward or log your inputs. These statements apply to local MCP. Shared HTTP deployments have [separate access controls](operations.md).
+
+- Check the tool error before using a result. The selected method validates its own fields, units and age range. Ask about missing inputs rather than guessing them.
+- Inspect `quality` for missing or estimated data, `warnings` for method limits and `evidence` for the sources and reference files. Complete inputs do not establish clinical validity.
+- A successful call can still report an issue. For a lab conversion, check the comparator and `observation.issue`. For an optimization, use a plan only when `result.status` is `optimal`. The solver accepts one request at a time and requires the optimization extra.
+
 ## Choose a tool layout
 
 BioMathKit 2.6.0 groups all 95 calculators into **18 visible tools** by default. It requires FastMCP 4.2.9 or later in the 4.x series. The installation commands below include this dependency.
@@ -362,6 +370,4 @@ Read the structured result, method version and warnings. Treat protocol errors a
 
 ## Remote HTTP
 
-Install both extras and enable `BIOMATHKIT_MCP_ENABLED=1` with client keys. Connect at `https://api.example.org/mcp/` using Streamable HTTP and the client’s preconfigured bearer header. Preserve Authorization and Host at your proxy. Clients requiring an OAuth discovery server need a separate integration. Operator keys only authorize metrics.
-
-The server processes calculations in memory. An agent, model provider or client may store prompts and tool calls separately. Review those settings before passing sensitive information. See [operations](operations.md).
+The built-in MCP server uses local stdio. The separate [HTTP API](api.md) exposes the calculator endpoints under `/v2/`. It does not serve a remote MCP endpoint at `/mcp/`. A hosted agent that cannot start local processes needs a separate integration. For shared HTTP deployments, use HTTPS, client authentication and the [operator guide](operations.md).

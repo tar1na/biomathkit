@@ -1,5 +1,6 @@
 """MCP adapter. All modes validate and execute through the same calculation registry."""
 
+from collections.abc import Callable
 from typing import Annotated, Any, Literal
 
 from fastmcp import FastMCP
@@ -7,7 +8,7 @@ from fastmcp.exceptions import ToolError
 from fastmcp.exceptions import ValidationError as ArgumentError
 from fastmcp.server.middleware import CallNext, Middleware, MiddlewareContext
 from fastmcp.tools.base import ToolResult
-from mcp_types import CallToolRequestParams
+from mcp_types import CallToolRequestParams, ToolAnnotations
 from pydantic import Field, ValidationError, WithJsonSchema
 
 from .calculators.optimization import SolverUnavailable
@@ -29,11 +30,113 @@ from .registry import POPULATIONS, REGISTRY, Method
 
 _INSTRUCTIONS = (
     "Use BioMathKit for health calculations. Confirm units, age and missing inputs before calling. "
+    "Complete inputs do not establish clinical validity. Local calculations can read installed reference files. "
     "Never infer a measurement from its magnitude. Keep the calculator ID, original inputs, "
     "method version, result, quality, evidence and warnings. Do not diagnose or prescribe. "
 )
-_METHODS = "Choose a listed method. Pass its fields in inputs. A question mark marks optional fields."
-_RESULT = "Returns calculator, method, method_version, result, warnings, quality and evidence."
+_METHODS = (
+    "Use only the fields listed for your method. "
+    "A question mark marks optional fields. Use find_calculator for exact constraints."
+)
+_LOCAL = "Read-only local stdio. No record changes, network calls, API key or request quota."
+_GUIDANCE = (
+    "Invalid inputs return an error. Check quality for gaps and estimates, "
+    "warnings for limits and evidence for sources."
+)
+_VERIFY = (
+    "Check a proposed numeric answer against the same calculator and original inputs. "
+    "Use the calculator ID returned by the original call. Put the original calculation fields in inputs.inputs.\n"
+    "Copy the reported comparator, including inequalities. Use missing or not_detected with a null value. "
+    "For an unsupported conversion use unsupported. Omit decimals for exact comparison or specify places for half-up rounding.\n"
+    "Read matches and reason for the comparison, resolved_field for the selected value and unit_checked before trusting units. "
+    "Replay cannot detect incorrect source inputs or compare different equations. Optimization and recursive verification are excluded."
+)
+_INPUT_HELP = {
+    (
+        "convert_lab_units",
+        "target",
+    ): "Destination unit or si or conventional for lab_conversion. Omit for concentration.",
+    (
+        "convert_lab_units",
+        "comparator",
+    ): "Use = for an exact value. Keep the reported bound or use missing or not_detected with null.",
+    (
+        "analyze_lab_panel",
+        "target",
+    ): "Choose a unit convention or supported calculator ID. The panel prepares inputs without making a diagnosis.",
+    (
+        "calculate_blood_markers",
+        "population",
+    ): "Use the documented liver disease population. APRI supports chronic_hcv only.",
+    (
+        "calculate_energy",
+        "equation",
+    ): "Resting regression: mifflin (ages 19–78) or roza (revised Harris–Benedict).",
+    (
+        "calculate_energy",
+        "pal",
+    ): "Physical activity level. FAO for tdee, DRI for energy_requirement. The bands differ.",
+    (
+        "calculate_lipids",
+        "equation",
+    ): "For lipid_panel select an LDL equation or omit for non-HDL. The shortcut methods already select their equation.",
+    (
+        "calculate_child_growth",
+        "reference",
+    ): "BMI chart only. Confirm the WHO or CDC series and its age range.",
+    (
+        "optimize_diet",
+        "objective",
+    ): "minimum_cost by default. minimum_change minimizes absolute changes from current_g. Both include penalties.",
+    (
+        "convert_lab_units",
+        "analyte",
+    ): "Canonical lab ID, e.g. glucose or vitamin_d_25oh. For concentration use glucose, cholesterol or triglycerides.",
+    (
+        "calculate_kidney_function",
+        "creatinine_mg_dl",
+    ): "Serum creatinine for eGFR, spot urine creatinine for urine_acr. Both use mg/dL.",
+    (
+        "calculate_body_composition",
+        "height_cm",
+    ): "Standing height in cm. reference_weight requires at least 152.4 cm.",
+    (
+        "calculate_energy",
+        "height_cm",
+    ): "Height in cm. For energy_requirement before age two use recumbent length.",
+    (
+        "calculate_nutrition",
+        "stage",
+    ): "Life stage for the selected reference. Lactation suffixes in protein_requirement refer to months.",
+    (
+        "calculate_cardiovascular",
+        "sex",
+    ): "Sex for the selected reference. For blood_pressure supply at ages 1–12 only.",
+    (
+        "calculate_biomarker_trends",
+        "analyte",
+    ): "One quantity measured consistently across all observations.",
+}
+
+
+def _register(
+    server: FastMCP,
+    fn: Callable[..., Any],
+    description: str,
+    *,
+    name: str | None = None,
+    calculation: bool = True,
+) -> None:
+    """Apply the same MCP behavior hints to every layout, including lookup tools."""
+    behavior = _LOCAL + " " + _GUIDANCE if calculation else _LOCAL
+    server.tool(
+        fn,
+        name=name or fn.__name__,
+        description=description + "\n\n" + behavior,
+        annotations=ToolAnnotations(
+            read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False
+        ),
+    )
 
 
 class _SafeArguments(Middleware):
@@ -77,7 +180,9 @@ def _execute(spec: Method, inputs: Data) -> Data:
             f"{spec.slug} requires an optional reference file. Run biomathkit verify."
         ) from None
     except SolverUnavailable:
-        raise ToolError("Install the BioMathKit optimization extra to use this method.") from None
+        raise ToolError(
+            "Solver unavailable. Check the optimization extra or retry if the solver is busy."
+        ) from None
     except ValueError:
         raise ToolError(
             f"Inputs outside the applicable domain for {spec.slug}. {spec.limitation}"
@@ -88,18 +193,41 @@ def _direct(server: FastMCP, spec: Method, name: str) -> None:
     def tool(inputs: Contract) -> Contract:
         return spec.evaluate_model(inputs)
 
-    tool.__annotations__["inputs"] = spec.request
+    input_help = (
+        "Only the named calculator's fields, with the original units. Omit unknown optional fields."
+    )
+    description = f"{HINTS[spec.slug]}\n{spec.formula}\n{spec.limitation}"
+    if spec.slug == "verify-answer":
+        input_help = "Claim containing calculator, original inputs, result field and proposed value, unit and comparator."
+        description = _VERIFY
+        schema = spec.request.model_json_schema()
+        claim = _compact(schema, schema.get("$defs", {}))
+        claim["description"] = input_help
+        fields = claim["properties"]
+        fields["calculator"]["description"] = (
+            "Original calculator ID, for example lipid-panel. Use the ID from the response."
+        )
+        fields["inputs"]["description"] = (
+            "The original calculation fields only, including any equation. Omit the MCP tool name and method selector."
+        )
+        fields["reported_comparator"]["description"] = (
+            "Use = for a point, preserve <, <=, > or >= for a bound, or specify missing, not_detected or unsupported with null."
+        )
+        tool.__annotations__["inputs"] = Annotated[spec.request, WithJsonSchema(claim)]
+    else:
+        tool.__annotations__["inputs"] = Annotated[spec.request, Field(description=input_help)]
     tool.__annotations__["return"] = spec.response
-    server.tool(tool, name=name, description=f"{HINTS[spec.slug]} {spec.formula} {spec.limitation}")
+    _register(server, tool, description, name=name)
 
 
 def _compact(node: Data, defs: Data) -> Data:
-    """Inline local refs for MCP clients and omit presentation-only annotations."""
+    """Inline local refs without losing field help, constraints or meaningful defaults."""
     if "$ref" in node:
-        return _compact(defs[node["$ref"].split("/")[-1]], defs)
+        target = defs[node["$ref"].split("/")[-1]]
+        return _compact({**target, **{k: v for k, v in node.items() if k != "$ref"}}, defs)
     result: Data = {}
     for key, value in node.items():
-        if key in {"title", "description", "default", "$defs"}:
+        if key in {"title", "$defs"} or (key == "default" and value is None):
             continue
         if key == "properties":
             result[key] = {k: _compact(v, defs) for k, v in value.items()}
@@ -112,21 +240,36 @@ def _compact(node: Data, defs: Data) -> Data:
     return result
 
 
-def _choices(methods: dict[str, Method]) -> Data:
+def _choices(group: Group, methods: dict[str, Method]) -> Data:
     """Expose field names directly even to clients that do not expand nested unions."""
     shapes: dict[str, list[Data]] = {}
     required = []
-    for spec in methods.values():
+    descriptions: dict[str, dict[str, str]] = {}
+    for name, spec in methods.items():
         schema = spec.request.model_json_schema()
         required.append(set(schema.get("required", [])))
         for key, node in schema["properties"].items():
             options = shapes.setdefault(key, [])
             shape = _compact(node, schema.get("$defs", {}))
+            descriptions.setdefault(key, {})[name] = shape.pop("description")
             if shape not in options:
                 options.append(shape)
+    properties: Data = {}
+    for key, options in shapes.items():
+        labels = descriptions[key]
+        help_text = _INPUT_HELP.get((group.name, key))
+        if not help_text:
+            help_text = (
+                next(iter(labels.values()))
+                if len(set(labels.values())) == 1
+                else " ".join(f"{method} — {text}" for method, text in labels.items())
+            )
+        properties[key] = dict(
+            options[0] if len(options) == 1 else {"anyOf": options}, description=help_text
+        )
     return dict(
         type="object",
-        properties={k: opts[0] if len(opts) == 1 else {"anyOf": opts} for k, opts in shapes.items()},
+        properties=properties,
         required=sorted(set.intersection(*required)),
         additionalProperties=False,
         description=_METHODS + "\n" + "\n".join(signature(spec) for spec in methods.values()),
@@ -137,12 +280,6 @@ def _group(server: FastMCP, group: Group) -> None:
     methods = {method_name(REGISTRY[k]): REGISTRY[k] for k in group.methods}
     aliases = PANEL_CHOICES if "lipid-panel" in group.methods else {}
     names = (*methods, *aliases)
-    hints = " ".join(f"{key}: {HINTS[spec.slug]}" for key, spec in methods.items())
-    if len(hints) > 850:
-        # Keep the purpose of each calculation visible without repeating long IDs.
-        hints = " ".join(HINTS[spec.slug] for spec in methods.values())
-    if aliases:
-        hints += " martin_hopkins, sampson and non_hdl use lipid_panel inputs with the equation fixed by the method."
 
     def tool(method: str, inputs: dict[str, Any]) -> dict[str, Any]:
         if method in aliases:
@@ -155,13 +292,14 @@ def _group(server: FastMCP, group: Group) -> None:
         return _execute(methods[method], inputs)
 
     # Literal generates a top-level enum visible to clients before any call.
-    tool.__annotations__["method"] = Literal[*names]
-    tool.__annotations__["inputs"] = Annotated[dict[str, Any], WithJsonSchema(_choices(methods))]
-    server.tool(
-        tool,
-        name=group.name,
-        description=f"{group.description} {hints} Put method beside inputs, never inside it. {_RESULT}",
-    )
+    tool.__annotations__["method"] = Annotated[
+        Literal[*names],
+        Field(
+            description="Select one method from this domain. Send it at the top level, beside inputs."
+        ),
+    ]
+    tool.__annotations__["inputs"] = Annotated[dict[str, Any], WithJsonSchema(_choices(group, methods))]
+    _register(server, tool, group.description, name=group.name)
 
 
 def _discovery(server: FastMCP, mode: Mode) -> None:
@@ -174,11 +312,33 @@ def _discovery(server: FastMCP, mode: Mode) -> None:
                 description="Keywords, acronym or exact calculator ID. Do not include personal data.",
             ),
         ],
-        age_years: Annotated[float, Field(ge=0, lt=125)] | None = None,
-        age_months: Annotated[float, Field(ge=0, lt=1500)] | None = None,
+        age_years: Annotated[
+            float | None,
+            Field(
+                ge=0,
+                lt=125,
+                description="Age at measurement in years. Use one age unit. Filters discovery only.",
+            ),
+        ] = None,
+        age_months: Annotated[
+            float | None,
+            Field(
+                ge=0,
+                lt=1500,
+                description="Age in months, including fractions. Omit age_years when supplied.",
+            ),
+        ] = None,
         population: str | None = None,
-        limit: Annotated[int, Field(ge=1, le=5)] = 3,
-        include_schema: bool = True,
+        limit: Annotated[
+            int,
+            Field(
+                ge=1, le=5, description="Maximum number of ranked matches. Use 1 for a specific lookup."
+            ),
+        ] = 3,
+        include_schema: Annotated[
+            bool,
+            Field(description="Include each exact JSON input schema. Set false for shorter results."),
+        ] = True,
     ) -> dict[str, Any]:
         if not query.strip() or (age_years is not None and age_months is not None):
             raise ToolError("Supply keywords and at most one age, in years or months.")
@@ -202,14 +362,26 @@ def _discovery(server: FastMCP, mode: Mode) -> None:
             ],
         )
 
-    find_calculator.__annotations__["population"] = Literal[*POPULATIONS] | None
-    server.tool(
-        find_calculator,
-        description=(
-            "Find a health calculator by purpose, acronym or exact ID. Supply age_years or age_months separately for age filtering. "
-            "Each match gives a tool name, top-level selectors, limitations and the JSON schema for inputs. "
-            "Use include_schema=false for short results. Confirm applicability before calculating."
+    find_calculator.__annotations__["population"] = Annotated[
+        Literal[*POPULATIONS] | None,
+        Field(
+            description="Optional life-stage filter. A method must overlap this group and support any supplied age."
         ),
+    ]
+    direct = (
+        "Call the domain directly if the method and fields are known. "
+        if mode == "grouped"
+        else "Use calculate directly if the ID and inputs are known. "
+    )
+    _register(
+        server,
+        find_calculator,
+        direct
+        + "Search by keyword, acronym or calculator ID to compare methods or inspect exact fields. "
+        "A conflicting age and population returns an error. Age filters never populate calculation inputs.\n"
+        "Choose a match by purpose and limitations. Call its tool with selectors as top-level arguments alongside inputs. "
+        "If matches is empty, clarify the question instead of guessing.",
+        calculation=False,
     )
 
 
@@ -220,24 +392,38 @@ def _generic(server: FastMCP, mode: Mode) -> None:
             raise ToolError("Unknown calculator. Use find_calculator to get a registered ID.")
         return spec
 
-    def calculate(calculator: str, inputs: dict[str, Any]) -> dict[str, Any]:
+    def calculate(
+        calculator: Annotated[
+            str, Field(description="Registered calculator ID returned by find_calculator.")
+        ],
+        inputs: Annotated[
+            dict[str, Any],
+            Field(description="Fields from the selected input schema, with original values and units."),
+        ],
+    ) -> dict[str, Any]:
         return _execute(resolve(calculator), inputs)
 
-    def describe_calculator(calculator: str) -> dict[str, Any]:
+    def describe_calculator(
+        calculator: Annotated[
+            str, Field(description="One registered calculator ID, with hyphens or underscores.")
+        ],
+    ) -> dict[str, Any]:
         spec = resolve(calculator)
         return dict(
             **describe(spec, mode, include_schema=True), output_schema=spec.response.model_json_schema()
         )
 
-    server.tool(
+    _register(
+        server,
         calculate,
-        description="Execute a registered BioMathKit calculator ID with its exact input fields. "
-        + _RESULT,
+        "Run a known BioMathKit calculator with its exact inputs. If the ID or fields are uncertain, use find_calculator before calculating. Never infer units or missing measurements.",
     )
     if mode == "compact":
-        server.tool(
+        _register(
+            server,
             describe_calculator,
-            description="Look up input and output schemas, selection guidance, references and limits by calculator ID.",
+            "Inspect the exact input and output schemas, selection guidance, references and limitations for a known ID. Unknown IDs fail. Use find_calculator to search by task.",
+            calculation=False,
         )
 
 
@@ -246,7 +432,13 @@ def build_mcp(mode: Mode = "grouped") -> FastMCP:
         raise ValueError("Invalid MCP mode")
     if set(ROUTES) != set(REGISTRY):
         raise RuntimeError("The MCP catalog and calculator registry differ")
-    instructions = _INSTRUCTIONS
+    instructions = (
+        _INSTRUCTIONS
+        + _LOCAL
+        + " The MCP client may log or forward requests. Omit identifiers. "
+        + _GUIDANCE
+        + " "
+    )
     if mode == "grouped":
         instructions += (
             'Domain calls have exactly two top-level arguments: {"method":"bmi","inputs":{"age_years":42,"height_cm":170,"weight_kg":65}}. '

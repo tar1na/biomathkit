@@ -23,7 +23,12 @@ class Group:
 GROUPS = (
     Group(
         "convert_lab_units",
-        "Convert a single lab result between units. Preserve bounds and reference intervals. Use analyze_lab_panel for a draw.",
+        (
+            "Convert one laboratory measurement. For several readings or a mixed-unit draw use analyze_lab_panel. For supplement amounts use calculate_supplements.\n"
+            "• lab_conversion accepts a target unit, si or conventional. Keep the original comparator, specimen and reference interval.\n"
+            "• concentration switches between mg/dL and mmol/L for an exact glucose, cholesterol or triglyceride value.\n"
+            "Check observation.issue before using a converted value. Missing results stay missing. A bound cannot supply an exact input. There is no universal Lp(a) mass-to-particle conversion."
+        ),
         {
             "lab-conversion": "Convert lab units for a single biomarker, including glucose, cholesterol, triglycerides, creatinine, vitamin D and HbA1c NGSP/IFCC. Supply analyte, value, unit, target and any comparator.",
             "concentration": "Simple two-way mg/dL and mmol/L conversion for exact glucose, cholesterol or triglyceride values when the opposite unit is implied.",
@@ -31,7 +36,12 @@ GROUPS = (
     ),
     Group(
         "analyze_lab_panel",
-        "Normalize a mixed-unit panel and flag inconsistencies, or import a de-identified FHIR observation.",
+        (
+            "Prepare one draw for a calculation. For a single conversion use convert_lab_units. For a change across dates use calculate_biomarker_trends.\n"
+            "• lab_panel normalizes mixed units or prepares inputs for a target calculator. Preserve the same sample_id or collection timestamp and fasting status for each reading.\n"
+            "• fhir_observation imports a single de-identified numeric FHIR R4 observation using a trusted local LOINC and UCUM binding.\n"
+            "Inspect individual issues. An unconfirmed draw is different from an arithmetic conflict. Only pass a non-null prepared object to the target tool. Never invent a sample ID."
+        ),
         {
             "lab-panel": "Normalize a blood test panel, check conflicts and prepare inputs for a specific calculator. Preserve the sample ID.",
             "fhir-observation": "Import one numeric FHIR R4 observation using a trusted LOINC and UCUM binding.",
@@ -39,7 +49,13 @@ GROUPS = (
     ),
     Group(
         "calculate_lipids",
-        "Estimate LDL or non-HDL cholesterol in mg/dL, select a divisor or calculate measured lipid ratios.",
+        (
+            "Work with cholesterol in mg/dL. Use analyze_lab_panel first if the draw mixes units.\n"
+            "• lipid_panel gives non-HDL without an equation. To estimate LDL, specify the equation and triglycerides. Read martin_factor for the divisor.\n"
+            "• martin_hopkins, sampson and non_hdl select the corresponding panel calculation directly. Omit equation with these shortcuts.\n"
+            "• friedewald is the standalone fasting adult calculation. Use lipid_ratios for measured lipids or apolipoprotein_ratio for ApoB/ApoA1.\n"
+            "Martin–Hopkins requires triglycerides from 7 to below 400. Friedewald requires fasting and below 400. Sampson accepts up to 800 and requires confirmed fasting from 400."
+        ),
         {
             "lipid-panel": "Estimate LDL cholesterol using an explicit equation (martin-hopkins, sampson or friedewald). Omit equation for non-HDL. Returns the Martin–Hopkins divisor.",
             "friedewald": "Standalone Friedewald LDL and VLDL estimate for a fasting adult with fasting triglycerides below 400 mg/dL.",
@@ -49,7 +65,13 @@ GROUPS = (
     ),
     Group(
         "calculate_kidney_function",
-        "Estimate indexed kidney filtration from blood markers or albumin-to-creatinine ratio from spot urine.",
+        (
+            "Estimate indexed kidney filtration or calculate a spot urine ratio. Use convert_lab_units to prepare concentrations.\n"
+            "• egfr uses adult CKD-EPI from age 18 with standardized serum creatinine and optional cystatin C.\n"
+            "• egfr_u25 uses CKiD equations for ages 1 through 25 with CKD. Supply height with creatinine, cystatin C alone, or both markers. Consider both applicable estimates at 18–25.\n"
+            "• urine_acr requires albumin and creatinine from the same urine sample.\n"
+            "Do not substitute serum and urine values or infer a diagnosis or drug dose."
+        ),
         {
             "egfr": "Adult kidney function, glomerular filtration rate (eGFR) using CKD-EPI 2021 from serum creatinine, optionally with cystatin C. Ages 18 and up.",
             "egfr-u25": "Pediatric kidney function, glomerular filtration rate using CKiD U25 eGFR for ages 1 through 25 with CKD, using creatinine and height, cystatin C or both.",
@@ -58,7 +80,14 @@ GROUPS = (
     ),
     Group(
         "calculate_blood_markers",
-        "Calculate iron, protein, blood count, liver fibrosis or electrolyte indices from a single draw.",
+        (
+            "Calculate indices from a single draw. Use analyze_lab_panel for mixed units, calculate_lipids for cholesterol and calculate_kidney_function for filtration.\n"
+            "• iron_panel needs serum iron plus either UIBC or TIBC. protein_panel estimates globulin.\n"
+            "• red_cell_indices uses hematocrit in percent. white_cell_differential needs disjoint cell percentages.\n"
+            "• anion_gap excludes potassium. serum_osmolality requires explicit ethanol, including a confirmed zero.\n"
+            "• fib_4 is for stable adults with chronic HCV or MASLD. apri uses the reporting lab’s AST upper limit in chronic HCV.\n"
+            "Follow the field units. These calculations do not establish disease stage."
+        ),
         {
             "iron-panel": "Calculate transferrin saturation and total iron binding capacity (TIBC) from serum iron and TIBC or UIBC.",
             "protein-panel": "Serum globulin and albumin to globulin ratio.",
@@ -72,7 +101,13 @@ GROUPS = (
     ),
     Group(
         "calculate_glucose_metabolism",
-        "Fasting insulin indices, glycated hemoglobin, glucose sensor summaries and diabetes risk scores.",
+        (
+            "Choose by glucose source and question. For HbA1c unit conversion use convert_lab_units. For cholesterol or blood pressure use calculate_lipids or calculate_cardiovascular.\n"
+            "• homa1 estimates insulin resistance and beta cell function. quicki measures insulin sensitivity. Both need fasting glucose in mg/dL and insulin in µIU/mL.\n"
+            "• estimated_average_glucose starts from measured HbA1c percent. glucose_management_indicator starts from mean sensor glucose. glucose_monitoring summarizes timestamped CGM readings.\n"
+            "• ada_risk and findrisc are distinct questionnaire scores. metabolic_criteria checks specified components.\n"
+            "Confirm the requested scale. A sensor estimate is not a measured HbA1c or a diagnosis."
+        ),
         {
             "homa1": "Homeostasis model assessment (HOMA-IR, HOMA1) for insulin resistance, sensitivity and beta cell function from fasting glucose and insulin.",
             "quicki": "Quantitative insulin sensitivity check index (QUICKI) from fasting glucose and insulin.",
@@ -86,7 +121,13 @@ GROUPS = (
     ),
     Group(
         "calculate_body_composition",
-        "Adult body measurements and body composition. Use calculate_child_growth for growth percentiles and pediatric BMI.",
+        (
+            "Choose a body measurement or composition estimate. For growth percentiles and pediatric BMI use calculate_child_growth.\n"
+            "• bmi requires age 20 or older. body_surface_area uses height and weight.\n"
+            "• waist_ratios and body_shape use circumference measurements. body_adiposity_index uses hip circumference and height.\n"
+            "• body_fat estimates a percentage. fat_free_mass_index requires an existing percentage. lean_body_mass and reference_weight use different equations.\n"
+            "Confirm centimetres, kilograms and the measurement protocol. Never assume a missing age or use a reference weight as an individual target."
+        ),
         {
             "bmi": "Body mass index (BMI) for ages 20 and up from height and weight.",
             "body-surface-area": "Body surface area (BSA) using Mosteller.",
@@ -101,7 +142,12 @@ GROUPS = (
     ),
     Group(
         "calculate_energy",
-        "Estimate resting energy, daily expenditure or dietary energy needs.",
+        (
+            "Estimate energy needs in kcal/day. For calories supplied by a meal use calculate_food_and_recipes.\n"
+            "• resting_energy requires a named regression. mifflin accepts ages 19–78. roza selects revised Harris–Benedict.\n"
+            "• tdee multiplies supplied basal energy by FAO physical activity level (PAL). It excludes growth, pregnancy and lactation costs.\n"
+            "• energy_requirement uses DRI equations. From age 3 supply either activity or pal, never both. Before 3 omit both. Supply pre_pregnancy_bmi only from gestational week 14. Pregnancy and breastfeeding cannot be combined."
+        ),
         {
             "resting-energy": "Resting metabolic rate (RMR) or basal energy estimate. Specify the equation.",
             "tdee": "Total daily energy expenditure (TDEE) using basal metabolic rate and physical activity level (BMR × PAL).",
@@ -110,7 +156,13 @@ GROUPS = (
     ),
     Group(
         "calculate_nutrition",
-        "Diet quality, daily nutrient targets, intake summaries and caffeine exposure. Use calculate_sleep for caffeine near bedtime.",
+        (
+            "Assess dietary intake. For meal totals use calculate_food_and_recipes. For supplement limits use calculate_supplements.\n"
+            "• Look up a target with dietary_reference or compare recorded days with nutrient_adequacy. For specific goals use protein_requirement, macronutrients or free_sugars.\n"
+            "• Use dietary_intake_summary for daily logs, fiber_density or fruit_vegetable_intake for single measures. caffeine_exposure covers age 3+. For timing use calculate_sleep.\n"
+            "• For diet quality choose nordic_diet_adherence, who_diet_adherence, healthy_eating_index (24 months and up) or healthy_eating_index_toddler (12 to under 24 months).\n"
+            "Use food-pattern equivalents for HEI. Lookups need local tables. Confirm life stage and nutrient form. Preserve missing values. Do not prescribe a diet."
+        ),
         {
             "dietary-reference": "Dietary reference intake (DRI) lookup by nutrient, age and sex.",
             "nutrient-adequacy": "Compare daily nutrient intake with the dietary reference.",
@@ -129,7 +181,13 @@ GROUPS = (
     ),
     Group(
         "calculate_food_and_recipes",
-        "Calculate meal totals, servings, recipes and cooking changes using supplied food data.",
+        (
+            "Compute amounts from supplied food composition. Use calculate_nutrition for daily targets and optimize_diet to choose amounts.\n"
+            "• Scale a portion with food_portion, edible_portion or portion_conversion. Compare alternatives with food_substitution.\n"
+            "• Sum meal_nutrients, check nutrient_coverage or calculate nutrient_density. Use meal_energy for general Atwater, food_label_energy for EU labels and glycemic_load for carbohydrate response.\n"
+            "• Use cooking_yield for weight changes, nutrient_retention for cooking losses and recipe_nutrients for servings.\n"
+            "Check the per-100-g or consumed basis. Preserve nulls. A known subtotal may exclude missing foods."
+        ),
         {
             "food-portion": "Scale nutrient values to one edible food portion.",
             "edible-portion": "Convert purchased weight into edible portion weight.",
@@ -148,7 +206,12 @@ GROUPS = (
     ),
     Group(
         "calculate_supplements",
-        "Convert nutrient forms and mineral compounds or combine daily doses. Use convert_lab_units for blood concentrations.",
+        (
+            "Use label quantities for one named nutrient or chemical form. For blood concentrations use convert_lab_units. For dietary targets use calculate_nutrition.\n"
+            "• mineral_equivalents distinguishes compound and elemental mass. Confirm hydration. nutrient_conversion handles form-specific IU, nutrient equivalents and energy units. salt_sodium assumes pure NaCl.\n"
+            "• daily_intake adds daily amounts across distinct sources. supplement_exposure checks applicable upper limits for the specified form and population.\n"
+            "A missing upper limit means no comparison is available. These results do not recommend a dose."
+        ),
         {
             "supplement-exposure": "Compare combined supplement, fortified food and dietary exposure with an applicable upper limit.",
             "daily-intake": "Total daily intake per kilogram of body weight across sources.",
@@ -159,7 +222,13 @@ GROUPS = (
     ),
     Group(
         "calculate_cardiovascular",
-        "Blood pressure, electrocardiogram, heart rate, exercise and cardiovascular risk.",
+        (
+            "Assess recorded pressures, intervals or activity. Use calculate_lipids for a lipid panel and calculate_energy for calorie expenditure.\n"
+            "• blood_pressure uses age-specific criteria. ankle_brachial_index compares limb pressures. aortic_valve_area uses the continuity equation.\n"
+            "• qtc corrects QT using RR in milliseconds. heart_rate_variability uses NN intervals. target_heart_rate calculates exercise zones.\n"
+            "• six_minute_walk compares walking distance with a reference. physical_activity_adherence summarizes a week. framingham_cvd estimates first-event risk.\n"
+            "Check age and measurement conditions. Do not infer a diagnosis from a category or score."
+        ),
         {
             "blood-pressure": "Blood pressure categories by age and pediatric reference where applicable.",
             "heart-rate-variability": "Heart rate variability (HRV) time-domain metrics from NN intervals.",
@@ -174,7 +243,13 @@ GROUPS = (
     ),
     Group(
         "calculate_sleep",
-        "Sleep regularity, variability and caffeine consumed before bedtime.",
+        (
+            "Compare sleep schedules or measure caffeine intake near bedtime. For daily caffeine limits use calculate_nutrition with caffeine_exposure.\n"
+            "• sleep_variability takes chronological start/end pairs with UTC offsets and an IANA time zone. Clock variation accounts for midnight.\n"
+            "• sleep_regularity_index takes equally spaced states (1 asleep, 0 awake, ? unknown) and compares valid pairs 24 hours apart.\n"
+            "• caffeine_timing uses timestamped mg doses within the preceding day and a window ending at bedtime. It does not estimate metabolic clearance.\n"
+            "Check missing intervals before comparing results."
+        ),
         {
             "sleep-variability": "Variation in bedtime, wake time and sleep duration across nights using circular clock statistics.",
             "sleep-regularity-index": "Sleep regularity index (SRI) from epoch-level sleep and wake states.",
@@ -183,7 +258,12 @@ GROUPS = (
     ),
     Group(
         "calculate_child_growth",
-        "Pediatric growth percentiles and z-scores from WHO or CDC references.",
+        (
+            "Calculate pediatric percentiles or z-scores. For adult BMI from age 20 use calculate_body_composition.\n"
+            "• bmi_for_age requires a reference. Match the requested chart. Use who-2006 through day 1826, who-2007 after that through completed month 228, or cdc-2022 at 24 to under 240 months. Ask if the chart is ambiguous.\n"
+            "• height_for_age and weight_for_age use WHO series. Weight ends at completed month 120. head_circumference_for_age and weight_for_length_height use the younger WHO standard.\n"
+            "Provide one age or the date pair. Use length_cm before 24 months and height_cm thereafter for stature. WHO requires installed files. Age or chart conflicts fail validation."
+        ),
         {
             "bmi-for-age": "Child and adolescent body mass index (BMI) for age and sex, under 20 years. Check reference eligibility.",
             "height-for-age": "Child length or height for age.",
@@ -194,7 +274,13 @@ GROUPS = (
     ),
     Group(
         "calculate_biomarker_trends",
-        "Compare measurements over time or calculate aging and frailty indices.",
+        (
+            "Compare measurements over time or calculate a specified aging index. For a single draw use analyze_lab_panel.\n"
+            "• measurement_trend requires distinct increasing dates, comparable samples and known endpoints. Missing interior values invalidate affected rolling windows.\n"
+            "• reference_change needs sourced analytical and within-person variation coefficients. Its threshold assumes symmetric variation.\n"
+            "• phenoage uses blood chemistry. kdm requires external Klemera–Doubal calibration parameters. frailty_index summarizes deficits.\n"
+            "Check units, assays and missingness before interpreting any difference. A change alone cannot establish disease or causality."
+        ),
         {
             "measurement-trend": "Changes over time in comparable measurements, rolling statistics, relative change, slopes and variability.",
             "reference-change": "Reference change value (RCV) using analytical and biological variation coefficients.",
@@ -205,7 +291,12 @@ GROUPS = (
     ),
     Group(
         "optimize_diet",
-        "Use the optimization extra to solve a constrained food allocation.",
+        (
+            "Choose food quantities under explicit constraints. Use calculate_food_and_recipes to total an existing meal or calculate_nutrition for intake targets.\n"
+            "• diet_optimization solves one daily allocation. meal_plan_optimization adds days, meal slots and optional per-meal limits.\n"
+            "Supply a complete per-100-g composition for constrained nutrients. The default objective is minimum_cost. For minimum_change supply current_g (defaults to zero). Set exclusions explicitly. No allergy or dietary suitability is inferred.\n"
+            "Requires the optimization extra. One solve at a time. Only status optimal has an allocation. For infeasible, limit, unbounded or solver_error report the status and do not invent a plan or relax constraints."
+        ),
         {
             "diet-optimization": "Optimize one daily diet for minimum cost or changes to food quantities.",
             "meal-plan-optimization": "Plan meals for a week or multiple days with meal slots and serving constraints.",

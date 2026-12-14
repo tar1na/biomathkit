@@ -50,7 +50,10 @@ def test_mcp_modes(mode, count):
                         name = key.replace("-", "_")
                         assert name in schema["method"]["enum"]
                         assert name + "(" in schema["inputs"]["description"]
-                        assert HINTS[key] in tools[group.name].description
+                        assert name in tools[group.name].description
+                        assert (
+                            HINTS[key] == describe(REGISTRY[key], mode, include_schema=False)["purpose"]
+                        )
             else:
                 for key in ("bmi", "egfr-u25", "lab-conversion", "verify-answer"):
                     r = await mcp.call_tool("find_calculator", dict(query=key))
@@ -236,3 +239,86 @@ def test_error_paths(monkeypatch):
     monkeypatch.delitem(REGISTRY, "bmi")
     with pytest.raises(RuntimeError, match="catalog"):
         build_mcp()
+
+
+def check_input_help(node, path):
+    if isinstance(node, dict):
+        for name, field in node.get("properties", {}).items():
+            assert field.get("description", "").strip(), f"{path}.{name}"
+        for key, value in node.items():
+            check_input_help(value, f"{path}.{key}")
+    elif isinstance(node, list):
+        for value in node:
+            check_input_help(value, path)
+
+
+@pytest.mark.parametrize("mode", ["grouped", "full", "compact", "search"])
+def test_wire_safety_and_help(mode):
+    async def verify():
+        async with Client(build_mcp(mode)) as c:
+            for tool in await c.list_tools():
+                wire = tool.model_dump(mode="json", by_alias=True, exclude_none=True)
+                assert wire["annotations"] == {
+                    "readOnlyHint": True,
+                    "destructiveHint": False,
+                    "idempotentHint": True,
+                    "openWorldHint": False,
+                }
+                check_input_help(wire["inputSchema"], tool.name)
+                assert "Read-only local stdio" in tool.description
+                assert len(tool.description) <= 1024
+                if tool.name not in {"find_calculator", "describe_calculator"}:
+                    for word in ("quality", "warnings", "evidence", "error"):
+                        assert word in tool.description
+                if mode == "full" and tool.name != "verify_answer":
+                    assert HINTS[tool.name.replace("_", "-")] in tool.description
+
+    asyncio.run(verify())
+
+
+def test_scannable_method_selection():
+    async def verify():
+        async with Client(build_mcp()) as c:
+            tools = {
+                t.name: t.model_dump(mode="json", by_alias=True, exclude_none=True)
+                for t in await c.list_tools()
+            }
+            for group in GROUPS:
+                tool = tools[group.name]
+                args = tool["inputSchema"]["properties"]
+                assert all(choice in tool["description"] for choice in args["method"]["enum"])
+                assert "top level" in args["method"]["description"]
+                assert "• " in tool["description"]
+            growth = tools["calculate_child_growth"]["description"]
+            assert all(
+                s in growth for s in ("day 1826", "who-2007", "cdc-2022", "length_cm", "height_cm")
+            )
+            assert "24 months" in tools["calculate_nutrition"]["description"]
+            assert "calculate_nutrition" in tools["calculate_sleep"]["description"]
+            assert "calculate_sleep" in tools["calculate_nutrition"]["description"]
+            assert "infeasible" in tools["optimize_diet"]["description"]
+
+            def fields(name):
+                return tools[name]["inputSchema"]["properties"]["inputs"]["properties"]
+
+            assert fields("optimize_diet")["objective"]["default"] == "minimum_cost"
+            assert (
+                "serum" in fields("calculate_kidney_function")["creatinine_mg_dl"]["description"].lower()
+            )
+            assert "urine" in fields("calculate_kidney_function")["creatinine_mg_dl"]["description"]
+            assert "original calculation" in fields("verify_answer")["inputs"]["description"]
+            assert "not_detected" in fields("verify_answer")["reported_comparator"]["description"]
+            assert (
+                "per 100"
+                in fields("optimize_diet")["candidates"]["items"]["properties"]["nutrients"][
+                    "description"
+                ]
+            )
+            assert (
+                "fasting"
+                in fields("analyze_lab_panel")["measurements"]["items"]["properties"]["fasting"][
+                    "description"
+                ]
+            )
+
+    asyncio.run(verify())

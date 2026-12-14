@@ -2,6 +2,8 @@
 
 BioMathKit is a local [Model Context Protocol](https://modelcontextprotocol.io/) server. Your agent starts `biomathkit mcp`, sends structured requests over stdio and reads the returned values. It does not need a listening port, a BioMathKit account or an API key. The AI client may have its own account requirements.
 
+[Check a recorded AI answer in the live demo](https://biomathkit.com/demo). Inspect the original tool output, then run the same check in Python.
+
 [Tool layouts](#choose-a-tool-layout) · [Mac](#mac) · [Windows](#windows) · [Codex](#codex) · [Claude Code](#claude-code) · [Claude Desktop](#claude-desktop) · [Grok Build](#grok-build) · [Test the connection](#test-the-connection) · [Troubleshooting](#troubleshooting)
 
 ## What happens when you call a tool?

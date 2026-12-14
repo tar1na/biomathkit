@@ -48,7 +48,7 @@ header {height:auto;min-height:80px;padding-block:16px}
 #method {padding-top:30px;scroll-margin-top:12px}
 #method:focus {outline:0}
 #method h1 {margin:8px 0 20px;font-size:clamp(2.35rem,4vw,3.55rem)}
-#tour {display:flex;align-items:center;gap:4px;padding-bottom:21px;border-bottom:1px solid var(--line);margin-bottom:28px}
+#tour {display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding-bottom:21px;border-bottom:1px solid var(--line);margin-bottom:28px}
 #tour span, #tour a {font-size:.92rem;font-weight:600}
 #tour span {margin-right:12px}
 #tour a {text-decoration:none;padding:7px 14px;border-radius:6px;color:var(--minor)}

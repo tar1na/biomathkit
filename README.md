@@ -8,7 +8,12 @@
 <p align="center"><strong>Health calculations you can run locally and trace back to the equation.</strong></p>
 
 <p align="center">
-  <a href="https://biomathkit.com/"><strong>Website</strong></a> ·
+  <a href="https://biomathkit.com/demo"><img src="https://biomathkit.com/assets/biomathkit-demo.gif" width="880" alt="In one synthetic LDL benchmark, Claude Opus 5.5 reported 6.9. BioMathKit returned 7.0. Checking the answer catches the changed divisor."></a>
+</p>
+
+<p align="center">
+  <a href="https://biomathkit.com/demo"><strong>Try the live demo</strong></a> ·
+  <a href="https://biomathkit.com/">Website</a> ·
   <a href="https://github.com/tar1na/biomathkit/blob/main/examples/biomathkit-tour.ipynb">Open the notebook</a> ·
   <a href="#quick-start">Install locally</a> ·
   <a href="#connect-an-ai-agent">Connect an AI agent</a> ·

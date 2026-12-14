@@ -1,6 +1,6 @@
 # Using BioMathKit
 
-[Calculator index](calculators.md) · [HTTP API](api.md) · [MCP](mcp.md) · [Operations](operations.md)
+[Live demo](https://biomathkit.com/demo) · [Calculator index](calculators.md) · [HTTP API](api.md) · [MCP](mcp.md) · [Operations](operations.md)
 
 Explore [three worked examples in the notebook](../examples/biomathkit-tour.ipynb) or go straight to [LDL estimates](api/metabolism.md#lipid-panel), [meal totals](api/food.md#meal-nutrients) or [bedtimes across midnight](api/lifestyle.md#sleep-variability). All three run with the base installation.
 

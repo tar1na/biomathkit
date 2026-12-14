@@ -109,6 +109,8 @@ def generate():
 
 **Unit conversion accuracy rose from 30.8% to 81.2%.** We gave GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 the same 39 conversion questions. Out of 117 answers per condition, the models got 36 right alone, 89 with BioMathKit and 95 with the skill and verification.
 
+[Try the live demo](https://biomathkit.com/demo) to see how a number, a missing inequality or an unreported nutrient can change an answer.
+
 ## Accuracy by question type
 
 These five categories come from the 198 shared synthetic questions. Each percentage pools the three models’ answers. The last column includes BioMathKit, the agent skill and a draft check when possible.

@@ -8,7 +8,7 @@
 <p align="center"><strong>Health calculations you can run locally and trace back to the equation.</strong></p>
 
 <p align="center">
-  <a href="https://biomathkit.com/demo"><img src="https://biomathkit.com/assets/biomathkit-demo.gif" width="880" alt="In one synthetic LDL benchmark, Claude Opus 5.5 reported 6.9. BioMathKit returned 7.0. Checking the answer catches the changed divisor."></a>
+  <a href="https://biomathkit.com/demo"><img src="https://biomathkit.com/assets/biomathkit-demo.gif?story=food" width="880" alt="A seven-year-old ate 218 g of fruit and vegetables. GPT alone said 182 g more would reach the WHO daily minimum. With BioMathKit it used the 350 g minimum for ages 6–9 and answered 132 g more."></a>
 </p>
 
 <p align="center">

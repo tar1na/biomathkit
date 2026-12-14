@@ -4,7 +4,28 @@ version = "2.6.1"
 description = "Reproducible, offline health calculations across life stages"
 requires-python = ">=3.12,<3.15"
 dynamic = ["readme"]
-keywords = ["health", "growth", "scientific-computing", "nutrition", "fastapi", "mcp"]
+keywords = [
+    "health",
+    "health-calculator",
+    "biomarkers",
+    "lab-results",
+    "unit-conversion",
+    "nutrition",
+    "growth",
+    "pediatrics",
+    "longevity",
+    "biohacking",
+    "phenoage",
+    "ldl-cholesterol",
+    "scientific-computing",
+    "reproducible-research",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agents",
+    "llm-tools",
+    "fastapi",
+]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -16,6 +37,11 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Framework :: FastAPI",
+    "Typing :: Typed",
 ]
 authors = [{name="Teemu Arina"}]
 license = "AGPL-3.0-only"

@@ -21,6 +21,7 @@ from .mcp_catalog import (
     SPECIALIST_GROUPS,
     Group,
     Mode,
+    compact_index,
     describe,
     discover,
     explicit_age,
@@ -208,6 +209,12 @@ def _direct(server: FastMCP, spec: Method, mode: Mode) -> None:
         "Only the named calculator's fields, with the original units. Omit unknown optional fields."
     )
     description = f"{HINTS[spec.slug]}\n{spec.formula}\n{spec.limitation}"
+    if spec.slug == "lab-conversion":
+        nutrition = "nutrient_conversion" if mode == "full" else "nutrient-conversion"
+        description = (
+            f"Lab concentrations only. For supplement or food amounts such as vitamin IU use {nutrition}. A result with convertible=false means unsupported conversion. "
+            + description
+        )
     if spec.slug == "verify-answer":
         input_help = "Claim with original inputs, calculator ID, result path and proposed number, ISO date or gestational duration."
         description = _verification_description(mode)
@@ -446,7 +453,11 @@ def _generic(server: FastMCP, mode: Mode, enabled: dict[str, Method]) -> None:
 
     def calculate(
         calculator: Annotated[
-            str, Field(description="Registered calculator ID returned by find_calculator.")
+            str,
+            Field(
+                description="Exact calculator ID. Use find_calculator with the ID for required inputs.",
+                json_schema_extra={"examples": sorted(enabled)},
+            ),
         ],
         inputs: Annotated[
             dict[str, Any],
@@ -468,7 +479,7 @@ def _generic(server: FastMCP, mode: Mode, enabled: dict[str, Method]) -> None:
     _register(
         server,
         calculate,
-        "Run a known BioMathKit calculator with its exact inputs. If the ID or fields are uncertain, use find_calculator before calculating. Never infer units or missing measurements.",
+        "Run a calculation. The calculator field lists the available IDs. Use find_calculator with the ID to check nested fields first. Never infer units or missing measurements.",
     )
     if mode == "compact":
         _register(
@@ -501,7 +512,16 @@ def build_mcp(mode: Mode = "grouped", *, include_specialist: bool = False) -> Fa
     elif mode == "full":
         instructions += "Each tool accepts one inputs object."
     else:
-        instructions += "Use find_calculator for lab units, nutrition, growth, sleep, kidney, cardiovascular, energy, body or other metrics, then call the returned tool with its selectors and inputs."
+        instructions += (
+            "For a calculation, choose the exact calculator ID below based on the requested output. "
+            "Call find_calculator with that ID as query to get the input schema. Use the returned tool and selectors. "
+            "Call calculate directly when you already know the fields. Use one tool at a time. "
+            "For nutrient maps use identifiers with units such as energy_kcal, fiber_g, protein_g or sodium_mg. "
+            "Use measurement-trend for generic dated observations. Use sleep-variability for elapsed time between sleep and wake, sleep-duration for age targets. "
+            "For missing information ask the user. An unavailable conversion or a null result with an issue is not a number. "
+            "Use the requested output format exactly, without Markdown when JSON is requested.\n"
+            "Available calculator IDs:\n" + compact_index(enabled)
+        )
     server = FastMCP(
         "BioMathKit", instructions=instructions, mask_error_details=True, strict_input_validation=True
     )

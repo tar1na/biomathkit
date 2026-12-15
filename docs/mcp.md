@@ -43,6 +43,17 @@ Use `biomathkit mcp --mode full` or the equivalent spelling `biomathkit mcp --mo
 
 For a limited comparison of tool selection, input accuracy, final numbers, latency and token use, see the [four-mode pilot](../benchmarks/mcp/README.md). Full mode gave the highest final-number accuracy in that single-model run. The two search-based layouts used the fewest prompt tokens.
 
+### Compact MCP for local models
+
+Start the preview with `biomathkit mcp --mode compact`. Forward the server’s initialization instructions and the tool schemas to the model. The instructions include an index of enabled calculator IDs with short distinctions between related methods. The `calculate.calculator` schema also lists the IDs in `examples` for clients that omit server instructions. This adds context to the first turn and can save a second lookup.
+
+1. Choose the output you need. A nutrient amount in food goes to `nutrient-conversion` for unit conversions or `daily-intake` for a sum across sources. A concentration measured in blood goes to `lab-conversion`.
+2. Call `find_calculator` with the exact ID as `query` to get its fields. When the task is unclear, search by purpose and check `status` and `stop` first. Do not send measurements in the search text.
+3. Pass the original quantities to the returned tool. In nutrient maps, keep the unit suffix, for example `fiber_g` or `magnesium_mg`. The lookup supplies the vocabulary. Each method still checks which forms and reference profiles apply.
+4. Read the actual result, unit and warnings. If `convertible` is false, report the limitation. Never turn a missing value into zero.
+
+For a client that expects one machine-readable object, put the format requirement last in the client instructions. For example, “Emit raw JSON only. No Markdown or code fences. Start with `{` and end with `}`.” Keep the full tool response available for verification. A valid JSON object can still contain the wrong number.
+
 ### Make a direct call
 
 The initial `tools/list` response includes each domain's methods, their field lists and the allowed input properties. Put `method` beside `inputs`. Each domain describes the combined set of possible fields. Send only the fields for the selected method. The method's original schema validates the request. A question mark in a signature indicates an optional field.

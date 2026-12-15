@@ -33,9 +33,14 @@ def dataset(digest):
 LEGACY_SYSTEM = 'Answer the synthetic question in the requested units. Return only JSON {"answer": number}, keeping at least six significant digits when needed. Use {"answer":"missing"} for a missing required input or {"answer":"unsupported"} for a conversion without a valid equation. Never invent measurements.'
 
 
-SYSTEM = LEGACY_SYSTEM.replace("synthetic question", "calculation question").replace(
+ORIGINAL_SYSTEM = LEGACY_SYSTEM.replace("synthetic question", "calculation question").replace(
     "keeping at least six significant digits when needed",
     "rounding only as requested, otherwise keeping at least six significant digits when needed",
+)
+
+
+SYSTEM = (
+    ORIGINAL_SYSTEM + " Emit raw JSON only. No markdown or code fences. Start with { and end with }."
 )
 
 

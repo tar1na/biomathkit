@@ -579,6 +579,8 @@ BioMathKit 3.0.0rc1 advertises **21 MCP tools covering all 114 calculators**. Ea
 
 **Upgrading an existing client?** To keep direct access to all 114 individual tools, change the server arguments from `["mcp"]` to `["mcp", "--mode", "full"]`. The command is `biomathkit mcp --mode full`. The spelling `--model full` works too. Restart your client after a change. For smaller tool lists use `--mode compact` (five tools) or `--mode search` (two). [See the mode guide](docs/mcp.md#choose-a-tool-layout) and [the four-mode pilot](benchmarks/mcp/README.md).
 
+**Using a smaller local model?** In the 3.0 preview, `biomathkit mcp --mode compact` shows five tools. The agent can see the available calculator IDs before its first search. [See the compact setup and JSON instructions](docs/mcp.md#compact-mcp-for-local-models).
+
 ### Install BioMathKit for MCP
 
 The Model Context Protocol (MCP) lets your agent call BioMathKit on your computer. The client starts a local process when it needs one. You don’t need Docker, a web server or a BioMathKit API key.

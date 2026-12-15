@@ -12,7 +12,7 @@ from jsonschema import Draft202012Validator
 
 from biomathkit import REGISTRY, calculate, catalog
 from biomathkit.mcp import build_mcp
-from biomathkit.mcp_catalog import GROUPS, HINTS, ROUTES, describe, search
+from biomathkit.mcp_catalog import GROUPS, HINTS, ROUTES, describe, discover, search
 from examples.cases import CASES, MODES
 
 
@@ -354,5 +354,77 @@ def test_verify_answer_routes_to_a_working_fresh_calculation(mode, fresh, select
             )
             result = response.structured_content["result"]
             assert result["matches"] and not result["unit_checked"]
+
+    asyncio.run(verify())
+
+
+@pytest.mark.parametrize(
+    "query,slug",
+    [
+        ("Convert serum vitamin D concentration in ng/mL", "lab-conversion"),
+        ("Vitamin D supplement IU to micrograms", "nutrient-conversion"),
+        ("Convert Lp(a) units", "lab-conversion"),
+        ("lipoprotein A conversion", "lab-conversion"),
+        ("Exercise energy expenditure at 6 METs", "met-expenditure"),
+        ("seven-day moving average", "measurement-trend"),
+        ("Theil–Sen slope", "measurement-trend"),
+        ("BMI from height and weight", "bmi"),
+        ("weight from BMI and height", "weight-at-bmi"),
+        ("total zinc from food and supplements", "daily-intake"),
+        ("calcium intake in mg per kg", "daily-intake"),
+    ],
+)
+def test_discovery_by_operation(query, slug):
+    status, choices = discover(query, None, 3)
+    assert status == "matched" and choices[0].slug == slug
+
+
+def test_keep_discovery_boundaries():
+    assert discover("calcium intake", None, 3)[0] == "ambiguous"
+    assert discover("BMI from weight and height", 12, 3)[1][0].slug == "bmi-for-age"
+    assert discover("weight from BMI", 12, 3)[0] == "unsupported"
+    assert discover("creatinine clearance units", None, 3) == ("unsupported", [])
+    assert discover("FENa", None, 3) == ("specialist_disabled", [])
+    assert discover("Framingham", None, 3) == ("ambiguous", [])
+    assert discover("weekly weight rolling average", None, 3)[1][0].slug == "weight-trend"
+
+
+@pytest.mark.parametrize("layout", ["compact", "search"])
+@pytest.mark.parametrize("expanded", [False, True])
+def test_upfront_index(layout, expanded):
+    from biomathkit.quantities import NUTRIENTS
+
+    async def verify():
+        async with Client(build_mcp(layout, include_specialist=expanded)) as client:
+            tools = {t.name: t for t in await client.list_tools()}
+            assert len(tools) == (5 if layout == "compact" else 2)
+            schema = tools["calculate"].model_dump(mode="json", by_alias=True)["inputSchema"]
+            ids = schema["properties"]["calculator"]["examples"]
+            assert ids == sorted(catalog(include_specialist=expanded))
+            instructions = client.instructions or client.initialize_result.instructions
+            assert [
+                s.split(" — ")[0]
+                for s in instructions.split("Available calculator IDs:\n")[-1].splitlines()
+            ] == ids
+            for slug in ("food-portion", "nutrient-density", "dietary-change", "nutrient-gaps"):
+                result = await client.call_tool("find_calculator", {"query": slug})
+                match = result.structured_content["matches"][0]
+                assert match["calculator"] == slug and set(match["nutrient_ids"]) == NUTRIENTS.keys()
+                assert "energy_kcal" in match["input_guidance"]
+                brief = await client.call_tool(
+                    "find_calculator", {"query": slug, "include_schema": False}
+                )
+                assert "nutrient_ids" not in brief.structured_content["matches"][0]
+            valid = await client.call_tool("find_calculator", {"query": "daily-intake"})
+            assert "mg_kg_day" in valid.structured_content["matches"][0]["input_guidance"]
+            bad = await client.call_tool(
+                "calculate",
+                dict(
+                    calculator="food-portion",
+                    inputs={"weight_g": 150, "basis": "per_100g", "nutrients": {"energy": 20}},
+                ),
+                raise_on_error=False,
+            )
+            assert bad.is_error
 
     asyncio.run(verify())

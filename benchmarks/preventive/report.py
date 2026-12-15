@@ -63,7 +63,11 @@ def collect(prior=None):
     well_dir = Path(os.environ["WELLNESS_DIR"])
     digest = json.loads((well_dir / "direct-protocol.json").read_bytes())["source"]
     well_rows = wellness.dataset(digest)
-    prompt = wellness.SYSTEM if digest == wellness.OBSERVED_SHA else wellness.LEGACY_SYSTEM
+    prompts = (
+        {wellness.ORIGINAL_SYSTEM, wellness.SYSTEM}
+        if digest == wellness.OBSERVED_SHA
+        else {wellness.LEGACY_SYSTEM}
+    )
     for study, source, cases, hit, root in [
         (
             MED,
@@ -86,7 +90,7 @@ def collect(prior=None):
             deployments.add(pin["deployment_hash"])
             if pin["source"] != source or (pin["temperature"], pin["max_tokens"]) != (0, 4096):
                 raise ValueError("Protocol mismatch")
-            if study == WELL and (pin["system"], pin["template"]) != (prompt, "{question}"):
+            if study == WELL and (pin["system"] not in prompts or pin["template"] != "{question}"):
                 raise ValueError("Unexpected wellness prompt")
             protocols.append((pin["system"], pin["template"]))
         if len(set(protocols)) != 1:

@@ -144,3 +144,44 @@ def test_old_trials_cannot_score_new_cases(tmp_path):
         trial.write_text(json.dumps(old))
         with pytest.raises(ValueError, match="do not match"):
             read_trial(tmp_path, 1, "direct", hit, ROWS[0], [], OBSERVED_SHA)
+
+
+def test_output_instruction_does_not_relax_grading():
+    from .wellness import ORIGINAL_SYSTEM, SYSTEM, parse
+
+    assert SYSTEM.startswith(ORIGINAL_SYSTEM)
+    assert "raw JSON" in SYSTEM
+    with pytest.raises(ValueError):
+        parse('```json\n{"answer": 42}\n```')
+    assert not hit({"expected": 42}, "42")
+    assert not hit({"expected": 42}, None)
+
+
+def test_trial_sends_only_prompt_and_question(monkeypatch):
+    import asyncio
+
+    from . import wellness
+
+    async def conversation(client, http, dep, tools, mode, system, user, parse):
+        assert user == "Example question"
+        assert system == "Server instructions\n" + wellness.GUIDE + "\n" + wellness.SYSTEM
+        return {"value": parse('{"answer": 2}')}
+
+    monkeypatch.setattr(wellness, "conversation", conversation)
+    result = asyncio.run(
+        wellness.trial(
+            None,
+            None,
+            None,
+            [],
+            "Server instructions",
+            "wellness",
+            dict(
+                question="Example question",
+                expected=99,
+                calculator="never-send",
+                inputs={"private": 42},
+            ),
+        )
+    )
+    assert result == {"value": 2}

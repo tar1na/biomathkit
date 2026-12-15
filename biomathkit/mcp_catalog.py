@@ -9,6 +9,7 @@ from math import log
 from typing import Literal
 
 from .core import Data
+from .quantities import NUTRIENTS
 from .registry import Method, catalog
 
 Mode = Literal["grouped", "full", "compact", "search"]
@@ -395,6 +396,41 @@ for group in GROUPS + SPECIALIST_GROUPS:
         HINTS[slug] = hint
 
 
+# Distinguish similar methods by the requested output rather than the shared analyte.
+INTENTS = {
+    "sleep-efficiency": "percent of minutes in bed spent asleep",
+    "daily-intake": "sum daily amounts from foods and supplements, total mg/day or mg/kg/day",
+    "nutrient-conversion": "dietary and supplement units, vitamins IU, DFE, RAE, NE",
+    "mineral-equivalents": "compound mass to elemental mass, mmol or mEq",
+    "nutrient-density": "nutrient per 100 g, serving, 1000 kcal or MJ",
+    "fiber-density": "natural fiber per MJ against age guidance",
+    "food-portion": "scale per-100-g nutrients or calories to a portion",
+    "dietary-change": "change or percentage change between dietary periods",
+    "dietary-intake-summary": "mean and variability of daily nutrient amounts",
+    "nutrient-gaps": "intake gap below RDA or AI across days",
+    "nutrient-adequacy": "compare intake against daily references",
+    "measurement-trend": "any dated numeric series, change, rolling mean, Theil-Sen or regression slope",
+    "weight-trend": "weight in kg over time, change per week",
+    "met-expenditure": "exercise calories, gross or net from MET and duration",
+    "tdee": "full-day expenditure using resting energy and activity factor",
+    "weight-at-bmi": "solve for kg given BMI and height",
+    "bmi": "solve for adult BMI given kg and height",
+    "sleep-variability": "mean duration, SD or variability from sleep onset and wake timestamps",
+    "sleep-duration": "age-based guidance for daily hours only, not timestamps",
+    "sleep-midpoints": "midpoint and work vs free social jetlag",
+    "lab-conversion": "single lab measurement unit conversion, never dietary intake",
+    "pressure-summary": "resting mean arterial pressure (MAP) and pulse pressure",
+    "protein-requirement": "EFSA protein PRI by reference mass and age",
+}
+
+
+def compact_index(enabled: dict[str, Method]) -> str:
+    """Expose the enabled choices to small clients even before their first search."""
+    return "\n".join(
+        slug + (" — " + INTENTS[slug] if slug in INTENTS else "") for slug in sorted(enabled)
+    )
+
+
 def method_name(spec: Method) -> str:
     return spec.slug.replace("-", "_")
 
@@ -457,6 +493,38 @@ def describe(spec: Method, mode: Mode, *, include_schema: bool) -> Data:
         references=spec.references,
     )
     if include_schema:
+        if spec.slug == "lab-conversion":
+            result["input_guidance"] = (
+                "Check convertible and observation.issue. If the requested conversion is unsupported, "
+                "preserve that status in the requested format. Do not supply a numeric estimate."
+            )
+        if spec.slug == "sleep-variability":
+            result["input_guidance"] = (
+                "For mean duration supply timezone and at least two episodes. Each episode has start and end timestamps with UTC offsets."
+            )
+        if spec.slug == "daily-intake":
+            result["input_guidance"] = (
+                "Each sources item needs its own id, amount and basis. Use distinct labels such as "
+                "food and supplement. Use mg_day for a daily mass and mg_kg_day for mass per kg per day."
+            )
+        if spec.slug in INTENTS:
+            result["use_for"] = INTENTS[spec.slug]
+        if spec.request.model_fields.keys() & {
+            "keys",
+            "nutrients",
+            "limits",
+            "records",
+            "candidates",
+        } and spec.category in ("diaries", "food", "lifestyle", "optimization"):
+            result["nutrient_ids"] = list(NUTRIENTS)
+            result["input_guidance"] = (
+                "Use the same unit-qualified IDs in keys and nutrient maps, e.g. energy_kcal, "
+                "protein_g, fiber_g, sodium_mg, magnesium_mg, vitamin_d_mcg. Do not drop unit suffixes. "
+            )
+            if spec.slug == "nutrient-density":
+                result["input_guidance"] += "For density per unit of energy include energy_kcal."
+            if "profile" in spec.request.model_fields:
+                result["input_guidance"] += "Use profile=efsa for an explicit EFSA comparison."
         result["input_schema"] = spec.request.model_json_schema()
     return result
 
@@ -544,12 +612,64 @@ def index() -> tuple[dict[str, tuple[set[str], set[str], set[str]]], dict[str, f
     for slug, spec in catalog(include_specialist=True).items():
         name = tokens(slug)
         hints = tokens(" ".join((HINTS[slug], spec.method, *spec.aliases)))
+        hints.update(tokens(INTENTS.get(slug, "")))
         fields = tokens(" ".join(spec.request.model_fields))
         if slug == "lab-conversion":
             fields.update(tokens(" ".join(LABS)))
         docs[slug] = (name, hints, fields)
         counts.update(name | hints | fields)
     return docs, {word: log(1 + len(docs) / n) for word, n in counts.items()}
+
+
+def _operation(text: str, terms: set[str]) -> set[str]:
+    """Only choose a family when the task and units disambiguate it."""
+    units = terms & {"units", "convert", "conversion", "concentration"}
+    lab = terms & {"serum", "plasma", "blood", "lab", "dl", "l", "ml", "liter", "litre", "concentration"}
+    if units and ("lpa" in terms or "lipoprotein a" in text or " lp a " in f" {text} "):
+        return {"lab-conversion"}
+    if terms & {"met", "mets"} and terms & {
+        "exercise",
+        "activity",
+        "expenditure",
+        "energy",
+        "kcal",
+        "calories",
+        "net",
+        "gross",
+    }:
+        return {"met-expenditure"}
+    if {"theil", "sen"} <= terms or (
+        terms & {"rolling", "moving"} and terms & {"average", "mean", "median"}
+    ):
+        if "weight" in terms and "weekly" in terms:
+            return {"weight-trend"}
+        if not terms & {"weight", "glucose", "sleep", "heart"}:
+            return {"measurement-trend"}
+    if lab and units and terms & {"vitamin", "glucose", "cholesterol", "creatinine", "triglycerides"}:
+        return {"lab-conversion"}
+    if not lab and terms & {"iu", "mcg", "micrograms"} and terms & {"vitamin", "retinol", "folate"}:
+        return {"nutrient-conversion"}
+    if "bmi" in terms and any(t in text for t in ("weight at", "weight from bmi", "target weight")):
+        return {"weight-at-bmi"}
+    if (
+        "bmi" in terms
+        and {"height", "weight"} <= terms
+        and not terms & {"child", "children", "pediatric", "infant", "adolescent"}
+    ):
+        return {"bmi"}
+    intake = terms & {"food", "supplement", "supplements", "intake"}
+    nutrient = terms & {"magnesium", "calcium", "iron", "zinc", "vitamin", "sodium", "nutrient"}
+    comparison = terms & set(
+        "target limit ul ai rda reference schedule weekly deficit gap recommended requirement adequacy adequate".split()
+    )
+    if not lab and intake and nutrient and not comparison:
+        if "kg" in terms or (
+            "total" in terms and "food" in terms and terms & {"supplement", "supplements"}
+        ):
+            return {"daily-intake"}
+        if "intake" in terms:
+            return {"daily-intake", "nutrient-adequacy", "supplement-exposure"}
+    return set()
 
 
 def discover(
@@ -605,6 +725,10 @@ def discover(
         and "requirement" not in terms
     ):
         exact = {"protein-distribution"}
+    if not exact:
+        # Distinguish the requested operation from the subject alone. Never
+        # prefer a form conversion over a concentration or an intake limit.
+        exact.update(_operation(text, terms))
     if "hard" in terms and "framingham" in terms:
         exact = {"framingham-hard-chd"}
     if "qtc" in terms and "rautaharju" in terms:
@@ -617,7 +741,7 @@ def discover(
         return "ambiguous", []
     if exact and not exact.intersection(enabled):
         return "specialist_disabled", []
-    if text in ("bmi", "body mass index", "body mass index bmi") and (
+    if (exact == {"bmi"} or text in ("bmi", "body mass index", "body mass index bmi")) and (
         population in {"child", "infant", "adolescent", "pediatric"}
         or (age_years is not None and age_years < 20)
     ):

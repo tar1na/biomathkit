@@ -2,7 +2,28 @@
 
 This local evaluation pairs the same questions across conditions. It is separate from the published laboratory and health benchmarks. The clinical questions come from [MedCalc-Bench Verified](https://huggingface.co/datasets/nsk7153/MedCalc-Bench-Verified) with the [1.0.8 evaluator](https://github.com/nikhilk7153/MedCalc-Bench-Verified/tree/v1.0.8). Our [original wellness questions](wellness.json) are synthetic arithmetic templates. They test this particular model, tool layout and calling policy.
 
-**New runs use [edition 3](wellness-v3.json).** All 500 questions now use published data. The [data guide](DATA.md) links each group to its source and describes the selection, scoring, limitations and attribution. The [source audit](AUDIT.md) covers the earlier synthetic cases. The results below are from edition 1. No model results have been collected for editions 2 or 3.
+**New runs use [edition 3](wellness-v3.json).** All 500 questions now use published data. The [data guide](DATA.md) links each group to its source and describes the selection, scoring, limitations and attribution. The [source audit](AUDIT.md) covers the earlier synthetic cases. The historical clinical comparison below still uses wellness edition 1.
+
+## Edition 3 · Local Gemma 4 development runs
+
+The [500 public-data questions](DATA.md) stayed fixed throughout tuning. This is a regression test on one Gemma 4 26B A4B IT (AWQ) deployment. We used the same strict JSON parser, numeric tolerances and four-call limit in every row. Each condition in each row has a denominator of 500. A stop and an invalid final response both score as misses.
+
+| Setup | AI alone | Compact MCP | MCP stops | Invalid MCP replies |
+|---|---:|---:|---:|---:|
+| Original prompt and server | 1.4% | 2.6% | 208 | 277 |
+| Explicit JSON, original server | 33.2% | 54.4% | 137 | 12 |
+| Original prompt, first server revision | 1.4% | 75.8% | 0 | 121 |
+| Explicit JSON, first server revision | 33.2% | 98.2% | 0 | 9 |
+| Explicit JSON, final revision | 33.2% | 100.0% | 0 | 0 |
+| Final setup repeated | 34.0% | 99.8% | 0 | 1 |
+
+The explicit instruction asks for a raw JSON object beginning and ending with braces. Both conditions received it in the rows marked explicit. We kept the original prompt control for the first server revision and reused one explicit-prompt control for the two server revisions. The last row is a new pair of runs with the client requesting no caching. The rows overlap and must not be pooled.
+
+The original server is from commit `4127271`. Its 54.4% result with explicit JSON isolates an important formatting effect. The first revision made calculator IDs visible before discovery, clarified neighboring methods and provided nutrient keys. The final revision clarified how to handle unavailable conversions, sleep intervals and overlapping search terms. The model still selects its own tools and inputs. Only the question, instructions, tool definitions and any tool replies reach the model. We never replace a final answer with a tool result.
+
+The first final run answered all 500 correctly, including all 20 status questions. Of the 500, 489 had a successful calculator call. Of those, 483 used the mapped method. Six used another applicable nutrient method. Eleven status answers required no successful calculation. The repeat answered 499 correctly. A correct answer does not establish that every intermediate argument or tool choice was appropriate.
+
+**Limits.** The 500 questions are related examples from nine subject groups, and their failure patterns informed these revisions. In separate checks on the [28 existing MCP fixtures](../mcp/compare.py), the original adapter answered 19 correctly and the final one answered 25 with the same explicit output instruction. Those fixtures are also development checks. No independent external test or clinical validation is implied. The trade-off is a larger initial context for clients that forward the method index.
 
 ## Local results on 15 December 2026 · Wellness edition 1
 

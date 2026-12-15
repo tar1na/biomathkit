@@ -2,7 +2,7 @@
 
 [500 questions and keys](wellness-v3.json) · [Data files and hashes](data-sources.json) · [Method references](sources.json) · [Rebuild script](observations.py) · [Offline tests](test_observations.py)
 
-Each question now uses published measurements, published summary values or a statistic calculated from public data. The previous synthetic cases remain available as regression tests. All nine subjects keep their original counts. The mix of methods and questions has changed. **Edition 3 has no model scores.** Use a fresh directory for both arms. Never compare the old model percentages with the new set as a measure of model improvement.
+Each question now uses published measurements, published summary values or a statistic calculated from public data. The previous synthetic cases remain available as regression tests. All nine subjects keep their original counts. The mix of methods and questions has changed. See the [local development results](README.md#edition-3--local-gemma-4-development-runs). Use a fresh directory for both arms. Never compare the old model percentages with the new set as a measure of model improvement.
 
 ## What counts as evidence?
 

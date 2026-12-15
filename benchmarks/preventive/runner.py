@@ -4,6 +4,7 @@ import json
 import os
 import random
 import sys
+from pathlib import Path
 
 import httpx
 from fastmcp import Client
@@ -18,6 +19,12 @@ from .client import GUIDE, Infra
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
+
+
+def adapter_hash():
+    """Identify changes to discovery behavior even if tools/list is unchanged."""
+    package = Path(__file__).resolve().parents[2] / "biomathkit"
+    return sha(b"\0".join((package / name).read_bytes() for name in ("mcp.py", "mcp_catalog.py")))
 
 
 def tasks(records, cases, mode):
@@ -82,6 +89,8 @@ async def run(root, mode, cases, system, template, source, trial, hit):
             seed=262,
             source=source,
         )
+        if mode != "direct":
+            spec["adapter_hash"] = adapter_hash()
         if not pin.exists() and any(records.glob(f"*-{mode}.json")):
             raise ValueError("Existing trials without a protocol file. Use a fresh directory.")
         if pin.exists():

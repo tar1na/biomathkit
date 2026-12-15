@@ -1,6 +1,6 @@
 # Calculator index
 
-Generated for BioMathKit 3.0.1 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 3.0.2 from the registered methods and [OpenAPI](openapi.json).
 
 The ten [specialist calculations](api/specialist.md) require explicit opt-in. The default OpenAPI schema and offline explorer cover the standard catalog.
 

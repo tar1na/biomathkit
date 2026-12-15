@@ -1,5 +1,18 @@
 # Releases and migration
 
+## BioMathKit 3.0.2
+
+BioMathKit 3.0.2 improves how AI assistants choose calculators and report results. It keeps the 114 standard calculators, 10 opt-in specialist methods and existing `/v2` routes.
+
+- Compact MCP now distinguishes choosing the cheapest portions that meet nutrition targets from totaling a meal with known quantities. For the [lunch benchmark](https://biomathkit.com/#nutrition-benchmark), use the optimization extra.
+- The [Claude Desktop extension](https://biomathkit.com/downloads/biomathkit-3.0.2.mcpb) installs the optimizer automatically and exposes 21 grouped tools.
+- Results reserve `warnings` for issues specific to the calculation. Explanatory context appears in `notes`. General method limitations remain available through the catalog and MCP discovery.
+- Answer verification reports mismatches and preserves the original notes, warnings and estimated inputs.
+
+**Client compatibility.** Clients that reject unknown response fields should refresh their schemas for `notes` and the verification result’s `original_notes`. Both `notes` and `warnings` can be empty lists. Hide empty headings when displaying results.
+
+Upgrade with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==3.0.2"`, run `biomathkit verify` and restart your AI client.
+
 ## BioMathKit 3.0.1
 
 BioMathKit now offers **114 standard calculators** and **10 opt-in specialist methods**. The HTTP API keeps its `/v2` paths.

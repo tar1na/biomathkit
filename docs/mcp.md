@@ -25,7 +25,7 @@ For a separate local server with ten additional methods, use `biomathkit mcp --i
 
 ## Choose a tool layout
 
-BioMathKit 3.0.1 groups 114 calculators into **21 tools** by default. It requires FastMCP 4.2.9 or later in the 4.x series. The installation commands below include this dependency.
+BioMathKit 3.0.2 groups 114 calculators into **21 tools** by default. It requires FastMCP 4.2.9 or later in the 4.x series. The installation commands below include this dependency.
 
 **Using a local model?** On 198 laboratory questions, Gemma 4 scored 16.7% alone and 74.2% with full mode. With the skill and verification available, it reached 78.3%. Compact mode scored highest on the separate health questions. [Compare all four layouts](benchmark.md#gemma-4-across-mcp-layouts).
 
@@ -120,7 +120,7 @@ Use the returned `tool`, copy the key-value pairs in `selectors` directly into i
 
 ## Install once
 
-For stable 3.0.1 choose your operating system below. Install once for the CLI and your MCP clients. If updating a uv tool installation, add `--force` after `uv tool install` and keep any extras you need. The initial download requires internet access. Calculations run locally.
+For stable 3.0.2 choose your operating system below. Install once for the CLI and your MCP clients. If updating a uv tool installation, add `--force` after `uv tool install` and keep any extras you need. The initial download requires internet access. Calculations run locally.
 
 ### Mac
 
@@ -128,7 +128,7 @@ With Homebrew on macOS, skip the first line if `uv --version` already works. On 
 
 ```sh
 brew install uv
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.1"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.2"
 uv tool update-shell
 ```
 
@@ -152,7 +152,7 @@ winget install --id astral-sh.uv -e
 Reopen PowerShell before continuing.
 
 ```powershell
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.1"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.2"
 uv tool update-shell
 ```
 
@@ -169,7 +169,7 @@ If your client runs inside WSL, install BioMathKit in that environment and use t
 
 ### Check the installation
 
-Stable 3.0.1 reports **114 calculation contracts** and **2/2 bundled datasets**. The other eleven files are optional. To try the same synthetic calculation outside an agent, run
+Stable 3.0.2 reports **114 calculation contracts** and **2/2 bundled datasets**. The other eleven files are optional. To try the same synthetic calculation outside an agent, run
 
 ```sh
 biomathkit calculate bmi --age-years 35 --height-cm 175 --weight-kg 70
@@ -179,7 +179,7 @@ The BMI is about 22.86 kg/m². To run a local HTTP server separately, use `bioma
 
 ## One-command client setup
 
-Run `biomathkit version` to confirm you have 3.0.1. Install the CLI with the MCP extra before registering a client.
+Run `biomathkit version` to confirm you have 3.0.2. Install the CLI with the MCP extra before registering a client.
 
 Close your client first. To preview a change without writing anything, try `biomathkit install claude-desktop --dry-run`. Then run one command from this table for each client you need.
 
@@ -270,9 +270,9 @@ The plugin runs the pinned server through `uvx`. Reload plugins or start a new s
 
 ## Claude Desktop
 
-[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.1-18d038e.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-3.0.1-18d038e.mcpb.sha256)
+[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.2.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-3.0.2.mcpb.sha256)
 
-This **unsigned custom extension** for macOS and Windows installs the meal optimizer automatically. The [updated build](https://github.com/tar1na/biomathkit/tree/18d038e4ab646d839937a1cc57a1567c9e6a3f07) improves tool discovery and keeps warnings specific to each result. It still displays version 3.0.1. Reinstall from the link above if you have an earlier build.
+This **unsigned custom extension** for macOS and Windows installs the meal optimizer automatically. Reinstall from the link above if you have an earlier build, then restart Claude Desktop.
 
 Use a current [Claude Desktop](https://claude.ai/download). Claude manages Python and dependencies through uv, so you can skip the terminal installation. Allow network access for the initial download.
 
@@ -286,7 +286,7 @@ Use only one registration for Claude Desktop. If your organization disables cust
 
 **Check installation.** Under **Settings → Desktop app → Manage** beside **Extensions**, inspect **Local MCP servers**. Older layouts show server status in **Settings → Developer** under **This computer**. Restart the app if the tools are missing. Connection logs are under `~/Library/Logs/Claude` on macOS and `%LOCALAPPDATA%\Claude\logs` on Windows. Inspect `mcp.log` and `mcp-server-NAME.log` locally. Keep logs private.
 
-**Inspect the extension.** The [MCPB format](https://github.com/modelcontextprotocol/mcpb/blob/main/MANIFEST.md#uv-runtime-v04) uses a small ZIP archive. The launcher requests Python 3.13 and the locked stable MCP dependencies. It includes BioMathKit built from the linked source revision and exposes 21 grouped tools. The locked dependencies include SciPy for optimization. Optional datasets are separate. Compare the downloaded checksum with `shasum -a 256 biomathkit-3.0.1-18d038e.mcpb` on macOS or `Get-FileHash .\biomathkit-3.0.1-18d038e.mcpb -Algorithm SHA256` in PowerShell. To reproduce this build, check out `18d038e`, run `uv build --wheel --out-dir dist`, then run `python scripts/mcpb.py dist`. The local filename omits the revision suffix.
+**Inspect the extension.** The [MCPB format](https://github.com/modelcontextprotocol/mcpb/blob/main/MANIFEST.md#uv-runtime-v04) uses a small ZIP archive. The launcher requests Python 3.13 and the locked stable MCP dependencies. It includes BioMathKit from the 3.0.2 release wheel and exposes 21 grouped tools. The locked dependencies include SciPy for optimization. Optional datasets are separate. Compare the downloaded checksum with `shasum -a 256 biomathkit-3.0.2.mcpb` on macOS or `Get-FileHash .\biomathkit-3.0.2.mcpb -Algorithm SHA256` in PowerShell. To reproduce this build, check out `v3.0.2`, run `uv build --wheel --out-dir dist`, then run `python scripts/mcpb.py dist`.
 
 ### Manual Claude Desktop setup
 
@@ -350,7 +350,7 @@ grok mcp add biomathkit -- biomathkit mcp
 grok mcp doctor biomathkit
 ```
 
-Look for a successful handshake and **21 tools discovered** by default or **114** in full mode with BioMathKit 3.0.1. Use `grok mcp list` to check for duplicates or `grok mcp remove biomathkit` to remove the entry. Manual configuration in `~/.grok/config.toml` uses the same TOML block as Codex.
+Look for a successful handshake and **21 tools discovered** by default or **114** in full mode with BioMathKit 3.0.2. Use `grok mcp list` to check for duplicates or `grok mcp remove biomathkit` to remove the entry. Manual configuration in `~/.grok/config.toml` uses the same TOML block as Codex.
 
 ### Agents Window and Cursor
 
@@ -382,7 +382,7 @@ Look for a real tool invocation. Compare `result.bmi_kg_m2` with the terminal ex
 For an isolated launch without a persistent tool installation, use this command in an MCP client. It also works as a first-run test in a terminal. The process waits for input until the client disconnects or you press Ctrl+C.
 
 ```sh
-uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==3.0.1 mcp
+uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==3.0.2 mcp
 ```
 
 The base package leaves the MCP dependency optional. Keep the `--with` argument. The first launch downloads dependencies and may exceed the client timeout. To prepare the environment, run the same command with `verify` in place of `mcp` first.
@@ -394,7 +394,7 @@ The base package leaves the MCP dependency optional. Keep the `--with` argument.
 | Command not found | Run `uv tool update-shell` and open a new terminal. Check `uv tool dir --bin`. Use an absolute executable path in a desktop app. |
 | macOS builds a dependency | On Intel Macs, a dependency such as [cryptography](https://cryptography.io/en/latest/installation/) may need a source build. Install Apple’s command line tools with `xcode-select --install` if missing. With Homebrew install `brew install rust openssl@3 pkgconf`. Set `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and retry. |
 | A blank terminal after starting MCP | Stdio is waiting for a client. Stop it with Ctrl+C and let the client start its own process. |
-| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==3.0.1"`. Restart the client. |
+| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==3.0.2"`. Restart the client. |
 | A method needs a reference file | Follow the [optional data guide](methods.md#optional-reference-files). Set `BIOMATHKIT_DATA_DIR` to the verified folder in the MCP client’s server environment. A desktop app may not inherit shell variables. |
 | A client shows only some tools | Check its tool limits, permissions and server selection. Try the BMI tool first. |
 | The Python import fails | uv tools live outside your notebook’s Python environment. Install BioMathKit in the interpreter that runs your code. |

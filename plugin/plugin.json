@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "biomathkit",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Run local health, nutrition and sleep calculations with evidence and warnings. For research and education.",
   "author": {"name": "Teemu Arina"},
   "homepage": "https://biomathkit.com/",

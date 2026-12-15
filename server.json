@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://biomathkit.com/",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "icons": [
     {"src": "https://biomathkit.com/assets/brand/symbol-light.svg", "mimeType": "image/svg+xml", "theme": "light", "sizes": ["any"]},
     {"src": "https://biomathkit.com/assets/brand/symbol-dark.svg", "mimeType": "image/svg+xml", "theme": "dark", "sizes": ["any"]}
@@ -18,7 +18,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "biomathkit",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {"type": "named", "name": "--python", "value": "3.13"},

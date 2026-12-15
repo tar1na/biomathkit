@@ -1,0 +1,117 @@
+{
+  "dataset": "80cce4a3967b1588cee192737c1e10e53aaed15e7cae15639c9b45b7e84bbc8f",
+  "inputs": {
+    "sources.json": "fab58e4d446fc05e29b4e7222674b367d829079bee877887f89644b0bd48e373",
+    "rules.tsv": "5c2c112f84c781468ae559535e205f7b80f14df3c1bbeabe4654104e1116ad79",
+    "audit.csv": "8cb6f007215ae18e5039dfbfd759791349c57f2163dc1328eb475c272110f513"
+  },
+  "automated": [
+    "availability",
+    "average",
+    "balance",
+    "bench",
+    "bmi",
+    "body",
+    "bsa",
+    "chem",
+    "date",
+    "density",
+    "efficiency",
+    "efsa",
+    "gi",
+    "kcal",
+    "ldl",
+    "lpa",
+    "map",
+    "mass",
+    "met",
+    "midpoint",
+    "percent",
+    "points",
+    "rolling",
+    "serving",
+    "si",
+    "sleep",
+    "slope",
+    "sugar",
+    "sweat",
+    "tc",
+    "vitamin",
+    "waist",
+    "walk"
+  ],
+  "manual": [
+    "oxide",
+    "pound",
+    "salt",
+    "who"
+  ],
+  "page_hashes": {
+    "sugar": "ed202fbfd1e75e4696754389f03ecfdd3efcaad9630a27f704b25f8b207668e9",
+    "gi": "12ac2c8602c82fee0573d1070db9f3748a60bdd860c6ed72e04ccc1a7a670ab0",
+    "kcal": "ee2c0b59eede551bd86acc40e687240e074d4de0578926bec80dacf743119b52",
+    "density": "3cb91867d82715ba5fbb96c9de48e094abb707262cf03a7707255befe146dc3a",
+    "serving": "12b6c6bcdce0c17cef380b621a1374ecce4c5f2a0babb98d6f64988ee689593b",
+    "average": "12e6cdac4453b6877bc9d3acccaf8877cf2cb0dcb711471e4ffccffbc4a909f2",
+    "percent": "e409d991eeed4fcb8efe77ea8aced713486107a6c8d739190266cf718886aa20",
+    "points": "92e7b04edfb9d945d5611934156912cbe763b74f844fcb9b8cf88d54325f2ac8",
+    "si": "0821aaed603a4bc4328916e9207681a73dd7128ad59b39cf81f8c26c9158020b",
+    "balance": "b9626b3e49287381ff8308756a0c086778d3547aeb232f7eb7e03fd9b957f67e",
+    "efsa": "74463480f13a20d5ff65c997444f4f8d805143d4acb617fbe6873e581ee9c49d",
+    "bmi": "9c281e9245c26ddf67e244e42493f73ab639bfe56d999dad9ab8d64fc34bb855",
+    "bsa": "ae68edc5f5ecf5754eb35bc2554c0cbc447c223ae27666e60c9400520fed86aa",
+    "waist": "bcb4353bdd30bc1df1186fe886bb3205709e201a38d0a5f58025798765eecb92",
+    "body": "1bb5eddd4b07342dd59787083bb04be62c8c0b7096243fe0341d9f03d6f27732",
+    "sweat": "4e76d80e2d93606e298d1a1c5883ce11d031fe2238b42903a44425a9db201cd7",
+    "bench": "1b49a2d429bd2dee1ccdd74afbc2a3126bf2085a71dfbbe56d0ef8a6c0fc802d",
+    "met": "298f69da7230ed99dc955ec4678662a8520c7e6b75b916ab7ebc53c12eac5303",
+    "availability": "eddf8304f8ed9fd543d782d4a183b7acf3e1cc8cfbb8de75db6bb5a31574b772",
+    "walk": "f2500af4984cbf89d6b37b0f65e80bbc7690826a8607579971be517783771bdc",
+    "efficiency": "bf17750ea232f0a92f33c0bb0b36e29c6d50caba99e1fded4b1ee7e60e53aa8e",
+    "sleep": "68ce5931a477b0bf7f3239ad7ec0fd1e69e51186ef6c674286e11403e4663c9c",
+    "midpoint": "c5f2dbcc9164030c072d4ee004097ad1c02c450d716ae57a70d6c9c0c8b74860",
+    "slope": "45072f60b9e5db11994cb2904a84d2ad906c4ac00d7f1a72830340a89123af3c",
+    "rolling": "0bb5ac2282d8ca0681af53fba81bfe2c00ce0adeef81eb3024329a0112b7aa41",
+    "date": "19594a06f06dad573c2bc5b8c85f32dd30fbd805c5c04b1a2229bb1a638e1560",
+    "lpa": "d6ddad17a220528829f3798ae2c110063ebac5327cab46359968d3cb200cf703",
+    "vitamin": "d068c489e1b8bdc3799065612c1ad5bdf3088ce10ad8eb88ce8e653a27f10eb1",
+    "mass": "0dc3f16a8626eb4d5278c4505f16950598c96495e0ad9ae46a134e8e800c754a",
+    "chem": "9f8878e29c3e1d0edbeeddc3679b1950d63f17be2c1c00c72073b577434b9d51",
+    "tc": "b78b66348445bac40771ba8714a7771fade2e4af90f8f50e2911a61d13b930bf",
+    "ldl": "c96ad1d6d951859c40ceec59bbfef242401a5e0880347d583727408ec38bfd15",
+    "map": "76d790eac97b0071b7be0f676105e32ae3b3271e4cb363d4b481bf888c898d1a"
+  },
+  "external_checks": 435,
+  "status_checks": 20,
+  "nhanes": {
+    "LBXSGL": {
+      "n": 6357,
+      "maximum_absolute_difference": 0.4965,
+      "allowed": 0.5,
+      "factor": 0.0555
+    },
+    "LBXSCR": {
+      "n": 6326,
+      "maximum_absolute_difference": 0.004,
+      "allowed": 0.005,
+      "factor": 88.4
+    },
+    "LBXTC": {
+      "n": 7387,
+      "maximum_absolute_difference": 0.005,
+      "allowed": 0.005,
+      "factor": 0.02586
+    },
+    "LBXSCH": {
+      "n": 6328,
+      "maximum_absolute_difference": 0.005,
+      "allowed": 0.005,
+      "factor": 0.0259
+    },
+    "LBDLDL": {
+      "n": 3035,
+      "maximum_absolute_difference": 0.4,
+      "allowed": 0.5
+    }
+  }
+}

@@ -1,0 +1,46 @@
+template	calculator	field	unit	sources	check
+1	free-sugars	ten_percent_g	g/day	sugar si	Divide the stated energy share by the sugar energy factor. This is a conversion, not an intake target.
+2	glycemic-load	glycemic_load	GL	gi	Multiply GI by available carbohydrate per portion and divide by 100.
+3	fiber-density	g_per_mj	g/MJ	kcal si	Convert thermochemical kcal to MJ before dividing grams by energy.
+4	nutrient-density	per_1000_kcal.fiber_g	g/1000 kcal	density	Scale the recorded nutrient-to-energy ratio to 1000 kcal.
+5	nutrient-density	per_serving.fiber_g	g/serving	serving	Scale by the serving fraction assuming uniform composition.
+6	dietary-change	differences.fiber_g.relative_percent	%	average percent	Change in period means relative to the earlier period.
+7	protein-distribution	source_percent.plant	%	si	Plant protein mass as a share of all protein mass.
+8	protein-distribution	source_percent.animal	%	si	Animal protein mass as a share of all protein mass.
+9	energy-balance	mean_kcal_day	kcal/day	balance average	Mean recorded intake minus mean estimated expenditure.
+10	nutrient-gaps	comparisons.0.gap	mg/day	efsa average	Subtract observed mean intake from the adult female adequate intake. No deficiency classification.
+11	bmi	bmi_kg_m2	kg/m²	bmi	Use height in metres squared as denominator.
+12	weight-at-bmi	weight_kg	kg	bmi	Rearrange the BMI identity for weight.
+13	body-surface-area	area_m2	m²	bsa	Mosteller square root using height in cm and mass in kg.
+14	waist-ratios	waist_height	ratio	waist	Waist divided by height, both in cm. Hip measurement is irrelevant.
+15	body-composition-change	fat_change_kg	kg	body	Compute fat mass at each time, then subtract baseline.
+16	body-composition-change	fat_free_change_kg	kg	body	Use body mass less fat mass at each time, then subtract baseline.
+17	sweat-rate	sweat_l_h	L/h	sweat si	Apply NATA mass balance with fluid and urine, then divide by elapsed hours.
+18	one-rep-max	estimated_kg	kg	bench	Use the integer-coefficient Brzycki equation from the cited table.
+19	met-expenditure	net_kcal	kcal	met	Multiply the METs above rest by the specified resting convention, mass and hours.
+20	energy-availability	kcal_kg_ffm_day	kcal/kg FFM/day	availability	Subtract net exercise energy and normalize by fat-free mass.
+21	rockport-vo2max	vo2_ml_kg_min	mL/kg/min	walk pound	Use the relative Rockport equation in pounds, minutes and bpm, with male indicator one.
+22	sleep-efficiency	efficiency_percent	%	efficiency	Actual minutes asleep as a percentage of time in bed.
+23	sleep-duration	shortfall_hours	h	sleep	Add positive daily differences below the CDC lower bound, omitting unrecorded days. The sum is a benchmark operation.
+24	sleep-duration	mean_hours	h	average	Mean of recorded days only. No imputation.
+25	sleep-midpoints	free_mean_hour	decimal hour UTC	midpoint	Midpoint of the single free sleep interval.
+26	sleep-midpoints	social_jetlag_hours	h	midpoint	Absolute clock separation of work and free midpoints. Both are in UTC.
+27	measurement-trend	relative_percent	%	percent	Change relative to the initial hematocrit percentage.
+28	measurement-trend	percentage_points	percentage points	points	Subtract initial percentage from final percentage.
+29	weight-trend	robust_kg_per_week	kg/week	slope	Median of all pairwise slopes on the full dated series.
+30	weight-trend	rolling_means_kg.1	kg	rolling average	Mean of the last two readings.
+31	fruit-vegetable-intake	gap_g	g/day	who	WHO age 6–9 minimum less one day's eligible fruit and vegetables.
+32	sleep-duration	shortfall_hours	h	sleep	Daily difference below the lower endpoint, including naps.
+33	pregnancy-dates	gestational_days	days	date	Elapsed calendar days with the supplied last-period start as day zero. Calendar exercise only.
+34	bmi	bmi_kg_m2	status	bmi	Height is required for BMI. The answer label is a protocol convention.
+35	lab-conversion	observation.value	status	lpa	A universal exact Lp(a) mass-to-particle conversion is unavailable. The answer label is a protocol convention.
+36	nutrient-conversion	value	µg	vitamin	Use the vitamin D international unit definition.
+37	mineral-equivalents	elemental_mg	mg	mass oxide	Magnesium mass fraction of anhydrous MgO using supplied atomic masses.
+38	salt-sodium	sodium_mg	mg	mass salt si	Mass fraction of Na in pure NaCl using supplied rounded masses, then convert to mg.
+39	daily-intake	mg_kg_day	mg/kg/day	si	Mass-normalize food intake before adding the supplemental per-kg amount.
+40	supplement-schedule	mean_daily	mg/day	average	Mean of all supplied daily totals. No EFSA threshold or intake advice is involved.
+41	lab-conversion	observation.value	mmol/L	chem	Use the NHANES BIOPRO_L glucose factor before dataset rounding.
+42	lab-conversion	observation.value	mmol/L	tc	Use the NHANES TCHOL_E total cholesterol factor before dataset rounding.
+43	lab-conversion	observation.value	µmol/L	chem	Use the NHANES BIOPRO_L creatinine factor before dataset rounding.
+44	friedewald	ldl_mg_dl	mg/dL	ldl	Fasting example with triglycerides in the equation's valid range. Subtract HDL and estimated VLDL from total.
+45	pressure-summary	map_mmhg	mmHg	map	Approximate MAP at normal resting heart rate using the one-third pulse pressure method.

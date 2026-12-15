@@ -10,7 +10,6 @@ from pathlib import Path
 from statistics import median
 
 from . import wellness
-from .cases import DATA
 from .mapdata import METHODS, PREVENTIVE, SPECIALIST
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,8 +24,10 @@ LABEL = {
 }
 
 
-def read_trial(root, i, arm, hit, q, methods):
+def read_trial(root, i, arm, hit, q, methods, source):
     r = json.loads((root / "trials" / f"{i:04d}-{arm}.json").read_bytes())
+    if r.get("source", None if source == wellness.AUDIT_SHA else source) != source:
+        raise ValueError("Trial and question set do not match")
     if (r["row"], r["mode"], r["correct"]) != (i, arm, hit(q, r["value"])):
         raise ValueError((i, arm))
     called = [c["method"] for c in r["calls"] if c["method"]]
@@ -56,6 +57,9 @@ def collect(prior=None):
             raise ValueError("Different baseline")
     rows = []
     deployments = set()
+    well_dir = Path(os.environ["WELLNESS_DIR"])
+    digest = json.loads((well_dir / "direct-protocol.json").read_bytes())["source"]
+    well_rows = wellness.dataset(digest)
     for study, source, cases, hit, root in [
         (
             MED,
@@ -66,20 +70,20 @@ def collect(prior=None):
         ),
         (
             WELL,
-            wellness.DIGEST,
-            {r["row"]: r for r in json.loads(DATA.read_text())},
+            digest,
+            well_rows,
             wellness.hit,
-            Path(os.environ["WELLNESS_DIR"]),
+            well_dir,
         ),
     ]:
-        if study == WELL and hashlib.sha256(DATA.read_bytes()).hexdigest() != source:
-            raise ValueError("Wellness checksum")
         protocols = []
         for arm in ARMS[study]:
             pin = json.loads((root / f"{arm}-protocol.json").read_bytes())
             deployments.add(pin["deployment_hash"])
             if pin["source"] != source or (pin["temperature"], pin["max_tokens"]) != (0, 4096):
                 raise ValueError("Protocol mismatch")
+            if study == WELL and (pin["system"], pin["template"]) != (wellness.SYSTEM, "{question}"):
+                raise ValueError("Unexpected wellness prompt")
             protocols.append((pin["system"], pin["template"]))
         if len(set(protocols)) != 1:
             raise ValueError("Different base prompts")
@@ -110,11 +114,12 @@ def collect(prior=None):
                 name = q["question"]
                 methods = (q["calculator"],)
                 group = q["group"]
-            results = {arm: read_trial(root, i, arm, hit, q, methods) for arm in ARMS[study]}
+            results = {arm: read_trial(root, i, arm, hit, q, methods, source) for arm in ARMS[study]}
             rows.append(
                 dict(
                     id=study[0] + str(i).zfill(3),
                     study=study,
+                    edition=wellness.EDITIONS[digest][0] if study == WELL else "1.0.8",
                     group=group,
                     name=name,
                     target=" / ".join(methods),
@@ -173,7 +178,12 @@ def summaries(rows):
             for tag in sorted({r[key] for r in subset}):
                 groups[tag] = [r for r in subset if r[key] == tag]
         for tag, group in groups.items():
-            yield dict(study=study, group=tag, arms={arm: metrics(group, arm) for arm in arms})
+            yield dict(
+                study=study,
+                edition=subset[0]["edition"],
+                group=tag,
+                arms={arm: metrics(group, arm) for arm in arms},
+            )
 
 
 def render(rows, stats):
@@ -183,6 +193,7 @@ def render(rows, stats):
         dict(rows=rows, stats=stats, arms=ARMS, labels=LABEL), ensure_ascii=False, separators=(",", ":")
     ).replace("<", "\\u003c")
     for key, value in [
+        ("EDITION", next(r["edition"] for r in rows if r["study"] == WELL)),
         ("STYLE", (docs / "controls.css").read_text()),
         ("LICENSE", (docs / "controls-licenses.txt").read_text().replace("--", "—")),
         ("DATA", content),
@@ -202,6 +213,7 @@ def export(rows, out):
             for arm, values in r["results"].items():
                 row = dict(
                     id=r["id"],
+                    edition=r["edition"],
                     study=r["study"],
                     group=r["group"],
                     target=r["target"],

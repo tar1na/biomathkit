@@ -7,12 +7,13 @@ from pydantic import ValidationError
 
 from biomathkit import calculate
 
+from .audit import V1_SHA
 from .cases import DATA, questions
-from .wellness import DIGEST, hit, parse
+from .wellness import hit, parse
 
 
 def test_independent_answers():
-    assert hashlib.sha256(DATA.read_bytes()).hexdigest() == DIGEST
+    assert hashlib.sha256(DATA.read_bytes()).hexdigest() == V1_SHA
     rows = questions()
     assert rows == json.loads(DATA.read_text())
     assert len({q["question"] for q in rows}) == len(rows) == 500

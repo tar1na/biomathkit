@@ -1,8 +1,10 @@
 # Gemma 4 with preventive calculations
 
-This local evaluation pairs the same questions across conditions. It is separate from the published laboratory and health benchmarks. The clinical questions come from [MedCalc-Bench Verified](https://huggingface.co/datasets/nsk7153/MedCalc-Bench-Verified) with the [1.0.8 evaluator](https://github.com/nikhilk7153/MedCalc-Bench-Verified/tree/v1.0.8). Our [wellness questions](wellness.json) are synthetic arithmetic templates. They test this particular model, tool layout and calling policy.
+This local evaluation pairs the same questions across conditions. It is separate from the published laboratory and health benchmarks. The clinical questions come from [MedCalc-Bench Verified](https://huggingface.co/datasets/nsk7153/MedCalc-Bench-Verified) with the [1.0.8 evaluator](https://github.com/nikhilk7153/MedCalc-Bench-Verified/tree/v1.0.8). Our [original wellness questions](wellness.json) are synthetic arithmetic templates. They test this particular model, tool layout and calling policy.
 
-## Local results on 15 December 2026
+**The [source audit](AUDIT.md) covers all 500 wellness questions.** New runs use [edition 2](wellness-v2.json). It clarifies 238 prompts and changes the measurements and keys in 12 cases. The results below use the original edition. No model results have been collected for edition 2.
+
+## Local results on 15 December 2026 · Wellness edition 1
 
 | Questions | N | AI alone | Compact | Compact with specialist methods |
 |---|---:|---:|---:|---:|
@@ -39,7 +41,7 @@ Of 500 wellness trials, compact MCP corrected 182 misses and lost 71 correct ans
 
 ## Reproduce
 
-Use the repository's locked development environment with all extras. The test below needs no model access. It regenerates all keys independently of the library, checks the frozen digest and exercises the calculator and expected validation failure for every case.
+Use the repository's locked development environment with all extras. The test below needs no model access. It verifies both dataset hashes, regenerates the keys and tests all calculator responses and expected validation failures. The [external verification instructions](AUDIT.md#reproduce-the-checks) cover the separate publisher and data comparisons.
 
 ```sh
 python -m pytest -q benchmarks/preventive
@@ -49,7 +51,7 @@ For inference, set `BMK_BENCH_URL` and `BMK_BENCH_KEY` in the local environment 
 
 ```sh
 export MEDCALC_DIR="$HOME/.cache/biomathkit/medcalc"
-export WELLNESS_DIR="$HOME/.cache/biomathkit/wellness"
+export WELLNESS_DIR="$HOME/.cache/biomathkit/wellness-v2"
 mkdir -p "$MEDCALC_DIR" "$WELLNESS_DIR"
 python -m benchmarks.preventive.download
 for arm in direct compact specialist
@@ -62,6 +64,8 @@ do
 done
 python -m benchmarks.preventive.report dist/preventive-3
 ```
+
+For edition 2, the scorer requires one JSON object with exactly one `answer` field. Numeric strings, duplicate keys and fenced output are rejected. The original parser also accepted numeric strings and stripped JSON fences. Only parsed values were retained, so the original scores use the original parsing rules.
 
 Only the question and common instructions reach the model in the wellness set. MedCalc uses the note and question in the published direct prompt. Its evaluator script is parsed as text without executing its code. The local scorer uses the provided numeric intervals, rounded integer comparisons, normalized dates and weeks plus days. It does not execute generated expressions. Wellness answers use relative tolerance 0.00001 or absolute tolerance 0.00000001. Missing data and unsupported conversions need an explicit final status. A stop alone earns no credit.
 

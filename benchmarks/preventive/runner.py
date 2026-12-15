@@ -33,6 +33,9 @@ def tasks(records, cases, mode):
 async def run(root, mode, cases, system, template, source, trial, hit):
     records = root / "trials"
     records.mkdir(parents=True, exist_ok=True)
+    for existing in root.glob("*-protocol.json"):
+        if json.loads(existing.read_bytes())["source"] != source:
+            raise ValueError("Question set changed. Use a fresh directory.")
     base = os.environ["BMK_BENCH_URL"].rstrip("/")
     if not base.startswith("https://"):
         raise ValueError("An HTTPS endpoint is required")
@@ -79,6 +82,8 @@ async def run(root, mode, cases, system, template, source, trial, hit):
             seed=262,
             source=source,
         )
+        if not pin.exists() and any(records.glob(f"*-{mode}.json")):
+            raise ValueError("Existing trials without a protocol file. Use a fresh directory.")
         if pin.exists():
             if spec != json.loads(pin.read_bytes()):
                 raise ValueError("Protocol changed. Use a fresh directory.")
@@ -105,7 +110,7 @@ async def run(root, mode, cases, system, template, source, trial, hit):
                 except Infra as e:
                     print("incomplete", i, mode, e, flush=True)
                     return
-                record.update(row=i, mode=mode, correct=hit(r, record["value"]))
+                record.update(row=i, mode=mode, source=source, correct=hit(r, record["value"]))
                 tmp = path.with_suffix(".tmp")
                 tmp.write_text(json.dumps(record, allow_nan=False))
                 tmp.replace(path)

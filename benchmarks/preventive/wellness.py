@@ -7,22 +7,40 @@ import math
 import os
 from pathlib import Path
 
-from .cases import DATA
+from .audit import AUDITED, ORIGINAL, V1_SHA
 from .client import GUIDE, conversation
 from .runner import run
 
-DIGEST = "8cad7e06ee91013909029e1aac16ad51b5354b9cbed78066a7193123bf27d86c"
+AUDIT_SHA = "80cce4a3967b1588cee192737c1e10e53aaed15e7cae15639c9b45b7e84bbc8f"
+EDITIONS = {V1_SHA: ("v1", ORIGINAL), AUDIT_SHA: ("v2", AUDITED)}
+
+
+def dataset(digest):
+    if digest not in EDITIONS:
+        raise ValueError("Unrecognized wellness edition")
+    _, path = EDITIONS[digest]
+    payload = path.read_bytes()
+    if hashlib.sha256(payload).hexdigest() != digest:
+        raise ValueError("Unexpected wellness checksum")
+    return {r["row"]: r for r in json.loads(payload)}
+
+
 SYSTEM = 'Answer the synthetic question in the requested units. Return only JSON {"answer": number}, keeping at least six significant digits when needed. Use {"answer":"missing"} for a missing required input or {"answer":"unsupported"} for a conversion without a valid equation. Never invent measurements.'
 
 
 def parse(text):
-    obj = json.loads(text.strip().removeprefix("```json").removesuffix("```"))
+    def unique(pairs):
+        if len(pairs) != 1 or pairs[0][0] != "answer":
+            raise ValueError("Expected one answer")
+        return dict(pairs)
+
+    obj = json.loads(text, object_pairs_hook=unique)
     if not isinstance(obj, dict):
         return None
     v = obj.get("answer")
     if v in ("missing", "unsupported"):
         return v
-    if isinstance(v, bool):
+    if type(v) not in (int, float):
         return None
     x = float(v)
     return x if math.isfinite(x) else None
@@ -43,9 +61,9 @@ async def trial(client, http, dep, tools, ins, mode, r):
 
 if __name__ == "__main__":
     arm = os.environ["WELLNESS_ARM"]
-    if arm not in ("direct", "wellness") or hashlib.sha256(DATA.read_bytes()).hexdigest() != DIGEST:
-        raise ValueError("Check arm and data digest")
-    rows = {r["row"]: r for r in json.loads(DATA.read_text())}
+    if arm not in ("direct", "wellness"):
+        raise ValueError("Check arm")
+    rows = dataset(AUDIT_SHA)
     asyncio.run(
-        run(Path(os.environ["WELLNESS_DIR"]), arm, rows, SYSTEM, "{question}", DIGEST, trial, hit)
+        run(Path(os.environ["WELLNESS_DIR"]), arm, rows, SYSTEM, "{question}", AUDIT_SHA, trial, hit)
     )

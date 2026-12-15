@@ -8,7 +8,7 @@ We started each MCP layout over standard input and output and exercised all 114 
 
 The [preventive guide](prevention.md) documents the two profiles. Run `python -m scripts.check_catalog` with the reference files installed to compare every example over stdio in all four layouts. The expanded profile has 23 grouped or 124 full tools and 132 examples per layout. Compact and search retain five and two tools.
 
-The [local preventive evaluation](../benchmarks/preventive/README.md) includes an independent synthetic answer generator, trial protocol and limitations. Model results assess the entire agent pipeline. A model can select the wrong method, supply incorrect arguments or alter a valid answer.
+The [local preventive evaluation](../benchmarks/preventive/README.md) includes a trial protocol and a [source audit of all 500 wellness questions](../benchmarks/preventive/AUDIT.md). Edition 2 uses 45 templates with row-level references. Existing model scores use edition 1. Model results assess the entire agent pipeline. A model can select the wrong method, supply incorrect arguments or alter a valid answer.
 
 ## Comparisons
 

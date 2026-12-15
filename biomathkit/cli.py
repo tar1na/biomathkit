@@ -6,12 +6,12 @@ import secrets
 import sys
 from typing import Any
 
-from . import REGISTRY, __version__, calculate
+from . import __version__, catalog
 from .calculators.optimization import SolverUnavailable
 from .config import ConfigurationError, Settings
 from .core import BUNDLED, MANIFEST, DatasetUnavailable, verify_data
 from .quantities import NUTRIENTS
-from .registry import POPULATIONS
+from .registry import POPULATIONS, dispatch
 
 
 def value(raw: str) -> Any:
@@ -40,11 +40,21 @@ def main() -> None:
     serve.add_argument("--host")
     serve.add_argument("--port", type=int)
     sub.add_parser("list").add_argument("--population", choices=list(POPULATIONS))
-    sub.add_parser("describe").add_argument("calculator", choices=REGISTRY)
+    sub.add_parser("describe").add_argument("calculator")
     calc = sub.add_parser("calculate")
-    calc.add_argument("calculator", choices=REGISTRY)
+    calc.add_argument("calculator")
     calc.add_argument("fields", nargs=argparse.REMAINDER)
+    for cmd in ("mcp", "list", "describe", "calculate", "verify"):
+        sub.choices[cmd].add_argument(
+            "--include-specialist",
+            action="store_true",
+            help="Include research-only specialist calculations",
+        )
     args = parser.parse_args()
+    enabled = getattr(args, "include_specialist", False)
+    methods = catalog(include_specialist=enabled)
+    if args.cmd in ("calculate", "describe") and args.calculator not in methods:
+        parser.error("Unknown calculator in this catalog")
     try:
         if args.cmd == "version":
             print(__version__)
@@ -53,11 +63,11 @@ def main() -> None:
         elif args.cmd == "key":
             print(secrets.token_hex(32))
         elif args.cmd == "list":
-            for s in REGISTRY.values():
+            for s in methods.values():
                 if s.supports(args.population):
                     print(s.slug)
         elif args.cmd == "describe":
-            s = REGISTRY[args.calculator]
+            s = methods[args.calculator]
             print(
                 json.dumps(
                     dict(
@@ -73,7 +83,7 @@ def main() -> None:
                 payload = json.load(sys.stdin)
                 if not isinstance(payload, dict):
                     raise ValueError("JSON object required")
-                print(json.dumps(calculate(args.calculator, **payload), indent=2))
+                print(json.dumps(dispatch(methods, args.calculator, payload), indent=2))
                 return
             if len(args.fields) % 2 or any(not key.startswith("--") for key in args.fields[::2]):
                 parser.error("Use --field-name value pairs")
@@ -81,24 +91,26 @@ def main() -> None:
                 k[2:].replace("-", "_"): value(v)
                 for k, v in zip(args.fields[::2], args.fields[1::2], strict=True)
             }
-            print(json.dumps(calculate(args.calculator, **inputs), indent=2))
+            print(json.dumps(dispatch(methods, args.calculator, inputs), indent=2))
         elif args.cmd == "mcp":
             from .mcp import build_mcp
 
             verify_data()
-            build_mcp(mode=args.mode).run(transport="stdio", show_banner=False)
+            build_mcp(mode=args.mode, include_specialist=enabled).run(
+                transport="stdio", show_banner=False
+            )
         elif args.cmd == "verify":
             try:
                 checked = verify_data()
             except (OSError, RuntimeError) as exc:
                 parser.error(str(exc))
-            for s in REGISTRY.values():
+            for s in methods.values():
                 s.request.model_json_schema()
                 s.response.model_json_schema()
             optional = MANIFEST.keys() - BUNDLED
             installed = checked & optional
             missing = len(optional - checked)
-            print(f"{len(REGISTRY)} calculation contracts verified")
+            print(f"{len(methods)} calculation contracts verified")
             print(f"{len(checked & BUNDLED)}/{len(BUNDLED)} bundled datasets verified")
             if installed:
                 print(f"{len(installed)}/{len(optional)} optional datasets verified")
@@ -107,8 +119,9 @@ def main() -> None:
                 print(f"{missing} optional {noun} available for installation")
         elif args.cmd == "preflight":
             cfg = Settings(require_auth=args.require_auth)
+            methods = catalog(include_specialist=cfg.specialist)
             print(
-                f"Preflight passed. Authentication {'enabled' if cfg.keys else 'disabled'}, {len(REGISTRY)} methods"
+                f"Preflight passed. Authentication {'enabled' if cfg.keys else 'disabled'}, {len(methods)} methods"
             )
         else:
             import uvicorn

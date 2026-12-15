@@ -21,6 +21,7 @@ def render(mode, image):
         "BIOMATHKIT_" + k: "${BIOMATHKIT_" + k + ":-" + str(v) + "}"
         for k, v in dict(
             RATE_LIMIT=120,
+            ENABLE_SPECIALIST=0,
             MAX_BATCH_SIZE=100,
             MAX_BODY_BYTES=1048576,
             MAX_CONCURRENCY=32,

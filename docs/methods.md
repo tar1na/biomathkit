@@ -2,7 +2,7 @@
 
 Start with the method's population and required units. The [catalog](index.html) includes synthetic results, equations, source links and JSON Schema. [OpenAPI](openapi.json) describes the shared deployment. The [input guide](audit.md) covers food, time series and optimization. See [verification](verification.md) for reproducible checks.
 
-A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 2.6.2 has automated software tests. It has not undergone independent scientific review or clinical validation.
+A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 3.0.0rc1 has automated software tests. It has not undergone independent scientific review or clinical validation.
 
 See [working with laboratory results](laboratory.md) for specimen, unit, age, uncertainty and reporting conventions.
 
@@ -95,7 +95,7 @@ Use the original instruments for collection and eligibility. BioMathKit accepts 
 
 ## Verification record
 
-Each of the 95 contracts has a synthetic fixture with at least one asserted reference outcome in [the example set](../examples/cases.py). Transport tests compare whole responses against the Python implementation. These tests establish parity, not independent evidence for every output.
+Each of the 114 contracts has a synthetic fixture with at least one asserted reference outcome in [the example set](../examples/cases.py). Transport tests compare whole responses against the Python implementation. These tests establish parity, not independent evidence for every output.
 
 The implementation was compared to WHO AnthroPlus sample data for 924 height, 919 BMI and 258 weight z-scores within 0.006 units. Each available reference output was checked independently, including fractional ages in the last supported month. The [verification script](../scripts/compare_growth.py) accepts the public sample CSV locally. A second check compared 336 pediatric blood-pressure threshold pairs with the [boys](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-boys-by-age-and-height-measured-and-percentile) and [girls](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-girls-by-age-and-height-measured-and-percentile) tables.
 

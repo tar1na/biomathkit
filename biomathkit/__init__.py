@@ -7,6 +7,7 @@ from .calculators import (  # noqa: F401
     cardiovascular,
     chemistry,
     conversion,
+    diaries,
     diet,
     energy,
     food,
@@ -17,14 +18,17 @@ from .calculators import (  # noqa: F401
     metabolism,
     nutrition,
     optimization,
+    prevention,
+    recovery,
     renal,
+    specialist,
     supplements,
     trends,
 )
 from .calculators.optimization import SolverUnavailable
 from .core import DatasetUnavailable
 from .quantities import NUTRIENTS
-from .registry import REGISTRY, calculate
+from .registry import REGISTRY, calculate, catalog
 
 __version__ = version("biomathkit")
 __all__ = [
@@ -33,5 +37,6 @@ __all__ = [
     "DatasetUnavailable",
     "REGISTRY",
     "calculate",
+    "catalog",
     "__version__",
 ]

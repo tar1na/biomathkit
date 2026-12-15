@@ -24,7 +24,25 @@ People use AI to make sense of lab results, food logs and wearable data. But an 
 
 For health and bioinformatics questions that depend on a calculation, [giving an AI access to a dedicated calculator can improve accuracy](https://pubmed.ncbi.nlm.nih.gov/40097720/). [Connect your AI to BioMathKit](#connect-an-ai-agent) and ask it to run the numbers, show the inputs and units, and name the equation it used. You can then reproduce the result yourself.
 
-BioMathKit 2.6.2 provides 95 calculators for Python, the command line, HTTP and MCP. The default MCP interface groups them into 18 tools. For the individual tool names from 2.5.0, use `biomathkit mcp --mode full`. The calculations run offline. Each result includes the method revision, references and warnings.
+**Local preview.** Install from this checkout with `uv tool install --python 3.13 --with tzdata ".[api,mcp]"`. The versioned package commands below are for use once this build is published.
+
+BioMathKit 3.0.0rc1 provides 114 calculators for Python, the command line, HTTP and MCP. The default MCP interface groups them into 21 tools. For the individual tool names from 2.5.0, use `biomathkit mcp --mode full`. The calculations run offline. Each result includes the method revision, references and warnings.
+
+### What changed in my daily routine?
+
+Suppose you slept 6, 8 and 6.5 hours on three recorded days and missed a night of tracking. How far below the age-specific minimum were the short nights? A long night can hide them in an average.
+
+```python
+from biomathkit import calculate
+
+sleep = calculate("sleep-duration", age_years=35, daily_hours=[6, 8, None, 6.5])
+print(sleep["result"]["observed_days"], sleep["result"]["shortfall_hours"])
+```
+
+This returns `3 1.5`. The unrecorded night stays missing. The shortfall describes the recorded nights only. You can also compare two food diaries, count protein by meal, check overlapping supplements or track changes in weight and home blood pressure. [Try the preventive examples](docs/prevention.md).
+
+Ten additional [specialist methods](docs/api/specialist.md) are disabled by default. Enabling them is a separate choice for each server.
+
 
 ## Where did AI make fewer mistakes?
 
@@ -40,7 +58,7 @@ BioMathKit 2.6.2 provides 95 calculators for Python, the command line, HTTP and 
 
 Both tool conditions used BioMathKit 2.6.1 in full MCP mode with all 95 calculators. These percentages pool the three models’ answers. [See all nine categories and sample sizes](docs/benchmark.md#results-by-question-type).
 
-**Running a local AI model?** On 198 lab questions, Gemma 4 26B A4B IT (AWQ) went from **16.7%** alone to **74.2%** with full MCP and **78.3%** with the skill and verification. To give your agent direct access to all 95 calculators, start the server with `biomathkit mcp --mode full`. [Compare the four MCP layouts](docs/benchmark.md#gemma-4-across-mcp-layouts).
+**Running a local AI model?** On 198 lab questions, Gemma 4 26B A4B IT (AWQ) went from **16.7%** alone to **74.2%** with full MCP and **78.3%** with the skill and verification. To give your agent direct access to all 114 calculators, start the server with `biomathkit mcp --mode full`. [Compare the four MCP layouts](docs/benchmark.md#gemma-4-across-mcp-layouts).
 
 [Try the interactive examples](https://biomathkit.com/#examples) with a synthetic cholesterol panel, a meal with missing fiber data or two bedtimes across midnight.
 
@@ -133,7 +151,7 @@ The verifier recomputes the original equation. It can catch a reporting mistake 
 In Terminal, install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don’t already have it. On a Mac with Homebrew, run `brew install uv`. For macOS or Linux without Homebrew, use the [standalone installer](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer). Open a new terminal, then run
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.0rc1"
 biomathkit verify
 ```
 
@@ -150,7 +168,7 @@ winget install --id astral-sh.uv -e
 Reopen PowerShell, then run
 
 ```powershell
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.0rc1"
 biomathkit verify
 ```
 
@@ -171,14 +189,14 @@ To explore the HTTP API, run `biomathkit serve` and open [the interactive docume
 For Python code or the [notebook examples](examples/biomathkit-tour.ipynb), install the [package](https://pypi.org/project/biomathkit/) in your project’s own Python 3.12–3.14 environment. The isolated uv tool installation does not make the library importable in a notebook.
 
 ```sh
-python -m pip install "biomathkit==2.6.2" tzdata
+python -m pip install "biomathkit==3.0.0rc1" tzdata
 biomathkit verify
 ```
 
 On a fresh install you’ll see
 
 ```text
-95 calculation contracts verified
+114 calculation contracts verified
 2/2 bundled datasets verified
 11 optional datasets available for installation
 ```
@@ -451,23 +469,23 @@ answer = calculate(
 print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
 ```
 
-The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 2.6.2** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 3.0.0rc1** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
 
 For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](docs/methods.md#optional-reference-files).
 
 </details>
 
-For constrained planning, install `python -m pip install "biomathkit[optimization]==2.6.2"` and try the [minimum-cost example](docs/audit.md#optimization).
+For constrained planning, install `python -m pip install "biomathkit[optimization]==3.0.0rc1"` and try the [minimum-cost example](docs/audit.md#optimization).
 
 ## Use the HTTP API
 
-From the v2 checkout on Linux, start the server with Docker Compose. The [release](https://github.com/tar1na/biomathkit/releases/tag/v2.6.2) includes the tested deployment kit for AMD64 and ARM64.
+From the local checkout on Linux, build the server with Docker Compose. See the [deployment guide](deploy/README.md) for network and key configuration.
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install "biomathkit[api]==2.6.2"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install "biomathkit[api]==3.0.0rc1"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 
@@ -540,22 +558,22 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 ### Choose an MCP layout
 
-BioMathKit 2.6.2 advertises **18 MCP tools covering all 95 calculators**. Each domain lists its methods and fields up front. For example, call `calculate_lipids` with `method="lipid_panel"` and the panel under `inputs`. Use `find_calculator` for exact schemas and age-specific options. No search is needed when you know the method.
+BioMathKit 3.0.0rc1 advertises **21 MCP tools covering all 114 calculators**. Each domain lists its methods and fields up front. For example, call `calculate_lipids` with `method="lipid_panel"` and the panel under `inputs`. Use `find_calculator` for exact schemas and age-specific options. No search is needed when you know the method.
 
-**Upgrading an existing client?** To keep direct access to all 95 individual tools, change the server arguments from `["mcp"]` to `["mcp", "--mode", "full"]`. The command is `biomathkit mcp --mode full`. The spelling `--model full` works too. Restart your client after a change. For smaller tool lists use `--mode compact` (five tools) or `--mode search` (two). [See the mode guide](docs/mcp.md#choose-a-tool-layout) and [the four-mode pilot](benchmarks/mcp/README.md).
+**Upgrading an existing client?** To keep direct access to all 114 individual tools, change the server arguments from `["mcp"]` to `["mcp", "--mode", "full"]`. The command is `biomathkit mcp --mode full`. The spelling `--model full` works too. Restart your client after a change. For smaller tool lists use `--mode compact` (five tools) or `--mode search` (two). [See the mode guide](docs/mcp.md#choose-a-tool-layout) and [the four-mode pilot](benchmarks/mcp/README.md).
 
 ### Install BioMathKit for MCP
 
 The Model Context Protocol (MCP) lets your agent call BioMathKit on your computer. The client starts a local process when it needs one. You don’t need Docker, a web server or a BioMathKit API key.
 
-**Already on 2.6.2 with the MCP extra?** Skip to [Codex](#codex), [Claude](#claude) or [Grok Build](#grok-build). Otherwise, install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. On macOS with Homebrew run `brew install uv`. In Windows PowerShell run `winget install --id astral-sh.uv -e`. Open a new terminal and run these commands on either platform or Linux.
+**Already on 3.0.0rc1 with the MCP extra?** Skip to [Codex](#codex), [Claude](#claude) or [Grok Build](#grok-build). Otherwise, install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. On macOS with Homebrew run `brew install uv`. In Windows PowerShell run `winget install --id astral-sh.uv -e`. Open a new terminal and run these commands on either platform or Linux.
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.0rc1"
 biomathkit verify
 ```
 
-Look for **95 calculation contracts verified** and **2/2 bundled datasets verified**. The first example below needs no optional datasets. If the command isn’t found, run `uv tool update-shell` and reopen your terminal. Choose **one connection method** for each client.
+Look for **114 calculation contracts verified** and **2/2 bundled datasets verified**. The first example below needs no optional datasets. If the command isn’t found, run `uv tool update-shell` and reopen your terminal. Choose **one connection method** for each client.
 
 ### Codex
 
@@ -598,7 +616,7 @@ grok mcp add biomathkit -- biomathkit mcp
 grok mcp doctor biomathkit
 ```
 
-Look for **handshake OK** and **18 tools discovered** by default, or **95** in full mode. Start a new `grok` session and try the example below.
+Look for **handshake OK** and **21 tools discovered** by default, or **114** in full mode. Start a new `grok` session and try the example below.
 
 ### Desktop JSON
 

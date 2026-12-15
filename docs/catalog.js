@@ -154,6 +154,7 @@ const catalog = {
   },
   "methods": [
     {
+      "aliases": [],
       "category": "metabolism",
       "conditions": "Use the official weight-chart points. Gestational diabetes must be false for the male questionnaire.",
       "evidence_type": "published_score",
@@ -169,6 +170,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ada-risk",
+      "reference_files": [],
       "references": [
         "ada-risk"
       ],
@@ -375,6 +378,7 @@ const catalog = {
         "title": "AdaRiskResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -408,9 +412,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "chemistry",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -430,6 +436,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "merck-anion",
+      "reference_files": [],
       "references": [
         "merck-anion"
       ],
@@ -600,6 +608,7 @@ const catalog = {
         "title": "AnionGapResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -632,9 +641,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "cardiovascular",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -654,6 +665,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "abi-2012",
+      "reference_files": [],
       "references": [
         "abi-2012"
       ],
@@ -832,6 +845,7 @@ const catalog = {
         "title": "AnkleBrachialIndexResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -864,9 +878,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "cardiovascular",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -886,6 +902,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ase-2017",
+      "reference_files": [],
       "references": [
         "ase-2017"
       ],
@@ -1056,6 +1074,7 @@ const catalog = {
         "title": "AorticValveAreaResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -1088,9 +1107,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "chemistry",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -1110,6 +1131,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "interheart",
+      "reference_files": [],
       "references": [
         "interheart"
       ],
@@ -1272,6 +1295,7 @@ const catalog = {
         "title": "ApolipoproteinRatioResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -1304,9 +1328,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "chemistry",
       "conditions": "",
       "evidence_type": "published_score",
@@ -1322,6 +1348,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "uw-fibrosis",
+      "reference_files": [],
       "references": [
         "uw-fibrosis"
       ],
@@ -1507,6 +1535,7 @@ const catalog = {
         "title": "ApriResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -1539,9 +1568,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "cardiovascular",
       "conditions": "Systolic pressure must exceed diastolic. Supply sex and a height percentile column only for ages 1 through 12.",
       "evidence_type": "guideline_comparison",
@@ -1559,6 +1590,10 @@ const catalog = {
         "pediatric",
         "adult",
         "older_adult"
+      ],
+      "primary_reference": "aap-2017",
+      "reference_files": [
+        "aap.json"
       ],
       "references": [
         "aap-2017",
@@ -1776,6 +1811,7 @@ const catalog = {
         "title": "BloodPressureResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -1812,9 +1848,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "anthropometry",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -1830,6 +1868,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cdc-adult",
+      "reference_files": [],
       "references": [
         "cdc-adult"
       ],
@@ -2006,6 +2046,7 @@ const catalog = {
         "title": "BmiResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -2039,9 +2080,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "growth",
       "conditions": "Supply one age field or both ISO dates, never both forms. Before 24 months use length_cm alone. From 24 months use height_cm alone. Choose who-2006 through day 1826, who-2007 after day 1826 through completed month 228, or cdc-2022 at 24 to under 240 months.",
       "evidence_type": "reference_lookup",
@@ -2059,6 +2102,12 @@ const catalog = {
         "adolescent",
         "pediatric",
         "adult"
+      ],
+      "primary_reference": "who-2006",
+      "reference_files": [
+        "bfa.json",
+        "bmi.json",
+        "cdc.json"
       ],
       "references": [
         "who-2006",
@@ -2364,6 +2413,7 @@ const catalog = {
         "title": "BmiForAgeResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -2404,9 +2454,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "anthropometry",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -2422,6 +2474,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "bergman-2011",
+      "reference_files": [],
       "references": [
         "bergman-2011"
       ],
@@ -2592,6 +2646,7 @@ const catalog = {
         "title": "BodyAdiposityIndexResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -2624,9 +2679,295 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "fat mass change",
+        "lean mass change"
+      ],
+      "category": "prevention",
+      "conditions": "",
+      "evidence_type": "descriptive_statistic",
+      "formula": "Fat mass = weight × fat fraction. Fat-free mass is the remainder. Changes use final minus initial.",
+      "id": "body-composition-change",
+      "limitations": "Use comparable measurements. Shares are undefined at zero net change and can exceed 100% when components move in opposite directions. Fat-free mass includes water.",
+      "max_years_exclusive": 125,
+      "method": "two-compartment-change",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "body-components",
+      "reference_files": [],
+      "references": [
+        "body-components"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "comparable": {
+            "const": true,
+            "description": "Confirm comparable body composition measurements and conditions.",
+            "title": "Comparable",
+            "type": "boolean"
+          },
+          "final_fat_percent": {
+            "description": "Follow-up body fat percentage.",
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Final Fat Percent",
+            "type": "number"
+          },
+          "final_kg": {
+            "description": "Follow-up body mass in kg.",
+            "exclusiveMinimum": 0,
+            "maximum": 700,
+            "title": "Final Kg",
+            "type": "number"
+          },
+          "initial_fat_percent": {
+            "description": "Baseline body fat percentage.",
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Initial Fat Percent",
+            "type": "number"
+          },
+          "initial_kg": {
+            "description": "Baseline body mass in kg.",
+            "exclusiveMinimum": 0,
+            "maximum": 700,
+            "title": "Initial Kg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "age_years",
+          "comparable",
+          "initial_kg",
+          "final_kg",
+          "initial_fat_percent",
+          "final_fat_percent"
+        ],
+        "title": "Composition",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "BodyCompositionChangeResult": {
+            "additionalProperties": false,
+            "properties": {
+              "change_kg": {
+                "description": "Final minus initial body mass in kg.",
+                "title": "Change Kg",
+                "type": "number"
+              },
+              "fat_change_kg": {
+                "description": "Change in fat mass in kg.",
+                "title": "Fat Change Kg",
+                "type": "number"
+              },
+              "fat_free_change_kg": {
+                "description": "Change in fat-free mass in kg.",
+                "title": "Fat Free Change Kg",
+                "type": "number"
+              },
+              "fat_share_percent": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Signed fat change divided by net change, in percent.",
+                "title": "Fat Share Percent"
+              }
+            },
+            "required": [
+              "change_kg",
+              "fat_change_kg",
+              "fat_free_change_kg",
+              "fat_share_percent"
+            ],
+            "title": "BodyCompositionChangeResult",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/BodyCompositionChangeResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "BodyCompositionChangeResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "change_kg": "kg",
+        "fat_change_kg": "kg",
+        "fat_free_change_kg": "kg",
+        "fat_share_percent": "%"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/body-composition-change \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 40,\n  \"comparable\": true,\n  \"initial_kg\": 80,\n  \"final_kg\": 75,\n  \"initial_fat_percent\": 25,\n  \"final_fat_percent\": 20\n}'",
+            "json": "{\n  \"age_years\": 40,\n  \"comparable\": true,\n  \"initial_kg\": 80,\n  \"final_kg\": 75,\n  \"initial_fat_percent\": 25,\n  \"final_fat_percent\": 20\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 40,\n 'comparable': True,\n 'final_fat_percent': 20,\n 'final_kg': 75,\n 'initial_fat_percent': 25,\n 'initial_kg': 80}\nprint(calculate(\"body-composition-change\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "body-composition-change",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "body-components"
+              ],
+              "type": "descriptive_statistic"
+            },
+            "method": "two-compartment-change",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "change_kg": -5.0,
+              "fat_change_kg": -5.0,
+              "fat_free_change_kg": 0.0,
+              "fat_share_percent": 100.0
+            },
+            "warnings": [
+              "Use comparable measurements. Shares are undefined at zero net change and can exceed 100% when components move in opposite directions. Fat-free mass includes water."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "anthropometry",
       "conditions": "For men provide abdomen_cm only, for women waist_cm and hip_cm only. The circumference sum must exceed neck_cm.",
       "evidence_type": "published_equation",
@@ -2642,6 +2983,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "navy-1984",
+      "reference_files": [],
       "references": [
         "navy-1984"
       ],
@@ -2867,6 +3210,7 @@ const catalog = {
         "title": "BodyFatResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -2899,9 +3243,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "anthropometry",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -2917,6 +3263,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "krakauer-2012",
+      "reference_files": [],
       "references": [
         "krakauer-2012",
         "thomas-2013",
@@ -3109,6 +3457,7 @@ const catalog = {
         "title": "BodyShapeResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -3145,9 +3494,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "anthropometry",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -3167,6 +3518,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "mosteller-1987",
+      "reference_files": [],
       "references": [
         "mosteller-1987"
       ],
@@ -3329,6 +3682,7 @@ const catalog = {
         "title": "BodySurfaceAreaResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -3361,9 +3715,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "diet",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "guideline_comparison",
@@ -3382,6 +3738,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "efsa-caffeine",
+      "reference_files": [],
       "references": [
         "efsa-caffeine"
       ],
@@ -3669,6 +4027,7 @@ const catalog = {
         "title": "CaffeineExposureResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -3707,9 +4066,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "lifestyle",
       "conditions": "",
       "evidence_type": "descriptive_statistic",
@@ -3729,6 +4090,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "efsa-caffeine",
+      "reference_files": [],
       "references": [
         "efsa-caffeine"
       ],
@@ -3933,6 +4296,7 @@ const catalog = {
         "title": "CaffeineTimingResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -3966,9 +4330,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "conversion",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -3988,6 +4354,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "si",
+      "reference_files": [],
       "references": [
         "si"
       ],
@@ -4169,6 +4537,7 @@ const catalog = {
         "title": "ConcentrationResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -4202,9 +4571,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -4224,6 +4595,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "faorecipe",
+      "reference_files": [],
       "references": [
         "faorecipe"
       ],
@@ -4392,6 +4765,7 @@ const catalog = {
         "title": "CookingYieldResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -4425,9 +4799,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "supplements",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -4447,6 +4823,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ucum",
+      "reference_files": [],
       "references": [
         "ucum"
       ],
@@ -4694,6 +5072,7 @@ const catalog = {
         "title": "DailyIntakeResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -4729,9 +5108,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "optimization",
       "conditions": "",
       "evidence_type": "optimization",
@@ -4751,6 +5132,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cost-diet",
+      "reference_files": [],
       "references": [
         "cost-diet",
         "linear-diet",
@@ -5206,6 +5589,7 @@ const catalog = {
         "title": "DietOptimizationResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -5267,9 +5651,368 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "compare diets",
+        "dietary periods"
+      ],
+      "category": "diaries",
+      "conditions": "",
+      "evidence_type": "descriptive_statistic",
+      "formula": "Subtract complete period means per nutrient. Relative change uses the first period as baseline.",
+      "id": "dietary-change",
+      "limitations": "Keep diary methods and nutrient units comparable. Missing days suppress the change. A zero baseline has no relative change.",
+      "max_years_exclusive": 125,
+      "method": "daily-mean-change",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "dri-assessment",
+      "reference_files": [],
+      "references": [
+        "dri-assessment"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "Amounts": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "maximum": 10000000.0,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "description": "Later consecutive daily nutrient maps including nulls.",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Amounts"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxItems": 366,
+            "minItems": 1,
+            "title": "After",
+            "type": "array"
+          },
+          "before": {
+            "description": "Earlier consecutive daily nutrient maps including nulls.",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Amounts"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxItems": 366,
+            "minItems": 1,
+            "title": "Before",
+            "type": "array"
+          },
+          "keys": {
+            "description": "Distinct nutrient IDs to evaluate. Use an explicit list to detect completely absent nutrients.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 92,
+            "minItems": 1,
+            "title": "Keys",
+            "type": "array"
+          }
+        },
+        "required": [
+          "keys",
+          "before",
+          "after"
+        ],
+        "title": "Change",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Comparison": {
+            "additionalProperties": false,
+            "properties": {
+              "after_days": {
+                "description": "Reported days in the later period.",
+                "title": "After Days",
+                "type": "integer"
+              },
+              "after_mean": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Mean across observed days after the change.",
+                "title": "After Mean"
+              },
+              "before_days": {
+                "description": "Reported days in the earlier period.",
+                "title": "Before Days",
+                "type": "integer"
+              },
+              "before_mean": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Mean across observed days before the change.",
+                "title": "Before Mean"
+              },
+              "change": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Last minus first in the original unit.",
+                "title": "Change"
+              },
+              "relative_percent": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Relative change from a nonzero baseline in percent.",
+                "title": "Relative Percent"
+              }
+            },
+            "required": [
+              "before_mean",
+              "after_mean",
+              "before_days",
+              "after_days",
+              "change",
+              "relative_percent"
+            ],
+            "title": "Comparison",
+            "type": "object"
+          },
+          "DietaryChangeResult": {
+            "additionalProperties": false,
+            "properties": {
+              "differences": {
+                "additionalProperties": {
+                  "$ref": "#/$defs/Comparison"
+                },
+                "description": "Changes by nutrient and unit.",
+                "title": "Differences",
+                "type": "object"
+              }
+            },
+            "required": [
+              "differences"
+            ],
+            "title": "DietaryChangeResult",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/DietaryChangeResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "DietaryChangeResponse",
+        "type": "object"
+      },
+      "result_units": {},
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/dietary-change \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"keys\": [\n    \"fiber_g\"\n  ],\n  \"before\": [\n    {\n      \"fiber_g\": 20\n    }\n  ],\n  \"after\": [\n    {\n      \"fiber_g\": 25\n    }\n  ]\n}'",
+            "json": "{\n  \"keys\": [\n    \"fiber_g\"\n  ],\n  \"before\": [\n    {\n      \"fiber_g\": 20\n    }\n  ],\n  \"after\": [\n    {\n      \"fiber_g\": 25\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'after': [{'fiber_g': 25}],\n 'before': [{'fiber_g': 20}],\n 'keys': ['fiber_g']}\nprint(calculate(\"dietary-change\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "dietary-change",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "dri-assessment"
+              ],
+              "type": "descriptive_statistic"
+            },
+            "method": "daily-mean-change",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "differences": {
+                "fiber_g": {
+                  "after_days": 1,
+                  "after_mean": 25.0,
+                  "before_days": 1,
+                  "before_mean": 20.0,
+                  "change": 5.0,
+                  "relative_percent": 25.0
+                }
+              }
+            },
+            "warnings": [
+              "Keep diary methods and nutrient units comparable. Missing days suppress the change. A zero baseline has no relative change."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "lifestyle",
       "conditions": "",
       "evidence_type": "descriptive_statistic",
@@ -5289,6 +6032,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "dri-assessment",
+      "reference_files": [],
       "references": [
         "dri-assessment"
       ],
@@ -5566,6 +6311,7 @@ const catalog = {
         "title": "DietaryIntakeSummaryResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -5614,9 +6360,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "nutrition",
       "conditions": "Supply one age field or both ISO dates, never both forms. For infants omit energy_kcal. Pregnancy and lactation use the female reference from ages 14 through 50. Nutrient types, daily units and exceptions are in the method notes.",
       "evidence_type": "reference_lookup",
@@ -5635,6 +6383,10 @@ const catalog = {
         "pediatric",
         "adult",
         "older_adult"
+      ],
+      "primary_reference": "dri-tables",
+      "reference_files": [
+        "dri.json"
       ],
       "references": [
         "dri-tables",
@@ -5952,6 +6704,7 @@ const catalog = {
         "title": "DietaryReferenceResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -6037,9 +6790,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -6059,6 +6814,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion"
       ],
@@ -6227,6 +6984,7 @@ const catalog = {
         "title": "EdiblePortionResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -6260,9 +7018,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "renal",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -6278,6 +7038,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ckd-epi-2021",
+      "reference_files": [],
       "references": [
         "ckd-epi-2021"
       ],
@@ -6471,6 +7233,7 @@ const catalog = {
         "title": "EgfrResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -6504,9 +7267,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "renal",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -6524,6 +7289,8 @@ const catalog = {
         "pediatric",
         "adult"
       ],
+      "primary_reference": "ckid-u25",
+      "reference_files": [],
       "references": [
         "ckid-u25"
       ],
@@ -6759,6 +7526,7 @@ const catalog = {
         "title": "EgfrU25Response",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -6793,9 +7561,576 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "exercise energy availability"
+      ],
+      "category": "recovery",
+      "conditions": "",
+      "evidence_type": "published_equation",
+      "formula": "Daily (intake − net exercise expenditure) / fat-free mass.",
+      "id": "energy-availability",
+      "limitations": "Use the same day and net exercise energy above rest. No diagnostic threshold, REDs assessment or dietary prescription.",
+      "max_years_exclusive": 125,
+      "method": "ioc-ea",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "ioc-ea",
+      "reference_files": [],
+      "references": [
+        "ioc-ea"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "fat_free_mass_kg": {
+            "description": "Fat-free mass in kilograms.",
+            "exclusiveMinimum": 0,
+            "maximum": 700,
+            "title": "Fat Free Mass Kg",
+            "type": "number"
+          },
+          "intake_kcal": {
+            "description": "Consumed energy in kcal for that day.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Intake Kcal",
+            "type": "number"
+          },
+          "net_exercise_kcal": {
+            "description": "Exercise expenditure above rest for the same day in kcal.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Net Exercise Kcal",
+            "type": "number"
+          }
+        },
+        "required": [
+          "age_years",
+          "intake_kcal",
+          "net_exercise_kcal",
+          "fat_free_mass_kg"
+        ],
+        "title": "Availability",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "EnergyAvailabilityResult": {
+            "additionalProperties": false,
+            "properties": {
+              "kcal_kg_ffm_day": {
+                "description": "Energy available per kg of fat-free mass per day.",
+                "title": "Kcal Kg Ffm Day",
+                "type": "number"
+              }
+            },
+            "required": [
+              "kcal_kg_ffm_day"
+            ],
+            "title": "EnergyAvailabilityResult",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/EnergyAvailabilityResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "EnergyAvailabilityResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "kcal_kg_ffm_day": "kcal/kg/day"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/energy-availability \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 38,\n  \"intake_kcal\": 2400,\n  \"net_exercise_kcal\": 400,\n  \"fat_free_mass_kg\": 50\n}'",
+            "json": "{\n  \"age_years\": 38,\n  \"intake_kcal\": 2400,\n  \"net_exercise_kcal\": 400,\n  \"fat_free_mass_kg\": 50\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 38,\n 'fat_free_mass_kg': 50,\n 'intake_kcal': 2400,\n 'net_exercise_kcal': 400}\nprint(calculate(\"energy-availability\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "energy-availability",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "ioc-ea"
+              ],
+              "type": "published_equation"
+            },
+            "method": "ioc-ea",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "kcal_kg_ffm_day": 40.0
+            },
+            "warnings": [
+              "Use the same day and net exercise energy above rest. No diagnostic threshold, REDs assessment or dietary prescription."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [
+        "energy balance",
+        "calorie deficit"
+      ],
+      "category": "diaries",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Daily difference = energy intake − total energy expenditure. Average only observed pairs.",
+      "id": "energy-balance",
+      "limitations": "Use complete, same-day totals. No prediction of weight change. Estimated expenditure and food logs carry uncertainty.",
+      "max_years_exclusive": 125,
+      "method": "recorded-energy",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "dri-energy-2023",
+      "reference_files": [],
+      "references": [
+        "dri-energy-2023",
+        "atwater"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "EnergyDay": {
+            "additionalProperties": false,
+            "properties": {
+              "expenditure_kcal": {
+                "anyOf": [
+                  {
+                    "exclusiveMinimum": 0,
+                    "maximum": 10000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Total expenditure including activity, in kcal for that day.",
+                "title": "Expenditure Kcal"
+              },
+              "intake_kcal": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Consumed energy in kcal for that day.",
+                "title": "Intake Kcal"
+              }
+            },
+            "required": [
+              "intake_kcal",
+              "expenditure_kcal"
+            ],
+            "title": "EnergyDay",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "description": "Chronological daily energy pairs. Use null for a missing day.",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/EnergyDay"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxItems": 366,
+            "minItems": 1,
+            "title": "Days",
+            "type": "array"
+          },
+          "estimated_expenditure": {
+            "description": "True when energy expenditure is estimated.",
+            "title": "Estimated Expenditure",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "days",
+          "estimated_expenditure"
+        ],
+        "title": "Balance",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "EnergyBalanceResult": {
+            "additionalProperties": false,
+            "properties": {
+              "daily_kcal": {
+                "description": "Intake minus expenditure by day, null for incomplete pairs.",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "title": "Daily Kcal",
+                "type": "array"
+              },
+              "mean_kcal_day": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Average difference across complete daily pairs.",
+                "title": "Mean Kcal Day"
+              },
+              "observed_days": {
+                "description": "Days reporting this nutrient.",
+                "title": "Observed Days",
+                "type": "integer"
+              },
+              "total_kcal": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Total difference in kcal for a complete period.",
+                "title": "Total Kcal"
+              }
+            },
+            "required": [
+              "daily_kcal",
+              "total_kcal",
+              "mean_kcal_day",
+              "observed_days"
+            ],
+            "title": "EnergyBalanceResult",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/EnergyBalanceResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "EnergyBalanceResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "mean_kcal_day": "kcal/day",
+        "total_kcal": "kcal"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/energy-balance \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"estimated_expenditure\": true,\n  \"days\": [\n    {\n      \"intake_kcal\": 2050,\n      \"expenditure_kcal\": 2100\n    },\n    {\n      \"intake_kcal\": 2000,\n      \"expenditure_kcal\": 2250\n    }\n  ]\n}'",
+            "json": "{\n  \"estimated_expenditure\": true,\n  \"days\": [\n    {\n      \"intake_kcal\": 2050,\n      \"expenditure_kcal\": 2100\n    },\n    {\n      \"intake_kcal\": 2000,\n      \"expenditure_kcal\": 2250\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'days': [{'expenditure_kcal': 2100, 'intake_kcal': 2050},\n          {'expenditure_kcal': 2250, 'intake_kcal': 2000}],\n 'estimated_expenditure': True}\nprint(calculate(\"energy-balance\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "energy-balance",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "dri-energy-2023",
+                "atwater"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "recorded-energy",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [
+                "expenditure_kcal"
+              ],
+              "missing_inputs": []
+            },
+            "result": {
+              "daily_kcal": [
+                -50.0,
+                -250.0
+              ],
+              "mean_kcal_day": -150.0,
+              "observed_days": 2,
+              "total_kcal": -300.0
+            },
+            "warnings": [
+              "Use complete, same-day totals. No prediction of weight change. Estimated expenditure and food logs carry uncertainty."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "energy",
       "conditions": "Supply one age field or both ISO dates, never both forms. Before age three omit PAL and activity. From age three supply exactly one. From gestational week 14 include pre_pregnancy_bmi. Pregnancy and lactation are mutually exclusive and require the female reference from ages 14 through 50.",
       "evidence_type": "published_equation",
@@ -6815,6 +8150,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "dri-energy-2023",
+      "reference_files": [],
       "references": [
         "dri-energy-2023"
       ],
@@ -7160,6 +8497,7 @@ const catalog = {
         "title": "EnergyRequirementResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -7227,9 +8565,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "metabolism",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -7245,6 +8585,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "adag-2008",
+      "reference_files": [],
       "references": [
         "adag-2008"
       ],
@@ -7413,6 +8755,7 @@ const catalog = {
         "title": "EstimatedAverageGlucoseResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -7446,9 +8789,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "anthropometry",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -7464,6 +8809,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "kouri-1995",
+      "reference_files": [],
       "references": [
         "kouri-1995"
       ],
@@ -7648,6 +8995,7 @@ const catalog = {
         "title": "FatFreeMassIndexResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -7681,9 +9029,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "agents",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -7703,6 +9053,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "fhir-r4",
+      "reference_files": [],
       "references": [
         "fhir-r4",
         "loinc-license",
@@ -8470,6 +9822,7 @@ const catalog = {
         "title": "FhirObservationResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -8543,9 +9896,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "chemistry",
       "conditions": "",
       "evidence_type": "published_score",
@@ -8561,6 +9916,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "uw-fibrosis",
+      "reference_files": [],
       "references": [
         "uw-fibrosis",
         "aasld-fib4"
@@ -8763,6 +10120,7 @@ const catalog = {
         "title": "Fib4Response",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -8797,9 +10155,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "diet",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "guideline_comparison",
@@ -8818,6 +10178,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "nnr-fibre",
+      "reference_files": [],
       "references": [
         "nnr-fibre"
       ],
@@ -9072,6 +10434,7 @@ const catalog = {
         "title": "FiberDensityResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -9106,9 +10469,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "metabolism",
       "conditions": "If relatives in both groups have diabetes, use first_degree. Use the reference form for eligibility.",
       "evidence_type": "published_score",
@@ -9124,6 +10489,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "findrisc-form",
+      "reference_files": [],
       "references": [
         "findrisc-form",
         "findrisc-guidance",
@@ -9355,6 +10722,7 @@ const catalog = {
         "title": "FindriscResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -9390,9 +10758,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -9412,6 +10782,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "eu-1169",
+      "reference_files": [],
       "references": [
         "eu-1169"
       ],
@@ -9636,6 +11008,7 @@ const catalog = {
         "title": "FoodLabelEnergyResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -9669,9 +11042,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -9691,6 +11066,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion"
       ],
@@ -9895,6 +11272,7 @@ const catalog = {
         "title": "FoodPortionResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -9929,9 +11307,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -9951,6 +11331,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion"
       ],
@@ -10198,6 +11580,7 @@ const catalog = {
         "title": "FoodSubstitutionResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -10234,9 +11617,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "longevity",
       "conditions": "",
       "evidence_type": "published_score",
@@ -10252,6 +11637,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "searle-2008",
+      "reference_files": [],
       "references": [
         "searle-2008"
       ],
@@ -10419,6 +11806,7 @@ const catalog = {
         "title": "FrailtyIndexResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -10451,9 +11839,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "cardiovascular",
       "conditions": "Requires prior_cvd=false. HDL cannot exceed total cholesterol.",
       "evidence_type": "published_equation",
@@ -10469,6 +11859,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "framingham-2008",
+      "reference_files": [],
       "references": [
         "framingham-2008"
       ],
@@ -10681,6 +12073,7 @@ const catalog = {
         "title": "FraminghamCvdResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -10713,9 +12106,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "nutrition",
       "conditions": "",
       "evidence_type": "guideline_comparison",
@@ -10735,6 +12130,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "who-sugars-2015",
+      "reference_files": [],
       "references": [
         "who-sugars-2015",
         "atwater"
@@ -10896,6 +12293,7 @@ const catalog = {
         "title": "FreeSugarsResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -10930,9 +12328,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "metabolism",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -10948,6 +12348,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "friedewald-1972",
+      "reference_files": [],
       "references": [
         "friedewald-1972"
       ],
@@ -11138,6 +12540,7 @@ const catalog = {
         "title": "FriedewaldResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -11172,9 +12575,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "diet",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "guideline_comparison",
@@ -11193,6 +12598,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "who-carb",
+      "reference_files": [],
       "references": [
         "who-carb"
       ],
@@ -11426,6 +12833,7 @@ const catalog = {
         "title": "FruitVegetableIntakeResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -11459,9 +12867,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "chemistry",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -11477,6 +12887,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "gmi-2018",
+      "reference_files": [],
       "references": [
         "gmi-2018",
         "gmi-consensus",
@@ -11657,6 +13069,7 @@ const catalog = {
         "title": "GlucoseManagementIndicatorResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -11691,9 +13104,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "lifestyle",
       "conditions": "",
       "evidence_type": "descriptive_statistic",
@@ -11713,6 +13128,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cgm-consensus",
+      "reference_files": [],
       "references": [
         "cgm-consensus"
       ],
@@ -11950,6 +13367,7 @@ const catalog = {
         "title": "GlucoseMonitoringResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -11994,9 +13412,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "diet",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -12016,6 +13436,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "glycemic-load",
+      "reference_files": [],
       "references": [
         "glycemic-load"
       ],
@@ -12178,6 +13600,7 @@ const catalog = {
         "title": "GlycemicLoadResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -12210,9 +13633,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "growth",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "reference_lookup",
@@ -12228,6 +13653,10 @@ const catalog = {
         "infant",
         "child",
         "pediatric"
+      ],
+      "primary_reference": "who-2006",
+      "reference_files": [
+        "hc.json"
       ],
       "references": [
         "who-2006"
@@ -12478,6 +13907,7 @@ const catalog = {
         "title": "HeadCircumferenceForAgeResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -12514,9 +13944,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "diet",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "published_score",
@@ -12535,6 +13967,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "hei-2020",
+      "reference_files": [],
       "references": [
         "hei-2020",
         "hei-macro"
@@ -12876,6 +14310,7 @@ const catalog = {
         "title": "HealthyEatingIndexResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -12924,9 +14359,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "diet",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "published_score",
@@ -12942,6 +14379,8 @@ const catalog = {
         "child",
         "pediatric"
       ],
+      "primary_reference": "hei-2020",
+      "reference_files": [],
       "references": [
         "hei-2020"
       ],
@@ -13282,6 +14721,7 @@ const catalog = {
         "title": "HealthyEatingIndexToddlerResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -13329,9 +14769,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "cardiovascular",
       "conditions": "",
       "evidence_type": "descriptive_statistic",
@@ -13351,6 +14793,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "hrv-1996",
+      "reference_files": [],
       "references": [
         "hrv-1996",
         "pnn50"
@@ -13523,6 +14967,7 @@ const catalog = {
         "title": "HeartRateVariabilityResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -13558,9 +15003,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "growth",
       "conditions": "Supply one age field or both ISO dates, never both forms. Before 24 months use length_cm alone. From 24 months use height_cm alone.",
       "evidence_type": "reference_lookup",
@@ -13578,6 +15025,11 @@ const catalog = {
         "adolescent",
         "pediatric",
         "adult"
+      ],
+      "primary_reference": "who-2006",
+      "reference_files": [
+        "hfa.json",
+        "len.json"
       ],
       "references": [
         "who-2006",
@@ -13851,6 +15303,7 @@ const catalog = {
         "title": "HeightForAgeResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -13888,9 +15341,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "metabolism",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -13906,6 +15361,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "matthews-1985",
+      "reference_files": [],
       "references": [
         "matthews-1985"
       ],
@@ -14095,6 +15552,7 @@ const catalog = {
         "title": "Homa1Response",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -14129,9 +15587,330 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "home blood pressure average",
+        "HBPM"
+      ],
+      "category": "prevention",
+      "conditions": "Provide four to seven consecutive calendar days. Each morning and evening requires two seated readings at least one minute apart.",
+      "evidence_type": "descriptive_statistic",
+      "formula": "Average the paired morning and evening readings after discarding the first day of a consecutive 4–7 day log.",
+      "id": "home-blood-pressure",
+      "limitations": "Adult seated measurements at least one minute apart per pair. Seven days preferred. No diagnosis or treatment advice.",
+      "max_years_exclusive": 125,
+      "method": "nice-ng136-1.2.7",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "nice-hbpm",
+      "reference_files": [],
+      "references": [
+        "nice-hbpm"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "PressureDay": {
+            "additionalProperties": false,
+            "properties": {
+              "day": {
+                "description": "ISO calendar date, YYYY-MM-DD.",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "title": "Day",
+                "type": "string"
+              },
+              "evening": {
+                "description": "Two evening readings in sequence.",
+                "items": {
+                  "$ref": "#/$defs/Reading"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "title": "Evening",
+                "type": "array"
+              },
+              "morning": {
+                "description": "Two morning readings in sequence.",
+                "items": {
+                  "$ref": "#/$defs/Reading"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "title": "Morning",
+                "type": "array"
+              }
+            },
+            "required": [
+              "day",
+              "morning",
+              "evening"
+            ],
+            "title": "PressureDay",
+            "type": "object"
+          },
+          "Reading": {
+            "additionalProperties": false,
+            "properties": {
+              "diastolic_mmhg": {
+                "description": "Diastolic pressure in mmHg.",
+                "exclusiveMinimum": 0,
+                "maximum": 250,
+                "title": "Diastolic Mmhg",
+                "type": "number"
+              },
+              "systolic_mmhg": {
+                "description": "Systolic pressure in mmHg, above the diastolic value.",
+                "exclusiveMinimum": 0,
+                "maximum": 350,
+                "title": "Systolic Mmhg",
+                "type": "number"
+              }
+            },
+            "required": [
+              "systolic_mmhg",
+              "diastolic_mmhg"
+            ],
+            "title": "Reading",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "at_least_one_minute_apart": {
+            "const": true,
+            "description": "Confirm at least one minute between paired readings.",
+            "title": "At Least One Minute Apart",
+            "type": "boolean"
+          },
+          "days": {
+            "description": "Consecutive dated days with morning and evening pairs.",
+            "items": {
+              "$ref": "#/$defs/PressureDay"
+            },
+            "maxItems": 7,
+            "minItems": 4,
+            "title": "Days",
+            "type": "array"
+          },
+          "seated": {
+            "const": true,
+            "description": "Confirm readings were taken seated.",
+            "title": "Seated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "age_years",
+          "seated",
+          "at_least_one_minute_apart",
+          "days"
+        ],
+        "title": "Home",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "HomeBloodPressureResult": {
+            "additionalProperties": false,
+            "properties": {
+              "mean_diastolic_mmhg": {
+                "description": "Average retained diastolic pressure in mmHg.",
+                "title": "Mean Diastolic Mmhg",
+                "type": "number"
+              },
+              "mean_systolic_mmhg": {
+                "description": "Average retained systolic pressure in mmHg.",
+                "title": "Mean Systolic Mmhg",
+                "type": "number"
+              },
+              "readings_used": {
+                "description": "Readings retained after day one.",
+                "title": "Readings Used",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "mean_systolic_mmhg",
+              "mean_diastolic_mmhg",
+              "readings_used"
+            ],
+            "title": "HomeBloodPressureResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/HomeBloodPressureResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "HomeBloodPressureResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "mean_diastolic_mmhg": "mmHg",
+        "mean_systolic_mmhg": "mmHg"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/home-blood-pressure \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 45,\n  \"seated\": true,\n  \"at_least_one_minute_apart\": true,\n  \"days\": [\n    {\n      \"day\": \"2026-03-01\",\n      \"morning\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ],\n      \"evening\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ]\n    },\n    {\n      \"day\": \"2026-03-02\",\n      \"morning\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ],\n      \"evening\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ]\n    },\n    {\n      \"day\": \"2026-03-03\",\n      \"morning\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ],\n      \"evening\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ]\n    },\n    {\n      \"day\": \"2026-03-04\",\n      \"morning\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ],\n      \"evening\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ]\n    }\n  ]\n}'",
+            "json": "{\n  \"age_years\": 45,\n  \"seated\": true,\n  \"at_least_one_minute_apart\": true,\n  \"days\": [\n    {\n      \"day\": \"2026-03-01\",\n      \"morning\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ],\n      \"evening\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ]\n    },\n    {\n      \"day\": \"2026-03-02\",\n      \"morning\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ],\n      \"evening\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ]\n    },\n    {\n      \"day\": \"2026-03-03\",\n      \"morning\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ],\n      \"evening\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ]\n    },\n    {\n      \"day\": \"2026-03-04\",\n      \"morning\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ],\n      \"evening\": [\n        {\n          \"systolic_mmhg\": 118,\n          \"diastolic_mmhg\": 76\n        },\n        {\n          \"systolic_mmhg\": 122,\n          \"diastolic_mmhg\": 80\n        }\n      ]\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 45,\n 'at_least_one_minute_apart': True,\n 'days': [{'day': '2026-03-01',\n           'evening': [{'diastolic_mmhg': 76,\n                        'systolic_mmhg': 118},\n                       {'diastolic_mmhg': 80,\n                        'systolic_mmhg': 122}],\n           'morning': [{'diastolic_mmhg': 76,\n                        'systolic_mmhg': 118},\n                       {'diastolic_mmhg': 80,\n                        'systolic_mmhg': 122}]},\n          {'day': '2026-03-02',\n           'evening': [{'diastolic_mmhg': 76,\n                        'systolic_mmhg': 118},\n                       {'diastolic_mmhg': 80,\n                        'systolic_mmhg': 122}],\n           'morning': [{'diastolic_mmhg': 76,\n                        'systolic_mmhg': 118},\n                       {'diastolic_mmhg': 80,\n                        'systolic_mmhg': 122}]},\n          {'day': '2026-03-03',\n           'evening': [{'diastolic_mmhg': 76,\n                        'systolic_mmhg': 118},\n                       {'diastolic_mmhg': 80,\n                        'systolic_mmhg': 122}],\n           'morning': [{'diastolic_mmhg': 76,\n                        'systolic_mmhg': 118},\n                       {'diastolic_mmhg': 80,\n                        'systolic_mmhg': 122}]},\n          {'day': '2026-03-04',\n           'evening': [{'diastolic_mmhg': 76,\n                        'systolic_mmhg': 118},\n                       {'diastolic_mmhg': 80,\n                        'systolic_mmhg': 122}],\n           'morning': [{'diastolic_mmhg': 76,\n                        'systolic_mmhg': 118},\n                       {'diastolic_mmhg': 80,\n                        'systolic_mmhg': 122}]}],\n 'seated': True}\nprint(calculate(\"home-blood-pressure\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "home-blood-pressure",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "nice-hbpm"
+              ],
+              "type": "descriptive_statistic"
+            },
+            "method": "nice-ng136-1.2.7",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "mean_diastolic_mmhg": 78.0,
+              "mean_systolic_mmhg": 120.0,
+              "readings_used": 12
+            },
+            "warnings": [
+              "Adult seated measurements at least one minute apart per pair. Seven days preferred. No diagnosis or treatment advice."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "chemistry",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -14151,6 +15930,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cdc-iron",
+      "reference_files": [],
       "references": [
         "cdc-iron"
       ],
@@ -14341,6 +16122,7 @@ const catalog = {
         "title": "IronPanelResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -14374,9 +16156,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "longevity",
       "conditions": "Use a positive residual SD for each marker and at least one nonzero slope.",
       "evidence_type": "published_equation",
@@ -14392,6 +16176,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "klemera-2006",
+      "reference_files": [],
       "references": [
         "klemera-2006"
       ],
@@ -14608,6 +16394,7 @@ const catalog = {
         "title": "KdmResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -14641,9 +16428,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "laboratory",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -14663,6 +16452,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cdc-b",
+      "reference_files": [],
       "references": [
         "cdc-b",
         "cdc-chemistry",
@@ -15275,6 +17066,7 @@ const catalog = {
         "title": "LabConversionResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -15341,9 +17133,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "laboratory",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -15363,6 +17157,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cdc-b",
+      "reference_files": [],
       "references": [
         "cdc-b",
         "cdc-chemistry",
@@ -16076,6 +17872,7 @@ const catalog = {
         "title": "LabPanelResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -16174,9 +17971,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "anthropometry",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -16192,6 +17991,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "boer-1984",
+      "reference_files": [],
       "references": [
         "boer-1984"
       ],
@@ -16372,6 +18173,7 @@ const catalog = {
         "title": "LeanBodyMassResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -16404,9 +18206,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "metabolism",
       "conditions": "TC must cover HDL. Omit equation to skip estimation. For LDL include triglycerides and the chosen equation. Invalid estimates are rejected.",
       "evidence_type": "published_equation",
@@ -16426,6 +18230,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "acc-lipids-2026",
+      "reference_files": [],
       "references": [
         "acc-lipids-2026",
         "sampson-2020",
@@ -16700,6 +18506,7 @@ const catalog = {
         "title": "LipidPanelResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -16876,9 +18683,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "metabolism",
       "conditions": "Supply at least one of LDL, total cholesterol or triglycerides in addition to HDL.",
       "evidence_type": "arithmetic",
@@ -16898,6 +18707,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "lipid-ratios",
+      "reference_files": [],
       "references": [
         "lipid-ratios",
         "acc-lipids-2026"
@@ -17114,6 +18925,7 @@ const catalog = {
         "title": "LipidRatiosResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -17150,9 +18962,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "nutrition",
       "conditions": "The three percentages must sum to 100.",
       "evidence_type": "arithmetic",
@@ -17172,6 +18986,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "atwater",
+      "reference_files": [],
       "references": [
         "atwater"
       ],
@@ -17362,6 +19178,7 @@ const catalog = {
         "title": "MacronutrientsResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -17396,9 +19213,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "nutrition",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -17418,6 +19237,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "atwater",
+      "reference_files": [],
       "references": [
         "atwater"
       ],
@@ -17588,6 +19409,7 @@ const catalog = {
         "title": "MealEnergyResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -17620,9 +19442,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -17642,6 +19466,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion",
         "faorecipe"
@@ -17917,6 +19743,7 @@ const catalog = {
         "title": "MealNutrientsResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -18055,9 +19882,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "optimization",
       "conditions": "",
       "evidence_type": "optimization",
@@ -18077,6 +19906,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cost-diet",
+      "reference_files": [],
       "references": [
         "cost-diet",
         "linear-diet",
@@ -18569,6 +20400,7 @@ const catalog = {
         "title": "MealPlanOptimizationResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -18656,9 +20488,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "trends",
       "conditions": "",
       "evidence_type": "descriptive_statistic",
@@ -18678,6 +20512,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "sample-cv",
+      "reference_files": [],
       "references": [
         "sample-cv",
         "linregress",
@@ -19052,6 +20888,7 @@ const catalog = {
         "title": "MeasurementTrendResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -19108,9 +20945,260 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "MET calories",
+        "exercise expenditure"
+      ],
+      "category": "recovery",
+      "conditions": "",
+      "evidence_type": "published_equation",
+      "formula": "Gross kcal = supplied MET × kg × hours. Net subtracts 1 MET for rest.",
+      "id": "met-expenditure",
+      "limitations": "Adults. The 1 kcal/kg/hour resting convention can differ from measured metabolism. Use an activity-specific MET.",
+      "max_years_exclusive": 125,
+      "method": "conventional-met",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "met-energy",
+      "reference_files": [],
+      "references": [
+        "met-energy"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "duration_minutes": {
+            "description": "Elapsed session duration in minutes.",
+            "exclusiveMinimum": 0,
+            "maximum": 1440,
+            "title": "Duration Minutes",
+            "type": "number"
+          },
+          "met": {
+            "description": "Caller-supplied gross metabolic equivalent for this activity.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Met",
+            "type": "number"
+          },
+          "weight_kg": {
+            "description": "Measured body mass in kilograms.",
+            "exclusiveMinimum": 0,
+            "maximum": 700,
+            "title": "Weight Kg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "age_years",
+          "duration_minutes",
+          "weight_kg",
+          "met"
+        ],
+        "title": "Met",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "MetExpenditureResult": {
+            "additionalProperties": false,
+            "properties": {
+              "gross_kcal": {
+                "description": "Estimated session kcal including rest.",
+                "title": "Gross Kcal",
+                "type": "number"
+              },
+              "net_kcal": {
+                "description": "Estimated session kcal above conventional rest.",
+                "title": "Net Kcal",
+                "type": "number"
+              }
+            },
+            "required": [
+              "gross_kcal",
+              "net_kcal"
+            ],
+            "title": "MetExpenditureResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/MetExpenditureResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "MetExpenditureResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "gross_kcal": "kcal",
+        "net_kcal": "kcal"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/met-expenditure \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 24,\n  \"met\": 6,\n  \"weight_kg\": 70,\n  \"duration_minutes\": 30\n}'",
+            "json": "{\n  \"age_years\": 24,\n  \"met\": 6,\n  \"weight_kg\": 70,\n  \"duration_minutes\": 30\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 24,\n 'duration_minutes': 30,\n 'met': 6,\n 'weight_kg': 70}\nprint(calculate(\"met-expenditure\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "met-expenditure",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "met-energy"
+              ],
+              "type": "published_equation"
+            },
+            "method": "conventional-met",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [
+                "gross_kcal",
+                "net_kcal"
+              ],
+              "missing_inputs": []
+            },
+            "result": {
+              "gross_kcal": 210.0,
+              "net_kcal": 175.0
+            },
+            "warnings": [
+              "Adults. The 1 kcal/kg/hour resting convention can differ from measured metabolism. Use an activity-specific MET."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "metabolism",
       "conditions": "Systolic pressure must exceed diastolic. Provide the appropriate waist threshold for the population.",
       "evidence_type": "guideline_comparison",
@@ -19126,6 +21214,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "metabolic-2009",
+      "reference_files": [],
       "references": [
         "metabolic-2009"
       ],
@@ -19379,6 +21469,7 @@ const catalog = {
         "title": "MetabolicCriteriaResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -19418,9 +21509,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "supplements",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -19440,6 +21533,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ciaaw",
+      "reference_files": [],
       "references": [
         "ciaaw",
         "pubchem-mgo",
@@ -19649,6 +21744,7 @@ const catalog = {
         "title": "MineralEquivalentsResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -19690,9 +21786,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "diet",
       "conditions": "",
       "evidence_type": "guideline_comparison",
@@ -19708,6 +21806,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "nnr-2023",
+      "reference_files": [],
       "references": [
         "nnr-2023"
       ],
@@ -19905,6 +22005,7 @@ const catalog = {
         "title": "NordicDietAdherenceResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -19943,9 +22044,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "assessment",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "guideline_comparison",
@@ -19964,6 +22067,10 @@ const catalog = {
         "pediatric",
         "adult",
         "older_adult"
+      ],
+      "primary_reference": "dri-tables",
+      "reference_files": [
+        "dri.json"
       ],
       "references": [
         "dri-tables",
@@ -20274,6 +22381,7 @@ const catalog = {
         "title": "NutrientAdequacyResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -20323,9 +22431,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -20345,6 +22455,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "eu-1169",
+      "reference_files": [],
       "references": [
         "eu-1169",
         "ods-retinol",
@@ -20556,6 +22668,7 @@ const catalog = {
         "title": "NutrientConversionResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -20596,9 +22709,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "descriptive_statistic",
@@ -20618,6 +22733,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion"
       ],
@@ -20864,6 +22981,7 @@ const catalog = {
         "title": "NutrientCoverageResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -20901,9 +23019,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -20923,6 +23043,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion",
         "nnr-fibre"
@@ -21179,6 +23301,7 @@ const catalog = {
         "title": "NutrientDensityResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -21227,9 +23350,510 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "multi day adequacy",
+        "nutrient gaps",
+        "intake shortfall"
+      ],
+      "category": "diaries",
+      "conditions": "Supply one age field or both ISO dates, never both forms. Use the same nutrient IDs in keys and daily records. Incomplete series have no shortfall. An AI comparison cannot establish deficiency.",
+      "evidence_type": "guideline_comparison",
+      "formula": "Rank complete daily means by positive shortfall as a percentage of RDA or AI. Report EAR separately when available.",
+      "id": "nutrient-gaps",
+      "limitations": "Describes recorded days only. A gap does not establish deficiency. Compare like forms and one life stage. US/Canada needs local DRI files.",
+      "max_years_exclusive": 125,
+      "method": "recorded-gaps",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "dri-tables",
+      "reference_files": [
+        "dri.json"
+      ],
+      "references": [
+        "dri-tables",
+        "dri-assessment",
+        "efsa-d",
+        "efsa-mg",
+        "efsa-ul"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "Amounts": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "maximum": 10000000.0,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "age_days": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 45657,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Elapsed days at the measurement. Supply just one age or the date pair.",
+            "title": "Age Days"
+          },
+          "age_months": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 1500,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Age in months, including fractions. Supply just one age or the date pair.",
+            "title": "Age Months"
+          },
+          "age_years": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 125,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "title": "Age Years"
+          },
+          "birth_date": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO calendar date of birth (YYYY-MM-DD). Requires measurement_date.",
+            "title": "Birth Date"
+          },
+          "keys": {
+            "description": "Distinct nutrient IDs to evaluate. Use an explicit list to detect completely absent nutrients.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 92,
+            "minItems": 1,
+            "title": "Keys",
+            "type": "array"
+          },
+          "measurement_date": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO measurement date (YYYY-MM-DD). Requires birth_date.",
+            "title": "Measurement Date"
+          },
+          "profile": {
+            "default": "us_canada",
+            "description": "Reference system for the comparison.",
+            "enum": [
+              "us_canada",
+              "efsa"
+            ],
+            "title": "Profile",
+            "type": "string"
+          },
+          "records": {
+            "description": "One nutrient map per consecutive day. Use null for gaps and canonical keys with units.",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Amounts"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxItems": 366,
+            "minItems": 1,
+            "title": "Records",
+            "type": "array"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          },
+          "stage": {
+            "default": "standard",
+            "description": "Dietary life stage. Pregnancy and lactation tables require ages 14 through 50.",
+            "enum": [
+              "standard",
+              "pregnant",
+              "lactating"
+            ],
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sex",
+          "keys",
+          "records"
+        ],
+        "title": "GapDiary",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Gap": {
+            "additionalProperties": false,
+            "properties": {
+              "gap": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Positive reference shortfall in nutrient units. Null for incomplete days.",
+                "title": "Gap"
+              },
+              "mean": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Mean across observed days.",
+                "title": "Mean"
+              },
+              "nutrient": {
+                "description": "Canonical nutrient ID including chemical form and unit.",
+                "title": "Nutrient",
+                "type": "string"
+              },
+              "observed_days": {
+                "description": "Days reporting this nutrient.",
+                "title": "Observed Days",
+                "type": "integer"
+              },
+              "percent_short": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Positive gap as percent of the reference.",
+                "title": "Percent Short"
+              },
+              "reference_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "RDA or AI used for the descriptive gap, if available.",
+                "title": "Reference Type"
+              },
+              "reference_value": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Reference in the unit of the nutrient ID.",
+                "title": "Reference Value"
+              },
+              "targets": {
+                "additionalProperties": {
+                  "type": "number"
+                },
+                "description": "Reference amounts in the same unit per day.",
+                "title": "Targets",
+                "type": "object"
+              }
+            },
+            "required": [
+              "nutrient",
+              "observed_days",
+              "mean",
+              "reference_type",
+              "reference_value",
+              "gap",
+              "percent_short",
+              "targets"
+            ],
+            "title": "Gap",
+            "type": "object"
+          },
+          "NutrientGapsResult": {
+            "additionalProperties": false,
+            "properties": {
+              "calendar_days": {
+                "description": "Days in the diary including gaps.",
+                "title": "Calendar Days",
+                "type": "integer"
+              },
+              "comparisons": {
+                "description": "Nutrients ranked by relative shortfall with unrankable entries last.",
+                "items": {
+                  "$ref": "#/$defs/Gap"
+                },
+                "title": "Comparisons",
+                "type": "array"
+              }
+            },
+            "required": [
+              "calendar_days",
+              "comparisons"
+            ],
+            "title": "NutrientGapsResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/NutrientGapsResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "NutrientGapsResponse",
+        "type": "object"
+      },
+      "result_units": {},
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/nutrient-gaps \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"profile\": \"efsa\",\n  \"age_years\": 33,\n  \"sex\": \"female\",\n  \"keys\": [\n    \"magnesium_mg\",\n    \"vitamin_d_mcg\"\n  ],\n  \"records\": [\n    {\n      \"magnesium_mg\": 240,\n      \"vitamin_d_mcg\": 8\n    },\n    {\n      \"magnesium_mg\": 300,\n      \"vitamin_d_mcg\": 12\n    }\n  ]\n}'",
+            "json": "{\n  \"profile\": \"efsa\",\n  \"age_years\": 33,\n  \"sex\": \"female\",\n  \"keys\": [\n    \"magnesium_mg\",\n    \"vitamin_d_mcg\"\n  ],\n  \"records\": [\n    {\n      \"magnesium_mg\": 240,\n      \"vitamin_d_mcg\": 8\n    },\n    {\n      \"magnesium_mg\": 300,\n      \"vitamin_d_mcg\": 12\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 33,\n 'keys': ['magnesium_mg', 'vitamin_d_mcg'],\n 'profile': 'efsa',\n 'records': [{'magnesium_mg': 240, 'vitamin_d_mcg': 8},\n             {'magnesium_mg': 300, 'vitamin_d_mcg': 12}],\n 'sex': 'female'}\nprint(calculate(\"nutrient-gaps\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "nutrient-gaps",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "dri-tables",
+                "dri-assessment",
+                "efsa-d",
+                "efsa-mg",
+                "efsa-ul"
+              ],
+              "type": "guideline_comparison"
+            },
+            "method": "recorded-gaps",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "calendar_days": 2,
+              "comparisons": [
+                {
+                  "gap": 5.0,
+                  "mean": 10.0,
+                  "nutrient": "vitamin_d_mcg",
+                  "observed_days": 2,
+                  "percent_short": 33.333333333333336,
+                  "reference_type": "AI",
+                  "reference_value": 15.0,
+                  "targets": {
+                    "AI": 15.0
+                  }
+                },
+                {
+                  "gap": 30.0,
+                  "mean": 270.0,
+                  "nutrient": "magnesium_mg",
+                  "observed_days": 2,
+                  "percent_short": 10.0,
+                  "reference_type": "AI",
+                  "reference_value": 300.0,
+                  "targets": {
+                    "AI": 300.0
+                  }
+                }
+              ]
+            },
+            "warnings": [
+              "Describes recorded days only. A gap does not establish deficiency. Compare like forms and one life stage. US/Canada needs local DRI files."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -21248,6 +23872,10 @@ const catalog = {
         "pediatric",
         "adult",
         "older_adult"
+      ],
+      "primary_reference": "usda-retention",
+      "reference_files": [
+        "retention.json"
       ],
       "references": [
         "usda-retention",
@@ -21466,6 +24094,7 @@ const catalog = {
         "title": "NutrientRetentionResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -21501,9 +24130,253 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "1RM",
+        "one repetition maximum",
+        "Brzycki"
+      ],
+      "category": "recovery",
+      "conditions": "",
+      "evidence_type": "published_equation",
+      "formula": "Estimated 1RM = load × 36 / (37 − repetitions).",
+      "id": "one-rep-max",
+      "limitations": "Use a recorded adult bench press set to fatigue of 1–10 repetitions. Prediction uncertainty depends on training status. No loading advice.",
+      "max_years_exclusive": 125,
+      "method": "brzycki",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "brzycki",
+      "reference_files": [],
+      "references": [
+        "brzycki",
+        "bench-validation"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "load_kg": {
+            "description": "External load lifted in kg.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Load Kg",
+            "type": "number"
+          },
+          "protocol": {
+            "const": "bench_press_to_fatigue",
+            "description": "Confirm the named protocol and its eligibility criteria.",
+            "title": "Protocol",
+            "type": "string"
+          },
+          "repetitions": {
+            "description": "Completed repetitions in the recorded set.",
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Repetitions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "age_years",
+          "load_kg",
+          "repetitions",
+          "protocol"
+        ],
+        "title": "Lift",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "OneRepMaxResult": {
+            "additionalProperties": false,
+            "properties": {
+              "estimated_kg": {
+                "description": "Estimated maximum load for one repetition, kg.",
+                "title": "Estimated Kg",
+                "type": "number"
+              }
+            },
+            "required": [
+              "estimated_kg"
+            ],
+            "title": "OneRepMaxResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/OneRepMaxResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "OneRepMaxResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "estimated_kg": "kg"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/one-rep-max \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 30,\n  \"protocol\": \"bench_press_to_fatigue\",\n  \"load_kg\": 60,\n  \"repetitions\": 7\n}'",
+            "json": "{\n  \"age_years\": 30,\n  \"protocol\": \"bench_press_to_fatigue\",\n  \"load_kg\": 60,\n  \"repetitions\": 7\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 30,\n 'load_kg': 60,\n 'protocol': 'bench_press_to_fatigue',\n 'repetitions': 7}\nprint(calculate(\"one-rep-max\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "one-rep-max",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "brzycki",
+                "bench-validation"
+              ],
+              "type": "published_equation"
+            },
+            "method": "brzycki",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [
+                "estimated_kg"
+              ],
+              "missing_inputs": []
+            },
+            "result": {
+              "estimated_kg": 72.0
+            },
+            "warnings": [
+              "Use a recorded adult bench press set to fatigue of 1–10 repetitions. Prediction uncertainty depends on training status. No loading advice."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "longevity",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -21519,6 +24392,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "liu-2018",
+      "reference_files": [],
       "references": [
         "liu-2018",
         "phenoage-coefficients"
@@ -21752,6 +24627,7 @@ const catalog = {
         "title": "PhenoageResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -21786,9 +24662,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "lifestyle",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "guideline_comparison",
@@ -21807,6 +24685,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "who-activity",
+      "reference_files": [],
       "references": [
         "who-activity"
       ],
@@ -22146,6 +25026,7 @@ const catalog = {
         "title": "PhysicalActivityAdherenceResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -22183,9 +25064,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -22205,6 +25088,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "fndds-2023",
+      "reference_files": [],
       "references": [
         "fndds-2023"
       ],
@@ -22426,6 +25311,7 @@ const catalog = {
         "title": "PortionConversionResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -22460,9 +25346,964 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "estimated due date",
+        "gestational age",
+        "estimated conception date",
+        "Naegele",
+        "EDD"
+      ],
+      "category": "prevention",
+      "conditions": "Use as_of and either clinical_due_date alone or last_period with a confirmed regular cycle of 21–35 days. Use ISO dates. Other cycles need an established due date.",
+      "evidence_type": "arithmetic",
+      "formula": "Due date = last period + 280 days + (regular cycle length − 28 days), or the clinician-established due date. Estimated conception = due date − 266 days.",
+      "id": "pregnancy-dates",
+      "limitations": "Calendar estimates only. Use clinical dating for irregular cycles or assisted reproduction. The calculated conception date cannot establish fertilization or paternity.",
+      "max_years_exclusive": 125,
+      "method": "obstetric-calendar",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "acog-dating",
+      "reference_files": [],
+      "references": [
+        "acog-dating",
+        "nhs-dating",
+        "nhs-cycle",
+        "dating-limit"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "description": "Reference calendar date (YYYY-MM-DD).",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "As Of",
+            "type": "string"
+          },
+          "clinical_due_date": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Clinician-established due date (YYYY-MM-DD). Omit period and cycle fields.",
+            "title": "Clinical Due Date"
+          },
+          "cycle_days": {
+            "anyOf": [
+              {
+                "maximum": 35,
+                "minimum": 21,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Confirmed usual regular cycle length in days.",
+            "title": "Cycle Days"
+          },
+          "last_period": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "First day of last menstrual period (YYYY-MM-DD). Supply cycle_days.",
+            "title": "Last Period"
+          }
+        },
+        "required": [
+          "as_of"
+        ],
+        "title": "Pregnancy",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "PregnancyDatesResult": {
+            "additionalProperties": false,
+            "properties": {
+              "dating_basis": {
+                "description": "Dating convention used.",
+                "title": "Dating Basis",
+                "type": "string"
+              },
+              "days_remainder": {
+                "description": "Additional gestational days from 0 to 6.",
+                "title": "Days Remainder",
+                "type": "integer"
+              },
+              "due_date": {
+                "description": "Estimated due date (YYYY-MM-DD).",
+                "title": "Due Date",
+                "type": "string"
+              },
+              "estimated_conception": {
+                "description": "Calendar estimate (YYYY-MM-DD).",
+                "title": "Estimated Conception",
+                "type": "string"
+              },
+              "gestational_days": {
+                "description": "Elapsed days on the selected gestational clock.",
+                "title": "Gestational Days",
+                "type": "integer"
+              },
+              "weeks": {
+                "description": "Completed gestational weeks.",
+                "title": "Weeks",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "dating_basis",
+              "due_date",
+              "estimated_conception",
+              "gestational_days",
+              "weeks",
+              "days_remainder"
+            ],
+            "title": "PregnancyDatesResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/PregnancyDatesResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "PregnancyDatesResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "days_remainder": "days",
+        "gestational_days": "days",
+        "weeks": "weeks"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/pregnancy-dates \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"last_period\": \"2024-01-01\",\n  \"cycle_days\": 28,\n  \"as_of\": \"2024-03-01\"\n}'",
+            "json": "{\n  \"last_period\": \"2024-01-01\",\n  \"cycle_days\": 28,\n  \"as_of\": \"2024-03-01\"\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'as_of': '2024-03-01',\n 'cycle_days': 28,\n 'last_period': '2024-01-01'}\nprint(calculate(\"pregnancy-dates\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "pregnancy-dates",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "acog-dating",
+                "nhs-dating",
+                "nhs-cycle",
+                "dating-limit"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "obstetric-calendar",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "dating_basis": "cycle_adjusted_lmp",
+              "days_remainder": 4,
+              "due_date": "2024-10-07",
+              "estimated_conception": "2024-01-15",
+              "gestational_days": 60,
+              "weeks": 8
+            },
+            "warnings": [
+              "Calendar estimates only. Use clinical dating for irregular cycles or assisted reproduction. The calculated conception date cannot establish fertilization or paternity."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [
+        "mean arterial pressure",
+        "MAP",
+        "pulse pressure"
+      ],
+      "category": "prevention",
+      "conditions": "",
+      "evidence_type": "published_equation",
+      "formula": "Pulse pressure = systolic minus diastolic. Estimated MAP = diastolic + pulse pressure / 3.",
+      "id": "pressure-summary",
+      "limitations": "One resting adult cuff reading. This approximation is sensitive to heart rate and waveform and cannot replace a measured arterial pressure.",
+      "max_years_exclusive": 125,
+      "method": "resting-map",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "map-estimate",
+      "reference_files": [],
+      "references": [
+        "map-estimate"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "diastolic_mmhg": {
+            "description": "Diastolic pressure in mmHg.",
+            "exclusiveMinimum": 0,
+            "maximum": 250,
+            "title": "Diastolic Mmhg",
+            "type": "number"
+          },
+          "resting": {
+            "const": true,
+            "description": "Confirm resting cuff measurement.",
+            "title": "Resting",
+            "type": "boolean"
+          },
+          "systolic_mmhg": {
+            "description": "Systolic pressure in mmHg, above the diastolic value.",
+            "exclusiveMinimum": 0,
+            "maximum": 350,
+            "title": "Systolic Mmhg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "systolic_mmhg",
+          "diastolic_mmhg",
+          "age_years",
+          "resting"
+        ],
+        "title": "RestingPressure",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "PressureSummaryResult": {
+            "additionalProperties": false,
+            "properties": {
+              "map_mmhg": {
+                "description": "Estimated mean arterial pressure in mmHg.",
+                "title": "Map Mmhg",
+                "type": "number"
+              },
+              "pulse_pressure_mmhg": {
+                "description": "Systolic minus diastolic in mmHg.",
+                "title": "Pulse Pressure Mmhg",
+                "type": "number"
+              }
+            },
+            "required": [
+              "map_mmhg",
+              "pulse_pressure_mmhg"
+            ],
+            "title": "PressureSummaryResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/PressureSummaryResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "PressureSummaryResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "map_mmhg": "mmHg",
+        "pulse_pressure_mmhg": "mmHg"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/pressure-summary \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 45,\n  \"resting\": true,\n  \"systolic_mmhg\": 120,\n  \"diastolic_mmhg\": 75\n}'",
+            "json": "{\n  \"age_years\": 45,\n  \"resting\": true,\n  \"systolic_mmhg\": 120,\n  \"diastolic_mmhg\": 75\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 45,\n 'diastolic_mmhg': 75,\n 'resting': True,\n 'systolic_mmhg': 120}\nprint(calculate(\"pressure-summary\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "pressure-summary",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "map-estimate"
+              ],
+              "type": "published_equation"
+            },
+            "method": "resting-map",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "map_mmhg": 90.0,
+              "pulse_pressure_mmhg": 45.0
+            },
+            "warnings": [
+              "One resting adult cuff reading. This approximation is sensitive to heart rate and waveform and cannot replace a measured arterial pressure."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [
+        "protein by meal",
+        "protein sources",
+        "plant protein share"
+      ],
+      "category": "diaries",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Sum consumed protein per source and meal. Divide complete totals by body mass or total protein for relative values.",
+      "id": "protein-distribution",
+      "limitations": "Source categories are supplied by the caller. Unknown origin stays separate. Missing grams suppress percentages. No protein prescription.",
+      "max_years_exclusive": 125,
+      "method": "protein-shares",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
+      "references": [
+        "usda-portion",
+        "proteins"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "ProteinPortion": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "description": "Stable calculator ID.",
+                "pattern": "^[a-zA-Z0-9._-]{1,64}$",
+                "title": "Id",
+                "type": "string"
+              },
+              "meal": {
+                "description": "Caller-provided meal identifier.",
+                "pattern": "^[a-zA-Z0-9._-]{1,64}$",
+                "title": "Meal",
+                "type": "string"
+              },
+              "protein_g": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Consumed grams of protein or null when unreported.",
+                "title": "Protein G"
+              },
+              "source": {
+                "description": "Caller-classified protein source. Keep unclassified portions unknown.",
+                "enum": [
+                  "plant",
+                  "animal",
+                  "other",
+                  "unknown"
+                ],
+                "title": "Source",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "meal",
+              "source",
+              "protein_g"
+            ],
+            "title": "ProteinPortion",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "description": "One row per consumed protein contribution with a unique ID.",
+            "items": {
+              "$ref": "#/$defs/ProteinPortion"
+            },
+            "maxItems": 256,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "weight_kg": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 700,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Measured body mass in kilograms.",
+            "title": "Weight Kg"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ProteinDay",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "ProteinDistributionResult": {
+            "additionalProperties": false,
+            "properties": {
+              "g_per_kg": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Daily reference protein per kg in grams.",
+                "title": "G Per Kg"
+              },
+              "known_g": {
+                "description": "Reported protein subtotal in grams.",
+                "title": "Known G",
+                "type": "number"
+              },
+              "meal_g": {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "description": "Grams by meal.",
+                "title": "Meal G",
+                "type": "object"
+              },
+              "meal_percent": {
+                "anyOf": [
+                  {
+                    "additionalProperties": {
+                      "type": "number"
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Share of protein by meal.",
+                "title": "Meal Percent"
+              },
+              "source_g": {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "description": "Grams by declared protein source.",
+                "title": "Source G",
+                "type": "object"
+              },
+              "source_percent": {
+                "anyOf": [
+                  {
+                    "additionalProperties": {
+                      "type": "number"
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Share of protein by source.",
+                "title": "Source Percent"
+              },
+              "total_g": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Complete protein total in grams.",
+                "title": "Total G"
+              }
+            },
+            "required": [
+              "total_g",
+              "known_g",
+              "g_per_kg",
+              "source_g",
+              "meal_g",
+              "source_percent",
+              "meal_percent"
+            ],
+            "title": "ProteinDistributionResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/ProteinDistributionResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "ProteinDistributionResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "g_per_kg": "g/kg",
+        "known_g": "g",
+        "total_g": "g"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/protein-distribution \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"items\": [\n    {\n      \"id\": \"a\",\n      \"source\": \"plant\",\n      \"meal\": \"breakfast\",\n      \"protein_g\": 12\n    },\n    {\n      \"id\": \"b\",\n      \"source\": \"animal\",\n      \"meal\": \"lunch\",\n      \"protein_g\": 28\n    }\n  ]\n}'",
+            "json": "{\n  \"items\": [\n    {\n      \"id\": \"a\",\n      \"source\": \"plant\",\n      \"meal\": \"breakfast\",\n      \"protein_g\": 12\n    },\n    {\n      \"id\": \"b\",\n      \"source\": \"animal\",\n      \"meal\": \"lunch\",\n      \"protein_g\": 28\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'items': [{'id': 'a',\n            'meal': 'breakfast',\n            'protein_g': 12,\n            'source': 'plant'},\n           {'id': 'b',\n            'meal': 'lunch',\n            'protein_g': 28,\n            'source': 'animal'}]}\nprint(calculate(\"protein-distribution\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "protein-distribution",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "usda-portion",
+                "proteins"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "protein-shares",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "g_per_kg": null,
+              "known_g": 40.0,
+              "meal_g": {
+                "breakfast": 12.0,
+                "lunch": 28.0
+              },
+              "meal_percent": {
+                "breakfast": 30.0,
+                "lunch": 70.0
+              },
+              "source_g": {
+                "animal": 28.0,
+                "plant": 12.0
+              },
+              "source_percent": {
+                "animal": 70.0,
+                "plant": 30.0
+              },
+              "total_g": 40.0
+            },
+            "warnings": [
+              "Source categories are supplied by the caller. Unknown origin stays separate. Missing grams suppress percentages. No protein prescription."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "chemistry",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -22482,6 +26323,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "proteins",
+      "reference_files": [],
       "references": [
         "proteins"
       ],
@@ -22650,6 +26493,7 @@ const catalog = {
         "title": "ProteinPanelResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -22683,9 +26527,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "diet",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "guideline_comparison",
@@ -22705,6 +26551,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "efsa-protein",
+      "reference_files": [],
       "references": [
         "efsa-protein"
       ],
@@ -22968,6 +26816,7 @@ const catalog = {
         "title": "ProteinRequirementResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -23002,9 +26851,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "cardiovascular",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -23024,6 +26875,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "qtc-comparison",
+      "reference_files": [],
       "references": [
         "qtc-comparison"
       ],
@@ -23204,6 +27057,7 @@ const catalog = {
         "title": "QtcResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -23239,9 +27093,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "metabolism",
       "conditions": "The sum of the two logarithms must be positive.",
       "evidence_type": "published_equation",
@@ -23257,6 +27113,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "katz-2000",
+      "reference_files": [],
       "references": [
         "katz-2000"
       ],
@@ -23427,6 +27285,7 @@ const catalog = {
         "title": "QuickiResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -23459,9 +27318,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "food",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -23480,6 +27341,10 @@ const catalog = {
         "pediatric",
         "adult",
         "older_adult"
+      ],
+      "primary_reference": "faorecipe",
+      "reference_files": [
+        "retention.json"
       ],
       "references": [
         "faorecipe",
@@ -23834,6 +27699,7 @@ const catalog = {
         "title": "RecipeNutrientsResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -23884,9 +27750,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "chemistry",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -23906,6 +27774,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cbc-indices",
+      "reference_files": [],
       "references": [
         "cbc-indices"
       ],
@@ -24088,6 +27958,7 @@ const catalog = {
         "title": "RedCellIndicesResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -24122,9 +27993,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "trends",
       "conditions": "",
       "evidence_type": "descriptive_statistic",
@@ -24144,6 +28017,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "variation",
+      "reference_files": [],
       "references": [
         "variation"
       ],
@@ -24458,6 +28333,7 @@ const catalog = {
         "title": "ReferenceChangeResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -24503,9 +28379,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "anthropometry",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -24521,6 +28399,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "devine-1974",
+      "reference_files": [],
       "references": [
         "devine-1974"
       ],
@@ -24693,6 +28573,7 @@ const catalog = {
         "title": "ReferenceWeightResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -24725,9 +28606,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "energy",
       "conditions": "Mifflin requires age 19 through 78. Specify the regression explicitly.",
       "evidence_type": "published_equation",
@@ -24743,6 +28626,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "mifflin-1990",
+      "reference_files": [],
       "references": [
         "mifflin-1990",
         "roza-1984"
@@ -24940,6 +28825,7 @@ const catalog = {
         "title": "RestingEnergyResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -24974,9 +28860,271 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "Rockport",
+        "VO2max walk",
+        "one mile walk"
+      ],
+      "category": "recovery",
+      "conditions": "",
+      "evidence_type": "published_equation",
+      "formula": "132.853 − 0.0769 × lb − 0.3877 × years + 6.315 × male − 3.2649 × minutes − 0.1565 × bpm.",
+      "id": "rockport-vo2max",
+      "limitations": "Age 30–69. Recorded one-mile track walk only. A regression estimate cannot replace direct gas exchange testing.",
+      "max_years_exclusive": 70,
+      "method": "rockport-relative",
+      "method_version": "1.0.0",
+      "min_years": 30,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "rockport",
+      "reference_files": [],
+      "references": [
+        "rockport",
+        "rockport-relative"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 70,
+            "minimum": 30,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "finish_bpm": {
+            "description": "Heart rate at walk completion in beats/minute.",
+            "exclusiveMinimum": 0,
+            "maximum": 300,
+            "title": "Finish Bpm",
+            "type": "number"
+          },
+          "mile_seconds": {
+            "description": "Elapsed seconds for the one-mile walk.",
+            "exclusiveMinimum": 0,
+            "maximum": 86400,
+            "title": "Mile Seconds",
+            "type": "number"
+          },
+          "protocol": {
+            "const": "rockport_one_mile_walk",
+            "description": "Confirm the named protocol and its eligibility criteria.",
+            "title": "Protocol",
+            "type": "string"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          },
+          "weight_kg": {
+            "description": "Measured body mass in kilograms.",
+            "exclusiveMinimum": 0,
+            "maximum": 700,
+            "title": "Weight Kg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "age_years",
+          "sex",
+          "weight_kg",
+          "mile_seconds",
+          "finish_bpm",
+          "protocol"
+        ],
+        "title": "Walk",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "RockportVo2MaxResult": {
+            "additionalProperties": false,
+            "properties": {
+              "vo2_ml_kg_min": {
+                "description": "Estimated peak oxygen uptake in mL/kg/min.",
+                "title": "Vo2 Ml Kg Min",
+                "type": "number"
+              }
+            },
+            "required": [
+              "vo2_ml_kg_min"
+            ],
+            "title": "RockportVo2MaxResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/RockportVo2MaxResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "RockportVo2MaxResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "vo2_ml_kg_min": "mL/kg/min"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/rockport-vo2max \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 40,\n  \"weight_kg\": 72.5747792,\n  \"sex\": \"male\",\n  \"mile_seconds\": 900,\n  \"finish_bpm\": 140,\n  \"protocol\": \"rockport_one_mile_walk\"\n}'",
+            "json": "{\n  \"age_years\": 40,\n  \"weight_kg\": 72.5747792,\n  \"sex\": \"male\",\n  \"mile_seconds\": 900,\n  \"finish_bpm\": 140,\n  \"protocol\": \"rockport_one_mile_walk\"\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 40,\n 'finish_bpm': 140,\n 'mile_seconds': 900,\n 'protocol': 'rockport_one_mile_walk',\n 'sex': 'male',\n 'weight_kg': 72.5747792}\nprint(calculate(\"rockport-vo2max\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "rockport-vo2max",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "rockport",
+                "rockport-relative"
+              ],
+              "type": "published_equation"
+            },
+            "method": "rockport-relative",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [
+                "vo2_ml_kg_min"
+              ],
+              "missing_inputs": []
+            },
+            "result": {
+              "vo2_ml_kg_min": 40.47250000000001
+            },
+            "warnings": [
+              "Age 30–69. Recorded one-mile track walk only. A regression estimate cannot replace direct gas exchange testing."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "conversion",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -24996,6 +29144,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "salt",
+      "reference_files": [],
       "references": [
         "salt"
       ],
@@ -25166,6 +29316,7 @@ const catalog = {
         "title": "SaltSodiumResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -25199,9 +29350,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "chemistry",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -25221,6 +29374,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ucsf-osm",
+      "reference_files": [],
       "references": [
         "ucsf-osm"
       ],
@@ -25427,6 +29582,7 @@ const catalog = {
         "title": "SerumOsmolalityResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -25460,9 +29616,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "cardiovascular",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -25478,6 +29636,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "enright-1998",
+      "reference_files": [],
       "references": [
         "enright-1998"
       ],
@@ -25672,6 +29832,7 @@ const catalog = {
         "title": "SixMinuteWalkResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -25705,9 +29866,915 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "sleep shortfall",
+        "sleep duration by age"
+      ],
+      "category": "recovery",
+      "conditions": "Supply one age field or both ISO dates, never both forms.",
+      "evidence_type": "guideline_comparison",
+      "formula": "Compare each 24-hour total with the age-band minimum and sum recorded shortfalls.",
+      "id": "sleep-duration",
+      "limitations": "Include naps. Use one age band per series. The adult 18–60 recommendation specifies a minimum only. Observed shortfall does not measure physiological sleep debt.",
+      "max_years_exclusive": 125,
+      "method": "cdc-sleep",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "sleep-age",
+      "reference_files": [],
+      "references": [
+        "sleep-age"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_days": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 45657,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Elapsed days at the measurement. Supply just one age or the date pair.",
+            "title": "Age Days"
+          },
+          "age_months": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 1500,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Age in months, including fractions. Supply just one age or the date pair.",
+            "title": "Age Months"
+          },
+          "age_years": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 125,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "title": "Age Years"
+          },
+          "birth_date": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO calendar date of birth (YYYY-MM-DD). Requires measurement_date.",
+            "title": "Birth Date"
+          },
+          "daily_hours": {
+            "description": "Chronological sleep hours per 24 h including naps. Use null for an unobserved day.",
+            "items": {
+              "anyOf": [
+                {
+                  "maximum": 24,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxItems": 366,
+            "minItems": 1,
+            "title": "Daily Hours",
+            "type": "array"
+          },
+          "measurement_date": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO measurement date (YYYY-MM-DD). Requires birth_date.",
+            "title": "Measurement Date"
+          }
+        },
+        "required": [
+          "daily_hours"
+        ],
+        "title": "SleepDays",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "SleepDurationResult": {
+            "additionalProperties": false,
+            "properties": {
+              "below_days": {
+                "description": "Count of observed days below minimum.",
+                "title": "Below Days",
+                "type": "integer"
+              },
+              "maximum_hours": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Upper reference in hours when specified.",
+                "title": "Maximum Hours"
+              },
+              "mean_hours": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Mean elapsed sleep interval in hours.",
+                "title": "Mean Hours"
+              },
+              "minimum_hours": {
+                "description": "Age-specific lower reference in hours.",
+                "title": "Minimum Hours",
+                "type": "integer"
+              },
+              "observed_days": {
+                "description": "Days reporting this nutrient.",
+                "title": "Observed Days",
+                "type": "integer"
+              },
+              "shortfall_hours": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Sum of observed daily shortfalls in hours.",
+                "title": "Shortfall Hours"
+              }
+            },
+            "required": [
+              "minimum_hours",
+              "maximum_hours",
+              "mean_hours",
+              "observed_days",
+              "shortfall_hours",
+              "below_days"
+            ],
+            "title": "SleepDurationResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/SleepDurationResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "SleepDurationResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "maximum_hours": "h",
+        "mean_hours": "h",
+        "minimum_hours": "h",
+        "shortfall_hours": "h"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/sleep-duration \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 15,\n  \"daily_hours\": [\n    8,\n    7.5,\n    null,\n    9\n  ]\n}'",
+            "json": "{\n  \"age_years\": 15,\n  \"daily_hours\": [\n    8,\n    7.5,\n    null,\n    9\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 15, 'daily_hours': [8, 7.5, None, 9]}\nprint(calculate(\"sleep-duration\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "sleep-duration",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "sleep-age"
+              ],
+              "type": "guideline_comparison"
+            },
+            "method": "cdc-sleep",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": false,
+              "estimated_inputs": [],
+              "missing_inputs": [
+                "day 3"
+              ]
+            },
+            "result": {
+              "below_days": 1,
+              "maximum_hours": 10,
+              "mean_hours": 8.166666666666666,
+              "minimum_hours": 8,
+              "observed_days": 3,
+              "shortfall_hours": 0.5
+            },
+            "warnings": [
+              "Include naps. Use one age band per series. The adult 18–60 recommendation specifies a minimum only. Observed shortfall does not measure physiological sleep debt."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
+      "category": "recovery",
+      "conditions": "",
+      "evidence_type": "descriptive_statistic",
+      "formula": "100 × total sleep time / time in bed.",
+      "id": "sleep-efficiency",
+      "limitations": "Use one interval with measured sleep minutes. Time between onset and waking can include wakefulness.",
+      "max_years_exclusive": 125,
+      "method": "time-in-bed",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "sleep-efficiency",
+      "reference_files": [],
+      "references": [
+        "sleep-efficiency"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asleep_minutes": {
+            "description": "Actual sleep minutes excluding waking time.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Asleep Minutes",
+            "type": "number"
+          },
+          "in_bed_minutes": {
+            "description": "Elapsed time in bed for this interval in minutes.",
+            "exclusiveMinimum": 0,
+            "maximum": 1440,
+            "title": "In Bed Minutes",
+            "type": "number"
+          }
+        },
+        "required": [
+          "in_bed_minutes",
+          "asleep_minutes"
+        ],
+        "title": "Efficiency",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "SleepEfficiencyResult": {
+            "additionalProperties": false,
+            "properties": {
+              "efficiency_percent": {
+                "description": "Percent of time in bed spent asleep.",
+                "title": "Efficiency Percent",
+                "type": "number"
+              }
+            },
+            "required": [
+              "efficiency_percent"
+            ],
+            "title": "SleepEfficiencyResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/SleepEfficiencyResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "SleepEfficiencyResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "efficiency_percent": "%"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/sleep-efficiency \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"in_bed_minutes\": 480,\n  \"asleep_minutes\": 420\n}'",
+            "json": "{\n  \"in_bed_minutes\": 480,\n  \"asleep_minutes\": 420\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'asleep_minutes': 420, 'in_bed_minutes': 480}\nprint(calculate(\"sleep-efficiency\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "sleep-efficiency",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "sleep-efficiency"
+              ],
+              "type": "descriptive_statistic"
+            },
+            "method": "time-in-bed",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "efficiency_percent": 87.5
+            },
+            "warnings": [
+              "Use one interval with measured sleep minutes. Time between onset and waking can include wakefulness."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [
+        "social jetlag",
+        "sleep midpoint",
+        "social jet lag"
+      ],
+      "category": "recovery",
+      "conditions": "Supply offset-aware timestamps in chronological order and an IANA zone. The midpoint uses elapsed time across clock changes.",
+      "evidence_type": "descriptive_statistic",
+      "formula": "Midpoint in elapsed time, expressed locally. Social jetlag is the shortest absolute clock distance between work and free circular mean midpoints.",
+      "id": "sleep-midpoints",
+      "limitations": "Use a main sleep per night and label by wake day. Both groups need defined means for social jetlag. No sleep-debt adjustment.",
+      "max_years_exclusive": 125,
+      "method": "social-jetlag",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "social-jetlag",
+      "reference_files": [],
+      "references": [
+        "social-jetlag",
+        "jetlag-definition",
+        "sleep-variability"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "SleepEpisode": {
+            "additionalProperties": false,
+            "properties": {
+              "day_type": {
+                "description": "Work or free day based on the wake date.",
+                "enum": [
+                  "work",
+                  "free"
+                ],
+                "title": "Day Type",
+                "type": "string"
+              },
+              "end": {
+                "description": "End as an ISO timestamp with explicit UTC offset or Z.",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]{1,6})?)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+                "title": "End",
+                "type": "string"
+              },
+              "start": {
+                "description": "Start as an ISO timestamp with explicit UTC offset or Z.",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]{1,6})?)?(Z|[+-][0-9]{2}:[0-9]{2})$",
+                "title": "Start",
+                "type": "string"
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "day_type"
+            ],
+            "title": "SleepEpisode",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "episodes": {
+            "description": "Ordered main sleep intervals, with offsets and work/free labels.",
+            "items": {
+              "$ref": "#/$defs/SleepEpisode"
+            },
+            "maxItems": 366,
+            "minItems": 1,
+            "title": "Episodes",
+            "type": "array"
+          },
+          "timezone": {
+            "description": "IANA time zone for local clock statistics.",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Timezone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timezone",
+          "episodes"
+        ],
+        "title": "ClockDiary",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "SleepMidpointsResult": {
+            "additionalProperties": false,
+            "properties": {
+              "free_mean_hour": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Circular mean free-day midpoint in local decimal hours.",
+                "title": "Free Mean Hour"
+              },
+              "midpoints": {
+                "description": "Midpoint timestamps in the requested time zone.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Midpoints",
+                "type": "array"
+              },
+              "social_jetlag_hours": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Shortest clock distance between group means in hours.",
+                "title": "Social Jetlag Hours"
+              },
+              "work_mean_hour": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Circular mean workday midpoint in local decimal hours.",
+                "title": "Work Mean Hour"
+              }
+            },
+            "required": [
+              "midpoints",
+              "work_mean_hour",
+              "free_mean_hour",
+              "social_jetlag_hours"
+            ],
+            "title": "SleepMidpointsResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/SleepMidpointsResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "SleepMidpointsResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "social_jetlag_hours": "h"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/sleep-midpoints \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"timezone\": \"UTC\",\n  \"episodes\": [\n    {\n      \"start\": \"2026-01-01T22:00Z\",\n      \"end\": \"2026-01-02T06:00Z\",\n      \"day_type\": \"work\"\n    },\n    {\n      \"start\": \"2026-01-03T00:00Z\",\n      \"end\": \"2026-01-03T08:00Z\",\n      \"day_type\": \"free\"\n    }\n  ]\n}'",
+            "json": "{\n  \"timezone\": \"UTC\",\n  \"episodes\": [\n    {\n      \"start\": \"2026-01-01T22:00Z\",\n      \"end\": \"2026-01-02T06:00Z\",\n      \"day_type\": \"work\"\n    },\n    {\n      \"start\": \"2026-01-03T00:00Z\",\n      \"end\": \"2026-01-03T08:00Z\",\n      \"day_type\": \"free\"\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'episodes': [{'day_type': 'work',\n               'end': '2026-01-02T06:00Z',\n               'start': '2026-01-01T22:00Z'},\n              {'day_type': 'free',\n               'end': '2026-01-03T08:00Z',\n               'start': '2026-01-03T00:00Z'}],\n 'timezone': 'UTC'}\nprint(calculate(\"sleep-midpoints\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "sleep-midpoints",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "social-jetlag",
+                "jetlag-definition",
+                "sleep-variability"
+              ],
+              "type": "descriptive_statistic"
+            },
+            "method": "social-jetlag",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "free_mean_hour": 4.0,
+              "midpoints": [
+                "2026-01-02T02:00:00+00:00",
+                "2026-01-03T04:00:00+00:00"
+              ],
+              "social_jetlag_hours": 2.0,
+              "work_mean_hour": 2.0
+            },
+            "warnings": [
+              "Use a main sleep per night and label by wake day. Both groups need defined means for social jetlag. No sleep-debt adjustment."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "lifestyle",
       "conditions": "",
       "evidence_type": "descriptive_statistic",
@@ -25727,6 +30794,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "sri-2017",
+      "reference_files": [],
       "references": [
         "sri-2017"
       ],
@@ -25921,6 +30990,7 @@ const catalog = {
         "title": "SleepRegularityIndexResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -25957,9 +31027,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "lifestyle",
       "conditions": "",
       "evidence_type": "descriptive_statistic",
@@ -25979,6 +31051,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "sleep-variability",
+      "reference_files": [],
       "references": [
         "sleep-variability"
       ],
@@ -26214,6 +31288,7 @@ const catalog = {
         "title": "SleepVariabilityResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -26250,9 +31325,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "assessment",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "guideline_comparison",
@@ -26271,6 +31348,10 @@ const catalog = {
         "pediatric",
         "adult",
         "older_adult"
+      ],
+      "primary_reference": "dri-tables",
+      "reference_files": [
+        "dri.json"
       ],
       "references": [
         "dri-tables",
@@ -26610,6 +31691,7 @@ const catalog = {
         "title": "SupplementExposureResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -26652,9 +31734,901 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "supplement overlap",
+        "irregular supplement schedule",
+        "remove a supplement"
+      ],
+      "category": "diaries",
+      "conditions": "Supply one age field or both ISO dates, never both forms. Align every array to the same calendar days. exclude_ids removes whole products from the scenario. Leave unknown amounts null.",
+      "evidence_type": "guideline_comparison",
+      "formula": "Apply the source-specific upper limit separately each day for one nutrient form. Report overlapping products, peak, and mean only over a complete schedule.",
+      "id": "supplement-schedule",
+      "limitations": "One daily amount per product. Use zero for a confirmed day off and null for unknown. A daily comparison cannot establish safety. No dose advice. US/Canada needs local DRI files.",
+      "max_years_exclusive": 125,
+      "method": "scheduled-exposure",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "dri-tables",
+      "reference_files": [
+        "dri.json"
+      ],
+      "references": [
+        "dri-tables",
+        "dri-assessment",
+        "efsa-d",
+        "efsa-mg",
+        "efsa-ul"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "Product": {
+            "additionalProperties": false,
+            "properties": {
+              "amounts": {
+                "description": "Consecutive daily nutrient amounts in the indicated unit. Zero for off days, null for unknown.",
+                "items": {
+                  "anyOf": [
+                    {
+                      "maximum": 10000000.0,
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "maxItems": 366,
+                "minItems": 1,
+                "title": "Amounts",
+                "type": "array"
+              },
+              "id": {
+                "description": "Stable calculator ID.",
+                "pattern": "^[a-zA-Z0-9._-]{1,64}$",
+                "title": "Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "amounts"
+            ],
+            "title": "Product",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "age_days": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 45657,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Elapsed days at the measurement. Supply just one age or the date pair.",
+            "title": "Age Days"
+          },
+          "age_months": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 1500,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Age in months, including fractions. Supply just one age or the date pair.",
+            "title": "Age Months"
+          },
+          "age_years": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 125,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "title": "Age Years"
+          },
+          "birth_date": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO calendar date of birth (YYYY-MM-DD). Requires measurement_date.",
+            "title": "Birth Date"
+          },
+          "exclude_ids": {
+            "description": "Product IDs to omit from this scenario.",
+            "items": {
+              "pattern": "^[a-zA-Z0-9._-]{1,64}$",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Exclude Ids",
+            "type": "array"
+          },
+          "food": {
+            "description": "Daily natural food amounts excluding fortification. Include null placeholders.",
+            "items": {
+              "anyOf": [
+                {
+                  "maximum": 10000000.0,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxItems": 366,
+            "minItems": 1,
+            "title": "Food",
+            "type": "array"
+          },
+          "fortified": {
+            "description": "Daily fortification amounts, in the same form and units as food and supplements.",
+            "items": {
+              "anyOf": [
+                {
+                  "maximum": 10000000.0,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "maxItems": 366,
+            "minItems": 1,
+            "title": "Fortified",
+            "type": "array"
+          },
+          "measurement_date": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO measurement date (YYYY-MM-DD). Requires birth_date.",
+            "title": "Measurement Date"
+          },
+          "nutrient": {
+            "description": "Canonical nutrient ID including chemical form and unit.",
+            "pattern": "^[a-zA-Z0-9._-]{1,64}$",
+            "title": "Nutrient",
+            "type": "string"
+          },
+          "products": {
+            "description": "Products contributing the same nutrient form. Days must align with food and fortification.",
+            "items": {
+              "$ref": "#/$defs/Product"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Products",
+            "type": "array"
+          },
+          "profile": {
+            "default": "us_canada",
+            "description": "Reference system for the comparison.",
+            "enum": [
+              "us_canada",
+              "efsa"
+            ],
+            "title": "Profile",
+            "type": "string"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          },
+          "stage": {
+            "default": "standard",
+            "description": "Dietary life stage. Pregnancy and lactation tables require ages 14 through 50.",
+            "enum": [
+              "standard",
+              "pregnant",
+              "lactating"
+            ],
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sex",
+          "nutrient",
+          "food",
+          "fortified",
+          "products"
+        ],
+        "title": "Schedule",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "ExposureDay": {
+            "additionalProperties": false,
+            "properties": {
+              "above_ul": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Whether the applicable exposure exceeds the upper level, if established.",
+                "title": "Above Ul"
+              },
+              "active_ids": {
+                "description": "Products with a positive recorded contribution.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Active Ids",
+                "type": "array"
+              },
+              "compared": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Daily amount within the source scope of the upper limit.",
+                "title": "Compared"
+              },
+              "day_index": {
+                "description": "Day number starting at 1.",
+                "title": "Day Index",
+                "type": "integer"
+              },
+              "overlap": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Multiple products contributed on this day, or null if indeterminate.",
+                "title": "Overlap"
+              },
+              "total": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Sum across the three exposure sources.",
+                "title": "Total"
+              }
+            },
+            "required": [
+              "day_index",
+              "total",
+              "compared",
+              "above_ul",
+              "active_ids",
+              "overlap"
+            ],
+            "title": "ExposureDay",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "SupplementScheduleResult": {
+            "additionalProperties": false,
+            "properties": {
+              "daily": {
+                "description": "Complete observed daily amounts in the nutrient unit.",
+                "items": {
+                  "$ref": "#/$defs/ExposureDay"
+                },
+                "title": "Daily",
+                "type": "array"
+              },
+              "days_above_ul": {
+                "description": "One-based days with a known comparison above the limit.",
+                "items": {
+                  "type": "integer"
+                },
+                "title": "Days Above Ul",
+                "type": "array"
+              },
+              "mean_daily": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Mean across a complete calendar including confirmed off days.",
+                "title": "Mean Daily"
+              },
+              "nutrient": {
+                "description": "Canonical nutrient ID including chemical form and unit.",
+                "title": "Nutrient",
+                "type": "string"
+              },
+              "overlap_days": {
+                "description": "One-based days with confirmed product overlap.",
+                "items": {
+                  "type": "integer"
+                },
+                "title": "Overlap Days",
+                "type": "array"
+              },
+              "peak_daily": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Maximum combined intake over a complete calendar.",
+                "title": "Peak Daily"
+              },
+              "scope": {
+                "description": "Sources included in the comparison.",
+                "title": "Scope",
+                "type": "string"
+              },
+              "ul": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Tolerable upper intake level per day, null when unavailable.",
+                "title": "Ul"
+              }
+            },
+            "required": [
+              "nutrient",
+              "ul",
+              "scope",
+              "daily",
+              "mean_daily",
+              "peak_daily",
+              "days_above_ul",
+              "overlap_days"
+            ],
+            "title": "SupplementScheduleResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/SupplementScheduleResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "SupplementScheduleResponse",
+        "type": "object"
+      },
+      "result_units": {},
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/supplement-schedule \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"profile\": \"efsa\",\n  \"nutrient\": \"magnesium_mg\",\n  \"sex\": \"female\",\n  \"age_years\": 30,\n  \"food\": [\n    200,\n    200\n  ],\n  \"fortified\": [\n    0,\n    0\n  ],\n  \"products\": [\n    {\n      \"id\": \"A\",\n      \"amounts\": [\n        100,\n        100\n      ]\n    },\n    {\n      \"id\": \"B\",\n      \"amounts\": [\n        200,\n        0\n      ]\n    }\n  ]\n}'",
+            "json": "{\n  \"profile\": \"efsa\",\n  \"nutrient\": \"magnesium_mg\",\n  \"sex\": \"female\",\n  \"age_years\": 30,\n  \"food\": [\n    200,\n    200\n  ],\n  \"fortified\": [\n    0,\n    0\n  ],\n  \"products\": [\n    {\n      \"id\": \"A\",\n      \"amounts\": [\n        100,\n        100\n      ]\n    },\n    {\n      \"id\": \"B\",\n      \"amounts\": [\n        200,\n        0\n      ]\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 30,\n 'food': [200, 200],\n 'fortified': [0, 0],\n 'nutrient': 'magnesium_mg',\n 'products': [{'amounts': [100, 100], 'id': 'A'},\n              {'amounts': [200, 0], 'id': 'B'}],\n 'profile': 'efsa',\n 'sex': 'female'}\nprint(calculate(\"supplement-schedule\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "supplement-schedule",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "dri-tables",
+                "dri-assessment",
+                "efsa-d",
+                "efsa-mg",
+                "efsa-ul"
+              ],
+              "type": "guideline_comparison"
+            },
+            "method": "scheduled-exposure",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "daily": [
+                {
+                  "above_ul": true,
+                  "active_ids": [
+                    "A",
+                    "B"
+                  ],
+                  "compared": 300.0,
+                  "day_index": 1,
+                  "overlap": true,
+                  "total": 500.0
+                },
+                {
+                  "above_ul": false,
+                  "active_ids": [
+                    "A"
+                  ],
+                  "compared": 100.0,
+                  "day_index": 2,
+                  "overlap": false,
+                  "total": 300.0
+                }
+              ],
+              "days_above_ul": [
+                1
+              ],
+              "mean_daily": 400.0,
+              "nutrient": "magnesium_mg",
+              "overlap_days": [
+                1
+              ],
+              "peak_daily": 500.0,
+              "scope": "added_and_supplemental",
+              "ul": 250.0
+            },
+            "warnings": [
+              "One daily amount per product. Use zero for a confirmed day off and null for unknown. A daily comparison cannot establish safety. No dose advice. US/Canada needs local DRI files."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [
+        "exercise sweat loss",
+        "exercise body mass change"
+      ],
+      "category": "recovery",
+      "conditions": "",
+      "evidence_type": "published_equation",
+      "formula": "Estimated sweat L = pre minus post kg + fluid consumed L − urine L. Divide by elapsed hours.",
+      "id": "sweat-rate",
+      "limitations": "Assumes 1 kg/L and comparable dry measurements. Other mass changes affect estimates. No fluid prescription.",
+      "max_years_exclusive": 125,
+      "method": "exercise-fluid-balance",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "sweat-rate",
+      "reference_files": [],
+      "references": [
+        "sweat-rate"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "after_kg": {
+            "description": "Post-exercise dry weight in kg.",
+            "exclusiveMinimum": 0,
+            "maximum": 700,
+            "title": "After Kg",
+            "type": "number"
+          },
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "before_kg": {
+            "description": "Pre-exercise dry weight in kg.",
+            "exclusiveMinimum": 0,
+            "maximum": 700,
+            "title": "Before Kg",
+            "type": "number"
+          },
+          "duration_minutes": {
+            "description": "Elapsed session duration in minutes.",
+            "exclusiveMinimum": 0,
+            "maximum": 1440,
+            "title": "Duration Minutes",
+            "type": "number"
+          },
+          "fluid_l": {
+            "description": "Litres consumed during exercise.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Fluid L",
+            "type": "number"
+          },
+          "urine_l": {
+            "description": "Litres of urine during exercise.",
+            "maximum": 10000000.0,
+            "minimum": 0,
+            "title": "Urine L",
+            "type": "number"
+          }
+        },
+        "required": [
+          "age_years",
+          "duration_minutes",
+          "before_kg",
+          "after_kg",
+          "fluid_l",
+          "urine_l"
+        ],
+        "title": "Sweat",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "SweatRateResult": {
+            "additionalProperties": false,
+            "properties": {
+              "change_kg": {
+                "description": "Final minus initial body mass in kg.",
+                "title": "Change Kg",
+                "type": "number"
+              },
+              "change_percent": {
+                "description": "Signed change relative to starting weight, percent.",
+                "title": "Change Percent",
+                "type": "number"
+              },
+              "sweat_l": {
+                "description": "Estimated sweat loss in litres.",
+                "title": "Sweat L",
+                "type": "number"
+              },
+              "sweat_l_h": {
+                "description": "Estimated sweat loss rate in litres per hour.",
+                "title": "Sweat L H",
+                "type": "number"
+              }
+            },
+            "required": [
+              "sweat_l",
+              "sweat_l_h",
+              "change_percent",
+              "change_kg"
+            ],
+            "title": "SweatRateResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/SweatRateResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "SweatRateResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "change_kg": "kg",
+        "change_percent": "%",
+        "sweat_l": "L",
+        "sweat_l_h": "L/h"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/sweat-rate \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 35,\n  \"before_kg\": 80,\n  \"after_kg\": 79,\n  \"fluid_l\": 0.6,\n  \"urine_l\": 0.1,\n  \"duration_minutes\": 90\n}'",
+            "json": "{\n  \"age_years\": 35,\n  \"before_kg\": 80,\n  \"after_kg\": 79,\n  \"fluid_l\": 0.6,\n  \"urine_l\": 0.1,\n  \"duration_minutes\": 90\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'after_kg': 79,\n 'age_years': 35,\n 'before_kg': 80,\n 'duration_minutes': 90,\n 'fluid_l': 0.6,\n 'urine_l': 0.1}\nprint(calculate(\"sweat-rate\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "sweat-rate",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "sweat-rate"
+              ],
+              "type": "published_equation"
+            },
+            "method": "exercise-fluid-balance",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [
+                "sweat_l"
+              ],
+              "missing_inputs": []
+            },
+            "result": {
+              "change_kg": -1.0,
+              "change_percent": -1.25,
+              "sweat_l": 1.5,
+              "sweat_l_h": 1.0
+            },
+            "warnings": [
+              "Assumes 1 kg/L and comparable dry measurements. Other mass changes affect estimates. No fluid prescription."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "cardiovascular",
       "conditions": "Supply intensity_percent or zones or both. Reserve needs resting_bpm below the maximum. Use increasing non-overlapping zone bounds.",
       "evidence_type": "published_equation",
@@ -26670,6 +32644,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "tanaka-2001",
+      "reference_files": [],
       "references": [
         "tanaka-2001",
         "karvonen",
@@ -27016,6 +32992,7 @@ const catalog = {
         "title": "TargetHeartRateResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -27115,9 +33092,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "energy",
       "conditions": "",
       "evidence_type": "published_equation",
@@ -27133,6 +33112,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "fao-pal",
+      "reference_files": [],
       "references": [
         "fao-pal"
       ],
@@ -27315,6 +33296,7 @@ const catalog = {
         "title": "TdeeResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -27349,9 +33331,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "renal",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -27371,6 +33355,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "urine-acr",
+      "reference_files": [],
       "references": [
         "urine-acr",
         "cdc-urine",
@@ -27541,6 +33527,7 @@ const catalog = {
         "title": "UrineAcrResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -27576,18 +33563,20 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "agents",
       "conditions": "",
       "evidence_type": "arithmetic",
-      "formula": "Rerun the original calculator with inputs and compare a numeric result path to a reported value. Exact by default. Optional decimal places use half-up rounding.",
+      "formula": "Rerun the original calculator with inputs and compare a numeric result path, date or gestational duration to a reported value. Exact by default. Optional decimal places use half-up rounding.",
       "id": "verify-answer",
       "limitations": "Checks reporting against the same equation only. Review original inputs, source warnings and unit_checked. Optimization and recursive verification are excluded.",
       "max_years_exclusive": 125,
-      "method": "numeric-replay",
-      "method_version": "1.0.0",
+      "method": "structured-replay",
+      "method_version": "2.0.0",
       "min_years": 0,
       "population": "all",
       "populations": [
@@ -27598,14 +33587,58 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "decimal-rounding",
+      "reference_files": [],
       "references": [
         "decimal-rounding",
         "ucum"
       ],
       "requestSchema": {
         "$defs": {
+          "ClaimValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/Gestation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "Data": {
             "additionalProperties": true,
+            "type": "object"
+          },
+          "Gestation": {
+            "additionalProperties": false,
+            "properties": {
+              "days": {
+                "description": "Remainder in days (0–6).",
+                "maximum": 6,
+                "minimum": 0,
+                "title": "Days",
+                "type": "integer"
+              },
+              "weeks": {
+                "description": "Completed gestational weeks.",
+                "maximum": 42,
+                "minimum": 0,
+                "title": "Weeks",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "weeks",
+              "days"
+            ],
+            "title": "Gestation",
             "type": "object"
           }
         },
@@ -27684,16 +33717,8 @@ const catalog = {
             "title": "Reported Unit"
           },
           "reported_value": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Proposed numeric answer or explicit null.",
-            "title": "Reported Value"
+            "$ref": "#/$defs/ClaimValue",
+            "description": "Reported number, null, ISO date, or a gestational duration object with weeks and days."
           }
         },
         "required": [
@@ -27706,6 +33731,23 @@ const catalog = {
       },
       "responseSchema": {
         "$defs": {
+          "ClaimValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/Gestation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "Data": {
             "additionalProperties": true,
             "type": "object"
@@ -27741,6 +33783,31 @@ const catalog = {
               "datasets"
             ],
             "title": "Evidence",
+            "type": "object"
+          },
+          "Gestation": {
+            "additionalProperties": false,
+            "properties": {
+              "days": {
+                "description": "Remainder in days (0–6).",
+                "maximum": 6,
+                "minimum": 0,
+                "title": "Days",
+                "type": "integer"
+              },
+              "weeks": {
+                "description": "Completed gestational weeks.",
+                "maximum": 42,
+                "minimum": 0,
+                "title": "Weeks",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "weeks",
+              "days"
+            ],
+            "title": "Gestation",
             "type": "object"
           },
           "Quality": {
@@ -27797,6 +33864,9 @@ const catalog = {
                     "type": "number"
                   },
                   {
+                    "type": "string"
+                  },
+                  {
                     "type": "null"
                   }
                 ],
@@ -27807,6 +33877,9 @@ const catalog = {
                 "anyOf": [
                   {
                     "type": "number"
+                  },
+                  {
+                    "type": "string"
                   },
                   {
                     "type": "null"
@@ -27869,16 +33942,8 @@ const catalog = {
                 "type": "string"
               },
               "reported_value": {
-                "anyOf": [
-                  {
-                    "type": "number"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "Proposed numeric answer or explicit null.",
-                "title": "Reported Value"
+                "$ref": "#/$defs/ClaimValue",
+                "description": "Proposed numeric answer or explicit null."
               },
               "resolved_field": {
                 "description": "Exact numeric path compared within the original result.",
@@ -27962,6 +34027,7 @@ const catalog = {
         "title": "VerifyAnswerResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -27980,8 +34046,8 @@ const catalog = {
               ],
               "type": "arithmetic"
             },
-            "method": "numeric-replay",
-            "method_version": "1.0.0",
+            "method": "structured-replay",
+            "method_version": "2.0.0",
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -28025,9 +34091,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "anthropometry",
       "conditions": "Include hip_cm or height_cm, or both. For adults supply weight_kg to enable the BMI eligibility check.",
       "evidence_type": "guideline_comparison",
@@ -28047,6 +34115,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "who-waist",
+      "reference_files": [],
       "references": [
         "who-waist",
         "ashwell-2012",
@@ -28310,6 +34380,7 @@ const catalog = {
         "title": "WaistRatiosResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -28383,9 +34454,241 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "target weight",
+        "weight for BMI"
+      ],
+      "category": "prevention",
+      "conditions": "",
+      "evidence_type": "arithmetic",
+      "formula": "Weight in kg = supplied BMI × height in metres squared.",
+      "id": "weight-at-bmi",
+      "limitations": "Adult arithmetic scenario only. The supplied BMI is not a recommended weight goal.",
+      "max_years_exclusive": 125,
+      "method": "inverse-bmi",
+      "method_version": "1.0.0",
+      "min_years": 20,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "cdc-adult",
+      "reference_files": [],
+      "references": [
+        "cdc-adult"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 20,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "height_cm": {
+            "description": "Standing height in centimetres.",
+            "exclusiveMinimum": 0,
+            "maximum": 300,
+            "title": "Height Cm",
+            "type": "number"
+          },
+          "target_bmi": {
+            "description": "Caller-specified adult BMI in kg/m² for a hypothetical scenario.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Target Bmi",
+            "type": "number"
+          }
+        },
+        "required": [
+          "age_years",
+          "height_cm",
+          "target_bmi"
+        ],
+        "title": "Target",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "WeightAtBmiResult": {
+            "additionalProperties": false,
+            "properties": {
+              "weight_kg": {
+                "description": "Measured body mass in kilograms.",
+                "title": "Weight Kg",
+                "type": "number"
+              }
+            },
+            "required": [
+              "weight_kg"
+            ],
+            "title": "WeightAtBmiResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/WeightAtBmiResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "WeightAtBmiResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "weight_kg": "kg"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/weight-at-bmi \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 35,\n  \"height_cm\": 180,\n  \"target_bmi\": 22\n}'",
+            "json": "{\n  \"age_years\": 35,\n  \"height_cm\": 180,\n  \"target_bmi\": 22\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 35, 'height_cm': 180, 'target_bmi': 22}\nprint(calculate(\"weight-at-bmi\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "weight-at-bmi",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "cdc-adult"
+              ],
+              "type": "arithmetic"
+            },
+            "method": "inverse-bmi",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "weight_kg": 71.28
+            },
+            "warnings": [
+              "Adult arithmetic scenario only. The supplied BMI is not a recommended weight goal."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "growth",
       "conditions": "Supply one age field or both ISO dates, never both forms. The upper limit is the end of completed month 120.",
       "evidence_type": "reference_lookup",
@@ -28402,6 +34705,11 @@ const catalog = {
         "child",
         "adolescent",
         "pediatric"
+      ],
+      "primary_reference": "who-2006",
+      "reference_files": [
+        "wei.json",
+        "wfa.json"
       ],
       "references": [
         "who-2006",
@@ -28653,6 +34961,7 @@ const catalog = {
         "title": "WeightForAgeResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -28690,9 +34999,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "growth",
       "conditions": "Supply one age field or both ISO dates, never both forms. Before 24 months use length_cm alone. From 24 months use height_cm alone.",
       "evidence_type": "reference_lookup",
@@ -28708,6 +35019,11 @@ const catalog = {
         "infant",
         "child",
         "pediatric"
+      ],
+      "primary_reference": "who-2006",
+      "reference_files": [
+        "wfh.json",
+        "wfl.json"
       ],
       "references": [
         "who-2006"
@@ -28994,6 +35310,7 @@ const catalog = {
         "title": "WeightForLengthHeightResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -29031,9 +35348,332 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [
+        "weight trend",
+        "weekly weight change"
+      ],
+      "category": "prevention",
+      "conditions": "",
+      "evidence_type": "descriptive_statistic",
+      "formula": "Weekly slope = seven times median daily slope. Mean weekly change uses the endpoints and elapsed days.",
+      "id": "weight-trend",
+      "limitations": "Use dates in ascending order, comparable weigh-ins in kg and nulls for missing readings. Rolling windows count observations. Short-term changes include water.",
+      "max_years_exclusive": 125,
+      "method": "dated-weight",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "theil-sen",
+      "reference_files": [],
+      "references": [
+        "theil-sen",
+        "sample-cv",
+        "linregress"
+      ],
+      "requestSchema": {
+        "$defs": {
+          "Point": {
+            "additionalProperties": false,
+            "properties": {
+              "day": {
+                "description": "ISO calendar date, YYYY-MM-DD.",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "title": "Day",
+                "type": "string"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Numeric measurement in the indicated unit.",
+                "title": "Value"
+              }
+            },
+            "required": [
+              "day",
+              "value"
+            ],
+            "title": "Point",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "comparable": {
+            "const": true,
+            "description": "Confirm comparable scales and weighing conditions.",
+            "title": "Comparable",
+            "type": "boolean"
+          },
+          "observations": {
+            "description": "Chronological weight observations in kg with dates and nulls for missing readings.",
+            "items": {
+              "$ref": "#/$defs/Point"
+            },
+            "maxItems": 256,
+            "minItems": 2,
+            "title": "Observations",
+            "type": "array"
+          },
+          "window": {
+            "default": 7,
+            "description": "Trailing number of records including missing values.",
+            "maximum": 256,
+            "minimum": 2,
+            "title": "Window",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "age_years",
+          "comparable",
+          "observations"
+        ],
+        "title": "Weights",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Contributions explicitly marked as estimated by the caller.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "WeightTrendResult": {
+            "additionalProperties": false,
+            "properties": {
+              "cv_percent": {
+                "description": "Population standard deviation divided by the mean times 100.",
+                "title": "Cv Percent",
+                "type": "number"
+              },
+              "kg_per_week": {
+                "description": "Weekly rate between endpoints in kg.",
+                "title": "Kg Per Week",
+                "type": "number"
+              },
+              "relative_percent": {
+                "description": "Relative change from a nonzero baseline in percent.",
+                "title": "Relative Percent",
+                "type": "number"
+              },
+              "robust_kg_per_week": {
+                "description": "Theil–Sen slope in kg/week.",
+                "title": "Robust Kg Per Week",
+                "type": "number"
+              },
+              "rolling_means_kg": {
+                "description": "Window means in kg with nulls for incomplete windows.",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "title": "Rolling Means Kg",
+                "type": "array"
+              }
+            },
+            "required": [
+              "kg_per_week",
+              "robust_kg_per_week",
+              "relative_percent",
+              "cv_percent",
+              "rolling_means_kg"
+            ],
+            "title": "WeightTrendResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/WeightTrendResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Applicability and interpretation limits for this method.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "evidence",
+          "quality"
+        ],
+        "title": "WeightTrendResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "cv_percent": "%",
+        "kg_per_week": "kg/week",
+        "relative_percent": "%",
+        "robust_kg_per_week": "kg/week"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/weight-trend \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 25,\n  \"comparable\": true,\n  \"window\": 2,\n  \"observations\": [\n    {\n      \"day\": \"2026-01-01\",\n      \"value\": 75\n    },\n    {\n      \"day\": \"2026-01-08\",\n      \"value\": 74\n    },\n    {\n      \"day\": \"2026-01-15\",\n      \"value\": 73\n    }\n  ]\n}'",
+            "json": "{\n  \"age_years\": 25,\n  \"comparable\": true,\n  \"window\": 2,\n  \"observations\": [\n    {\n      \"day\": \"2026-01-01\",\n      \"value\": 75\n    },\n    {\n      \"day\": \"2026-01-08\",\n      \"value\": 74\n    },\n    {\n      \"day\": \"2026-01-15\",\n      \"value\": 73\n    }\n  ]\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 25,\n 'comparable': True,\n 'observations': [{'day': '2026-01-01', 'value': 75},\n                  {'day': '2026-01-08', 'value': 74},\n                  {'day': '2026-01-15', 'value': 73}],\n 'window': 2}\nprint(calculate(\"weight-trend\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "weight-trend",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "theil-sen",
+                "sample-cv",
+                "linregress"
+              ],
+              "type": "descriptive_statistic"
+            },
+            "method": "dated-weight",
+            "method_version": "1.0.0",
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "cv_percent": 1.3513513513513513,
+              "kg_per_week": -1.0,
+              "relative_percent": -2.6666666666666665,
+              "robust_kg_per_week": -1.0,
+              "rolling_means_kg": [
+                74.5,
+                73.5
+              ]
+            },
+            "warnings": [
+              "Use dates in ascending order, comparable weigh-ins in kg and nulls for missing readings. Rolling windows count observations. Short-term changes include water."
+            ]
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [],
       "category": "chemistry",
       "conditions": "",
       "evidence_type": "arithmetic",
@@ -29053,6 +35693,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "differential",
+      "reference_files": [],
       "references": [
         "differential",
         "nlr"
@@ -29254,6 +35896,7 @@ const catalog = {
         "title": "WhiteCellDifferentialResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -29292,9 +35935,11 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     },
     {
+      "aliases": [],
       "category": "diet",
       "conditions": "Supply one age field or both ISO dates, never both forms.",
       "evidence_type": "guideline_comparison",
@@ -29313,6 +35958,8 @@ const catalog = {
         "adult",
         "older_adult"
       ],
+      "primary_reference": "who-carb",
+      "reference_files": [],
       "references": [
         "who-carb",
         "who-diet",
@@ -29595,6 +36242,7 @@ const catalog = {
         "title": "WhoDietAdherenceResponse",
         "type": "object"
       },
+      "result_units": {},
       "scenarios": [
         {
           "examples": {
@@ -29641,7 +36289,8 @@ const catalog = {
             ]
           }
         }
-      ]
+      ],
+      "specialist": false
     }
   ],
   "optional": [
@@ -29661,16 +36310,23 @@ const catalog = {
     "aap-2017": "https://doi.org/10.1542/peds.2017-1904",
     "aasld-fib4": "https://www.aasld.org/liver-fellow-network/core-series/clinical-pearls/spare-me-jab-noninvasive-assessment-patients-masld",
     "abi-2012": "https://pubmed.ncbi.nlm.nih.gov/23159553/",
+    "acc-af-2023": "https://doi.org/10.1161/CIR.0000000000001193",
     "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
+    "acog-dating": "https://pubmed.ncbi.nlm.nih.gov/28426621/",
     "ada-risk": "https://professional.diabetes.org/sites/dpro/files/2023-12/type_2_diabetes_risk_test.pdf",
     "adag-2008": "https://pubmed.ncbi.nlm.nih.gov/18540046/",
+    "af-criteria": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11104284/",
     "aha-2025": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings",
+    "anion-limits": "https://pubmed.ncbi.nlm.nih.gov/17699401/",
     "ase-2017": "https://pubmed.ncbi.nlm.nih.gov/28385280/",
     "ashwell-2012": "https://pubmed.ncbi.nlm.nih.gov/22106927/",
     "aspc-exercise": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9586849/",
     "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm",
+    "bench-validation": "https://pubmed.ncbi.nlm.nih.gov/7500624/",
     "bergman-2011": "https://pubmed.ncbi.nlm.nih.gov/21372804/",
+    "body-components": "https://pubmed.ncbi.nlm.nih.gov/993850/",
     "boer-1984": "https://pubmed.ncbi.nlm.nih.gov/6496691/",
+    "brzycki": "https://doi.org/10.1080/07303084.1993.10606684",
     "cbc-indices": "https://www.ncbi.nlm.nih.gov/books/NBK611292/table/ch3.tab29/",
     "cdc-2022": "https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm",
     "cdc-adult": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
@@ -29680,11 +36336,15 @@ const catalog = {
     "cdc-lipids": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TRIGLY_E.htm",
     "cdc-urine": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/ALB_CR_L.htm",
     "cgm-consensus": "https://doi.org/10.2337/dci19-0028",
+    "cha2ds2-vasc": "https://pubmed.ncbi.nlm.nih.gov/19762550/",
     "ciaaw": "https://ciaaw.org/abridged-atomic-weights.htm",
     "ckd-epi-2021": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults",
     "ckid-u25": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/children-adolescents-young-adults",
     "cost-diet": "https://pubmed.ncbi.nlm.nih.gov/32153808/",
+    "dating-limit": "https://pubmed.ncbi.nlm.nih.gov/33079400/",
     "decimal-rounding": "https://docs.python.org/3/library/decimal.html#rounding-modes",
+    "delta-gap": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3562975/",
+    "delta-ratio": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12242095/",
     "devine-1974": "Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650–655.",
     "differential": "https://www.medschool.lsuhsc.edu/pathology/docs/CBC%20Part%202%20-%20WBC%20Differential%20%26%20Morphology.pdf",
     "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/",
@@ -29698,11 +36358,15 @@ const catalog = {
     "efsa-re": "https://doi.org/10.2903/j.efsa.2015.4028",
     "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
     "enright-1998": "https://pubmed.ncbi.nlm.nih.gov/9817683/",
+    "esc-af-2024": "https://doi.org/10.1093/eurheartj/ehae176",
+    "espen-adjusted": "https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf",
     "eu-1169": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20250401",
     "fao-pal": "https://www.fao.org/4/Y5686e/y5686e07.htm",
     "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm",
+    "fena": "https://pubmed.ncbi.nlm.nih.gov/35545442/",
     "fhir-lab": "https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab-definitions.html",
     "fhir-r4": "https://hl7.org/fhir/R4/observation.html",
+    "figge": "https://pubmed.ncbi.nlm.nih.gov/9824071/",
     "findrisc-2003": "https://pubmed.ncbi.nlm.nih.gov/12610029/",
     "findrisc-form": "https://media.idf.org/media/uploads/sites/2/2026/11/Finrisk-questionnaire.pdf",
     "findrisc-guidance": "https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/",
@@ -29712,11 +36376,16 @@ const catalog = {
     "glycemic-load": "https://glycemicindex.com/2021/11/glycemic-load-and-diabetes/",
     "gmi-2018": "https://doi.org/10.2337/dc18-1581",
     "gmi-consensus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532493/",
+    "hard-chd": "https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/",
+    "has-bled": "https://pubmed.ncbi.nlm.nih.gov/20299623/",
     "hei-2020": "https://epi.grants.cancer.gov/hei/hei-2020-table1.html",
     "hei-macro": "https://epi.grants.cancer.gov/hei/sas-code.html",
     "highs": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
+    "hillier": "https://pubmed.ncbi.nlm.nih.gov/10225241/",
     "hrv-1996": "https://pubmed.ncbi.nlm.nih.gov/8598068/",
     "interheart": "https://pubmed.ncbi.nlm.nih.gov/18640459/",
+    "ioc-ea": "https://doi.org/10.1136/bjsports-2023-106994",
+    "jetlag-definition": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8707256/",
     "karvonen": "Karvonen MJ et al. The effects of training on heart rate. Ann Med Exp Biol Fenn 1957;35:307–315.",
     "katz-2000": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
     "klemera-2006": "https://pubmed.ncbi.nlm.nih.gov/16318865/",
@@ -29729,18 +36398,24 @@ const catalog = {
     "liu-2018": "https://pubmed.ncbi.nlm.nih.gov/30596641/",
     "loinc-license": "https://loinc.org/kb/license",
     "mad": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.median_abs_deviation.html",
+    "map-estimate": "https://pubmed.ncbi.nlm.nih.gov/30855814/",
     "martin-2013": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/#F2",
     "matthews-1985": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
     "mayo-si": "https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html",
     "merck-anion": "https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders",
+    "met-energy": "https://pubmed.ncbi.nlm.nih.gov/15831804/",
     "metabolic-2009": "https://pubmed.ncbi.nlm.nih.gov/19805654/",
     "mifflin-1990": "https://pubmed.ncbi.nlm.nih.gov/2305711/",
     "mosteller-1987": "https://pubmed.ncbi.nlm.nih.gov/3657876/",
     "navy-1984": "Hodgdon & Beckett, Naval Health Research Center reports 84-11 and 84-29 (1984), Siri density conversion",
     "ngsp-ifcc": "https://ngsp.org/ifcc.asp",
+    "nhs-cycle": "https://www.nhs.uk/conditions/periods/period-problems/",
+    "nhs-dating": "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/",
+    "nice-hbpm": "https://www.nice.org.uk/guidance/ng136/chapter/recommendations#diagnosing-hypertension",
     "nice-ng246": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
     "nist-energy": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
     "nist-urea": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C57136",
+    "nkf-bsa": "https://www.kidney.org/professionals/kdoqi/cockcroft-gault-equation-estimating-creatinine-clearance",
     "nlr": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217256/",
     "nnr-2023": "https://pub.norden.org/nord2023-003/recommendations.html",
     "nnr-fibre": "https://pub.norden.org/nord2023-003/dietary-fibre.html",
@@ -29758,14 +36433,21 @@ const catalog = {
     "pubchem-mgo": "https://pubchem.ncbi.nlm.nih.gov/compound/14792",
     "qtc-comparison": "https://pubmed.ncbi.nlm.nih.gov/39009079/",
     "quest-si": "https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf",
+    "rautaharju": "https://pubmed.ncbi.nlm.nih.gov/30260244/",
+    "rockport": "https://pubmed.ncbi.nlm.nih.gov/3600239/",
+    "rockport-relative": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4563314/",
     "roza-1984": "https://pubmed.ncbi.nlm.nih.gov/6741850/",
     "salt": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Chloride",
     "sample-cv": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/coefvari.htm",
     "sampson-2020": "https://pubmed.ncbi.nlm.nih.gov/32101259/",
     "searle-2008": "https://pubmed.ncbi.nlm.nih.gov/18826625/",
     "si": "https://www.amamanualofstyle.com/page/si-conversion-calculator",
+    "sleep-age": "https://www.cdc.gov/sleep/about/index.html",
+    "sleep-efficiency": "https://pubmed.ncbi.nlm.nih.gov/26194727/",
     "sleep-variability": "https://doi.org/10.1093/sleep/zsab103",
+    "social-jetlag": "https://pubmed.ncbi.nlm.nih.gov/16687322/",
     "sri-2017": "https://doi.org/10.1038/s41598-017-03171-4",
+    "sweat-rate": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/",
     "tanaka-2001": "https://pubmed.ncbi.nlm.nih.gov/11153730/",
     "theil-sen": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html",
     "thomas-2013": "https://pubmed.ncbi.nlm.nih.gov/23519954/",
@@ -29786,5 +36468,5 @@ const catalog = {
     "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028",
     "who-waist": "https://www.who.int/publications/i/item/9789241501491"
   },
-  "version": "2.6.2"
+  "version": "3.0.0rc1"
 };

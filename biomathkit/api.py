@@ -14,7 +14,7 @@ from starlette.exceptions import HTTPException as HTTPError
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import REGISTRY, __version__, calculate
+from . import __version__, catalog
 from . import http_contracts as http
 from .calculators.conversion import FACTORS
 from .calculators.energy import activity_levels
@@ -24,7 +24,7 @@ from .core import Contract, Data, DatasetUnavailable, dataset_info
 from .lab_units import LABS
 from .quantities import NUTRIENTS
 from .references import CDC_NOTICE, SOURCES
-from .registry import POPULATIONS, Method
+from .registry import POPULATIONS, Method, dispatch
 from .security import Gate, Limiter, Stats
 
 
@@ -50,13 +50,14 @@ def route_for(spec: Method) -> Callable[..., Data]:
 
 def create_app(cfg: Settings | None = None) -> FastAPI:
     cfg = cfg or Settings()
+    methods = catalog(include_specialist=cfg.specialist)
     stats = Stats()
     limiter = Limiter(cfg)
     remote = None
     if cfg.mcp:
         from .mcp import build_mcp
 
-        remote = build_mcp().http_app(
+        remote = build_mcp(include_specialist=cfg.specialist).http_app(
             path="/",
             stateless_http=True,
             json_response=True,
@@ -202,7 +203,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
     ) -> list[Data]:
         return [
             s.info()
-            for s in REGISTRY.values()
+            for s in methods.values()
             if (not category or s.category == category)
             and s.supports(population)
             and (age_years is None or s.lower <= age_years < s.upper)
@@ -218,9 +219,9 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
     def detail(
         calculator: Annotated[str, Path(description="Exact calculator ID from the catalog.")],
     ) -> Data:
-        if calculator not in REGISTRY:
+        if calculator not in methods:
             raise HTTPException(404)
-        s = REGISTRY[calculator]
+        s = methods[calculator]
         return dict(
             **s.info(), inputs=s.request.model_json_schema(), outputs=s.response.model_json_schema()
         )
@@ -331,7 +332,7 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
         output: list[Data] = []
         for item in items:
             try:
-                output.append(calculate(item.calculator, **item.inputs))
+                output.append(dispatch(methods, item.calculator, item.inputs))
             except SolverUnavailable:
                 output.append({"error": {"code": "solver_unavailable"}})
             except DatasetUnavailable:
@@ -341,14 +342,14 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
                     {
                         "error": {
                             "code": "invalid_inputs"
-                            if item.calculator in REGISTRY
+                            if item.calculator in methods
                             else "unknown_calculator"
                         }
                     }
                 )
         return output
 
-    for spec in REGISTRY.values():
+    for spec in methods.values():
         app.add_api_route(
             f"/v2/calculate/{spec.slug}",
             route_for(spec),

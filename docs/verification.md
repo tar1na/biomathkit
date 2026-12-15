@@ -1,15 +1,21 @@
-# Scientific verification for 2.6.2
+# Scientific verification for 3.0.0rc1
 
-This version includes 95 methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. BioMathKit uses published methods and automated numerical checks. It has not undergone independent scientific review or clinical validation.
+This version includes 114 standard methods and ten opt-in specialist methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. BioMathKit uses published methods and automated numerical checks. It has not undergone independent scientific review or clinical validation.
 
 ## MCP compatibility
 
-We started each MCP layout over standard input and output and exercised all 95 calculators and eight additional examples. All 103 structured responses per launch matched the Python API. The default launch and explicit grouped mode listed the same 18 tools. Both spellings of full mode listed 95. Compact and search listed five and two respectively. See [the layout guide](mcp.md) and [the separate local Gemma pilot](../benchmarks/mcp/README.md). The [laboratory comparison](benchmark.md) uses 2.6.1 full MCP for GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 on 198 shared synthetic questions.
+We started each MCP layout over standard input and output and exercised all 114 calculators and eight additional examples. All 122 structured responses per launch matched the Python API. The default launch and explicit grouped mode listed the same 21 tools. Both spellings of full mode listed 114. Compact and search listed five and two respectively. See [the layout guide](mcp.md) and [the separate local Gemma pilot](../benchmarks/mcp/README.md). The [laboratory comparison](benchmark.md) uses 2.6.1 full MCP for GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 on 198 shared synthetic questions.
+
+The [preventive guide](prevention.md) documents the two profiles. Run `python -m scripts.check_catalog` with the reference files installed to compare every example over stdio in all four layouts. The expanded profile has 23 grouped or 124 full tools and 132 examples per layout. Compact and search retain five and two tools.
+
+The [local preventive evaluation](../benchmarks/preventive/README.md) includes an independent synthetic answer generator, trial protocol and limitations. Model results assess the entire agent pipeline. A model can select the wrong method, supply incorrect arguments or alter a valid answer.
 
 ## Comparisons
 
 | Check | Input and criterion | Observed |
 |---|---|---|
+| Age-specific sleep | [CDC daily sleep ranges](https://www.cdc.gov/sleep/about/index.html), read from the publisher and checked at every completed month from 0 to 1,499 | 1,500 matches, including the minimum, upper bound and observed shortfall |
+| Hard coronary disease | [Framingham Heart Study](https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/), 42-digit decimal arithmetic using the publisher’s continuous coefficients, predictor means and baseline survival | 288 profiles, maximum absolute difference below 0.000000000001 percentage points |
 | Portions | [USDA FNDDS 2021–23](https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_At_A_Glance.pdf), positive portion weights matched to published energy per 100 g, independent decimal calculation | 22,043 pairs, maximum difference below 0.000000001 kcal |
 | Meal sums | [Nutrition5k](https://github.com/google-research-datasets/Nutrition5k), 709 RGB test dishes, supplied ingredient amounts versus dish totals | Maximum errors below 0.000571 kcal and 0.000022 g per macronutrient |
 | HEI-2020 | 41 synthetic profiles, decimal scoring using numeric knots extracted from the [NCI macro](https://epi.grants.cancer.gov/hei/sas-code.html) | Maximum total difference below 0.000000001 points |
@@ -23,6 +29,8 @@ The food comparisons check arithmetic with supplied nutrient data. They cannot e
 The HEI comparison reads scoring constants from a hash-pinned file. It uses separate arithmetic and does not execute SAS. The sleep fixture has about 4.9 valid pair-days. The raw comparison deliberately reports duration and applies no five-day eligibility cutoff.
 
 ## Reproduce
+
+Run `python -m scripts.verify_prevention` to read the CDC and Framingham source pages and compare local synthetic cases with a separate calculation. Only the publisher pages are requested. The command prints hashes of the extracted tables. The hard CHD cases cover both sexes, treatment and smoking flags, two lipid panels, both sides of the treatment boundary and the age caps on smoking interactions. The CDC rows overlap at 12 months. This implementation uses the toddler row starting on the first birthday. These checks verify transcription and arithmetic, not clinical outcomes.
 
 From the checkout run the following command. The first run downloads public validation inputs into temporary storage. Each file must match its recorded SHA-256 digest.
 

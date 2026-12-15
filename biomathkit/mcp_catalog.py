@@ -1,6 +1,7 @@
 """MCP discovery vocabulary. Calculation schemas and numerical rules stay in REGISTRY."""
 
 import re
+import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from functools import cache
@@ -8,7 +9,7 @@ from math import log
 from typing import Literal
 
 from .core import Data
-from .registry import REGISTRY, Method
+from .registry import Method, catalog
 
 Mode = Literal["grouped", "full", "compact", "search"]
 
@@ -304,13 +305,89 @@ GROUPS = (
             "meal-plan-optimization": "Plan meals for a week or multiple days with meal slots and serving constraints.",
         },
     ),
+    Group(
+        "calculate_prevention",
+        "Summarize body measurements and resting blood pressure in adults. For pediatric growth use calculate_child_growth.\n"
+        "• weight_at_bmi is a scenario from age 20. body_composition_change separates fat and fat-free mass. weight_trend uses dated kilograms.\n"
+        "• pressure_summary estimates mean arterial and pulse pressure. home_blood_pressure requires four to seven consecutive days of seated morning and evening pairs.\n"
+        "• pregnancy_dates uses a known due date or last menstrual period and confirmed regular cycle length. Calendar estimates cannot confirm conception.",
+        {
+            "weight-at-bmi": "Weight in kg at a supplied adult BMI and height.",
+            "body-composition-change": "Separate weight change into fat and fat-free mass.",
+            "weight-trend": "Dated body weight trends, weekly changes, variability and rolling means.",
+            "pressure-summary": "Resting mean arterial pressure (MAP) and pulse pressure.",
+            "home-blood-pressure": "Average a standardized home blood pressure diary (HBPM).",
+            "pregnancy-dates": "Estimated due date, conception date and gestational age in weeks and days.",
+        },
+    ),
+    Group(
+        "calculate_recovery",
+        "Use recorded sleep or exercise data. For sleep regularity and timing variance use calculate_sleep.\n"
+        "• sleep_efficiency uses actual sleep and time in bed. sleep_midpoints compares work and free nights in local time. sleep_duration compares daily totals including naps with age-specific ranges.\n"
+        "• rockport_vo2max requires a one-mile walk at ages 30–69. one_rep_max estimates adult bench press strength from 1–10 reps.\n"
+        "• sweat_rate accounts for drinks and urine. met_expenditure uses supplied METs. energy_availability subtracts net exercise energy per day before dividing by fat-free mass.",
+        {
+            "sleep-efficiency": "Sleep efficiency from recorded minutes asleep and in bed.",
+            "sleep-midpoints": "Midpoint timestamps and social jetlag across work days and free days.",
+            "sleep-duration": "Age-specific sleep duration, observed shortfall and mean sleep.",
+            "rockport-vo2max": "Estimate relative VO2max from a Rockport one-mile walk.",
+            "one-rep-max": "Estimate bench press one repetition maximum (1RM) using Brzycki.",
+            "sweat-rate": "Estimate exercise sweat rate and percentage mass change.",
+            "met-expenditure": "Estimate gross and net exercise energy from a MET value.",
+            "energy-availability": "Calculate daily exercise energy availability per kg of fat-free mass.",
+        },
+    ),
+    Group(
+        "analyze_diet_diary",
+        "Compare supplied dietary totals. Use calculate_food_and_recipes for portions or substitutions.\n"
+        "• nutrient_gaps ranks complete day series by relative shortfall. dietary_change compares two logged periods. Unknown amounts must stay null.\n"
+        "• protein_distribution groups protein by meal and supplied source category. energy_balance compares matched daily intake and total expenditure.\n"
+        "• supplement_schedule checks one nutrient form across products by day. Exclude product IDs for a what-if comparison. Distinguish zero intake from unknown intake. Never infer deficiency or prescribe doses.",
+        {
+            "nutrient-gaps": "Rank recorded dietary gaps against age and life-stage references.",
+            "dietary-change": "Compare nutrient means and changes between two food diary periods.",
+            "protein-distribution": "Calculate protein contributions by source and meal.",
+            "energy-balance": "Daily energy intake versus expenditure.",
+            "supplement-schedule": "Check overlapping supplements and upper limits across irregular schedules.",
+        },
+    ),
+)
+SPECIALIST_GROUPS = (
+    Group(
+        "calculate_specialist_labs",
+        "Opt-in laboratory research calculations. Use convert_lab_units for mixed units.\n"
+        "• fena uses paired sodium and creatinine. absolute_egfr removes BSA indexing from an indexed eGFR. Neither is measured clearance.\n"
+        "• acid_base_gaps requires explicit baselines. Supply both albumins to obtain corrected fields. Invalid ratios are null. hillier_sodium applies the named hyperglycemia correction.\n"
+        "• adjusted_nutrition_weight is the ESPEN OMM convention only. No medication or treatment advice.",
+        {
+            "fena": "Fractional excretion of sodium (FENa).",
+            "absolute-egfr": "Convert indexed eGFR to absolute mL/min.",
+            "acid-base-gaps": "Albumin-corrected anion gap, delta gap and delta ratio with explicit reference values.",
+            "hillier-sodium": "Correct sodium for hyperglycemia under the Hillier convention.",
+            "adjusted-nutrition-weight": "Adjusted adult body weight under the ESPEN OMM nutrition convention.",
+        },
+    ),
+    Group(
+        "calculate_specialist_cardiovascular",
+        "Opt-in heart research calculations. No treatment decisions.\n"
+        "• qtc_rautaharju uses heart rate. Other QT corrections use calculate_cardiovascular.\n"
+        "• framingham_hard_chd estimates MI or coronary death only. Do not substitute general cardiovascular risk.\n"
+        "• For confirmed adult atrial fibrillation choose the specified stroke score cha2ds2_va or cha2ds2_vasc. has_bled uses separate bleeding risk criteria.",
+        {
+            "qtc-rautaharju": "Rautaharju QTc from QT and heart rate.",
+            "framingham-hard-chd": "Framingham ten-year risk of hard coronary heart disease.",
+            "cha2ds2-va": "CHA2DS2-VA stroke risk score for atrial fibrillation without sex category.",
+            "cha2ds2-vasc": "CHA2DS2-VASc stroke risk score with sex category.",
+            "has-bled": "HAS-BLED bleeding risk score in confirmed atrial fibrillation.",
+        },
+    ),
 )
 
 HINTS = {
     "verify-answer": "Recompute an original calculation and verify a proposed number, unit and qualifier."
 }
 ROUTES = {"verify-answer": "verify_answer"}
-for group in GROUPS:
+for group in GROUPS + SPECIALIST_GROUPS:
     for slug, hint in group.methods.items():
         if slug in ROUTES:
             raise RuntimeError(f"Duplicate MCP route for {slug}")
@@ -368,6 +445,9 @@ def describe(spec: Method, mode: Mode, *, include_schema: bool) -> Data:
         tool=tool,
         selectors=selectors,
         purpose=HINTS[spec.slug],
+        specialist=spec.specialist,
+        aliases=list(spec.aliases),
+        reference_files=spec.datasets,
         signature=signature(spec),
         method=spec.method,
         method_version=spec.version,
@@ -396,15 +476,74 @@ def tokens(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", text.lower())) - _STOP
 
 
+def normalized(text: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", unicodedata.normalize("NFKC", text).lower()))
+
+
+# Close names with incompatible endpoints or conventions must never resolve by token overlap.
+_UNAVAILABLE = (
+    "cockcroft",
+    "creatinine clearence",
+    "renal dose",
+    "egfr mdrd",
+    "calcium corrected for albumin",
+    "albumin corrected calcium",
+    "calcium adjusted",
+    "steroid equivalence",
+    "corticosteroid conversion",
+    "opioid",
+    "mme",
+    "rcri",
+    "stroke volume",
+    "shock index",
+    "perc rule",
+    "gcs",
+    "creatinine clearance",
+    "mdrd",
+    "corrected calcium",
+    "calcium correction",
+    "albumin adjusted calcium",
+    "adjusted calcium",
+    "insulin dose",
+    "medication dose",
+    "free water deficit",
+    "maintenance fluid",
+    "steroid conversion",
+    "morphine milligram",
+    "meld",
+    "apache",
+    "wells",
+    "caprini",
+    "charlson",
+    "heart score",
+    "sofa score",
+    "glasgow",
+    "pneumonia severity",
+    "pulmonary embolism",
+    "centor",
+    "child pugh",
+    "feverpain",
+    "curb 65",
+    "curb65",
+    "sirs",
+    "perioperative risk",
+    "revised cardiac risk",
+    "drug dosage",
+    "dosing",
+    "conversion of steroids",
+    "anemia diagnosis",
+)
+
+
 @cache
 def index() -> tuple[dict[str, tuple[set[str], set[str], set[str]]], dict[str, float]]:
     from .lab_units import LABS
 
     docs = {}
     counts: Counter[str] = Counter()
-    for slug, spec in REGISTRY.items():
+    for slug, spec in catalog(include_specialist=True).items():
         name = tokens(slug)
-        hints = tokens(HINTS[slug] + " " + spec.method)
+        hints = tokens(" ".join((HINTS[slug], spec.method, *spec.aliases)))
         fields = tokens(" ".join(spec.request.model_fields))
         if slug == "lab-conversion":
             fields.update(tokens(" ".join(LABS)))
@@ -413,32 +552,140 @@ def index() -> tuple[dict[str, tuple[set[str], set[str], set[str]]], dict[str, f
     return docs, {word: log(1 + len(docs) / n) for word, n in counts.items()}
 
 
-def search(
-    query: str, age_years: float | None, limit: int, population: str | None = None
-) -> list[Method]:
-    """Deterministic local retrieval. Only explicit ages restrict eligibility."""
-    normalized = query.lower().strip().replace("_", "-")
-    terms = tokens(query)
+def discover(
+    query: str,
+    age_years: float | None,
+    limit: int,
+    population: str | None = None,
+    *,
+    include_specialist: bool = False,
+) -> tuple[str, list[Method]]:
+    text = normalized(query)
+    phrase = " " + text + " "
+    if not text or any(" " + n + " " in phrase for n in _UNAVAILABLE):
+        return "unsupported", []
+    terms = tokens(text)
     docs, weights = index()
     matches = []
-    for slug, spec in REGISTRY.items():
-        if not spec.supports(population):
+    all_methods = catalog(include_specialist=True)
+    enabled = catalog(include_specialist=include_specialist)
+    exact = set()
+    for slug, spec in all_methods.items():
+        labels = [normalized(v) for v in (slug, *spec.aliases)]
+        if text in labels or any(" " + name + " " in phrase for name in labels[1:]):
+            exact.add(slug)
+    if (
+        text in ("healthy eating index", "hei")
+        and query.strip().lower().replace("_", "-") != "healthy-eating-index"
+    ):
+        exact = {"healthy-eating-index", "healthy-eating-index-toddler"}
+    if "ideal body weight" in text or text == "ibw":
+        exact = {"reference-weight"}
+    if "estimated date of conception" in text:
+        exact = {"pregnancy-dates"}
+    if (
+        "ldl" in terms
+        and terms.intersection({"calculated", "estimate", "calculation", "cholesterol"})
+        and not terms.intersection(
+            {"convert", "conversion", "ratio", "ratios", "friedewald", "sampson", "martin"}
+        )
+    ):
+        exact = {"lipid-panel"}
+    if ("qt" in terms or "qtc" in terms) and terms.intersection(
+        {"framingham", "bazett", "fridericia", "hodges"}
+    ):
+        exact = {"qtc"}
+    if "framingham" in terms and "coronary" in terms and "hard" not in terms:
+        return "ambiguous", []
+    if "anion" in terms and terms.intersection({"albumin", "adjusted", "corrected", "delta"}):
+        exact = {"acid-base-gaps"}
+    if (
+        "protein" in terms
+        and terms.intersection({"meal", "distribution", "sources", "plant"})
+        and "requirement" not in terms
+    ):
+        exact = {"protein-distribution"}
+    if "hard" in terms and "framingham" in terms:
+        exact = {"framingham-hard-chd"}
+    if "qtc" in terms and "rautaharju" in terms:
+        exact = {"qtc-rautaharju"}
+    if "adjusted body weight" in text and "espen" not in terms:
+        return "ambiguous", []
+    if "framingham" in terms and not terms.intersection(
+        {"hard", "general", "cvd", "cardiovascular", "qt", "qtc", "coronary"}
+    ):
+        return "ambiguous", []
+    if exact and not exact.intersection(enabled):
+        return "specialist_disabled", []
+    if text in ("bmi", "body mass index", "body mass index bmi") and (
+        population in {"child", "infant", "adolescent", "pediatric"}
+        or (age_years is not None and age_years < 20)
+    ):
+        exact = {"bmi-for-age"}
+    for slug, spec in enabled.items():
+        if exact and slug not in exact:
             continue
-        if age_years is not None and not spec.lower <= age_years < spec.upper:
+        if not spec.supports(population) or (
+            age_years is not None and not spec.lower <= age_years < spec.upper
+        ):
             continue
-        if slug == normalized:
-            return [spec]
         name, hints, fields = docs[slug]
+        strong = terms & (name | hints)
+        if not exact and not strong - {
+            "score",
+            "risk",
+            "calculator",
+            "pressure",
+            "ratio",
+            "estimated",
+            "patient",
+            "clinical",
+            "age",
+            "corrected",
+            "level",
+            "rate",
+            "weight",
+            "predicted",
+            "total",
+            "blood",
+            "calculated",
+            "body",
+            "mg",
+            "g",
+            "ml",
+            "kg",
+            "day",
+            "value",
+            "serum",
+        }:
+            continue
         score = sum(
             weights.get(t, 0) * (3 if t in name else 2 if t in hints else 1 if t in fields else 0)
             for t in sorted(terms)
         )
-        if spec.method == normalized:
+        if normalized(spec.method) == text:
             score += 20
         if name and name <= terms:
             score += 6
+        if exact:
+            score += 100
         if score > 0:
             matches.append((-score, slug))
-    # Avoid padding the results with incidental single-word matches.
     ranked = sorted(matches)
-    return [REGISTRY[slug] for negative, slug in ranked[:limit] if negative <= ranked[0][0] / 3]
+    if not ranked:
+        return "unsupported", []
+    top = ranked[0][0]
+    choices = [enabled[slug] for negative, slug in ranked[:limit] if negative <= top / 3]
+    ambiguous = len(ranked) > 1 and ranked[1][0] <= top * 0.85
+    return ("ambiguous" if ambiguous else "matched"), choices
+
+
+def search(
+    query: str,
+    age_years: float | None,
+    limit: int,
+    population: str | None = None,
+    *,
+    include_specialist: bool = False,
+) -> list[Method]:
+    return discover(query, age_years, limit, population, include_specialist=include_specialist)[1]

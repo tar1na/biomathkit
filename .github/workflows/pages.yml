@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       refresh_ui:
-        description: Refresh the latest v2 explorer, setup guides and navigation from main
+        description: Refresh the latest v2 or v3 explorer, setup guides and navigation from main
         type: boolean
         default: false
       tag:
@@ -45,7 +45,7 @@ jobs:
           if [[ "$REFRESH_UI" == true ]]; then
             test "$GITHUB_REF" = refs/heads/main
             test "$TAG" = "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
-            [[ "$TAG" == v2.* ]]
+            [[ "$TAG" == v2.* || "$TAG" == v3.* ]]
             python3 scripts/release_gate.py "$TAG"
           fi
           install_site() {
@@ -76,6 +76,12 @@ jobs:
               tar -cf "$RUNNER_TEMP/current.tar" -C site .
               mkdir site/v2
               tar -xf "$RUNNER_TEMP/current.tar" -C site/v2
+              install_site v1.0.0 site/v1
+            elif [[ "$TAG" == v3.* ]]; then
+              tar -cf "$RUNNER_TEMP/current.tar" -C site .
+              mkdir site/v3
+              tar -xf "$RUNNER_TEMP/current.tar" -C site/v3
+              install_site v2.6.2 site/v2
               install_site v1.0.0 site/v1
             fi
           fi

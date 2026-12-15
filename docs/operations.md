@@ -27,3 +27,8 @@ The default process holds fixed-minute counters in memory. For replicas configur
 Meals and recipes accept up to 250 ingredients. A glucose series accepts 20,000 readings, a sleep regularity record 500,000 epochs and a diary 366 days. The HTTP request size limit still applies. CLI clients can use `--stdin` for large JSON inputs.
 
 The container includes the optimization extra. A service process accepts one active solve at a time. Multiple worker processes have separate solver capacity. Each model allows at most 64 candidate foods, 48 constrained nutrient identifiers, seven days, six meals per day and 384 candidate slots. HiGHS uses a three-second solve limit and a 20,000-node limit. These limits apply to solving, excluding imports and model assembly. Always check the returned solver status. A busy solver returns `solver_unavailable`.
+
+
+## Specialist access
+
+Leave `BIOMATHKIT_ENABLE_SPECIALIST` unset for the standard profile. Set it to `true` in the server process environment before startup to add ten methods to the whole deployment, including remote MCP. Use a separate deployment with its own keys and access policy if only some users should have access. Inspect the running OpenAPI schema after restarting. See [configuration examples](prevention.md).

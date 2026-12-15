@@ -15,6 +15,10 @@ Use an actual BioMathKit 2.x calculation. Keep the calculator’s response separ
 
 4. For laboratory reports, preserve inequalities, units, specimen and collection context. Check the `lab_panel` method’s issues and missing inputs before using prepared values. Use `lab_conversion` for individual results. Decline incompatible transformations.
 
+## When to stop
+
+Make at most one discovery search per requested result. If the result has `stop=true`, do not repeat the search or substitute a different equation. For `unsupported` or `specialist_disabled`, explain that the requested method is unavailable. For `ambiguous` or `missing_information`, ask for the method or the missing measurements. Never enable specialist access on behalf of the user. An incomplete diary, a missing upper limit or a null ratio cannot establish safety.
+
 ## Run the calculation
 
 Use the user’s chosen, authorized interface. Prefer local execution for personal data. Send only required fields and relevant optional inputs. Use neutral item IDs. Do not send measurements to an external service without authorization.

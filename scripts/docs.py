@@ -4,14 +4,14 @@ import json
 from pathlib import Path
 from pprint import pformat
 
-from biomathkit import NUTRIENTS, REGISTRY, __version__, calculate
+from biomathkit import NUTRIENTS, REGISTRY, __version__, calculate, catalog
 from biomathkit.api import create_app
 from biomathkit.calculators.energy import activity_levels
 from biomathkit.config import Settings
 from biomathkit.core import dataset_info, table
 from biomathkit.lab_units import LABS
 from biomathkit.references import SOURCES
-from examples.cases import CASES, MODES
+from examples.cases import CASES, MODES, SPECIALIST_CASES
 from scripts.charts import generate_charts
 from scripts.reference import conditions, generate
 
@@ -20,7 +20,12 @@ spec = create_app(Settings({"BIOMATHKIT_API_KEYS": "x" * 64})).openapi()
 (out / "openapi.json").write_text(json.dumps(spec, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
 
 
+all_methods = catalog(include_specialist=True)
+all_cases = CASES | SPECIALIST_CASES
+
+
 def scenario(slug, request):
+    opt = "include_specialist=True, " if slug in SPECIALIST_CASES else ""
     label = {
         "waist-ratios": "Adult with weight" if "weight_kg" in request else "Adolescent",
         "target-heart-rate": "Measured maximum"
@@ -41,10 +46,10 @@ def scenario(slug, request):
     body = json.dumps(request, indent=2)
     examples = dict(
         json=body,
-        python=f'from biomathkit import calculate\n\ninputs = {pformat(request, width=64)}\nprint(calculate("{slug}", **inputs))',
+        python=f'from biomathkit import calculate\n\ninputs = {pformat(request, width=64)}\nprint(calculate("{slug}", {opt}**inputs))',
         curl=f"curl -fsS http://127.0.0.1:8000/v2/calculate/{slug} \\\n  -H 'Content-Type: application/json' \\\n  -d '{body}'",
     )
-    response = calculate(slug, **request)
+    response = calculate(slug, include_specialist=slug in SPECIALIST_CASES, **request)
     if slug == "dietary-reference":
         # Never publish a reference table row as a generated example.
         response["result"]["values"] = {}
@@ -53,8 +58,8 @@ def scenario(slug, request):
 
 
 methods = []
-for slug, m in sorted(REGISTRY.items()):
-    inputs = [CASES[slug][0], *[r for name, r in MODES if name == slug]]
+for slug, m in sorted(all_methods.items()):
+    inputs = [all_cases[slug][0], *[r for name, r in MODES if name == slug]]
     methods.append(
         dict(
             **m.info(),
@@ -69,7 +74,7 @@ for method in methods:
     "const catalog = "
     + json.dumps(
         dict(
-            methods=methods,
+            methods=[m for m in methods if m["id"] in REGISTRY],
             sources=SOURCES,
             version=__version__,
             activity=activity_levels(),
@@ -84,8 +89,8 @@ for method in methods:
 generate(spec, methods, SOURCES)
 
 evidence = {}
-for slug, specification in sorted(REGISTRY.items()):
-    _, field, expected, tolerance = CASES[slug]
+for slug, specification in sorted(all_methods.items()):
+    _, field, expected, tolerance = all_cases[slug]
     evidence[slug] = dict(
         **specification.info(),
         sources={name: SOURCES[name] for name in specification.references},
@@ -96,7 +101,8 @@ for slug, specification in sorted(REGISTRY.items()):
     json.dumps(
         dict(
             package_version=__version__,
-            methods=evidence,
+            methods={k: v for k, v in evidence.items() if k in REGISTRY},
+            specialist_methods={k: v for k, v in evidence.items() if k in SPECIALIST_CASES},
             datasets={
                 k: {field: v for field, v in row.items() if field != "available"}
                 for k, row in dataset_info().items()

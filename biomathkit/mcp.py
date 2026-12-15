@@ -18,16 +18,17 @@ from .mcp_catalog import (
     HINTS,
     PANEL_CHOICES,
     ROUTES,
+    SPECIALIST_GROUPS,
     Group,
     Mode,
     describe,
+    discover,
     explicit_age,
     method_name,
-    search,
     signature,
     tool_name,
 )
-from .registry import POPULATIONS, REGISTRY, Method
+from .registry import POPULATIONS, REGISTRY, Method, catalog
 
 _INSTRUCTIONS = (
     "Use BioMathKit for health calculations. Confirm units, age and missing inputs before calling. "
@@ -188,7 +189,7 @@ def _verification_description(mode: Mode) -> str:
     for key, value in example["selectors"].items():
         fresh += f' with {key}="{value}"'
     return (
-        "Check whether a reported answer agrees with the original calculation.\n"
+        "Check a number, pregnancy date or gestational duration against the original calculation.\n"
         f"• For a new lipid panel or a different LDL equation, call {fresh}.\n"
         "• To verify, reuse the calculator ID and put the original fields in inputs.inputs. "
         "Pair missing, not_detected or unsupported with a null reported_value.\n"
@@ -208,7 +209,7 @@ def _direct(server: FastMCP, spec: Method, mode: Mode) -> None:
     )
     description = f"{HINTS[spec.slug]}\n{spec.formula}\n{spec.limitation}"
     if spec.slug == "verify-answer":
-        input_help = "Claim containing calculator, original inputs, result field and proposed value, unit and comparator."
+        input_help = "Claim with original inputs, calculator ID, result path and proposed number, ISO date or gestational duration."
         description = _verification_description(mode)
         schema = spec.request.model_json_schema()
         claim = _compact(schema, schema.get("$defs", {}))
@@ -286,8 +287,8 @@ def _choices(group: Group, methods: dict[str, Method]) -> Data:
     )
 
 
-def _group(server: FastMCP, group: Group) -> None:
-    methods = {method_name(REGISTRY[k]): REGISTRY[k] for k in group.methods}
+def _group(server: FastMCP, group: Group, enabled: dict[str, Method]) -> None:
+    methods = {method_name(enabled[k]): enabled[k] for k in group.methods}
     aliases = PANEL_CHOICES if "lipid-panel" in group.methods else {}
     names = (*methods, *aliases)
 
@@ -312,7 +313,7 @@ def _group(server: FastMCP, group: Group) -> None:
     _register(server, tool, group.description, name=group.name)
 
 
-def _discovery(server: FastMCP, mode: Mode) -> None:
+def _discovery(server: FastMCP, mode: Mode, include_specialist: bool) -> None:
     def find_calculator(
         query: Annotated[
             str,
@@ -339,6 +340,13 @@ def _discovery(server: FastMCP, mode: Mode) -> None:
             ),
         ] = None,
         population: str | None = None,
+        provided_fields: Annotated[
+            list[str] | None,
+            Field(
+                max_length=100,
+                description="Optional known input field names only. Check which required fields are missing without sending values.",
+            ),
+        ] = None,
         limit: Annotated[
             int,
             Field(
@@ -364,12 +372,46 @@ def _discovery(server: FastMCP, mode: Mode) -> None:
             lower, upper = POPULATIONS[population]
             if age is not None and not lower <= age < upper:
                 raise ToolError("The supplied age and population disagree.")
+        status, specs = discover(query, age, limit, population, include_specialist=include_specialist)
+        missing = []
+        if status == "matched" and provided_fields is not None:
+            required = specs[0].request.model_fields
+            missing = [
+                name
+                for name, field in required.items()
+                if field.is_required() and name not in provided_fields
+            ]
+            if (
+                "age_days" in required
+                and not {"age_years", "age_months", "age_days"}.intersection(provided_fields)
+                and not {"birth_date", "measurement_date"}.issubset(provided_fields)
+            ):
+                missing.append("one age or both dates")
+            if specs[0].slug == "pregnancy-dates" and "clinical_due_date" not in provided_fields:
+                if "last_period" in provided_fields or "cycle_days" in provided_fields:
+                    missing.extend(f for f in ("last_period", "cycle_days") if f not in provided_fields)
+                else:
+                    missing.append("clinical_due_date or both last_period and cycle_days")
+            if specs[0].slug == "acid-base-gaps":
+                pair = ("albumin_g_dl", "reference_albumin_g_dl")
+                if any(f in provided_fields for f in pair):
+                    missing.extend(f for f in pair if f not in provided_fields)
+            if missing:
+                status = "missing_information"
+        guidance = {
+            "matched": "Confirm the method and units before calculating.",
+            "unsupported": "Stop. This catalog has no eligible match. Explain that the requested method is unavailable.",
+            "specialist_disabled": "Stop. This method requires an operator-enabled specialist catalog.",
+            "ambiguous": "Ask which method or population applies. Do not select a substitute.",
+            "missing_information": "Ask for the missing inputs before calculating.",
+        }
         return dict(
+            status=status,
+            guidance=guidance[status],
+            stop=status != "matched",
+            missing_fields=missing,
             age_years=age,
-            matches=[
-                describe(spec, mode, include_schema=include_schema)
-                for spec in search(query, age, limit, population)
-            ],
+            matches=[describe(spec, mode, include_schema=include_schema) for spec in specs],
         )
 
     find_calculator.__annotations__["population"] = Annotated[
@@ -390,14 +432,14 @@ def _discovery(server: FastMCP, mode: Mode) -> None:
         + "Search by keyword, acronym or calculator ID to compare methods or inspect exact fields. "
         "A conflicting age and population returns an error. Age filters never populate calculation inputs.\n"
         "Choose a match by purpose and limitations. Call its tool with selectors as top-level arguments alongside inputs. "
-        "If matches is empty, clarify the question instead of guessing.",
+        "Check status. When stop is true, follow guidance and do not search again or substitute another equation.",
         calculation=False,
     )
 
 
-def _generic(server: FastMCP, mode: Mode) -> None:
+def _generic(server: FastMCP, mode: Mode, enabled: dict[str, Method]) -> None:
     def resolve(calculator: str) -> Method:
-        spec = REGISTRY.get(calculator.replace("_", "-"))
+        spec = enabled.get(calculator.replace("_", "-"))
         if spec is None:
             raise ToolError("Unknown calculator. Use find_calculator to get a registered ID.")
         return spec
@@ -437,17 +479,18 @@ def _generic(server: FastMCP, mode: Mode) -> None:
         )
 
 
-def build_mcp(mode: Mode = "grouped") -> FastMCP:
+def build_mcp(mode: Mode = "grouped", *, include_specialist: bool = False) -> FastMCP:
     if mode not in ("grouped", "full", "compact", "search"):
         raise ValueError("Invalid MCP mode")
-    if set(ROUTES) != set(REGISTRY):
+    enabled = catalog(include_specialist=include_specialist)
+    if set(ROUTES) != set(catalog(include_specialist=True)):
         raise RuntimeError("The MCP catalog and calculator registry differ")
     instructions = (
         _INSTRUCTIONS
         + _LOCAL
         + " The MCP client may log or forward requests. Omit identifiers. "
         + _GUIDANCE
-        + " "
+        + " Never substitute a different formula. If a method is unavailable, stop and explain. Search once per requested result. When discovery returns stop=true, do not call any more tools for that request. "
     )
     if mode == "grouped":
         instructions += (
@@ -464,17 +507,17 @@ def build_mcp(mode: Mode = "grouped") -> FastMCP:
     )
     server.add_middleware(_SafeArguments())
     if mode == "full":
-        for spec in REGISTRY.values():
+        for spec in enabled.values():
             _direct(server, spec, mode)
         return server
-    _discovery(server, mode)
+    _discovery(server, mode, include_specialist)
     if mode == "grouped":
-        for group in GROUPS:
-            _group(server, group)
+        for group in GROUPS + (SPECIALIST_GROUPS if include_specialist else ()):
+            _group(server, group, enabled)
     else:
-        _generic(server, mode)
+        _generic(server, mode, enabled)
         if mode == "compact":
-            _direct(server, REGISTRY["lab-conversion"], mode)
+            _direct(server, enabled["lab-conversion"], mode)
     if mode != "search":
-        _direct(server, REGISTRY["verify-answer"], mode)
+        _direct(server, enabled["verify-answer"], mode)
     return server

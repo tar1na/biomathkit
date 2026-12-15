@@ -98,6 +98,11 @@ class Settings:
         self.operators = credentials(None, opts.get("OPERATOR_KEYS_FILE"))
         if set(self.operators) & set(self.keys):
             raise ConfigurationError("Separate operator and client credentials required")
+        if "ENABLE_SPECIALIST" in opts:
+            opts["ENABLE_SPECIALIST"] = {"true": "1", "false": "0"}.get(
+                opts["ENABLE_SPECIALIST"].lower(), opts["ENABLE_SPECIALIST"]
+            )
+        self.specialist = flag("ENABLE_SPECIALIST")
         self.mcp = flag("MCP_ENABLED")
         self.metrics = flag("METRICS_ENABLED", "1")
         self.limit = number("RATE_LIMIT", 120, 10**7)

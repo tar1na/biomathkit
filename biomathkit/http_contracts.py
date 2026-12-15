@@ -33,6 +33,11 @@ class Source(Contract):
 
 
 class Record(Contract):
+    aliases: list[str]
+    specialist: bool
+    reference_files: list[str]
+    result_units: dict[str, str]
+    primary_reference: str
     evidence_type: str
     id: str
     method: str

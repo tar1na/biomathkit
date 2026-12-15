@@ -224,3 +224,42 @@ export function benchmark(
     );
   };
 }
+
+// A local report can supply its own dimensions without changing the published study.
+export function paired(
+  onChange: (field: string, value: string) => void,
+) {
+  const panel = root("paired-controls")!;
+  return (
+    fields: { id: string; label: string; options: Choice[] }[],
+    values: Record<string, string>,
+  ) => {
+    panel.render(
+      <>
+        {fields.map(({ id, label, options }) => (
+          <div key={id} className="bench-field">
+            <label htmlFor={id}>{label}</label>
+            <Picker
+              id={id}
+              label={label}
+              options={options}
+              value={values[id]}
+              onSelect={(value) => onChange(id, value)}
+            />
+          </div>
+        ))}
+        <div className="bench-field">
+          <label htmlFor="query">Method, question or ID</label>
+          <Input
+            type="search"
+            id="query"
+            aria-controls="items"
+            placeholder="Try sleep or M125"
+            value={values.query}
+            onChange={(e) => onChange("query", e.target.value)}
+          />
+        </div>
+      </>,
+    );
+  };
+}

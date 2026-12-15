@@ -10,7 +10,7 @@ from fastmcp import Client
 from fastmcp.client.transports import StdioTransport
 from jsonschema import Draft202012Validator
 
-from biomathkit import REGISTRY, calculate
+from biomathkit import REGISTRY, calculate, catalog
 from biomathkit.mcp import build_mcp
 from biomathkit.mcp_catalog import GROUPS, HINTS, ROUTES, describe, search
 from examples.cases import CASES, MODES
@@ -19,13 +19,13 @@ from examples.cases import CASES, MODES
 def test_catalog_is_total_and_disjoint():
     keys = [key for g in GROUPS for key in g.methods] + ["verify-answer"]
     assert len(keys) == len(set(keys)) == len(REGISTRY)
-    assert set(ROUTES) == set(HINTS) == set(REGISTRY)
-    assert len({g.name for g in GROUPS}) == 16
+    assert set(ROUTES) == set(HINTS) == set(catalog(include_specialist=True))
+    assert len({g.name for g in GROUPS}) == 19
     with pytest.raises(ValueError):
         build_mcp("other")
 
 
-@pytest.mark.parametrize("mode,count", [("grouped", 18), ("compact", 5), ("search", 2)])
+@pytest.mark.parametrize("mode,count", [("grouped", 21), ("compact", 5), ("search", 2)])
 def test_mcp_modes(mode, count):
     async def verify():
         async with Client(build_mcp(mode)) as mcp:
@@ -168,9 +168,9 @@ def test_executable_aliases():
             assert len(await c.list_tools()) == n
 
     for args, n in [
-        ([], 18),
-        (["--model", "full"], 95),
-        (["--mode", "full"], 95),
+        ([], 21),
+        (["--model", "full"], 114),
+        (["--mode", "full"], 114),
         (["--mode", "compact"], 5),
         (["--mode", "search"], 2),
     ]:

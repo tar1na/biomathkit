@@ -1,4 +1,4 @@
-"""Install presentation-only updates on a checksummed, matching v2 site."""
+"""Install presentation-only updates on a checksummed, matching v2 or v3 site."""
 
 import argparse
 import shutil
@@ -30,8 +30,8 @@ def write_explorer(dest):
 
 def refresh(dest, tag):
     version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
-    if tag != "v" + version or not tag.startswith("v2."):
-        raise ValueError("The documentation checkout must match the released v2 tag")
+    if tag != "v" + version or not tag.startswith(("v2.", "v3.")):
+        raise ValueError("The documentation checkout must match the released v2 or v3 tag")
     for name in ("catalog.js", "openapi.json", "evidence.json"):
         if (dest / name).read_bytes() != (DOC / name).read_bytes():
             raise ValueError(f"Released reference differs: {name}")

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Gemma 4 · BioMathKit evaluation</title>
+<style>@@STYLE@@</style>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--text:#132e2c;--minor:#4a645f;--accent:#116b55;--line:#cbd9d3;--sel:#e2f5ee;--bg:#f4f8f6;--radius:.3rem}
+@media(prefers-color-scheme:dark){:root{--paper:#132423;--text:#ecf8f3;--minor:#b1c7c1;--accent:#7ce6c2;--line:#39514b;--sel:#223f38;--bg:#0a1716}}
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{line-height:1.2;letter-spacing:-.03em}h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.6em 0}h2{font-size:1.25rem}
+p{max-width:76ch}p,small,summary span{color:var(--minor)}b,summary strong{color:var(--accent)}
+#paired-controls,#scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:1rem;margin:1.4rem 0}
+#paired-controls :is(button,input){width:100%;border:1px solid var(--control-edge);border-radius:5px;background:var(--paper);color:var(--text);font:inherit;font-size:.94rem;height:2.65rem;white-space:normal}
+label{font-weight:600;display:block;margin-bottom:.35rem;font-size:.88rem}.bench-field{min-width:0}
+article,details{background:var(--paper);padding:1rem;border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
+article h3{margin:.2em 0}article b{font-size:1.9rem;display:block}details{margin:.5rem 0}summary{cursor:pointer}summary span{display:block;font-size:.88rem;margin:.5rem 0 0}
+meter{width:100%;height:1.2em;accent-color:var(--accent)}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
+#more{padding:.75em 1em;color:var(--paper);background:var(--accent);border:0;border-radius:4px;font:inherit}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:right;border-bottom:1px solid var(--line);padding:.5rem}th:first-child{text-align:left}
+.scroll{overflow:auto}footer{margin-top:3rem;padding:1rem 0;border-top:1px solid var(--line)}
+</style>
+</head><body>
+<main>
+<b>BioMathKit / Local evaluation · 3.0.0rc1</b>
+<h1>When did a calculator help Gemma 4?</h1>
+<p>One local model, two question sets, 4,300 trials. Compare the same questions in each column. Every stop, failed call without an answer and unparseable reply counts as a miss.</p>
+<div id="paired-controls"></div>
+<section aria-label="Scores" aria-live="polite" id="scores"></section>
+<p id="notes"></p>
+<h2>By question type</h2>
+<div class="scroll"><table id="groups"></table></div>
+<h2>Paired results</h2>
+<p id="count"></p>
+<section id="items" aria-label="Questions"></section>
+<button id="more" type="button">Show 40 more</button>
+</main>
+<footer><b>How to read this report</b>
+<p>Gemma 4 26B A4B IT (AWQ), temperature zero. Compact MCP offered five tools with a four-call budget, at most one search and one description. The harness terminated on a stop signal. A successful method call cannot establish whether the model supplied the right inputs.</p>
+<p>The 500 wellness questions are synthetic variations of arithmetic templates. Numeric tolerance is 0.001% relative or 10⁻⁸ absolute. Missing and unsupported cases require the exact status as the final answer. These results measure this model and protocol only.</p>
+<p>MedCalc-Bench Verified 1.0.8 has 55 families with 20 questions each. Coverage groups describe comparable math. Some cases lack the data or eligibility required by BioMathKit. Historical results reflect a different discovery policy and a separate run. This report omits clinical notes, measurements, and free-form replies.</p>
+</footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+<script>
+const {rows,arms,labels}=JSON.parse(document.getElementById("data").textContent);
+const get=id=>document.getElementById(id);
+const state={study:"Wellness",group:"All",filter:"All",query:""};
+const choices=xs=>xs.map(value=>({value,label:value}));
+const controls=ExplorerUI.paired((key,value)=>{
+  state[key]=value;
+  if(key==="study")state.group="All";
+  display();
+});
+const pc=(n,d)=>d?(100*n/d).toFixed(1)+"%":"—";
+const yes=(arr,fn)=>arr.filter(fn).length;
+const escapeText=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const score=(arr,arm)=>yes(arr,q=>q.results[arm].correct);
+const status=r=>r.correct?"Correct":r.stop?"Stop · "+r.stop.replaceAll("_"," "):r.error?"Error · "+r.error.replaceAll("_"," "):"Incorrect";
+let hits=[],limit=40;
+function list(){
+ const modes=arms[state.study];
+ get("items").innerHTML=hits.slice(0,limit).map(q=>{
+  const details=modes.map(a=>{
+    const r=q.results[a];
+    return '<p><b>'+labels[a]+'</b> · '+status(r)+' · '+r.calls+' calls · '+r.rejected+' rejected · '+r.tokens+' tokens · '+r.seconds+' s<br>Completed methods · '+escapeText(r.methods||"None")+'</p>';
+  }).join("");
+  return '<details><summary><strong>'+q.id+'</strong> · '+escapeText(q.name)+'<span>'+modes.map(a=>labels[a]+" — "+status(q.results[a])).join(" / ")+'</span></summary>Reference method family · '+escapeText(q.target||"Outside catalog")+details+'</details>';
+ }).join("");
+ get("more").hidden=hits.length<=limit;
+}
+function display(){
+ const pool=rows.filter(q=>q.study===state.study);
+ const modes=arms[state.study],current=modes.at(-1),med=state.study==="MedCalc";
+ const groups=[...new Set(pool.map(q=>q.group))].sort();
+ const ranges=med?["Standard families","Expanded families"]:[];
+ const included=(q,g)=>g==="All"||q.group===g||(g==="Standard families"&&["New standard","Previous coverage"].includes(q.group))||(g==="Expanded families"&&q.target);
+ controls([
+  {id:"study",label:"Question set",options:choices(["Wellness","MedCalc"])},
+  {id:"group",label:"Coverage or subject",options:choices(["All",...ranges,...groups])},
+  {id:"filter",label:"Outcome",options:choices(["All","Gained","Lost","Stopped","Rejected call","Method matched"])}
+ ],state);
+ hits=pool.filter(q=>{
+  const r=q.results[current],before=q.results.direct;
+  const outcomes={"All":true,"Gained":r.correct&&!before.correct,"Lost":!r.correct&&before.correct,"Stopped":r.stop,"Rejected call":r.rejected,"Method matched":r.matched};
+  return included(q,state.group)&&outcomes[state.filter]&&[q.id,q.name,q.target].join(" ").toLowerCase().includes(state.query.toLowerCase().trim());
+ });
+ const n=hits.length;
+ get("scores").innerHTML=modes.map(a=>{
+   const wins=score(hits,a),stops=yes(hits,q=>q.results[a].stop),invalid=yes(hits,q=>q.results[a].error);
+   const historical=n&&a in hits[0].previous?'<br>2.6.2 · '+pc(yes(hits,q=>q.previous[a]),n):'';
+   return '<article><h3>'+labels[a]+'</h3><b>'+pc(wins,n)+'</b><meter aria-label="Accuracy" value="'+wins+'" min="0" max="'+(n||1)+'"></meter><small>'+wins+' of '+n+' correct · '+stops+' stops · '+invalid+' errors'+historical+'</small></article>';
+ }).join("");
+ get("notes").textContent="Outcome filters compare "+labels[current]+" with AI alone. The table shows all question types in this set before filtering.";
+ get("groups").innerHTML="<thead><tr><th>Group</th><th>N</th>"+modes.map(a=>"<th>"+labels[a]+"</th>").join("")+"</tr></thead><tbody>"+[...ranges,...groups].map(g=>{
+   const sub=pool.filter(q=>included(q,g));
+   return "<tr><th>"+escapeText(g)+"</th><td>"+sub.length+"</td>"+modes.map(a=>"<td>"+pc(score(sub,a),sub.length)+"</td>").join("")+"</tr>";
+ }).join("")+"</tbody>";
+ get("count").textContent=n+" questions · "+yes(hits,q=>q.results[current].correct&&!q.results.direct.correct)+" gained · "+yes(hits,q=>!q.results[current].correct&&q.results.direct.correct)+" lost";
+ limit=40;list();
+}
+get("more").onclick=()=>{limit+=40;list()};
+display();
+</script>
+<!-- @@LICENSE@@ -->
+</body></html>

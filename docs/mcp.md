@@ -14,9 +14,17 @@ The local stdio server runs calculations in memory and can read installed refere
 - Inspect `quality` for missing or estimated data, `warnings` for method limits and `evidence` for the sources and reference files. Complete inputs do not establish clinical validity.
 - A successful call can still report an issue. For a lab conversion, check the comparator and `observation.issue`. For an optimization, use a plan only when `result.status` is `optimal`. The solver accepts one request at a time and requires the optimization extra.
 
+## Selecting a calculation
+
+For a local preview, run `uv tool install --python 3.13 --with tzdata ".[api,mcp]"` from the checkout. Versioned installation commands below apply after publication.
+
+`find_calculator` can accept `provided_fields` with measurement **names** only. Supply a specific method or question and inspect `status`, `missing_fields` and `stop`. Use the matched schema for units and conditional requirements. When the result is ambiguous, ask which method applies. If data are missing, ask for them. If the method is unavailable or disabled, explain that limitation and stop. Never retry by silently changing equations.
+
+For a separate local server with ten additional methods, use `biomathkit mcp --include-specialist`. This yields 23 grouped or 124 full tools. Compact and search still expose five and two. The server controls availability for discovery, calls and verification. See [eligibility and configuration](prevention.md).
+
 ## Choose a tool layout
 
-BioMathKit 2.6.2 groups all 95 calculators into **18 visible tools** by default. It requires FastMCP 4.2.9 or later in the 4.x series. The installation commands below include this dependency.
+BioMathKit 3.0.0rc1 groups all 114 calculators into **21 visible tools** by default. It requires FastMCP 4.2.9 or later in the 4.x series. The installation commands below include this dependency.
 
 **Using a local model?** On 198 laboratory questions, Gemma 4 scored 16.7% alone and 74.2% with full mode. With the skill and verification available, it reached 78.3%. Compact mode scored highest on the separate health questions. [Compare all four layouts](benchmark.md#gemma-4-across-mcp-layouts).
 
@@ -24,8 +32,8 @@ BioMathKit 2.6.2 groups all 95 calculators into **18 visible tools** by default.
 
 | Mode | Visible tools | How the agent calls a calculator |
 |---|---:|---|
-| `grouped` | 18 | Choose a domain and a method. Use `find_calculator` only if needed. |
-| `full` | 95 | Call the original typed tool directly with `inputs`. Useful when the client can handle a large catalog or already uses individual names. |
+| `grouped` | 21 | Choose a domain and a method. Use `find_calculator` only if needed. |
+| `full` | 114 | Call the original typed tool directly with `inputs`. Useful when the client can handle a large catalog or already uses individual names. |
 | `compact` | 5 | Use `find_calculator`, `describe_calculator` and `calculate`. Single lab conversions and answer verification also have dedicated tools. |
 | `search` | 2 | Find a registered calculator, then use `calculate` with its ID and inputs. |
 
@@ -89,6 +97,11 @@ Use the returned `tool`, copy the key-value pairs in `selectors` directly into i
 | `calculate_supplements` | Nutrient forms, minerals, salt and supplement exposure |
 | `calculate_cardiovascular` | Blood pressure, ECG, exercise and heart rate |
 | `calculate_sleep` | Sleep variability, regularity and caffeine consumed before bedtime |
+| `calculate_prevention` | Weight scenarios and trends, body composition changes, pressure summaries and pregnancy dates |
+| `calculate_recovery` | Sleep efficiency, midpoints, duration, exercise estimates and sweat rate |
+| `analyze_diet_diary` | Compare dietary periods, nutrient gaps, supplement schedules, energy balance and protein distribution |
+| `calculate_specialist_labs` | Opt-in only. Paired samples, electrolyte gaps, renal scaling and nutrition weight |
+| `calculate_specialist_cardiovascular` | Opt-in only. QT correction, hard CHD risk and atrial fibrillation scores |
 | `calculate_child_growth` | Pediatric growth and BMI for age |
 | `calculate_biomarker_trends` | Trends, reference change, biological age and frailty |
 | `optimize_diet` | One daily allocation with `diet_optimization` or multiple meal slots with `meal_plan_optimization` |
@@ -98,11 +111,11 @@ Use the returned `tool`, copy the key-value pairs in `selectors` directly into i
 For a previous installation made with `uv tool install`, update the pinned package and keep any extras you use. This example includes the API and MCP extras.
 
 ```sh
-uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.0rc1"
 biomathkit version
 ```
 
-The commands below install BioMathKit 2.6.2 with 18 grouped tools. See [the laboratory benchmark](benchmark.md) for examples of what an agent can get wrong after a tool call.
+The commands below install BioMathKit 3.0.0rc1 with 21 grouped tools. See [the laboratory benchmark](benchmark.md) for examples of what an agent can get wrong after a tool call.
 
 Choose one operating system and one client below. The commands use [uv](https://docs.astral.sh/uv/getting-started/installation/) to manage Python and a separate environment for BioMathKit. Installation requires a network connection. The installed calculator runs offline with the data available on your machine.
 
@@ -117,7 +130,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 Start a new Terminal window and run the following. On Intel Macs, see [Troubleshooting](#troubleshooting) if the first install takes several minutes.
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.0rc1"
 biomathkit verify
 command -v biomathkit
 ```
@@ -135,16 +148,16 @@ winget install --id astral-sh.uv -e
 Reopen PowerShell before continuing. Use the quotes around the package name.
 
 ```powershell
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.0rc1"
 biomathkit verify
 (Get-Command biomathkit).Source
 ```
 
-The final line prints the full path to `biomathkit.exe`. BioMathKit 2.6.2 includes `tzdata` on Windows so [Python can resolve named time zones](https://docs.python.org/3/library/zoneinfo.html#data-sources) such as Europe/Tallinn. If your client runs inside WSL, install BioMathKit in that Linux environment and use its Linux executable path.
+The final line prints the full path to `biomathkit.exe`. BioMathKit 3.0.0rc1 includes `tzdata` on Windows so [Python can resolve named time zones](https://docs.python.org/3/library/zoneinfo.html#data-sources) such as Europe/Tallinn. If your client runs inside WSL, install BioMathKit in that Linux environment and use its Linux executable path.
 
 ### Check the installation
 
-Expect **95 calculation contracts** and **2/2 bundled datasets**. The other eleven files are optional. To try the same synthetic calculation outside an agent, run
+Expect **114 calculation contracts** and **2/2 bundled datasets**. The other eleven files are optional. To try the same synthetic calculation outside an agent, run
 
 ```sh
 biomathkit calculate bmi --age-years 35 --height-cm 175 --weight-kg 70
@@ -277,7 +290,7 @@ grok mcp add biomathkit -- biomathkit mcp
 grok mcp doctor biomathkit
 ```
 
-Look for a successful handshake and **18 tools discovered** by default or **95** in full mode. Use `grok mcp list` to check for duplicates or `grok mcp remove biomathkit` to remove the entry. Manual configuration in `~/.grok/config.toml` uses the same TOML block as Codex.
+Look for a successful handshake and **21 tools discovered** by default or **114** in full mode. Use `grok mcp list` to check for duplicates or `grok mcp remove biomathkit` to remove the entry. Manual configuration in `~/.grok/config.toml` uses the same TOML block as Codex.
 
 ### Agents Window and Cursor
 
@@ -309,7 +322,7 @@ Look for a real tool invocation. Compare `result.bmi_kg_m2` with the terminal ex
 For an isolated launch without a persistent tool installation, use this command in an MCP client. It also works as a first-run test in a terminal. The process waits for input until the client disconnects or you press Ctrl+C.
 
 ```sh
-uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==2.6.2 mcp
+uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==3.0.0rc1 mcp
 ```
 
 The base package leaves the MCP dependency optional. Keep the `--with` argument. The first launch downloads dependencies and may exceed the client timeout. To prepare the environment, run the same command with `verify` in place of `mcp` first.
@@ -321,7 +334,7 @@ The base package leaves the MCP dependency optional. Keep the `--with` argument.
 | Command not found | Run `uv tool update-shell` and open a new terminal. Check `uv tool dir --bin`. Use an absolute executable path in a desktop app. |
 | macOS builds a dependency | On Intel Macs, a dependency such as [cryptography](https://cryptography.io/en/latest/installation/) may need a source build. Install Apple’s command line tools with `xcode-select --install` if missing. With Homebrew install `brew install rust openssl@3 pkgconf`. Set `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and retry. |
 | A blank terminal after starting MCP | Stdio is waiting for a client. Stop it with Ctrl+C and let the client start its own process. |
-| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==2.6.2"`. Restart the client. |
+| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==3.0.0rc1"`. Restart the client. |
 | A method needs a reference file | Follow the [optional data guide](methods.md#optional-reference-files). Set `BIOMATHKIT_DATA_DIR` to the verified folder in the MCP client’s server environment. A desktop app may not inherit shell variables. |
 | A client shows only some tools | Check its tool limits, permissions and server selection. Try the BMI tool first. |
 | The Python import fails | uv tools live outside your notebook’s Python environment. Install BioMathKit in the interpreter that runs your code. |

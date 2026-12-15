@@ -1,3 +1,7 @@
+# BioMathKit 3.0.0rc1 · Local preview
+
+Added 19 preventive calculations, ten opt-in specialist methods and explicit stop signals for agent discovery. See [the guide](docs/prevention.md).
+
 # BioMathKit 2.6.2
 
 The MCP tools now explain how to choose a supplement calculation and when to check a reported answer.

@@ -1,6 +1,6 @@
 # Agents calculations
 
-BioMathKit 2.6.2 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 3.0.0rc1 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
@@ -217,13 +217,13 @@ print(calculate("fhir-observation", **inputs))
 
 `POST /v2/calculate/verify-answer` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
 
-**numeric-replay** · Revision 1.0.0 · No age parameter
+**structured-replay** · Revision 2.0.0 · No age parameter
 
 **Calculation**
 
 Evidence type `arithmetic`
 
-Rerun the original calculator with inputs and compare a numeric result path to a reported value. Exact by default. Optional decimal places use half-up rounding.
+Rerun the original calculator with inputs and compare a numeric result path, date or gestational duration to a reported value. Exact by default. Optional decimal places use half-up rounding.
 
 Checks reporting against the same equation only. Review original inputs, source warnings and unit_checked. Optimization and recursive verification are excluded.
 
@@ -238,7 +238,7 @@ Sources include [decimal-rounding](../references.md#decimal-rounding), [ucum](..
 | `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
 | `inputs` | Data | Yes | Input object or its JSON Schema in calculator discovery. |
 | `field` | string or null | No | Numeric result path with optional result prefix. List positions start at zero. Required except for lab-conversion and fhir-observation. pattern `^[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){0,7}$`, default `null` |
-| `reported_value` | number or null | Yes | Proposed numeric answer or explicit null. |
+| `reported_value` | ClaimValue | Yes | Reported number, null, ISO date, or a gestational duration object with weeks and days. |
 | `reported_unit` | string or null | No | Proposed unit. Omission leaves units unchecked. default `null` |
 | `decimals` | integer or null | No | Decimal places for half-up display rounding. Omit for exact comparison. ≥ `0`, ≤ `12`, default `null` |
 | `reported_comparator` | `=`, `<`, `<=`, `>`, `>=`, `missing`, `not_detected`, `unsupported` | No | Comparator used in the proposed answer. default `"="` |
@@ -253,9 +253,9 @@ Sources include [decimal-rounding](../references.md#decimal-rounding), [ucum](..
 | `result` | VerifyAnswerResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.matches` | boolean | Yes | Reported answer agrees with the checked fields. Inspect unit_checked separately. |
 | `result.resolved_field` | string | Yes | Exact numeric path compared within the original result. |
-| `result.expected` | number or null | Yes | Recomputed result before display rounding. |
-| `result.display_value` | number or null | Yes | Expected value after requested display rounding. |
-| `result.reported_value` | number or null | Yes | Proposed numeric answer or explicit null. |
+| `result.expected` | number or string or null | Yes | Recomputed result before display rounding. |
+| `result.display_value` | number or string or null | Yes | Expected value after requested display rounding. |
+| `result.reported_value` | ClaimValue | Yes | Proposed numeric answer or explicit null. |
 | `result.absolute_difference` | number or null | Yes | Absolute distance from the unrounded calculation, if both numbers exist. |
 | `result.expected_unit` | string or null | Yes | Known result unit if available. 1 denotes dimensionless. |
 | `result.expected_comparator` | string | Yes | Comparator belonging to the original result. |
@@ -312,8 +312,8 @@ print(calculate("verify-answer", **inputs))
 ```json
 {
   "calculator": "verify-answer",
-  "method": "numeric-replay",
-  "method_version": "1.0.0",
+  "method": "structured-replay",
+  "method_version": "2.0.0",
   "result": {
     "matches": false,
     "resolved_field": "martin_factor",

@@ -43,7 +43,7 @@ for (const [width, scheme] of [
       assert.equal(await query.getAttribute("data-slot"), "input");
       assert.equal(await category.getAttribute("data-slot"), "select-trigger");
       assert.equal(await scenario.getAttribute("data-slot"), "select-trigger");
-      assert.equal(await count.textContent(), "95 / 95");
+      assert.equal(await count.textContent(), "114 / 114");
       const overflow = async () =>
         assert.equal(
           await page.evaluate(
@@ -72,16 +72,16 @@ for (const [width, scheme] of [
       const box = await list.boundingBox();
       assert(box.x >= 0 && box.x + box.width <= width + 1);
       await page.getByRole("option", { name: "Food", exact: true }).click();
-      await get("#count").getByText("12 / 95", { exact: true }).waitFor();
+      await get("#count").getByText("12 / 114", { exact: true }).waitFor();
       await query.fill("nutrient-density");
-      await get("#count").getByText("1 / 95", { exact: true }).waitFor();
+      await get("#count").getByText("1 / 114", { exact: true }).waitFor();
       await query.press("Enter");
       await page.waitForURL((uri) => uri.hash === "#nutrient-density");
       await get("#scenario").waitFor({ state: "detached" });
       await query.fill("nothing-matches-this");
       await page.getByRole("button", { name: "Clear filters" }).click();
       assert.equal(await query.inputValue(), "");
-      assert.equal(await count.textContent(), "95 / 95");
+      assert.equal(await count.textContent(), "114 / 114");
       await get('#tour a[href="#lipid-panel"]').click();
       await scenario.focus();
       await page.keyboard.press("Enter");
@@ -117,7 +117,7 @@ for (const [width, scheme] of [
       await overflow();
       if (width < 768) {
         await get("#browse").click();
-        assert.equal(await get("#index a").count(), 95);
+        assert.equal(await get("#index a").count(), 114);
         await get("#browse").click();
         assert.equal(await get("#index").isVisible(), false);
       }

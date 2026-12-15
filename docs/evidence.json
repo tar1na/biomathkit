@@ -50,7 +50,9 @@
       "calculators": [
         "dietary-reference",
         "nutrient-adequacy",
-        "supplement-exposure"
+        "supplement-exposure",
+        "nutrient-gaps",
+        "supplement-schedule"
       ],
       "edition": "Health Canada DRI (2026-12-12 snapshot)",
       "sha256": "9121fd1132cd6ed9f7ac8d4b3269284758fd7b34d2571228c72550fcfa3693fa",
@@ -153,6 +155,7 @@
   },
   "methods": {
     "ada-risk": {
+      "aliases": [],
       "category": "metabolism",
       "evidence_type": "published_score",
       "fixture": {
@@ -172,15 +175,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ada-risk",
+      "reference_files": [],
       "references": [
         "ada-risk"
       ],
+      "result_units": {},
       "sources": {
         "ada-risk": "https://professional.diabetes.org/sites/dpro/files/2023-12/type_2_diabetes_risk_test.pdf"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "anion-gap": {
+      "aliases": [],
       "category": "chemistry",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -204,15 +212,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "merck-anion",
+      "reference_files": [],
       "references": [
         "merck-anion"
       ],
+      "result_units": {},
       "sources": {
         "merck-anion": "https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "ankle-brachial-index": {
+      "aliases": [],
       "category": "cardiovascular",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -236,15 +249,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "abi-2012",
+      "reference_files": [],
       "references": [
         "abi-2012"
       ],
+      "result_units": {},
       "sources": {
         "abi-2012": "https://pubmed.ncbi.nlm.nih.gov/23159553/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "aortic-valve-area": {
+      "aliases": [],
       "category": "cardiovascular",
       "evidence_type": "published_equation",
       "fixture": {
@@ -268,15 +286,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ase-2017",
+      "reference_files": [],
       "references": [
         "ase-2017"
       ],
+      "result_units": {},
       "sources": {
         "ase-2017": "https://pubmed.ncbi.nlm.nih.gov/28385280/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "apolipoprotein-ratio": {
+      "aliases": [],
       "category": "chemistry",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -300,15 +323,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "interheart",
+      "reference_files": [],
       "references": [
         "interheart"
       ],
+      "result_units": {},
       "sources": {
         "interheart": "https://pubmed.ncbi.nlm.nih.gov/18640459/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "apri": {
+      "aliases": [],
       "category": "chemistry",
       "evidence_type": "published_score",
       "fixture": {
@@ -328,15 +356,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "uw-fibrosis",
+      "reference_files": [],
       "references": [
         "uw-fibrosis"
       ],
+      "result_units": {},
       "sources": {
         "uw-fibrosis": "https://cdn.hepatitisc.uw.edu/pdf/evaluation-staging-monitoring/evaluation-staging/core-concept/all"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "blood-pressure": {
+      "aliases": [],
       "category": "cardiovascular",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -359,17 +392,24 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "aap-2017",
+      "reference_files": [
+        "aap.json"
+      ],
       "references": [
         "aap-2017",
         "aha-2025"
       ],
+      "result_units": {},
       "sources": {
         "aap-2017": "https://doi.org/10.1542/peds.2017-1904",
         "aha-2025": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "bmi": {
+      "aliases": [],
       "category": "anthropometry",
       "evidence_type": "published_equation",
       "fixture": {
@@ -389,15 +429,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cdc-adult",
+      "reference_files": [],
       "references": [
         "cdc-adult"
       ],
+      "result_units": {},
       "sources": {
         "cdc-adult": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "bmi-for-age": {
+      "aliases": [],
       "category": "growth",
       "evidence_type": "reference_lookup",
       "fixture": {
@@ -420,19 +465,28 @@
         "pediatric",
         "adult"
       ],
+      "primary_reference": "who-2006",
+      "reference_files": [
+        "bfa.json",
+        "bmi.json",
+        "cdc.json"
+      ],
       "references": [
         "who-2006",
         "who-2007",
         "cdc-2022"
       ],
+      "result_units": {},
       "sources": {
         "cdc-2022": "https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm",
         "who-2006": "https://www.who.int/tools/child-growth-standards/standards",
         "who-2007": "https://www.who.int/toolkits/growth-reference-data-for-5to19-years"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "body-adiposity-index": {
+      "aliases": [],
       "category": "anthropometry",
       "evidence_type": "published_equation",
       "fixture": {
@@ -452,15 +506,61 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "bergman-2011",
+      "reference_files": [],
       "references": [
         "bergman-2011"
       ],
+      "result_units": {},
       "sources": {
         "bergman-2011": "https://pubmed.ncbi.nlm.nih.gov/21372804/"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "body-composition-change": {
+      "aliases": [
+        "fat mass change",
+        "lean mass change"
+      ],
+      "category": "prevention",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": -5,
+        "field": "fat_change_kg"
+      },
+      "formula": "Fat mass = weight × fat fraction. Fat-free mass is the remainder. Changes use final minus initial.",
+      "id": "body-composition-change",
+      "limitations": "Use comparable measurements. Shares are undefined at zero net change and can exceed 100% when components move in opposite directions. Fat-free mass includes water.",
+      "max_years_exclusive": 125,
+      "method": "two-compartment-change",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "body-components",
+      "reference_files": [],
+      "references": [
+        "body-components"
+      ],
+      "result_units": {
+        "change_kg": "kg",
+        "fat_change_kg": "kg",
+        "fat_free_change_kg": "kg",
+        "fat_share_percent": "%"
+      },
+      "sources": {
+        "body-components": "https://pubmed.ncbi.nlm.nih.gov/993850/"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "body-fat": {
+      "aliases": [],
       "category": "anthropometry",
       "evidence_type": "published_equation",
       "fixture": {
@@ -480,15 +580,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "navy-1984",
+      "reference_files": [],
       "references": [
         "navy-1984"
       ],
+      "result_units": {},
       "sources": {
         "navy-1984": "Hodgdon & Beckett, Naval Health Research Center reports 84-11 and 84-29 (1984), Siri density conversion"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "body-shape": {
+      "aliases": [],
       "category": "anthropometry",
       "evidence_type": "published_equation",
       "fixture": {
@@ -508,19 +613,24 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "krakauer-2012",
+      "reference_files": [],
       "references": [
         "krakauer-2012",
         "thomas-2013",
         "valdez-1993"
       ],
+      "result_units": {},
       "sources": {
         "krakauer-2012": "https://pubmed.ncbi.nlm.nih.gov/22815707/",
         "thomas-2013": "https://pubmed.ncbi.nlm.nih.gov/23519954/",
         "valdez-1993": "https://pubmed.ncbi.nlm.nih.gov/8384168/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "body-surface-area": {
+      "aliases": [],
       "category": "anthropometry",
       "evidence_type": "published_equation",
       "fixture": {
@@ -544,15 +654,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "mosteller-1987",
+      "reference_files": [],
       "references": [
         "mosteller-1987"
       ],
+      "result_units": {},
       "sources": {
         "mosteller-1987": "https://pubmed.ncbi.nlm.nih.gov/3657876/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "caffeine-exposure": {
+      "aliases": [],
       "category": "diet",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -575,15 +690,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "efsa-caffeine",
+      "reference_files": [],
       "references": [
         "efsa-caffeine"
       ],
+      "result_units": {},
       "sources": {
         "efsa-caffeine": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "caffeine-timing": {
+      "aliases": [],
       "category": "lifestyle",
       "evidence_type": "descriptive_statistic",
       "fixture": {
@@ -607,15 +727,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "efsa-caffeine",
+      "reference_files": [],
       "references": [
         "efsa-caffeine"
       ],
+      "result_units": {},
       "sources": {
         "efsa-caffeine": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "concentration": {
+      "aliases": [],
       "category": "conversion",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -639,15 +764,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "si",
+      "reference_files": [],
       "references": [
         "si"
       ],
+      "result_units": {},
       "sources": {
         "si": "https://www.amamanualofstyle.com/page/si-conversion-calculator"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "cooking-yield": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -671,15 +801,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "faorecipe",
+      "reference_files": [],
       "references": [
         "faorecipe"
       ],
+      "result_units": {},
       "sources": {
         "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "daily-intake": {
+      "aliases": [],
       "category": "supplements",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -703,15 +838,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ucum",
+      "reference_files": [],
       "references": [
         "ucum"
       ],
+      "result_units": {},
       "sources": {
         "ucum": "https://ucum.org/ucum"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "diet-optimization": {
+      "aliases": [],
       "category": "optimization",
       "evidence_type": "optimization",
       "fixture": {
@@ -735,19 +875,64 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cost-diet",
+      "reference_files": [],
       "references": [
         "cost-diet",
         "linear-diet",
         "highs"
       ],
+      "result_units": {},
       "sources": {
         "cost-diet": "https://pubmed.ncbi.nlm.nih.gov/32153808/",
         "highs": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
         "linear-diet": "https://pubmed.ncbi.nlm.nih.gov/34870073/"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "dietary-change": {
+      "aliases": [
+        "compare diets",
+        "dietary periods"
+      ],
+      "category": "diaries",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 25,
+        "field": "differences.fiber_g.relative_percent"
+      },
+      "formula": "Subtract complete period means per nutrient. Relative change uses the first period as baseline.",
+      "id": "dietary-change",
+      "limitations": "Keep diary methods and nutrient units comparable. Missing days suppress the change. A zero baseline has no relative change.",
+      "max_years_exclusive": 125,
+      "method": "daily-mean-change",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "dri-assessment",
+      "reference_files": [],
+      "references": [
+        "dri-assessment"
+      ],
+      "result_units": {},
+      "sources": {
+        "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "dietary-intake-summary": {
+      "aliases": [],
       "category": "lifestyle",
       "evidence_type": "descriptive_statistic",
       "fixture": {
@@ -771,15 +956,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "dri-assessment",
+      "reference_files": [],
       "references": [
         "dri-assessment"
       ],
+      "result_units": {},
       "sources": {
         "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "dietary-reference": {
+      "aliases": [],
       "category": "nutrition",
       "evidence_type": "reference_lookup",
       "fixture": {
@@ -803,19 +993,26 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "dri-tables",
+      "reference_files": [
+        "dri.json"
+      ],
       "references": [
         "dri-tables",
         "atwater",
         "who-fats-2023"
       ],
+      "result_units": {},
       "sources": {
         "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm",
         "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
         "who-fats-2023": "https://www.who.int/publications/i/item/9789240073630"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "edible-portion": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -839,15 +1036,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion"
       ],
+      "result_units": {},
       "sources": {
         "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "egfr": {
+      "aliases": [],
       "category": "renal",
       "evidence_type": "published_equation",
       "fixture": {
@@ -867,15 +1069,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ckd-epi-2021",
+      "reference_files": [],
       "references": [
         "ckd-epi-2021"
       ],
+      "result_units": {},
       "sources": {
         "ckd-epi-2021": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "egfr-u25": {
+      "aliases": [],
       "category": "renal",
       "evidence_type": "published_equation",
       "fixture": {
@@ -897,15 +1104,102 @@
         "pediatric",
         "adult"
       ],
+      "primary_reference": "ckid-u25",
+      "reference_files": [],
       "references": [
         "ckid-u25"
       ],
+      "result_units": {},
       "sources": {
         "ckid-u25": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/children-adolescents-young-adults"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "energy-availability": {
+      "aliases": [
+        "exercise energy availability"
+      ],
+      "category": "recovery",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 40,
+        "field": "kcal_kg_ffm_day"
+      },
+      "formula": "Daily (intake − net exercise expenditure) / fat-free mass.",
+      "id": "energy-availability",
+      "limitations": "Use the same day and net exercise energy above rest. No diagnostic threshold, REDs assessment or dietary prescription.",
+      "max_years_exclusive": 125,
+      "method": "ioc-ea",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "ioc-ea",
+      "reference_files": [],
+      "references": [
+        "ioc-ea"
+      ],
+      "result_units": {
+        "kcal_kg_ffm_day": "kcal/kg/day"
+      },
+      "sources": {
+        "ioc-ea": "https://doi.org/10.1136/bjsports-2023-106994"
+      },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "energy-balance": {
+      "aliases": [
+        "energy balance",
+        "calorie deficit"
+      ],
+      "category": "diaries",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": -150,
+        "field": "mean_kcal_day"
+      },
+      "formula": "Daily difference = energy intake − total energy expenditure. Average only observed pairs.",
+      "id": "energy-balance",
+      "limitations": "Use complete, same-day totals. No prediction of weight change. Estimated expenditure and food logs carry uncertainty.",
+      "max_years_exclusive": 125,
+      "method": "recorded-energy",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "dri-energy-2023",
+      "reference_files": [],
+      "references": [
+        "dri-energy-2023",
+        "atwater"
+      ],
+      "result_units": {
+        "mean_kcal_day": "kcal/day",
+        "total_kcal": "kcal"
+      },
+      "sources": {
+        "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm",
+        "dri-energy-2023": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "energy-requirement": {
+      "aliases": [],
       "category": "energy",
       "evidence_type": "published_equation",
       "fixture": {
@@ -929,15 +1223,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "dri-energy-2023",
+      "reference_files": [],
       "references": [
         "dri-energy-2023"
       ],
+      "result_units": {},
       "sources": {
         "dri-energy-2023": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "estimated-average-glucose": {
+      "aliases": [],
       "category": "metabolism",
       "evidence_type": "published_equation",
       "fixture": {
@@ -957,15 +1256,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "adag-2008",
+      "reference_files": [],
       "references": [
         "adag-2008"
       ],
+      "result_units": {},
       "sources": {
         "adag-2008": "https://pubmed.ncbi.nlm.nih.gov/18540046/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "fat-free-mass-index": {
+      "aliases": [],
       "category": "anthropometry",
       "evidence_type": "published_equation",
       "fixture": {
@@ -985,15 +1289,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "kouri-1995",
+      "reference_files": [],
       "references": [
         "kouri-1995"
       ],
+      "result_units": {},
       "sources": {
         "kouri-1995": "https://pubmed.ncbi.nlm.nih.gov/7496846/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "fhir-observation": {
+      "aliases": [],
       "category": "agents",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -1017,6 +1326,8 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "fhir-r4",
+      "reference_files": [],
       "references": [
         "fhir-r4",
         "loinc-license",
@@ -1033,6 +1344,7 @@
         "quest-si",
         "ucum"
       ],
+      "result_units": {},
       "sources": {
         "cdc-b": "https://www.cdc.gov/nutrition-report/media/pdfs/2026/06/Water-Soluble-B-Vitamins-508.pdf",
         "cdc-chemistry": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm",
@@ -1049,9 +1361,11 @@
         "quest-si": "https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf",
         "ucum": "https://ucum.org/ucum"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "fib-4": {
+      "aliases": [],
       "category": "chemistry",
       "evidence_type": "published_score",
       "fixture": {
@@ -1071,17 +1385,22 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "uw-fibrosis",
+      "reference_files": [],
       "references": [
         "uw-fibrosis",
         "aasld-fib4"
       ],
+      "result_units": {},
       "sources": {
         "aasld-fib4": "https://www.aasld.org/liver-fellow-network/core-series/clinical-pearls/spare-me-jab-noninvasive-assessment-patients-masld",
         "uw-fibrosis": "https://cdn.hepatitisc.uw.edu/pdf/evaluation-staging-monitoring/evaluation-staging/core-concept/all"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "fiber-density": {
+      "aliases": [],
       "category": "diet",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -1104,15 +1423,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "nnr-fibre",
+      "reference_files": [],
       "references": [
         "nnr-fibre"
       ],
+      "result_units": {},
       "sources": {
         "nnr-fibre": "https://pub.norden.org/nord2023-003/dietary-fibre.html"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "findrisc": {
+      "aliases": [],
       "category": "metabolism",
       "evidence_type": "published_score",
       "fixture": {
@@ -1132,19 +1456,24 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "findrisc-form",
+      "reference_files": [],
       "references": [
         "findrisc-form",
         "findrisc-guidance",
         "findrisc-2003"
       ],
+      "result_units": {},
       "sources": {
         "findrisc-2003": "https://pubmed.ncbi.nlm.nih.gov/12610029/",
         "findrisc-form": "https://media.idf.org/media/uploads/sites/2/2026/11/Finrisk-questionnaire.pdf",
         "findrisc-guidance": "https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "food-label-energy": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -1168,15 +1497,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "eu-1169",
+      "reference_files": [],
       "references": [
         "eu-1169"
       ],
+      "result_units": {},
       "sources": {
         "eu-1169": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20250401"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "food-portion": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -1202,15 +1536,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion"
       ],
+      "result_units": {},
       "sources": {
         "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "food-substitution": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -1234,15 +1573,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion"
       ],
+      "result_units": {},
       "sources": {
         "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "frailty-index": {
+      "aliases": [],
       "category": "longevity",
       "evidence_type": "published_score",
       "fixture": {
@@ -1262,15 +1606,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "searle-2008",
+      "reference_files": [],
       "references": [
         "searle-2008"
       ],
+      "result_units": {},
       "sources": {
         "searle-2008": "https://pubmed.ncbi.nlm.nih.gov/18826625/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "framingham-cvd": {
+      "aliases": [],
       "category": "cardiovascular",
       "evidence_type": "published_equation",
       "fixture": {
@@ -1290,15 +1639,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "framingham-2008",
+      "reference_files": [],
       "references": [
         "framingham-2008"
       ],
+      "result_units": {},
       "sources": {
         "framingham-2008": "https://pubmed.ncbi.nlm.nih.gov/18212285/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "free-sugars": {
+      "aliases": [],
       "category": "nutrition",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -1322,17 +1676,22 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "who-sugars-2015",
+      "reference_files": [],
       "references": [
         "who-sugars-2015",
         "atwater"
       ],
+      "result_units": {},
       "sources": {
         "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm",
         "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "friedewald": {
+      "aliases": [],
       "category": "metabolism",
       "evidence_type": "published_equation",
       "fixture": {
@@ -1352,15 +1711,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "friedewald-1972",
+      "reference_files": [],
       "references": [
         "friedewald-1972"
       ],
+      "result_units": {},
       "sources": {
         "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "fruit-vegetable-intake": {
+      "aliases": [],
       "category": "diet",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -1383,15 +1747,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "who-carb",
+      "reference_files": [],
       "references": [
         "who-carb"
       ],
+      "result_units": {},
       "sources": {
         "who-carb": "https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "glucose-management-indicator": {
+      "aliases": [],
       "category": "chemistry",
       "evidence_type": "published_equation",
       "fixture": {
@@ -1411,19 +1780,24 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "gmi-2018",
+      "reference_files": [],
       "references": [
         "gmi-2018",
         "gmi-consensus",
         "cgm-consensus"
       ],
+      "result_units": {},
       "sources": {
         "cgm-consensus": "https://doi.org/10.2337/dci19-0028",
         "gmi-2018": "https://doi.org/10.2337/dc18-1581",
         "gmi-consensus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532493/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "glucose-monitoring": {
+      "aliases": [],
       "category": "lifestyle",
       "evidence_type": "descriptive_statistic",
       "fixture": {
@@ -1447,15 +1821,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cgm-consensus",
+      "reference_files": [],
       "references": [
         "cgm-consensus"
       ],
+      "result_units": {},
       "sources": {
         "cgm-consensus": "https://doi.org/10.2337/dci19-0028"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "glycemic-load": {
+      "aliases": [],
       "category": "diet",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -1479,15 +1858,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "glycemic-load",
+      "reference_files": [],
       "references": [
         "glycemic-load"
       ],
+      "result_units": {},
       "sources": {
         "glycemic-load": "https://glycemicindex.com/2021/11/glycemic-load-and-diabetes/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "head-circumference-for-age": {
+      "aliases": [],
       "category": "growth",
       "evidence_type": "reference_lookup",
       "fixture": {
@@ -1508,15 +1892,22 @@
         "child",
         "pediatric"
       ],
+      "primary_reference": "who-2006",
+      "reference_files": [
+        "hc.json"
+      ],
       "references": [
         "who-2006"
       ],
+      "result_units": {},
       "sources": {
         "who-2006": "https://www.who.int/tools/child-growth-standards/standards"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "healthy-eating-index": {
+      "aliases": [],
       "category": "diet",
       "evidence_type": "published_score",
       "fixture": {
@@ -1539,17 +1930,22 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "hei-2020",
+      "reference_files": [],
       "references": [
         "hei-2020",
         "hei-macro"
       ],
+      "result_units": {},
       "sources": {
         "hei-2020": "https://epi.grants.cancer.gov/hei/hei-2020-table1.html",
         "hei-macro": "https://epi.grants.cancer.gov/hei/sas-code.html"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "healthy-eating-index-toddler": {
+      "aliases": [],
       "category": "diet",
       "evidence_type": "published_score",
       "fixture": {
@@ -1569,15 +1965,20 @@
         "child",
         "pediatric"
       ],
+      "primary_reference": "hei-2020",
+      "reference_files": [],
       "references": [
         "hei-2020"
       ],
+      "result_units": {},
       "sources": {
         "hei-2020": "https://epi.grants.cancer.gov/hei/hei-2020-table1.html"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "heart-rate-variability": {
+      "aliases": [],
       "category": "cardiovascular",
       "evidence_type": "descriptive_statistic",
       "fixture": {
@@ -1601,17 +2002,22 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "hrv-1996",
+      "reference_files": [],
       "references": [
         "hrv-1996",
         "pnn50"
       ],
+      "result_units": {},
       "sources": {
         "hrv-1996": "https://pubmed.ncbi.nlm.nih.gov/8598068/",
         "pnn50": "https://physionet.org/physiotools/wag/pnnlis-1.htm"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "height-for-age": {
+      "aliases": [],
       "category": "growth",
       "evidence_type": "reference_lookup",
       "fixture": {
@@ -1634,17 +2040,25 @@
         "pediatric",
         "adult"
       ],
+      "primary_reference": "who-2006",
+      "reference_files": [
+        "hfa.json",
+        "len.json"
+      ],
       "references": [
         "who-2006",
         "who-2007"
       ],
+      "result_units": {},
       "sources": {
         "who-2006": "https://www.who.int/tools/child-growth-standards/standards",
         "who-2007": "https://www.who.int/toolkits/growth-reference-data-for-5to19-years"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "homa1": {
+      "aliases": [],
       "category": "metabolism",
       "evidence_type": "published_equation",
       "fixture": {
@@ -1664,15 +2078,59 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "matthews-1985",
+      "reference_files": [],
       "references": [
         "matthews-1985"
       ],
+      "result_units": {},
       "sources": {
         "matthews-1985": "https://pubmed.ncbi.nlm.nih.gov/3899825/"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "home-blood-pressure": {
+      "aliases": [
+        "home blood pressure average",
+        "HBPM"
+      ],
+      "category": "prevention",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 120,
+        "field": "mean_systolic_mmhg"
+      },
+      "formula": "Average the paired morning and evening readings after discarding the first day of a consecutive 4–7 day log.",
+      "id": "home-blood-pressure",
+      "limitations": "Adult seated measurements at least one minute apart per pair. Seven days preferred. No diagnosis or treatment advice.",
+      "max_years_exclusive": 125,
+      "method": "nice-ng136-1.2.7",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "nice-hbpm",
+      "reference_files": [],
+      "references": [
+        "nice-hbpm"
+      ],
+      "result_units": {
+        "mean_diastolic_mmhg": "mmHg",
+        "mean_systolic_mmhg": "mmHg"
+      },
+      "sources": {
+        "nice-hbpm": "https://www.nice.org.uk/guidance/ng136/chapter/recommendations#diagnosing-hypertension"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "iron-panel": {
+      "aliases": [],
       "category": "chemistry",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -1696,15 +2154,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cdc-iron",
+      "reference_files": [],
       "references": [
         "cdc-iron"
       ],
+      "result_units": {},
       "sources": {
         "cdc-iron": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FETIB_J.htm"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "kdm": {
+      "aliases": [],
       "category": "longevity",
       "evidence_type": "published_equation",
       "fixture": {
@@ -1724,15 +2187,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "klemera-2006",
+      "reference_files": [],
       "references": [
         "klemera-2006"
       ],
+      "result_units": {},
       "sources": {
         "klemera-2006": "https://pubmed.ncbi.nlm.nih.gov/16318865/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "lab-conversion": {
+      "aliases": [],
       "category": "laboratory",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -1756,6 +2224,8 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cdc-b",
+      "reference_files": [],
       "references": [
         "cdc-b",
         "cdc-chemistry",
@@ -1770,6 +2240,7 @@
         "quest-si",
         "ucum"
       ],
+      "result_units": {},
       "sources": {
         "cdc-b": "https://www.cdc.gov/nutrition-report/media/pdfs/2026/06/Water-Soluble-B-Vitamins-508.pdf",
         "cdc-chemistry": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm",
@@ -1784,9 +2255,11 @@
         "quest-si": "https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf",
         "ucum": "https://ucum.org/ucum"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "lab-panel": {
+      "aliases": [],
       "category": "laboratory",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -1810,6 +2283,8 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cdc-b",
+      "reference_files": [],
       "references": [
         "cdc-b",
         "cdc-chemistry",
@@ -1828,6 +2303,7 @@
         "cdc-iron",
         "acc-lipids-2026"
       ],
+      "result_units": {},
       "sources": {
         "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
         "cdc-b": "https://www.cdc.gov/nutrition-report/media/pdfs/2026/06/Water-Soluble-B-Vitamins-508.pdf",
@@ -1845,9 +2321,11 @@
         "quest-si": "https://www.questdiagnostics.com/content/dam/corporate/restricted/documents/test-center/si_units/si_units.pdf",
         "ucum": "https://ucum.org/ucum"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "lean-body-mass": {
+      "aliases": [],
       "category": "anthropometry",
       "evidence_type": "published_equation",
       "fixture": {
@@ -1867,15 +2345,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "boer-1984",
+      "reference_files": [],
       "references": [
         "boer-1984"
       ],
+      "result_units": {},
       "sources": {
         "boer-1984": "https://pubmed.ncbi.nlm.nih.gov/6496691/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "lipid-panel": {
+      "aliases": [],
       "category": "metabolism",
       "evidence_type": "published_equation",
       "fixture": {
@@ -1899,6 +2382,8 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "acc-lipids-2026",
+      "reference_files": [],
       "references": [
         "acc-lipids-2026",
         "sampson-2020",
@@ -1906,6 +2391,7 @@
         "friedewald-1972",
         "lipid-ratios"
       ],
+      "result_units": {},
       "sources": {
         "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
         "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/",
@@ -1913,9 +2399,11 @@
         "martin-2013": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/#F2",
         "sampson-2020": "https://pubmed.ncbi.nlm.nih.gov/32101259/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "lipid-ratios": {
+      "aliases": [],
       "category": "metabolism",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -1941,17 +2429,22 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "lipid-ratios",
+      "reference_files": [],
       "references": [
         "lipid-ratios",
         "acc-lipids-2026"
       ],
+      "result_units": {},
       "sources": {
         "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
         "lipid-ratios": "https://doi.org/10.2147/VHRM.S6269"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "macronutrients": {
+      "aliases": [],
       "category": "nutrition",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -1975,15 +2468,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "atwater",
+      "reference_files": [],
       "references": [
         "atwater"
       ],
+      "result_units": {},
       "sources": {
         "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "meal-energy": {
+      "aliases": [],
       "category": "nutrition",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2007,15 +2505,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "atwater",
+      "reference_files": [],
       "references": [
         "atwater"
       ],
+      "result_units": {},
       "sources": {
         "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "meal-nutrients": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2039,17 +2542,22 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion",
         "faorecipe"
       ],
+      "result_units": {},
       "sources": {
         "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm",
         "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "meal-plan-optimization": {
+      "aliases": [],
       "category": "optimization",
       "evidence_type": "optimization",
       "fixture": {
@@ -2073,19 +2581,24 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cost-diet",
+      "reference_files": [],
       "references": [
         "cost-diet",
         "linear-diet",
         "highs"
       ],
+      "result_units": {},
       "sources": {
         "cost-diet": "https://pubmed.ncbi.nlm.nih.gov/32153808/",
         "highs": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
         "linear-diet": "https://pubmed.ncbi.nlm.nih.gov/34870073/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "measurement-trend": {
+      "aliases": [],
       "category": "trends",
       "evidence_type": "descriptive_statistic",
       "fixture": {
@@ -2109,6 +2622,8 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "sample-cv",
+      "reference_files": [],
       "references": [
         "sample-cv",
         "linregress",
@@ -2116,6 +2631,7 @@
         "mad",
         "lab-limits"
       ],
+      "result_units": {},
       "sources": {
         "lab-limits": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
         "linregress": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html",
@@ -2123,9 +2639,50 @@
         "sample-cv": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/coefvari.htm",
         "theil-sen": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "met-expenditure": {
+      "aliases": [
+        "MET calories",
+        "exercise expenditure"
+      ],
+      "category": "recovery",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 175,
+        "field": "net_kcal"
+      },
+      "formula": "Gross kcal = supplied MET × kg × hours. Net subtracts 1 MET for rest.",
+      "id": "met-expenditure",
+      "limitations": "Adults. The 1 kcal/kg/hour resting convention can differ from measured metabolism. Use an activity-specific MET.",
+      "max_years_exclusive": 125,
+      "method": "conventional-met",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "met-energy",
+      "reference_files": [],
+      "references": [
+        "met-energy"
+      ],
+      "result_units": {
+        "gross_kcal": "kcal",
+        "net_kcal": "kcal"
+      },
+      "sources": {
+        "met-energy": "https://pubmed.ncbi.nlm.nih.gov/15831804/"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "metabolic-criteria": {
+      "aliases": [],
       "category": "metabolism",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -2145,15 +2702,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "metabolic-2009",
+      "reference_files": [],
       "references": [
         "metabolic-2009"
       ],
+      "result_units": {},
       "sources": {
         "metabolic-2009": "https://pubmed.ncbi.nlm.nih.gov/19805654/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "mineral-equivalents": {
+      "aliases": [],
       "category": "supplements",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2177,6 +2739,8 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ciaaw",
+      "reference_files": [],
       "references": [
         "ciaaw",
         "pubchem-mgo",
@@ -2185,6 +2749,7 @@
         "ods-k",
         "ucum"
       ],
+      "result_units": {},
       "sources": {
         "ciaaw": "https://ciaaw.org/abridged-atomic-weights.htm",
         "ods-k": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
@@ -2193,9 +2758,11 @@
         "pubchem-mgo": "https://pubchem.ncbi.nlm.nih.gov/compound/14792",
         "ucum": "https://ucum.org/ucum"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "nordic-diet-adherence": {
+      "aliases": [],
       "category": "diet",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -2221,15 +2788,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "nnr-2023",
+      "reference_files": [],
       "references": [
         "nnr-2023"
       ],
+      "result_units": {},
       "sources": {
         "nnr-2023": "https://pub.norden.org/nord2023-003/recommendations.html"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "nutrient-adequacy": {
+      "aliases": [],
       "category": "assessment",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -2253,6 +2825,10 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "dri-tables",
+      "reference_files": [
+        "dri.json"
+      ],
       "references": [
         "dri-tables",
         "dri-assessment",
@@ -2260,6 +2836,7 @@
         "efsa-mg",
         "efsa-ul"
       ],
+      "result_units": {},
       "sources": {
         "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/",
         "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
@@ -2267,9 +2844,11 @@
         "efsa-mg": "https://doi.org/10.2903/j.efsa.2015.4186",
         "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "nutrient-conversion": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2293,6 +2872,8 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "eu-1169",
+      "reference_files": [],
       "references": [
         "eu-1169",
         "ods-retinol",
@@ -2303,6 +2884,7 @@
         "efsa-re",
         "nist-energy"
       ],
+      "result_units": {},
       "sources": {
         "efsa-re": "https://doi.org/10.2903/j.efsa.2015.4028",
         "eu-1169": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20250401",
@@ -2313,9 +2895,11 @@
         "ods-retinol": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
         "ods-vitd": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "nutrient-coverage": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "descriptive_statistic",
       "fixture": {
@@ -2341,15 +2925,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion"
       ],
+      "result_units": {},
       "sources": {
         "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "nutrient-density": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2376,17 +2965,73 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
       "references": [
         "usda-portion",
         "nnr-fibre"
       ],
+      "result_units": {},
       "sources": {
         "nnr-fibre": "https://pub.norden.org/nord2023-003/dietary-fibre.html",
         "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "nutrient-gaps": {
+      "aliases": [
+        "multi day adequacy",
+        "nutrient gaps",
+        "intake shortfall"
+      ],
+      "category": "diaries",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 5,
+        "field": "comparisons.0.gap"
+      },
+      "formula": "Rank complete daily means by positive shortfall as a percentage of RDA or AI. Report EAR separately when available.",
+      "id": "nutrient-gaps",
+      "limitations": "Describes recorded days only. A gap does not establish deficiency. Compare like forms and one life stage. US/Canada needs local DRI files.",
+      "max_years_exclusive": 125,
+      "method": "recorded-gaps",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "dri-tables",
+      "reference_files": [
+        "dri.json"
+      ],
+      "references": [
+        "dri-tables",
+        "dri-assessment",
+        "efsa-d",
+        "efsa-mg",
+        "efsa-ul"
+      ],
+      "result_units": {},
+      "sources": {
+        "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/",
+        "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
+        "efsa-d": "https://doi.org/10.2903/j.efsa.2016.4547",
+        "efsa-mg": "https://doi.org/10.2903/j.efsa.2015.4186",
+        "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "nutrient-retention": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2412,17 +3057,65 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "usda-retention",
+      "reference_files": [
+        "retention.json"
+      ],
       "references": [
         "usda-retention",
         "faorecipe"
       ],
+      "result_units": {},
       "sources": {
         "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm",
         "usda-retention": "https://www.ars.usda.gov/northeast-area/beltsville-md-bhnrc/beltsville-human-nutrition-research-center/methods-and-application-of-food-composition-laboratory/mafcl-site-pages/nutrient-retention-factors/"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "one-rep-max": {
+      "aliases": [
+        "1RM",
+        "one repetition maximum",
+        "Brzycki"
+      ],
+      "category": "recovery",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 72,
+        "field": "estimated_kg"
+      },
+      "formula": "Estimated 1RM = load × 36 / (37 − repetitions).",
+      "id": "one-rep-max",
+      "limitations": "Use a recorded adult bench press set to fatigue of 1–10 repetitions. Prediction uncertainty depends on training status. No loading advice.",
+      "max_years_exclusive": 125,
+      "method": "brzycki",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "brzycki",
+      "reference_files": [],
+      "references": [
+        "brzycki",
+        "bench-validation"
+      ],
+      "result_units": {
+        "estimated_kg": "kg"
+      },
+      "sources": {
+        "bench-validation": "https://pubmed.ncbi.nlm.nih.gov/7500624/",
+        "brzycki": "https://doi.org/10.1080/07303084.1993.10606684"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "phenoage": {
+      "aliases": [],
       "category": "longevity",
       "evidence_type": "published_equation",
       "fixture": {
@@ -2442,17 +3135,22 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "liu-2018",
+      "reference_files": [],
       "references": [
         "liu-2018",
         "phenoage-coefficients"
       ],
+      "result_units": {},
       "sources": {
         "liu-2018": "https://pubmed.ncbi.nlm.nih.gov/30596641/",
         "phenoage-coefficients": "https://doi.org/10.3389/fendo.2026.1995443"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "physical-activity-adherence": {
+      "aliases": [],
       "category": "lifestyle",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -2475,15 +3173,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "who-activity",
+      "reference_files": [],
       "references": [
         "who-activity"
       ],
+      "result_units": {},
       "sources": {
         "who-activity": "https://www.who.int/publications/i/item/9789240015128"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "portion-conversion": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2507,15 +3210,160 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "fndds-2023",
+      "reference_files": [],
       "references": [
         "fndds-2023"
       ],
+      "result_units": {},
       "sources": {
         "fndds-2023": "https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_At_A_Glance.pdf"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "pregnancy-dates": {
+      "aliases": [
+        "estimated due date",
+        "gestational age",
+        "estimated conception date",
+        "Naegele",
+        "EDD"
+      ],
+      "category": "prevention",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 60,
+        "field": "gestational_days"
+      },
+      "formula": "Due date = last period + 280 days + (regular cycle length − 28 days), or the clinician-established due date. Estimated conception = due date − 266 days.",
+      "id": "pregnancy-dates",
+      "limitations": "Calendar estimates only. Use clinical dating for irregular cycles or assisted reproduction. The calculated conception date cannot establish fertilization or paternity.",
+      "max_years_exclusive": 125,
+      "method": "obstetric-calendar",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "acog-dating",
+      "reference_files": [],
+      "references": [
+        "acog-dating",
+        "nhs-dating",
+        "nhs-cycle",
+        "dating-limit"
+      ],
+      "result_units": {
+        "days_remainder": "days",
+        "gestational_days": "days",
+        "weeks": "weeks"
+      },
+      "sources": {
+        "acog-dating": "https://pubmed.ncbi.nlm.nih.gov/28426621/",
+        "dating-limit": "https://pubmed.ncbi.nlm.nih.gov/33079400/",
+        "nhs-cycle": "https://www.nhs.uk/conditions/periods/period-problems/",
+        "nhs-dating": "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/"
+      },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "pressure-summary": {
+      "aliases": [
+        "mean arterial pressure",
+        "MAP",
+        "pulse pressure"
+      ],
+      "category": "prevention",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 90,
+        "field": "map_mmhg"
+      },
+      "formula": "Pulse pressure = systolic minus diastolic. Estimated MAP = diastolic + pulse pressure / 3.",
+      "id": "pressure-summary",
+      "limitations": "One resting adult cuff reading. This approximation is sensitive to heart rate and waveform and cannot replace a measured arterial pressure.",
+      "max_years_exclusive": 125,
+      "method": "resting-map",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "map-estimate",
+      "reference_files": [],
+      "references": [
+        "map-estimate"
+      ],
+      "result_units": {
+        "map_mmhg": "mmHg",
+        "pulse_pressure_mmhg": "mmHg"
+      },
+      "sources": {
+        "map-estimate": "https://pubmed.ncbi.nlm.nih.gov/30855814/"
+      },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "protein-distribution": {
+      "aliases": [
+        "protein by meal",
+        "protein sources",
+        "plant protein share"
+      ],
+      "category": "diaries",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 30,
+        "field": "source_percent.plant"
+      },
+      "formula": "Sum consumed protein per source and meal. Divide complete totals by body mass or total protein for relative values.",
+      "id": "protein-distribution",
+      "limitations": "Source categories are supplied by the caller. Unknown origin stays separate. Missing grams suppress percentages. No protein prescription.",
+      "max_years_exclusive": 125,
+      "method": "protein-shares",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "usda-portion",
+      "reference_files": [],
+      "references": [
+        "usda-portion",
+        "proteins"
+      ],
+      "result_units": {
+        "g_per_kg": "g/kg",
+        "known_g": "g",
+        "total_g": "g"
+      },
+      "sources": {
+        "proteins": "https://www.ncbi.nlm.nih.gov/books/NBK204/",
+        "usda-portion": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "protein-panel": {
+      "aliases": [],
       "category": "chemistry",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2539,15 +3387,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "proteins",
+      "reference_files": [],
       "references": [
         "proteins"
       ],
+      "result_units": {},
       "sources": {
         "proteins": "https://www.ncbi.nlm.nih.gov/books/NBK204/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "protein-requirement": {
+      "aliases": [],
       "category": "diet",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -2571,15 +3424,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "efsa-protein",
+      "reference_files": [],
       "references": [
         "efsa-protein"
       ],
+      "result_units": {},
       "sources": {
         "efsa-protein": "https://doi.org/10.2903/j.efsa.2012.2557"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "qtc": {
+      "aliases": [],
       "category": "cardiovascular",
       "evidence_type": "published_equation",
       "fixture": {
@@ -2603,15 +3461,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "qtc-comparison",
+      "reference_files": [],
       "references": [
         "qtc-comparison"
       ],
+      "result_units": {},
       "sources": {
         "qtc-comparison": "https://pubmed.ncbi.nlm.nih.gov/39009079/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "quicki": {
+      "aliases": [],
       "category": "metabolism",
       "evidence_type": "published_equation",
       "fixture": {
@@ -2631,15 +3494,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "katz-2000",
+      "reference_files": [],
       "references": [
         "katz-2000"
       ],
+      "result_units": {},
       "sources": {
         "katz-2000": "https://pubmed.ncbi.nlm.nih.gov/10902785/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "recipe-nutrients": {
+      "aliases": [],
       "category": "food",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2665,17 +3533,24 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "faorecipe",
+      "reference_files": [
+        "retention.json"
+      ],
       "references": [
         "faorecipe",
         "usda-retention"
       ],
+      "result_units": {},
       "sources": {
         "faorecipe": "https://www.fao.org/4/y4705e/y4705e23.htm",
         "usda-retention": "https://www.ars.usda.gov/northeast-area/beltsville-md-bhnrc/beltsville-human-nutrition-research-center/methods-and-application-of-food-composition-laboratory/mafcl-site-pages/nutrient-retention-factors/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "red-cell-indices": {
+      "aliases": [],
       "category": "chemistry",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2699,15 +3574,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "cbc-indices",
+      "reference_files": [],
       "references": [
         "cbc-indices"
       ],
+      "result_units": {},
       "sources": {
         "cbc-indices": "https://www.ncbi.nlm.nih.gov/books/NBK611292/table/ch3.tab29/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "reference-change": {
+      "aliases": [],
       "category": "trends",
       "evidence_type": "descriptive_statistic",
       "fixture": {
@@ -2731,15 +3611,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "variation",
+      "reference_files": [],
       "references": [
         "variation"
       ],
+      "result_units": {},
       "sources": {
         "variation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694803/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "reference-weight": {
+      "aliases": [],
       "category": "anthropometry",
       "evidence_type": "published_equation",
       "fixture": {
@@ -2759,15 +3644,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "devine-1974",
+      "reference_files": [],
       "references": [
         "devine-1974"
       ],
+      "result_units": {},
       "sources": {
         "devine-1974": "Devine BJ. Gentamicin therapy. Drug Intell Clin Pharm. 1974;8:650–655."
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "resting-energy": {
+      "aliases": [],
       "category": "energy",
       "evidence_type": "published_equation",
       "fixture": {
@@ -2787,17 +3677,63 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "mifflin-1990",
+      "reference_files": [],
       "references": [
         "mifflin-1990",
         "roza-1984"
       ],
+      "result_units": {},
       "sources": {
         "mifflin-1990": "https://pubmed.ncbi.nlm.nih.gov/2305711/",
         "roza-1984": "https://pubmed.ncbi.nlm.nih.gov/6741850/"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "rockport-vo2max": {
+      "aliases": [
+        "Rockport",
+        "VO2max walk",
+        "one mile walk"
+      ],
+      "category": "recovery",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 40.4725,
+        "field": "vo2_ml_kg_min"
+      },
+      "formula": "132.853 − 0.0769 × lb − 0.3877 × years + 6.315 × male − 3.2649 × minutes − 0.1565 × bpm.",
+      "id": "rockport-vo2max",
+      "limitations": "Age 30–69. Recorded one-mile track walk only. A regression estimate cannot replace direct gas exchange testing.",
+      "max_years_exclusive": 70,
+      "method": "rockport-relative",
+      "method_version": "1.0.0",
+      "min_years": 30,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "rockport",
+      "reference_files": [],
+      "references": [
+        "rockport",
+        "rockport-relative"
+      ],
+      "result_units": {
+        "vo2_ml_kg_min": "mL/kg/min"
+      },
+      "sources": {
+        "rockport": "https://pubmed.ncbi.nlm.nih.gov/3600239/",
+        "rockport-relative": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4563314/"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "salt-sodium": {
+      "aliases": [],
       "category": "conversion",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -2821,15 +3757,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "salt",
+      "reference_files": [],
       "references": [
         "salt"
       ],
+      "result_units": {},
       "sources": {
         "salt": "https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-Chloride"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "serum-osmolality": {
+      "aliases": [],
       "category": "chemistry",
       "evidence_type": "published_equation",
       "fixture": {
@@ -2853,15 +3794,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "ucsf-osm",
+      "reference_files": [],
       "references": [
         "ucsf-osm"
       ],
+      "result_units": {},
       "sources": {
         "ucsf-osm": "https://hospitalhandbook.ucsf.edu/appendix-formulas/appendix-formulas"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "six-minute-walk": {
+      "aliases": [],
       "category": "cardiovascular",
       "evidence_type": "published_equation",
       "fixture": {
@@ -2881,15 +3827,151 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "enright-1998",
+      "reference_files": [],
       "references": [
         "enright-1998"
       ],
+      "result_units": {},
       "sources": {
         "enright-1998": "https://pubmed.ncbi.nlm.nih.gov/9817683/"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "sleep-duration": {
+      "aliases": [
+        "sleep shortfall",
+        "sleep duration by age"
+      ],
+      "category": "recovery",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 0.5,
+        "field": "shortfall_hours"
+      },
+      "formula": "Compare each 24-hour total with the age-band minimum and sum recorded shortfalls.",
+      "id": "sleep-duration",
+      "limitations": "Include naps. Use one age band per series. The adult 18–60 recommendation specifies a minimum only. Observed shortfall does not measure physiological sleep debt.",
+      "max_years_exclusive": 125,
+      "method": "cdc-sleep",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "sleep-age",
+      "reference_files": [],
+      "references": [
+        "sleep-age"
+      ],
+      "result_units": {
+        "maximum_hours": "h",
+        "mean_hours": "h",
+        "minimum_hours": "h",
+        "shortfall_hours": "h"
+      },
+      "sources": {
+        "sleep-age": "https://www.cdc.gov/sleep/about/index.html"
+      },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "sleep-efficiency": {
+      "aliases": [],
+      "category": "recovery",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 87.5,
+        "field": "efficiency_percent"
+      },
+      "formula": "100 × total sleep time / time in bed.",
+      "id": "sleep-efficiency",
+      "limitations": "Use one interval with measured sleep minutes. Time between onset and waking can include wakefulness.",
+      "max_years_exclusive": 125,
+      "method": "time-in-bed",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "sleep-efficiency",
+      "reference_files": [],
+      "references": [
+        "sleep-efficiency"
+      ],
+      "result_units": {
+        "efficiency_percent": "%"
+      },
+      "sources": {
+        "sleep-efficiency": "https://pubmed.ncbi.nlm.nih.gov/26194727/"
+      },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "sleep-midpoints": {
+      "aliases": [
+        "social jetlag",
+        "sleep midpoint",
+        "social jet lag"
+      ],
+      "category": "recovery",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 2,
+        "field": "social_jetlag_hours"
+      },
+      "formula": "Midpoint in elapsed time, expressed locally. Social jetlag is the shortest absolute clock distance between work and free circular mean midpoints.",
+      "id": "sleep-midpoints",
+      "limitations": "Use a main sleep per night and label by wake day. Both groups need defined means for social jetlag. No sleep-debt adjustment.",
+      "max_years_exclusive": 125,
+      "method": "social-jetlag",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "social-jetlag",
+      "reference_files": [],
+      "references": [
+        "social-jetlag",
+        "jetlag-definition",
+        "sleep-variability"
+      ],
+      "result_units": {
+        "social_jetlag_hours": "h"
+      },
+      "sources": {
+        "jetlag-definition": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8707256/",
+        "sleep-variability": "https://doi.org/10.1093/sleep/zsab103",
+        "social-jetlag": "https://pubmed.ncbi.nlm.nih.gov/16687322/"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "sleep-regularity-index": {
+      "aliases": [],
       "category": "lifestyle",
       "evidence_type": "descriptive_statistic",
       "fixture": {
@@ -2913,15 +3995,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "sri-2017",
+      "reference_files": [],
       "references": [
         "sri-2017"
       ],
+      "result_units": {},
       "sources": {
         "sri-2017": "https://doi.org/10.1038/s41598-017-03171-4"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "sleep-variability": {
+      "aliases": [],
       "category": "lifestyle",
       "evidence_type": "descriptive_statistic",
       "fixture": {
@@ -2945,15 +4032,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "sleep-variability",
+      "reference_files": [],
       "references": [
         "sleep-variability"
       ],
+      "result_units": {},
       "sources": {
         "sleep-variability": "https://doi.org/10.1093/sleep/zsab103"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "supplement-exposure": {
+      "aliases": [],
       "category": "assessment",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -2977,6 +4069,10 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "dri-tables",
+      "reference_files": [
+        "dri.json"
+      ],
       "references": [
         "dri-tables",
         "dri-assessment",
@@ -2984,6 +4080,7 @@
         "efsa-mg",
         "efsa-ul"
       ],
+      "result_units": {},
       "sources": {
         "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/",
         "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
@@ -2991,9 +4088,103 @@
         "efsa-mg": "https://doi.org/10.2903/j.efsa.2015.4186",
         "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "supplement-schedule": {
+      "aliases": [
+        "supplement overlap",
+        "irregular supplement schedule",
+        "remove a supplement"
+      ],
+      "category": "diaries",
+      "evidence_type": "guideline_comparison",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 400,
+        "field": "mean_daily"
+      },
+      "formula": "Apply the source-specific upper limit separately each day for one nutrient form. Report overlapping products, peak, and mean only over a complete schedule.",
+      "id": "supplement-schedule",
+      "limitations": "One daily amount per product. Use zero for a confirmed day off and null for unknown. A daily comparison cannot establish safety. No dose advice. US/Canada needs local DRI files.",
+      "max_years_exclusive": 125,
+      "method": "scheduled-exposure",
+      "method_version": "1.0.0",
+      "min_years": 0,
+      "population": "all",
+      "populations": [
+        "infant",
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "dri-tables",
+      "reference_files": [
+        "dri.json"
+      ],
+      "references": [
+        "dri-tables",
+        "dri-assessment",
+        "efsa-d",
+        "efsa-mg",
+        "efsa-ul"
+      ],
+      "result_units": {},
+      "sources": {
+        "dri-assessment": "https://www.ncbi.nlm.nih.gov/books/NBK222891/",
+        "dri-tables": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html",
+        "efsa-d": "https://doi.org/10.2903/j.efsa.2016.4547",
+        "efsa-mg": "https://doi.org/10.2903/j.efsa.2015.4186",
+        "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf"
+      },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "sweat-rate": {
+      "aliases": [
+        "exercise sweat loss",
+        "exercise body mass change"
+      ],
+      "category": "recovery",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 1,
+        "field": "sweat_l_h"
+      },
+      "formula": "Estimated sweat L = pre minus post kg + fluid consumed L − urine L. Divide by elapsed hours.",
+      "id": "sweat-rate",
+      "limitations": "Assumes 1 kg/L and comparable dry measurements. Other mass changes affect estimates. No fluid prescription.",
+      "max_years_exclusive": 125,
+      "method": "exercise-fluid-balance",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "sweat-rate",
+      "reference_files": [],
+      "references": [
+        "sweat-rate"
+      ],
+      "result_units": {
+        "change_kg": "kg",
+        "change_percent": "%",
+        "sweat_l": "L",
+        "sweat_l_h": "L/h"
+      },
+      "sources": {
+        "sweat-rate": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "target-heart-rate": {
+      "aliases": [],
       "category": "cardiovascular",
       "evidence_type": "published_equation",
       "fixture": {
@@ -3013,19 +4204,24 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "tanaka-2001",
+      "reference_files": [],
       "references": [
         "tanaka-2001",
         "karvonen",
         "aspc-exercise"
       ],
+      "result_units": {},
       "sources": {
         "aspc-exercise": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9586849/",
         "karvonen": "Karvonen MJ et al. The effects of training on heart rate. Ann Med Exp Biol Fenn 1957;35:307–315.",
         "tanaka-2001": "https://pubmed.ncbi.nlm.nih.gov/11153730/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "tdee": {
+      "aliases": [],
       "category": "energy",
       "evidence_type": "published_equation",
       "fixture": {
@@ -3045,15 +4241,20 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "fao-pal",
+      "reference_files": [],
       "references": [
         "fao-pal"
       ],
+      "result_units": {},
       "sources": {
         "fao-pal": "https://www.fao.org/4/Y5686e/y5686e07.htm"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "urine-acr": {
+      "aliases": [],
       "category": "renal",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -3077,19 +4278,24 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "urine-acr",
+      "reference_files": [],
       "references": [
         "urine-acr",
         "cdc-urine",
         "mayo-si"
       ],
+      "result_units": {},
       "sources": {
         "cdc-urine": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/ALB_CR_L.htm",
         "mayo-si": "https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html",
         "urine-acr": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd/assess-urine-albumin"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "verify-answer": {
+      "aliases": [],
       "category": "agents",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -3097,12 +4303,12 @@
         "expected": 7,
         "field": "expected"
       },
-      "formula": "Rerun the original calculator with inputs and compare a numeric result path to a reported value. Exact by default. Optional decimal places use half-up rounding.",
+      "formula": "Rerun the original calculator with inputs and compare a numeric result path, date or gestational duration to a reported value. Exact by default. Optional decimal places use half-up rounding.",
       "id": "verify-answer",
       "limitations": "Checks reporting against the same equation only. Review original inputs, source warnings and unit_checked. Optimization and recursive verification are excluded.",
       "max_years_exclusive": 125,
-      "method": "numeric-replay",
-      "method_version": "1.0.0",
+      "method": "structured-replay",
+      "method_version": "2.0.0",
       "min_years": 0,
       "population": "all",
       "populations": [
@@ -3113,17 +4319,22 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "decimal-rounding",
+      "reference_files": [],
       "references": [
         "decimal-rounding",
         "ucum"
       ],
+      "result_units": {},
       "sources": {
         "decimal-rounding": "https://docs.python.org/3/library/decimal.html#rounding-modes",
         "ucum": "https://ucum.org/ucum"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "waist-ratios": {
+      "aliases": [],
       "category": "anthropometry",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -3147,19 +4358,62 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "who-waist",
+      "reference_files": [],
       "references": [
         "who-waist",
         "ashwell-2012",
         "nice-ng246"
       ],
+      "result_units": {},
       "sources": {
         "ashwell-2012": "https://pubmed.ncbi.nlm.nih.gov/22106927/",
         "nice-ng246": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
         "who-waist": "https://www.who.int/publications/i/item/9789241501491"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "weight-at-bmi": {
+      "aliases": [
+        "target weight",
+        "weight for BMI"
+      ],
+      "category": "prevention",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 71.28,
+        "field": "weight_kg"
+      },
+      "formula": "Weight in kg = supplied BMI × height in metres squared.",
+      "id": "weight-at-bmi",
+      "limitations": "Adult arithmetic scenario only. The supplied BMI is not a recommended weight goal.",
+      "max_years_exclusive": 125,
+      "method": "inverse-bmi",
+      "method_version": "1.0.0",
+      "min_years": 20,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "cdc-adult",
+      "reference_files": [],
+      "references": [
+        "cdc-adult"
+      ],
+      "result_units": {
+        "weight_kg": "kg"
+      },
+      "sources": {
+        "cdc-adult": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "weight-for-age": {
+      "aliases": [],
       "category": "growth",
       "evidence_type": "reference_lookup",
       "fixture": {
@@ -3181,17 +4435,25 @@
         "adolescent",
         "pediatric"
       ],
+      "primary_reference": "who-2006",
+      "reference_files": [
+        "wei.json",
+        "wfa.json"
+      ],
       "references": [
         "who-2006",
         "who-2007"
       ],
+      "result_units": {},
       "sources": {
         "who-2006": "https://www.who.int/tools/child-growth-standards/standards",
         "who-2007": "https://www.who.int/toolkits/growth-reference-data-for-5to19-years"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "weight-for-length-height": {
+      "aliases": [],
       "category": "growth",
       "evidence_type": "reference_lookup",
       "fixture": {
@@ -3212,15 +4474,68 @@
         "child",
         "pediatric"
       ],
+      "primary_reference": "who-2006",
+      "reference_files": [
+        "wfh.json",
+        "wfl.json"
+      ],
       "references": [
         "who-2006"
       ],
+      "result_units": {},
       "sources": {
         "who-2006": "https://www.who.int/tools/child-growth-standards/standards"
       },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "weight-trend": {
+      "aliases": [
+        "weight trend",
+        "weekly weight change"
+      ],
+      "category": "prevention",
+      "evidence_type": "descriptive_statistic",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": -1,
+        "field": "robust_kg_per_week"
+      },
+      "formula": "Weekly slope = seven times median daily slope. Mean weekly change uses the endpoints and elapsed days.",
+      "id": "weight-trend",
+      "limitations": "Use dates in ascending order, comparable weigh-ins in kg and nulls for missing readings. Rolling windows count observations. Short-term changes include water.",
+      "max_years_exclusive": 125,
+      "method": "dated-weight",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "theil-sen",
+      "reference_files": [],
+      "references": [
+        "theil-sen",
+        "sample-cv",
+        "linregress"
+      ],
+      "result_units": {
+        "cv_percent": "%",
+        "kg_per_week": "kg/week",
+        "relative_percent": "%",
+        "robust_kg_per_week": "kg/week"
+      },
+      "sources": {
+        "linregress": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html",
+        "sample-cv": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/coefvari.htm",
+        "theil-sen": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html"
+      },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "white-cell-differential": {
+      "aliases": [],
       "category": "chemistry",
       "evidence_type": "arithmetic",
       "fixture": {
@@ -3244,17 +4559,22 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "differential",
+      "reference_files": [],
       "references": [
         "differential",
         "nlr"
       ],
+      "result_units": {},
       "sources": {
         "differential": "https://www.medschool.lsuhsc.edu/pathology/docs/CBC%20Part%202%20-%20WBC%20Differential%20%26%20Morphology.pdf",
         "nlr": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217256/"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     },
     "who-diet-adherence": {
+      "aliases": [],
       "category": "diet",
       "evidence_type": "guideline_comparison",
       "fixture": {
@@ -3283,20 +4603,434 @@
         "adult",
         "older_adult"
       ],
+      "primary_reference": "who-carb",
+      "reference_files": [],
       "references": [
         "who-carb",
         "who-diet",
         "who-sugars-2015",
         "who-fats-2023"
       ],
+      "result_units": {},
       "sources": {
         "who-carb": "https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates",
         "who-diet": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
         "who-fats-2023": "https://www.who.int/publications/i/item/9789240073630",
         "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028"
       },
+      "specialist": false,
       "verification": "synthetic_example"
     }
   },
-  "package_version": "2.6.2"
+  "package_version": "3.0.0rc1",
+  "specialist_methods": {
+    "absolute-egfr": {
+      "aliases": [
+        "deindexed eGFR",
+        "absolute kidney filtration"
+      ],
+      "category": "specialist",
+      "evidence_type": "arithmetic",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 100,
+        "field": "absolute_ml_min"
+      },
+      "formula": "Absolute eGFR in mL/min = indexed eGFR × Mosteller BSA / 1.73.",
+      "id": "absolute-egfr",
+      "limitations": "Input must be indexed per 1.73 m². This is a unit transformation, not measured clearance. No dosing advice.",
+      "max_years_exclusive": 125,
+      "method": "deindex-mosteller",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "nkf-bsa",
+      "reference_files": [],
+      "references": [
+        "nkf-bsa",
+        "mosteller-1987"
+      ],
+      "result_units": {
+        "absolute_ml_min": "mL/min",
+        "area_m2": "m²"
+      },
+      "sources": {
+        "mosteller-1987": "https://pubmed.ncbi.nlm.nih.gov/3657876/",
+        "nkf-bsa": "https://www.kidney.org/professionals/kdoqi/cockcroft-gault-equation-estimating-creatinine-clearance"
+      },
+      "specialist": true,
+      "verification": "synthetic_example"
+    },
+    "acid-base-gaps": {
+      "aliases": [
+        "albumin corrected anion gap",
+        "delta ratio",
+        "delta gap",
+        "albumin corrected delta ratio",
+        "albumin corrected delta gap"
+      ],
+      "category": "specialist",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 1.875,
+        "field": "corrected_delta_ratio"
+      },
+      "formula": "Gap = Na − Cl − bicarbonate. Corrected gap adds 2.5 × (reference albumin − albumin) in g/dL. Delta gap = gap excess − bicarbonate deficit. Delta ratio divides excess by deficit.",
+      "id": "acid-base-gaps",
+      "limitations": "Use one draw and explicit lab baselines. Potassium excluded. Corrected fields require both albumins. Ratio requires positive deficit and elevated gap. No acid-base diagnosis.",
+      "max_years_exclusive": 125,
+      "method": "figge-delta",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "figge",
+      "reference_files": [],
+      "references": [
+        "figge",
+        "delta-gap",
+        "delta-ratio",
+        "anion-limits",
+        "merck-anion"
+      ],
+      "result_units": {
+        "bicarbonate_deficit_mmol_l": "mmol/L",
+        "corrected_delta_gap_mmol_l": "mmol/L",
+        "corrected_delta_ratio": "1",
+        "corrected_gap_excess_mmol_l": "mmol/L",
+        "corrected_gap_mmol_l": "mmol/L",
+        "delta_gap_mmol_l": "mmol/L",
+        "delta_ratio": "1",
+        "gap_excess_mmol_l": "mmol/L",
+        "gap_mmol_l": "mmol/L"
+      },
+      "sources": {
+        "anion-limits": "https://pubmed.ncbi.nlm.nih.gov/17699401/",
+        "delta-gap": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3562975/",
+        "delta-ratio": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12242095/",
+        "figge": "https://pubmed.ncbi.nlm.nih.gov/9824071/",
+        "merck-anion": "https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders"
+      },
+      "specialist": true,
+      "verification": "synthetic_example"
+    },
+    "adjusted-nutrition-weight": {
+      "aliases": [
+        "adjusted body weight",
+        "ESPEN nutrition weight"
+      ],
+      "category": "specialist",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 110,
+        "field": "adjusted_kg"
+      },
+      "formula": "Reference mass at BMI 25 plus 25% of actual weight above that reference.",
+      "id": "adjusted-nutrition-weight",
+      "limitations": "ESPEN adult obesity management nutrition convention only. Not a personal target, medication weight or dose.",
+      "max_years_exclusive": 125,
+      "method": "espen-omm-2026",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "espen-adjusted",
+      "reference_files": [],
+      "references": [
+        "espen-adjusted",
+        "cdc-adult"
+      ],
+      "result_units": {
+        "adjusted_kg": "kg",
+        "reference_kg": "kg"
+      },
+      "sources": {
+        "cdc-adult": "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html",
+        "espen-adjusted": "https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf"
+      },
+      "specialist": true,
+      "verification": "synthetic_example"
+    },
+    "cha2ds2-va": {
+      "aliases": [
+        "CHA2DS2 VA"
+      ],
+      "category": "specialist",
+      "evidence_type": "published_score",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 4,
+        "field": "score"
+      },
+      "formula": "One point each for C, H, D and V, two for S, age 65–74 adds one and 75+ adds two.",
+      "id": "cha2ds2-va",
+      "limitations": "Confirmed adult AF only. Supply clinician-assessed criteria for the specified edition. A point total alone cannot determine treatment.",
+      "max_years_exclusive": 125,
+      "method": "esc-af-2024",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "esc-af-2024",
+      "reference_files": [],
+      "references": [
+        "esc-af-2024"
+      ],
+      "result_units": {
+        "score": "1"
+      },
+      "sources": {
+        "esc-af-2024": "https://doi.org/10.1093/eurheartj/ehae176"
+      },
+      "specialist": true,
+      "verification": "synthetic_example"
+    },
+    "cha2ds2-vasc": {
+      "aliases": [
+        "CHA2DS2 VASc"
+      ],
+      "category": "specialist",
+      "evidence_type": "published_score",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 5,
+        "field": "score"
+      },
+      "formula": "Add the female sex category point to the CHA₂DS₂-VA components.",
+      "id": "cha2ds2-vasc",
+      "limitations": "Confirmed adult AF only. Supply clinician-assessed criteria for the specified edition. A point total alone cannot determine treatment.",
+      "max_years_exclusive": 125,
+      "method": "cha2ds2-vasc",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "cha2ds2-vasc",
+      "reference_files": [],
+      "references": [
+        "cha2ds2-vasc",
+        "acc-af-2023"
+      ],
+      "result_units": {
+        "score": "1"
+      },
+      "sources": {
+        "acc-af-2023": "https://doi.org/10.1161/CIR.0000000000001193",
+        "cha2ds2-vasc": "https://pubmed.ncbi.nlm.nih.gov/19762550/"
+      },
+      "specialist": true,
+      "verification": "synthetic_example"
+    },
+    "fena": {
+      "aliases": [
+        "fractional excretion of sodium",
+        "FENa"
+      ],
+      "category": "specialist",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 1,
+        "field": "fena_percent"
+      },
+      "formula": "100 × urine Na × serum creatinine / (serum Na × urine creatinine).",
+      "id": "fena",
+      "limitations": "Paired serum and urine samples only. Diuretics and chronic kidney disease can affect interpretation. No assessment of kidney injury.",
+      "max_years_exclusive": 125,
+      "method": "fractional-sodium",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "fena",
+      "reference_files": [],
+      "references": [
+        "fena"
+      ],
+      "result_units": {
+        "fena_percent": "%"
+      },
+      "sources": {
+        "fena": "https://pubmed.ncbi.nlm.nih.gov/35545442/"
+      },
+      "specialist": true,
+      "verification": "synthetic_example"
+    },
+    "framingham-hard-chd": {
+      "aliases": [
+        "hard coronary heart disease",
+        "hard CHD",
+        "framingham hard CHD"
+      ],
+      "category": "specialist",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-09,
+        "expected": 18.18718272132595,
+        "field": "risk_percent"
+      },
+      "formula": "10-year hard CHD risk = 100 × (1 − S₀ ^ exp(sum of centered predictor products)). Use the sex-specific continuous FHS model.",
+      "id": "framingham-hard-chd",
+      "limitations": "MI or coronary death only. Original cohort ages 30–79 without CHD, intermittent claudication or diabetes. Population calibration limits apply. No treatment thresholds.",
+      "max_years_exclusive": 80,
+      "method": "fhs-hard-chd",
+      "method_version": "1.0.0",
+      "min_years": 30,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "hard-chd",
+      "reference_files": [],
+      "references": [
+        "hard-chd"
+      ],
+      "result_units": {
+        "risk_percent": "%"
+      },
+      "sources": {
+        "hard-chd": "https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/"
+      },
+      "specialist": true,
+      "verification": "synthetic_example"
+    },
+    "has-bled": {
+      "aliases": [
+        "HAS BLED"
+      ],
+      "category": "specialist",
+      "evidence_type": "published_score",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 2,
+        "field": "score"
+      },
+      "formula": "One point for each reported risk factor plus one for age ≥65 under the ACC/AHA AF convention.",
+      "id": "has-bled",
+      "limitations": "Confirmed adult AF. Renal and liver criteria score separately, as do drugs and alcohol. Do not use alone to determine anticoagulation.",
+      "max_years_exclusive": 125,
+      "method": "acc-af-2023",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "af-criteria",
+      "reference_files": [],
+      "references": [
+        "af-criteria",
+        "has-bled"
+      ],
+      "result_units": {
+        "score": "1"
+      },
+      "sources": {
+        "af-criteria": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11104284/",
+        "has-bled": "https://pubmed.ncbi.nlm.nih.gov/20299623/"
+      },
+      "specialist": true,
+      "verification": "synthetic_example"
+    },
+    "hillier-sodium": {
+      "aliases": [
+        "corrected sodium",
+        "sodium correction for hyperglycemia",
+        "Hillier"
+      ],
+      "category": "specialist",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 1e-10,
+        "expected": 136.8,
+        "field": "estimated_sodium_mmol_l"
+      },
+      "formula": "Measured sodium + 2.4 × (glucose mg/dL − 100) / 100.",
+      "id": "hillier-sodium",
+      "limitations": "Experimental mean correction for elevated glucose. The relationship is nonlinear at high glucose, especially above 400 mg/dL. No treatment inference.",
+      "max_years_exclusive": 125,
+      "method": "hillier-1999",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "hillier",
+      "reference_files": [],
+      "references": [
+        "hillier"
+      ],
+      "result_units": {
+        "estimated_sodium_mmol_l": "mmol/L"
+      },
+      "sources": {
+        "hillier": "https://pubmed.ncbi.nlm.nih.gov/10225241/"
+      },
+      "specialist": true,
+      "verification": "synthetic_example"
+    },
+    "qtc-rautaharju": {
+      "aliases": [
+        "Rautaharju",
+        "QTcRTH"
+      ],
+      "category": "specialist",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 420,
+        "field": "rautaharju_ms"
+      },
+      "formula": "QTc = QT × (120 + heart rate in beats per minute) / 180.",
+      "id": "qtc-rautaharju",
+      "limitations": "Adult rate correction only. No risk category or medication guidance.",
+      "max_years_exclusive": 125,
+      "method": "rautaharju-2014",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "rautaharju",
+      "reference_files": [],
+      "references": [
+        "rautaharju"
+      ],
+      "result_units": {
+        "rautaharju_ms": "ms"
+      },
+      "sources": {
+        "rautaharju": "https://pubmed.ncbi.nlm.nih.gov/30260244/"
+      },
+      "specialist": true,
+      "verification": "synthetic_example"
+    }
+  }
 }

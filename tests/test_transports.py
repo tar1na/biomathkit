@@ -32,7 +32,7 @@ def client(**env):
 
 @pytest.fixture(scope="module")
 def api():
-    with client(API_KEYS=KEY) as http:
+    with client(API_KEYS=KEY, RATE_LIMIT="500") as http:
         yield http
 
 
@@ -48,7 +48,9 @@ def test_inventory(api):
 def test_reference_and_http(slug, api):
     inputs, key, expected, tol = CASES[slug]
     result = calculate(slug, **inputs)
-    got = result["result"][key]
+    got = result["result"]
+    for component in key.split("."):
+        got = got[int(component) if component.isdecimal() else component]
     assert got == (pytest.approx(expected, abs=tol) if tol else expected)
     assert api.post("/v2/calculate/" + slug, json=inputs, headers=AUTH).json() == result
     assert api.post("/v2/calculate/" + slug, json=inputs).status_code == 401

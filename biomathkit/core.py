@@ -107,7 +107,13 @@ _USERS = {
     "wfh": ["weight-for-length-height"],
     "hc": ["head-circumference-for-age"],
     "aap": ["blood-pressure"],
-    "dri": ["dietary-reference", "nutrient-adequacy", "supplement-exposure"],
+    "dri": [
+        "dietary-reference",
+        "nutrient-adequacy",
+        "supplement-exposure",
+        "nutrient-gaps",
+        "supplement-schedule",
+    ],
     "retention": ["nutrient-retention", "recipe-nutrients"],
 }
 _EDITIONS = {
@@ -116,6 +122,10 @@ _EDITIONS = {
     "aap": "AAP 2017",
     "dri": "Health Canada DRI (2026-12-12 snapshot)",
 }
+
+
+def method_files(slug: str) -> list[str]:
+    return sorted(key + ".json" for key, names in _USERS.items() if slug in names)
 
 
 def dataset_info() -> Data:

@@ -1,5 +1,6 @@
 """Recompute numeric claims and import the supported subset of de-identified FHIR R4."""
 
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal, localcontext
 from typing import Annotated, Literal
 
@@ -7,8 +8,16 @@ from pydantic import Field
 
 from ..core import Contract, Data, Nonnegative, require
 from ..lab_units import LAB_REFS, canonical
-from ..registry import REGISTRY, calculate, register
+from ..registry import catalog, dispatch, register
 from .laboratory import ALL, Label, LabValue, Normalized, normalize
+
+
+class Gestation(Contract):
+    weeks: Annotated[int, Field(ge=0, le=42)]
+    days: Annotated[int, Field(ge=0, le=6)]
+
+
+type ClaimValue = float | Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")] | Gestation | None
 
 
 class Claim(Contract):
@@ -17,7 +26,7 @@ class Claim(Contract):
     field: (
         Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){0,7}$", max_length=160)] | None
     ) = None
-    reported_value: float | None
+    reported_value: ClaimValue
     reported_unit: Label | None = None
     decimals: Annotated[int, Field(ge=0, le=12)] | None = None
     reported_comparator: Literal["=", "<", "<=", ">", ">=", "missing", "not_detected", "unsupported"] = (
@@ -97,17 +106,18 @@ def lookup(result: Data, path: str) -> tuple[int | float | None, str | None, str
 
 @register(
     "verify-answer",
-    "numeric-replay",
+    "structured-replay",
     "decimal-rounding ucum",
-    "Rerun the original calculator with inputs and compare a numeric result path to a reported value. Exact by default. Optional decimal places use half-up rounding.",
+    "Rerun the original calculator with inputs and compare a numeric result path, date or gestational duration to a reported value. Exact by default. Optional decimal places use half-up rounding.",
     "Checks reporting against the same equation only. Review original inputs, source warnings and unit_checked. Optimization and recursive verification are excluded.",
     ages=ALL,
     kind="arithmetic",
+    version="2.0.0",
     matches=bool,
     resolved_field=str,
-    expected=float | None,
-    display_value=float | None,
-    reported_value=float | None,
+    expected=float | str | None,
+    display_value=float | str | None,
+    reported_value=ClaimValue,
     absolute_difference=float | None,
     expected_unit=str | None,
     expected_comparator=str,
@@ -119,33 +129,56 @@ def lookup(result: Data, path: str) -> tuple[int | float | None, str | None, str
     original_evidence=Data,
     original_quality=Data,
 )
-def verify(x: Claim) -> Data:
+def verify(x: Claim, *, include_specialist: bool = False) -> Data:
+    methods = catalog(include_specialist=include_specialist)
     require(
-        x.calculator in REGISTRY
+        x.calculator in methods
         and x.calculator != "verify-answer"
-        and REGISTRY[x.calculator].category != "optimization",
+        and methods[x.calculator].category != "optimization",
         "Unsupported replay",
     )
-    answer = calculate(x.calculator, **x.inputs)
+    answer = dispatch(methods, x.calculator, x.inputs)
     path = (x.field or "").removeprefix("result.")
     # Only singleton conversions have a default. Never guess which result an
     # agent intended from a panel, a ratio breakdown or an estimate and score.
     defaults = {"lab-conversion": "observation.value", "fhir-observation": "normalized.value"}
     if x.calculator in defaults and path in {"", "value", "result"}:
         path = defaults[x.calculator]
-    expected, unit, comp = lookup(answer["result"], path)
+    reported = x.reported_value
+    expected: int | float | str | None
+    calendar = x.calculator == "pregnancy-dates" and path in ("due_date", "estimated_conception")
+    if calendar:
+        require(
+            isinstance(reported, str)
+            and x.decimals is None
+            and x.reported_unit is None
+            and x.reported_comparator == "=",
+            "Use an ISO date for this result",
+        )
+        date.fromisoformat(str(reported))
+        expected, unit, comp = answer["result"][path], None, "="
+    else:
+        if isinstance(reported, Gestation):
+            require(
+                x.calculator == "pregnancy-dates" and path == "gestational_days" and x.decimals is None,
+                "Use weeks and days only for gestational_days",
+            )
+            reported = reported.weeks * 7 + reported.days
+        require(not isinstance(reported, str), "Use a number for this result")
+        expected, unit, comp = lookup(answer["result"], path)
+    unit = (methods[x.calculator].units or {}).get(path, unit)
     if x.calculator in {"apri", "fib-4"} and path == "score":
         unit = "1"
     display = expected
-    if expected is not None and x.decimals is not None:
+    if isinstance(expected, (int, float)) and x.decimals is not None:
         with localcontext() as ctx:
             ctx.prec = 330
             display = float(
                 Decimal(str(expected)).quantize(Decimal(1).scaleb(-x.decimals), rounding=ROUND_HALF_UP)
             )
     diff = (
-        float(abs(Decimal(str(expected)) - Decimal(str(x.reported_value))))
-        if expected is not None and x.reported_value is not None
+        float(abs(Decimal(str(expected)) - Decimal(str(reported))))
+        if isinstance(expected, (int, float)) and reported is not None
         else None
     )
     checked = x.reported_unit is not None and unit is not None
@@ -156,7 +189,9 @@ def verify(x: Claim) -> Data:
         reason = "unverified_unit"
     elif x.reported_unit and unit and canonical(x.reported_unit) != canonical(unit):
         reason = "unit_mismatch"
-    elif display != x.reported_value:
+    elif calendar and display != reported:
+        reason = "date_mismatch"
+    elif display != reported:
         reason = "missing_value_mismatch" if diff is None else "numeric_mismatch"
     return dict(
         matches=reason == "match",

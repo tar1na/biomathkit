@@ -35,7 +35,7 @@ The SDK smoke test uses TypeScript 5 as the peer required by `openapi-typescript
 
 Create a fresh local tree using `python scripts/snapshot.py dist/review-tree`. It copies allowlisted release sources, including untracked project files, and excludes private history, caches, experiments and local data. Run Gitleaks with redaction on the exported directory, inspect THIRD_PARTY.md and rerun checks from that directory. Do not expose a review snapshot or its history publicly.
 
-Record the package version and distribution decisions in `release-review.json`. Document ownership of the original code and the evidence for each third-party clearance. Remove excluded material and dependent methods, examples and generated references. Keep private correspondence out of the report. Run `python scripts/release_gate.py v2.6.2` with the tag for the version being prepared.
+Record the package version and distribution decisions in `release-review.json`. Document ownership of the original code and the evidence for each third-party clearance. Remove excluded material and dependent methods, examples and generated references. Keep private correspondence out of the report. Run `python scripts/release_gate.py v3.0.0` with the tag for the version being prepared.
 
 Independent scientific review is optional. Releases do not require a separate scientific approval or waiver. Each method still needs published references, a documented scope, explicit units and numerical tests. Describe the actual review and validation status accurately. Keep the private repository, histories and RC archives separate from the public tree.
 

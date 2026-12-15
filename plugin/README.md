@@ -1,6 +1,6 @@
 # BioMathKit for AI agents
 
-Run BioMathKit’s local calculation tools over MCP. The default server exposes 18 tools covering 95 calculators for research and education. To use the 95 original tools directly, follow the [full-mode instructions](../docs/mcp.md#choose-a-tool-layout). It cannot diagnose a condition. Clients may send prompts and results to a model provider even when calculations run locally.
+Run BioMathKit’s local calculation tools over MCP. The default server exposes 21 tools covering 114 calculators for research and education. To use the 114 standard tools directly, follow the [full-mode instructions](../docs/mcp.md#choose-a-tool-layout). It cannot diagnose a condition. Clients may send prompts and results to a model provider even when calculations run locally.
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. To install this repository’s plugin from Claude Code, enter
 

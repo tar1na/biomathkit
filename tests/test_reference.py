@@ -135,8 +135,6 @@ def test_pages_interface_refresh(tmp_path):
     from scripts.pages_ui import WEBSITE, refresh
 
     version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
-    if not version.startswith("2."):
-        pytest.skip("Only v2 has an interface refresh")
     tag = "v" + version
     for name in ("catalog.js", "openapi.json", "evidence.json"):
         (tmp_path / name).write_bytes((ROOT / "docs" / name).read_bytes())
@@ -192,3 +190,20 @@ def test_optional_redis(monkeypatch):
                 ).status_code
                 == status
             )
+
+
+def test_preventive_guide(capsys):
+    from examples.cases import SPECIALIST_CASES
+
+    for block in blocks((DOC / "prevention.md").read_text(), "python"):
+        exec(compile(block, "prevention.md", "exec"), {})
+    out = capsys.readouterr().out
+    assert "'relative_percent': None" in out and out.endswith("1.0\n")
+    evidence = json.loads((DOC / "evidence.json").read_text())
+    assert evidence["specialist_methods"].keys() == SPECIALIST_CASES.keys()
+    guide = (DOC / "api/specialist.md").read_text()
+    examples = blocks(guide, "python")
+    assert len(examples) == len(SPECIALIST_CASES)
+    for block in examples:
+        assert "include_specialist=True" in block
+        exec(compile(block, "specialist.md", "exec"), {})

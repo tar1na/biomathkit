@@ -1,6 +1,8 @@
 # Calculator index
 
-Generated for BioMathKit 2.6.2 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 3.0.0rc1 from the registered methods and [OpenAPI](openapi.json).
+
+The ten [specialist calculations](api/specialist.md) require explicit opt-in. The default OpenAPI schema and offline explorer cover the standard catalog.
 
 [HTTP guide](api.md) · [Scientific conventions](methods.md) · [Bibliography](references.md)
 
@@ -9,7 +11,7 @@ Generated for BioMathKit 2.6.2 from the registered methods and [OpenAPI](openapi
 | Calculator | Method | Population |
 |---|---|---|
 | [fhir-observation](api/agents.md#fhir-observation) | r4-lab-import | all |
-| [verify-answer](api/agents.md#verify-answer) | numeric-replay | all |
+| [verify-answer](api/agents.md#verify-answer) | structured-replay | all |
 
 ## Anthropometry
 
@@ -66,6 +68,16 @@ Generated for BioMathKit 2.6.2 from the registered methods and [OpenAPI](openapi
 |---|---|---|
 | [concentration](api/conversion.md#concentration) | si-conversion | all |
 | [salt-sodium](api/conversion.md#salt-sodium) | nacl | all |
+
+## Diaries
+
+| Calculator | Method | Population |
+|---|---|---|
+| [dietary-change](api/diaries.md#dietary-change) | daily-mean-change | all |
+| [energy-balance](api/diaries.md#energy-balance) | recorded-energy | all |
+| [nutrient-gaps](api/diaries.md#nutrient-gaps) | recorded-gaps | all |
+| [protein-distribution](api/diaries.md#protein-distribution) | protein-shares | all |
+| [supplement-schedule](api/diaries.md#supplement-schedule) | scheduled-exposure | all |
 
 ## Diet
 
@@ -172,6 +184,30 @@ Generated for BioMathKit 2.6.2 from the registered methods and [OpenAPI](openapi
 | [diet-optimization](api/optimization.md#diet-optimization) | bounded-diet | all |
 | [meal-plan-optimization](api/optimization.md#meal-plan-optimization) | bounded-meals | all |
 
+## Prevention
+
+| Calculator | Method | Population |
+|---|---|---|
+| [body-composition-change](api/prevention.md#body-composition-change) | two-compartment-change | adult |
+| [home-blood-pressure](api/prevention.md#home-blood-pressure) | nice-ng136-1.2.7 | adult |
+| [pregnancy-dates](api/prevention.md#pregnancy-dates) | obstetric-calendar | all |
+| [pressure-summary](api/prevention.md#pressure-summary) | resting-map | adult |
+| [weight-at-bmi](api/prevention.md#weight-at-bmi) | inverse-bmi | adult |
+| [weight-trend](api/prevention.md#weight-trend) | dated-weight | adult |
+
+## Recovery
+
+| Calculator | Method | Population |
+|---|---|---|
+| [energy-availability](api/recovery.md#energy-availability) | ioc-ea | adult |
+| [met-expenditure](api/recovery.md#met-expenditure) | conventional-met | adult |
+| [one-rep-max](api/recovery.md#one-rep-max) | brzycki | adult |
+| [rockport-vo2max](api/recovery.md#rockport-vo2max) | rockport-relative | adult |
+| [sleep-duration](api/recovery.md#sleep-duration) | cdc-sleep | all |
+| [sleep-efficiency](api/recovery.md#sleep-efficiency) | time-in-bed | all |
+| [sleep-midpoints](api/recovery.md#sleep-midpoints) | social-jetlag | all |
+| [sweat-rate](api/recovery.md#sweat-rate) | exercise-fluid-balance | adult |
+
 ## Renal
 
 | Calculator | Method | Population |
@@ -179,6 +215,21 @@ Generated for BioMathKit 2.6.2 from the registered methods and [OpenAPI](openapi
 | [egfr](api/renal.md#egfr) | ckd-epi-2021 | adult |
 | [egfr-u25](api/renal.md#egfr-u25) | ckid-u25 | all |
 | [urine-acr](api/renal.md#urine-acr) | spot-uacr | all |
+
+## Specialist
+
+| Calculator | Method | Population |
+|---|---|---|
+| [absolute-egfr](api/specialist.md#absolute-egfr) | deindex-mosteller | adult |
+| [acid-base-gaps](api/specialist.md#acid-base-gaps) | figge-delta | adult |
+| [adjusted-nutrition-weight](api/specialist.md#adjusted-nutrition-weight) | espen-omm-2026 | adult |
+| [cha2ds2-va](api/specialist.md#cha2ds2-va) | esc-af-2024 | adult |
+| [cha2ds2-vasc](api/specialist.md#cha2ds2-vasc) | cha2ds2-vasc | adult |
+| [fena](api/specialist.md#fena) | fractional-sodium | adult |
+| [framingham-hard-chd](api/specialist.md#framingham-hard-chd) | fhs-hard-chd | adult |
+| [has-bled](api/specialist.md#has-bled) | acc-af-2023 | adult |
+| [hillier-sodium](api/specialist.md#hillier-sodium) | hillier-1999 | adult |
+| [qtc-rautaharju](api/specialist.md#qtc-rautaharju) | rautaharju-2014 | adult |
 
 ## Supplements
 

@@ -72,6 +72,17 @@ class Intake(LifeStage):
         }
 
 
+def intake_targets(x: Intake) -> dict[str, float]:
+    require(
+        x.nutrient not in {"folic_acid_mcg", "retinol_mcg", "niacin_mg"},
+        "Use DFE, RAE or NE for intake comparisons",
+    )
+    limits = x.reference()
+    targets = {k: v for k, v in limits.items() if k != "UL"}
+    require(bool(targets), "No intake reference for this stage")
+    return targets
+
+
 class Observed(Intake):
     daily: Annotated[list[Nonnegative], Field(min_length=1, max_length=366)]
 
@@ -92,13 +103,7 @@ class Observed(Intake):
     percent_of_reference=dict[str, float],
 )
 def adequacy(x: Observed) -> Data:
-    require(
-        x.nutrient not in {"folic_acid_mcg", "retinol_mcg", "niacin_mg"},
-        "Use DFE, RAE or NE for intake comparisons",
-    )
-    limits = x.reference()
-    targets = {k: v for k, v in limits.items() if k != "UL"}
-    require(bool(targets), "No intake reference for this stage")
+    targets = intake_targets(x)
     mean = fmean(x.daily)
     return dict(
         nutrient=x.nutrient,
@@ -108,6 +113,20 @@ def adequacy(x: Observed) -> Data:
         targets=targets,
         percent_of_reference={k: 100 * mean / v for k, v in targets.items()},
     )
+
+
+def exposure_reference(x: Intake) -> tuple[float | None, str]:
+    require(
+        x.nutrient not in {"folate_dfe_mcg", "vitamin_a_rae_mcg", "niacin_ne_mg"},
+        "Use the specific form for a UL",
+    )
+    ul = x.reference().get("UL")
+    scope = "all_sources"
+    if x.nutrient == "magnesium_mg" and x.profile == "us_canada":
+        scope = "supplements"
+    elif x.nutrient in {"niacin_mg", "vitamin_e_mg", "folic_acid_mcg", "magnesium_mg"}:
+        scope = "added_and_supplemental"
+    return ul, scope
 
 
 class Exposure(Intake):
@@ -133,19 +152,11 @@ class Exposure(Intake):
     above_ul=bool | None,
 )
 def exposure(x: Exposure) -> Data:
-    require(
-        x.nutrient not in {"folate_dfe_mcg", "vitamin_a_rae_mcg", "niacin_ne_mg"},
-        "Use the specific form for a UL",
-    )
-    ul = x.reference().get("UL")
+    ul, scope = exposure_reference(x)
     pills = fsum(x.supplements)
     added = fsum([x.fortified, pills])
     full = fsum([x.food, added])
-    scope, value = "all_sources", full
-    if x.nutrient == "magnesium_mg" and x.profile == "us_canada":
-        scope, value = "supplements", pills
-    elif x.nutrient in {"niacin_mg", "vitamin_e_mg", "folic_acid_mcg", "magnesium_mg"}:
-        scope, value = "added_and_supplemental", added
+    value = full if scope == "all_sources" else added if scope == "added_and_supplemental" else pills
     return dict(
         nutrient=x.nutrient,
         profile=x.profile,

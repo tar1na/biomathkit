@@ -9,6 +9,12 @@ from biomathkit.references import CDC_NOTICE
 
 DOC = Path("docs")
 RULES = {
+    "pregnancy-dates": "Use as_of and either clinical_due_date alone or last_period with a confirmed regular cycle of 21–35 days. Use ISO dates. Other cycles need an established due date.",
+    "acid-base-gaps": "Use gap_excess_mmol_l for the increase above the reference gap. delta_gap_mmol_l also subtracts the bicarbonate deficit. Supply both albumin values or omit both.",
+    "supplement-schedule": "Align every array to the same calendar days. exclude_ids removes whole products from the scenario. Leave unknown amounts null.",
+    "sleep-midpoints": "Supply offset-aware timestamps in chronological order and an IANA zone. The midpoint uses elapsed time across clock changes.",
+    "nutrient-gaps": "Use the same nutrient IDs in keys and daily records. Incomplete series have no shortfall. An AI comparison cannot establish deficiency.",
+    "home-blood-pressure": "Provide four to seven consecutive calendar days. Each morning and evening requires two seated readings at least one minute apart.",
     "body-fat": "For men provide abdomen_cm only, for women waist_cm and hip_cm only. The circumference sum must exceed neck_cm.",
     "waist-ratios": "Include hip_cm or height_cm, or both. For adults supply weight_kg to enable the BMI eligibility check.",
     "blood-pressure": "Systolic pressure must exceed diastolic. Supply sex and a height percentile column only for ages 1 through 12.",
@@ -208,10 +214,14 @@ def link(m):
 
 def generate(spec, methods, sources):
     version = f"Generated for BioMathKit {__version__} from the registered methods and [OpenAPI](openapi.json)."
+    standard = [m for m in methods if m["category"] != "specialist"]
+    note = "The ten [specialist calculations](api/specialist.md) require explicit opt-in. The default OpenAPI schema and offline explorer cover the standard catalog."
     index = [
         "# Calculator index",
         "",
         version,
+        "",
+        note,
         "",
         "[HTTP guide](api.md) · [Scientific conventions](methods.md) · [Bibliography](references.md)",
         "",
@@ -231,6 +241,13 @@ def generate(spec, methods, sources):
             " · ".join(f"[{m['id']}](#{m['id']})" for m in group),
             "",
         ]
+        if category == "specialist":
+            lines.extend(
+                [
+                    "Enable these ten adult methods on a separate server with `BIOMATHKIT_ENABLE_SPECIALIST=true` before using the HTTP examples. Use `biomathkit mcp --include-specialist` for stdio. Check each method’s eligibility and units. These calculations cannot determine treatment, drug doses or emergency care.",
+                    "",
+                ]
+            )
         if category == "growth":
             lines.extend([CDC_NOTICE, ""])
         for m in group:
@@ -263,12 +280,15 @@ def generate(spec, methods, sources):
                 ]
             )
     write("references.md", refs)
+    methods = standard
     api = [
         "# HTTP API reference",
         "",
         version,
         "",
         f"The service has {len(spec['paths'])} HTTP operations, including {len(methods)} typed calculator endpoints. Start with the [calculator index](calculators.md), [usage guide](usage.md) or [MCP guide](mcp.md).",
+        "",
+        note,
         "",
         "## Authentication",
         "",

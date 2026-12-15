@@ -686,3 +686,265 @@ CASES.update(
         ),
     }
 )
+
+# Independent arithmetic and published equation examples for the preventive catalog.
+_READINGS = [dict(systolic_mmhg=118, diastolic_mmhg=76), dict(systolic_mmhg=122, diastolic_mmhg=80)]
+_HOME_DAYS = [dict(day=f"2026-03-0{i}", morning=_READINGS, evening=_READINGS) for i in range(1, 5)]
+CASES.update(
+    {
+        "weight-at-bmi": (dict(age_years=35, height_cm=180, target_bmi=22), "weight_kg", 71.28, 1e-10),
+        "body-composition-change": (
+            dict(
+                age_years=40,
+                comparable=True,
+                initial_kg=80,
+                final_kg=75,
+                initial_fat_percent=25,
+                final_fat_percent=20,
+            ),
+            "fat_change_kg",
+            -5,
+            0,
+        ),
+        "weight-trend": (
+            dict(
+                age_years=25,
+                comparable=True,
+                window=2,
+                observations=[
+                    dict(day="2026-01-01", value=75),
+                    dict(day="2026-01-08", value=74),
+                    dict(day="2026-01-15", value=73),
+                ],
+            ),
+            "robust_kg_per_week",
+            -1,
+            1e-10,
+        ),
+        "pressure-summary": (
+            dict(age_years=45, resting=True, systolic_mmhg=120, diastolic_mmhg=75),
+            "map_mmhg",
+            90,
+            0,
+        ),
+        "home-blood-pressure": (
+            dict(age_years=45, seated=True, at_least_one_minute_apart=True, days=_HOME_DAYS),
+            "mean_systolic_mmhg",
+            120,
+            0,
+        ),
+        "pregnancy-dates": (
+            dict(last_period="2024-01-01", cycle_days=28, as_of="2024-03-01"),
+            "gestational_days",
+            60,
+            0,
+        ),
+        "sleep-efficiency": (
+            dict(in_bed_minutes=480, asleep_minutes=420),
+            "efficiency_percent",
+            87.5,
+            0,
+        ),
+        "sleep-midpoints": (
+            dict(
+                timezone="UTC",
+                episodes=[
+                    dict(start="2026-01-01T22:00Z", end="2026-01-02T06:00Z", day_type="work"),
+                    dict(start="2026-01-03T00:00Z", end="2026-01-03T08:00Z", day_type="free"),
+                ],
+            ),
+            "social_jetlag_hours",
+            2,
+            1e-9,
+        ),
+        "sleep-duration": (dict(age_years=15, daily_hours=[8, 7.5, None, 9]), "shortfall_hours", 0.5, 0),
+        "rockport-vo2max": (
+            dict(
+                age_years=40,
+                weight_kg=72.5747792,
+                sex="male",
+                mile_seconds=900,
+                finish_bpm=140,
+                protocol="rockport_one_mile_walk",
+            ),
+            "vo2_ml_kg_min",
+            40.4725,
+            1e-9,
+        ),
+        "one-rep-max": (
+            dict(age_years=30, protocol="bench_press_to_fatigue", load_kg=60, repetitions=7),
+            "estimated_kg",
+            72,
+            0,
+        ),
+        "sweat-rate": (
+            dict(age_years=35, before_kg=80, after_kg=79, fluid_l=0.6, urine_l=0.1, duration_minutes=90),
+            "sweat_l_h",
+            1,
+            1e-10,
+        ),
+        "met-expenditure": (
+            dict(age_years=24, met=6, weight_kg=70, duration_minutes=30),
+            "net_kcal",
+            175,
+            0,
+        ),
+        "energy-availability": (
+            dict(age_years=38, intake_kcal=2400, net_exercise_kcal=400, fat_free_mass_kg=50),
+            "kcal_kg_ffm_day",
+            40,
+            0,
+        ),
+        "nutrient-gaps": (
+            dict(
+                profile="efsa",
+                age_years=33,
+                sex="female",
+                keys=["magnesium_mg", "vitamin_d_mcg"],
+                records=[
+                    dict(magnesium_mg=240, vitamin_d_mcg=8),
+                    dict(magnesium_mg=300, vitamin_d_mcg=12),
+                ],
+            ),
+            "comparisons.0.gap",
+            5,
+            0,
+        ),
+        "dietary-change": (
+            dict(keys=["fiber_g"], before=[dict(fiber_g=20)], after=[dict(fiber_g=25)]),
+            "differences.fiber_g.relative_percent",
+            25,
+            0,
+        ),
+        "protein-distribution": (
+            dict(
+                items=[
+                    dict(id="a", source="plant", meal="breakfast", protein_g=12),
+                    dict(id="b", source="animal", meal="lunch", protein_g=28),
+                ]
+            ),
+            "source_percent.plant",
+            30,
+            0,
+        ),
+        "energy-balance": (
+            dict(
+                estimated_expenditure=True,
+                days=[
+                    dict(intake_kcal=2050, expenditure_kcal=2100),
+                    dict(intake_kcal=2000, expenditure_kcal=2250),
+                ],
+            ),
+            "mean_kcal_day",
+            -150,
+            0,
+        ),
+        "supplement-schedule": (
+            dict(
+                profile="efsa",
+                nutrient="magnesium_mg",
+                sex="female",
+                age_years=30,
+                food=[200, 200],
+                fortified=[0, 0],
+                products=[dict(id="A", amounts=[100, 100]), dict(id="B", amounts=[200, 0])],
+            ),
+            "mean_daily",
+            400,
+            0,
+        ),
+    }
+)
+
+_AF = dict(
+    confirmed_af=True,
+    age_years=70,
+    heart_failure=False,
+    hypertension=True,
+    diabetes=False,
+    stroke_tia_embolism=True,
+    vascular_disease=False,
+)
+SPECIALIST_CASES = {
+    "fena": (
+        dict(
+            paired_samples=True,
+            serum_na_mmol_l=140,
+            urine_na_mmol_l=70,
+            serum_creatinine_mg_dl=1,
+            urine_creatinine_mg_dl=50,
+        ),
+        "fena_percent",
+        1,
+        0,
+    ),
+    "acid-base-gaps": (
+        dict(
+            sodium_mmol_l=140,
+            chloride_mmol_l=102,
+            bicarbonate_mmol_l=16,
+            reference_gap_mmol_l=12,
+            reference_bicarbonate_mmol_l=24,
+            albumin_g_dl=2,
+            reference_albumin_g_dl=4,
+        ),
+        "corrected_delta_ratio",
+        1.875,
+        0,
+    ),
+    "hillier-sodium": (
+        dict(same_draw=True, glucose_mg_dl=300, sodium_mmol_l=132),
+        "estimated_sodium_mmol_l",
+        136.8,
+        1e-10,
+    ),
+    "qtc-rautaharju": (dict(qt_ms=360, heart_rate_bpm=90), "rautaharju_ms", 420, 0),
+    "absolute-egfr": (
+        dict(age_years=37, weight_kg=80, height_cm=180, indexed_egfr=86.5),
+        "absolute_ml_min",
+        100,
+        1e-10,
+    ),
+    "adjusted-nutrition-weight": (
+        dict(age_years=48, weight_kg=140, height_cm=200, protocol="espen_omm_nutrition"),
+        "adjusted_kg",
+        110,
+        0,
+    ),
+    "framingham-hard-chd": (
+        dict(
+            age_years=55,
+            sex="male",
+            total_cholesterol_mg_dl=205,
+            hdl_mg_dl=49,
+            systolic_mmhg=139,
+            bp_treatment=True,
+            smoker=True,
+            prior_chd=False,
+            diabetes=False,
+            intermittent_claudication=False,
+        ),
+        "risk_percent",
+        18.18718272132595,
+        1e-9,
+    ),
+    "cha2ds2-va": (_AF, "score", 4, 0),
+    "cha2ds2-vasc": (dict(**_AF, sex="female"), "score", 5, 0),
+    "has-bled": (
+        dict(
+            confirmed_af=True,
+            age_years=65,
+            uncontrolled_hypertension=False,
+            abnormal_renal=True,
+            abnormal_liver=False,
+            stroke_history=False,
+            bleeding_history_or_predisposition=False,
+            labile_inr=False,
+            bleeding_risk_drugs=False,
+            excess_alcohol=False,
+        ),
+        "score",
+        2,
+        0,
+    ),
+}

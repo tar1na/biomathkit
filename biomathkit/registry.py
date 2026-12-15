@@ -1,13 +1,14 @@
 """One definition supplies the numerical function and every transport's schemas."""
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from functools import partial
 from inspect import signature
 from typing import Any
 
 from pydantic import create_model
 
-from .core import USED_TABLES, Contract, Data
+from .core import USED_TABLES, Contract, Data, method_files
 from .references import SOURCES
 
 # Discovery bands overlap where individual published protocols do.
@@ -80,6 +81,13 @@ class Method:
     fn: Callable[..., Data]
     evidence_type: str
     version: str = "1.0.0"
+    specialist: bool = False
+    aliases: tuple[str, ...] = ()
+    units: dict[str, str] | None = None
+
+    @property
+    def datasets(self) -> list[str]:
+        return method_files(self.slug)
 
     def supports(self, population: str | None) -> bool:
         if population is None:
@@ -90,6 +98,11 @@ class Method:
     def info(self) -> Data:
         return dict(
             id=self.slug,
+            specialist=self.specialist,
+            aliases=list(self.aliases),
+            reference_files=self.datasets,
+            result_units=self.units or {},
+            primary_reference=self.references[0],
             evidence_type=self.evidence_type,
             method=self.method,
             category=self.category,
@@ -131,6 +144,17 @@ class Method:
 
 
 REGISTRY: dict[str, Method] = {}
+_SPECIALIST: dict[str, Method] = {}
+
+
+def catalog(*, include_specialist: bool = False) -> dict[str, Method]:
+    """Bind the allowed methods to this instance, including nested verification."""
+    methods = REGISTRY.copy()
+    if include_specialist is True:
+        methods.update(_SPECIALIST)
+        verifier = methods["verify-answer"]
+        methods[verifier.slug] = replace(verifier, fn=partial(verifier.fn, include_specialist=True))
+    return methods
 
 
 def register(
@@ -143,11 +167,14 @@ def register(
     ages: tuple[float, float] = (18, 125),
     version: str = "1.0.0",
     kind: str | None = None,
+    specialist: bool = False,
+    aliases: tuple[str, ...] = (),
+    units: dict[str, str] | None = None,
     **outputs: Any,
 ) -> Callable[[Callable[..., Data]], Callable[..., Data]]:
     def bind(fn: Callable[..., Data]) -> Callable[..., Data]:
         request = next(iter(signature(fn).parameters.values())).annotation
-        if slug in REGISTRY or not set(refs.split()) <= SOURCES.keys():
+        if slug in REGISTRY or slug in _SPECIALIST or not set(refs.split()) <= SOURCES.keys():
             raise RuntimeError(slug)
         ident = slug.title().replace("-", "")
         fields: dict[str, Any] = {k: (v, ...) for k, v in outputs.items()}
@@ -166,7 +193,8 @@ def register(
         }
         response = create_model(ident + "Response", __base__=Contract, **wrapper)
         population = "adult" if ages[0] >= 18 else "pediatric" if ages[1] <= 20 else "all"
-        REGISTRY[slug] = Method(
+        destination = _SPECIALIST if specialist else REGISTRY
+        destination[slug] = Method(
             slug,
             method,
             fn.__module__.split(".")[-1],
@@ -180,14 +208,21 @@ def register(
             fn,
             evidence_type=kind or KINDS.get(slug, "published_equation"),
             version=version,
+            specialist=specialist,
+            aliases=aliases,
+            units=units,
         )
         return fn
 
     return bind
 
 
-def calculate(calculator: str, /, **inputs: Any) -> Data:
-    if calculator not in REGISTRY:
+def dispatch(methods: dict[str, Method], calculator: str, inputs: Data) -> Data:
+    if calculator not in methods:
         raise ValueError("Unknown calculator")
-    spec = REGISTRY[calculator]
+    spec = methods[calculator]
     return spec.evaluate(spec.request.model_validate(inputs))
+
+
+def calculate(calculator: str, /, *, include_specialist: bool = False, **inputs: Any) -> Data:
+    return dispatch(catalog(include_specialist=include_specialist), calculator, inputs)

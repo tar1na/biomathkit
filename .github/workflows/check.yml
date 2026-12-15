@@ -41,9 +41,10 @@ jobs:
           uv run --locked --all-extras --with openpyxl python -m scripts.verify_food > "$RUNNER_TEMP/verification.json"
           uv run --locked --all-extras --with openpyxl python -m scripts.verify_renal
           uv run --locked --all-extras --with pandas python -m scripts.verify_labs
-          uv run --no-sync pytest -q benchmarks/laboratory benchmarks/mcp
+          uv run --no-sync pytest -q benchmarks/laboratory benchmarks/mcp benchmarks/preventive
           uv run --no-sync python -m benchmarks.laboratory.published
           uv run --no-sync python -m scripts.check_skill
+          uv run --no-sync python -m scripts.check_catalog
           uv run --no-sync python -m scripts.docs
           uv run --no-sync python scripts/deployment.py --out .
           test -z "$(git status --porcelain -- docs compose.yaml)"
@@ -69,7 +70,7 @@ jobs:
           uv run --no-sync python scripts/check_metadata.py "$stage"
           git archive --prefix=biomathkit-source/ -o "$stage/source-$GITHUB_SHA.tar.gz" "$GITHUB_SHA"
           tar -czf "$stage/website.tar.gz" -C "$RUNNER_TEMP/site" .
-          cp docs/{api.md,openapi.json,methods.md,audit.md,evidence.json,verification.md,benchmark.md,benchmark-explorer.html,laboratory.md,mcp.md} CHANGELOG.md "$RUNNER_TEMP/verification.json" "$stage"
+          cp docs/{api.md,openapi.json,methods.md,audit.md,evidence.json,verification.md,prevention.md,benchmark.md,benchmark-explorer.html,laboratory.md,mcp.md} CHANGELOG.md "$RUNNER_TEMP/verification.json" "$stage"
           (cd "$stage" && sha256sum ./* > SHA256SUMS)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

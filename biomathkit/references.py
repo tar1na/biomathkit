@@ -186,3 +186,45 @@ SOURCES.update(
         "loinc-license": "https://loinc.org/kb/license",
     }
 )
+
+SOURCES.update(
+    {
+        "map-estimate": "https://pubmed.ncbi.nlm.nih.gov/30855814/",
+        "nice-hbpm": "https://www.nice.org.uk/guidance/ng136/chapter/recommendations#diagnosing-hypertension",
+        "acog-dating": "https://pubmed.ncbi.nlm.nih.gov/28426621/",
+        "nhs-dating": "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/",
+        "nhs-cycle": "https://www.nhs.uk/conditions/periods/period-problems/",
+        "dating-limit": "https://pubmed.ncbi.nlm.nih.gov/33079400/",
+        "sleep-efficiency": "https://pubmed.ncbi.nlm.nih.gov/26194727/",
+        "social-jetlag": "https://pubmed.ncbi.nlm.nih.gov/16687322/",
+        "jetlag-definition": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8707256/",
+        "sleep-age": "https://www.cdc.gov/sleep/about/index.html",
+        "rockport": "https://pubmed.ncbi.nlm.nih.gov/3600239/",
+        "rockport-relative": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4563314/",
+        "brzycki": "https://doi.org/10.1080/07303084.1993.10606684",
+        "bench-validation": "https://pubmed.ncbi.nlm.nih.gov/7500624/",
+        "sweat-rate": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/",
+        "met-energy": "https://pubmed.ncbi.nlm.nih.gov/15831804/",
+        "ioc-ea": "https://doi.org/10.1136/bjsports-2023-106994",
+        "body-components": "https://pubmed.ncbi.nlm.nih.gov/993850/",
+        "fena": "https://pubmed.ncbi.nlm.nih.gov/35545442/",
+        "figge": "https://pubmed.ncbi.nlm.nih.gov/9824071/",
+        "delta-gap": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3562975/",
+        "anion-limits": "https://pubmed.ncbi.nlm.nih.gov/17699401/",
+        "hillier": "https://pubmed.ncbi.nlm.nih.gov/10225241/",
+        "rautaharju": "https://pubmed.ncbi.nlm.nih.gov/30260244/",
+        "hard-chd": "https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/",
+        "cha2ds2-vasc": "https://pubmed.ncbi.nlm.nih.gov/19762550/",
+        "has-bled": "https://pubmed.ncbi.nlm.nih.gov/20299623/",
+        "esc-af-2024": "https://doi.org/10.1093/eurheartj/ehae176",
+        "acc-af-2023": "https://doi.org/10.1161/CIR.0000000000001193",
+        "espen-adjusted": "https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf",
+        "nkf-bsa": "https://www.kidney.org/professionals/kdoqi/cockcroft-gault-equation-estimating-creatinine-clearance",
+    }
+)
+SOURCES.update(
+    {
+        "delta-ratio": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12242095/",
+        "af-criteria": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11104284/",
+    }
+)

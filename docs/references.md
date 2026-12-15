@@ -1,6 +1,6 @@
 # References
 
-Generated for BioMathKit 2.6.2 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 3.0.0rc1 from the registered methods and [OpenAPI](openapi.json).
 
 Source: CDC/NCHS. The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 
@@ -24,11 +24,23 @@ Used by [fib-4](api/chemistry.md#fib-4).
 
 Used by [ankle-brachial-index](api/cardiovascular.md#ankle-brachial-index).
 
+## acc-af-2023
+
+[Source record](https://doi.org/10.1161/CIR.0000000000001193)
+
+Used by [cha2ds2-vasc](api/specialist.md#cha2ds2-vasc).
+
 ## acc-lipids-2026
 
 [Source record](https://doi.org/10.1161/CIR.0000000000001423)
 
 Used by [lab-panel](api/laboratory.md#lab-panel), [lipid-panel](api/metabolism.md#lipid-panel), [lipid-ratios](api/metabolism.md#lipid-ratios).
+
+## acog-dating
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/28426621/)
+
+Used by [pregnancy-dates](api/prevention.md#pregnancy-dates).
 
 ## ada-risk
 
@@ -42,11 +54,23 @@ Used by [ada-risk](api/metabolism.md#ada-risk).
 
 Used by [estimated-average-glucose](api/metabolism.md#estimated-average-glucose).
 
+## af-criteria
+
+[Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC11104284/)
+
+Used by [has-bled](api/specialist.md#has-bled).
+
 ## aha-2025
 
 [Source record](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings)
 
 Used by [blood-pressure](api/cardiovascular.md#blood-pressure).
+
+## anion-limits
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/17699401/)
+
+Used by [acid-base-gaps](api/specialist.md#acid-base-gaps).
 
 ## ase-2017
 
@@ -70,7 +94,13 @@ Used by [target-heart-rate](api/cardiovascular.md#target-heart-rate).
 
 [Source record](https://www.fao.org/4/y5022e/y5022e00.htm)
 
-Used by [dietary-reference](api/nutrition.md#dietary-reference), [free-sugars](api/nutrition.md#free-sugars), [macronutrients](api/nutrition.md#macronutrients), [meal-energy](api/nutrition.md#meal-energy).
+Used by [dietary-reference](api/nutrition.md#dietary-reference), [energy-balance](api/diaries.md#energy-balance), [free-sugars](api/nutrition.md#free-sugars), [macronutrients](api/nutrition.md#macronutrients), [meal-energy](api/nutrition.md#meal-energy).
+
+## bench-validation
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/7500624/)
+
+Used by [one-rep-max](api/recovery.md#one-rep-max).
 
 ## bergman-2011
 
@@ -78,11 +108,23 @@ Used by [dietary-reference](api/nutrition.md#dietary-reference), [free-sugars](a
 
 Used by [body-adiposity-index](api/anthropometry.md#body-adiposity-index).
 
+## body-components
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/993850/)
+
+Used by [body-composition-change](api/prevention.md#body-composition-change).
+
 ## boer-1984
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/6496691/)
 
 Used by [lean-body-mass](api/anthropometry.md#lean-body-mass).
+
+## brzycki
+
+[Source record](https://doi.org/10.1080/07303084.1993.10606684)
+
+Used by [one-rep-max](api/recovery.md#one-rep-max).
 
 ## cbc-indices
 
@@ -100,7 +142,7 @@ Used by [bmi-for-age](api/growth.md#bmi-for-age).
 
 [Source record](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html)
 
-Used by [bmi](api/anthropometry.md#bmi).
+Used by [adjusted-nutrition-weight](api/specialist.md#adjusted-nutrition-weight), [bmi](api/anthropometry.md#bmi), [weight-at-bmi](api/prevention.md#weight-at-bmi).
 
 ## cdc-b
 
@@ -138,6 +180,12 @@ Used by [urine-acr](api/renal.md#urine-acr).
 
 Used by [glucose-management-indicator](api/chemistry.md#glucose-management-indicator), [glucose-monitoring](api/lifestyle.md#glucose-monitoring).
 
+## cha2ds2-vasc
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/19762550/)
+
+Used by [cha2ds2-vasc](api/specialist.md#cha2ds2-vasc).
+
 ## ciaaw
 
 [Source record](https://ciaaw.org/abridged-atomic-weights.htm)
@@ -162,11 +210,29 @@ Used by [egfr-u25](api/renal.md#egfr-u25).
 
 Used by [diet-optimization](api/optimization.md#diet-optimization), [meal-plan-optimization](api/optimization.md#meal-plan-optimization).
 
+## dating-limit
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/33079400/)
+
+Used by [pregnancy-dates](api/prevention.md#pregnancy-dates).
+
 ## decimal-rounding
 
 [Source record](https://docs.python.org/3/library/decimal.html#rounding-modes)
 
 Used by [verify-answer](api/agents.md#verify-answer).
+
+## delta-gap
+
+[Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC3562975/)
+
+Used by [acid-base-gaps](api/specialist.md#acid-base-gaps).
+
+## delta-ratio
+
+[Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC12242095/)
+
+Used by [acid-base-gaps](api/specialist.md#acid-base-gaps).
 
 ## devine-1974
 
@@ -184,19 +250,19 @@ Used by [white-cell-differential](api/chemistry.md#white-cell-differential).
 
 [Source record](https://www.ncbi.nlm.nih.gov/books/NBK222891/)
 
-Used by [dietary-intake-summary](api/lifestyle.md#dietary-intake-summary), [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [supplement-exposure](api/assessment.md#supplement-exposure).
+Used by [dietary-change](api/diaries.md#dietary-change), [dietary-intake-summary](api/lifestyle.md#dietary-intake-summary), [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [nutrient-gaps](api/diaries.md#nutrient-gaps), [supplement-exposure](api/assessment.md#supplement-exposure), [supplement-schedule](api/diaries.md#supplement-schedule).
 
 ## dri-energy-2023
 
 [Source record](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html)
 
-Used by [energy-requirement](api/energy.md#energy-requirement).
+Used by [energy-balance](api/diaries.md#energy-balance), [energy-requirement](api/energy.md#energy-requirement).
 
 ## dri-tables
 
 [Source record](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html)
 
-Used by [dietary-reference](api/nutrition.md#dietary-reference), [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [supplement-exposure](api/assessment.md#supplement-exposure).
+Used by [dietary-reference](api/nutrition.md#dietary-reference), [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [nutrient-gaps](api/diaries.md#nutrient-gaps), [supplement-exposure](api/assessment.md#supplement-exposure), [supplement-schedule](api/diaries.md#supplement-schedule).
 
 ## eas-lpa
 
@@ -214,13 +280,13 @@ Used by [caffeine-exposure](api/diet.md#caffeine-exposure), [caffeine-timing](ap
 
 [Source record](https://doi.org/10.2903/j.efsa.2016.4547)
 
-Used by [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [supplement-exposure](api/assessment.md#supplement-exposure).
+Used by [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [nutrient-gaps](api/diaries.md#nutrient-gaps), [supplement-exposure](api/assessment.md#supplement-exposure), [supplement-schedule](api/diaries.md#supplement-schedule).
 
 ## efsa-mg
 
 [Source record](https://doi.org/10.2903/j.efsa.2015.4186)
 
-Used by [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [supplement-exposure](api/assessment.md#supplement-exposure).
+Used by [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [nutrient-gaps](api/diaries.md#nutrient-gaps), [supplement-exposure](api/assessment.md#supplement-exposure), [supplement-schedule](api/diaries.md#supplement-schedule).
 
 ## efsa-protein
 
@@ -238,13 +304,25 @@ Used by [nutrient-conversion](api/food.md#nutrient-conversion).
 
 [Source record](https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf)
 
-Used by [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [supplement-exposure](api/assessment.md#supplement-exposure).
+Used by [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [nutrient-gaps](api/diaries.md#nutrient-gaps), [supplement-exposure](api/assessment.md#supplement-exposure), [supplement-schedule](api/diaries.md#supplement-schedule).
 
 ## enright-1998
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/9817683/)
 
 Used by [six-minute-walk](api/cardiovascular.md#six-minute-walk).
+
+## esc-af-2024
+
+[Source record](https://doi.org/10.1093/eurheartj/ehae176)
+
+Used by [cha2ds2-va](api/specialist.md#cha2ds2-va).
+
+## espen-adjusted
+
+[Source record](https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf)
+
+Used by [adjusted-nutrition-weight](api/specialist.md#adjusted-nutrition-weight).
 
 ## eu-1169
 
@@ -264,6 +342,12 @@ Used by [tdee](api/energy.md#tdee).
 
 Used by [cooking-yield](api/food.md#cooking-yield), [meal-nutrients](api/food.md#meal-nutrients), [nutrient-retention](api/food.md#nutrient-retention), [recipe-nutrients](api/food.md#recipe-nutrients).
 
+## fena
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/35545442/)
+
+Used by [fena](api/specialist.md#fena).
+
 ## fhir-lab
 
 [Source record](https://www.hl7.org/fhir/us/core/StructureDefinition-us-core-observation-lab-definitions.html)
@@ -275,6 +359,12 @@ Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api
 [Source record](https://hl7.org/fhir/R4/observation.html)
 
 Used by [fhir-observation](api/agents.md#fhir-observation).
+
+## figge
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/9824071/)
+
+Used by [acid-base-gaps](api/specialist.md#acid-base-gaps).
 
 ## findrisc-2003
 
@@ -330,6 +420,18 @@ Used by [glucose-management-indicator](api/chemistry.md#glucose-management-indic
 
 Used by [glucose-management-indicator](api/chemistry.md#glucose-management-indicator).
 
+## hard-chd
+
+[Source record](https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/)
+
+Used by [framingham-hard-chd](api/specialist.md#framingham-hard-chd).
+
+## has-bled
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/20299623/)
+
+Used by [has-bled](api/specialist.md#has-bled).
+
 ## hei-2020
 
 [Source record](https://epi.grants.cancer.gov/hei/hei-2020-table1.html)
@@ -348,6 +450,12 @@ Used by [healthy-eating-index](api/diet.md#healthy-eating-index).
 
 Used by [diet-optimization](api/optimization.md#diet-optimization), [meal-plan-optimization](api/optimization.md#meal-plan-optimization).
 
+## hillier
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/10225241/)
+
+Used by [hillier-sodium](api/specialist.md#hillier-sodium).
+
 ## hrv-1996
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/8598068/)
@@ -359,6 +467,18 @@ Used by [heart-rate-variability](api/cardiovascular.md#heart-rate-variability).
 [Source record](https://pubmed.ncbi.nlm.nih.gov/18640459/)
 
 Used by [apolipoprotein-ratio](api/chemistry.md#apolipoprotein-ratio).
+
+## ioc-ea
+
+[Source record](https://doi.org/10.1136/bjsports-2023-106994)
+
+Used by [energy-availability](api/recovery.md#energy-availability).
+
+## jetlag-definition
+
+[Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC8707256/)
+
+Used by [sleep-midpoints](api/recovery.md#sleep-midpoints).
 
 ## karvonen
 
@@ -406,7 +526,7 @@ Used by [diet-optimization](api/optimization.md#diet-optimization), [meal-plan-o
 
 [Source record](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html)
 
-Used by [measurement-trend](api/trends.md#measurement-trend).
+Used by [measurement-trend](api/trends.md#measurement-trend), [weight-trend](api/prevention.md#weight-trend).
 
 ## lipid-ratios
 
@@ -432,6 +552,12 @@ Used by [fhir-observation](api/agents.md#fhir-observation).
 
 Used by [measurement-trend](api/trends.md#measurement-trend).
 
+## map-estimate
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/30855814/)
+
+Used by [pressure-summary](api/prevention.md#pressure-summary).
+
 ## martin-2013
 
 [Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/#F2)
@@ -454,7 +580,13 @@ Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api
 
 [Source record](https://www.merckmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/acid-base-disorders)
 
-Used by [anion-gap](api/chemistry.md#anion-gap).
+Used by [acid-base-gaps](api/specialist.md#acid-base-gaps), [anion-gap](api/chemistry.md#anion-gap).
+
+## met-energy
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/15831804/)
+
+Used by [met-expenditure](api/recovery.md#met-expenditure).
 
 ## metabolic-2009
 
@@ -472,7 +604,7 @@ Used by [resting-energy](api/energy.md#resting-energy).
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/3657876/)
 
-Used by [body-surface-area](api/anthropometry.md#body-surface-area).
+Used by [absolute-egfr](api/specialist.md#absolute-egfr), [body-surface-area](api/anthropometry.md#body-surface-area).
 
 ## navy-1984
 
@@ -485,6 +617,24 @@ Used by [body-fat](api/anthropometry.md#body-fat).
 [Source record](https://ngsp.org/ifcc.asp)
 
 Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
+
+## nhs-cycle
+
+[Source record](https://www.nhs.uk/conditions/periods/period-problems/)
+
+Used by [pregnancy-dates](api/prevention.md#pregnancy-dates).
+
+## nhs-dating
+
+[Source record](https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/)
+
+Used by [pregnancy-dates](api/prevention.md#pregnancy-dates).
+
+## nice-hbpm
+
+[Source record](https://www.nice.org.uk/guidance/ng136/chapter/recommendations#diagnosing-hypertension)
+
+Used by [home-blood-pressure](api/prevention.md#home-blood-pressure).
 
 ## nice-ng246
 
@@ -503,6 +653,12 @@ Used by [nutrient-conversion](api/food.md#nutrient-conversion).
 [Source record](https://webbook.nist.gov/cgi/cbook.cgi?ID=C57136)
 
 Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
+
+## nkf-bsa
+
+[Source record](https://www.kidney.org/professionals/kdoqi/cockcroft-gault-equation-estimating-creatinine-clearance)
+
+Used by [absolute-egfr](api/specialist.md#absolute-egfr).
 
 ## nlr
 
@@ -574,7 +730,7 @@ Used by [heart-rate-variability](api/cardiovascular.md#heart-rate-variability).
 
 [Source record](https://www.ncbi.nlm.nih.gov/books/NBK204/)
 
-Used by [lab-panel](api/laboratory.md#lab-panel), [protein-panel](api/chemistry.md#protein-panel).
+Used by [lab-panel](api/laboratory.md#lab-panel), [protein-distribution](api/diaries.md#protein-distribution), [protein-panel](api/chemistry.md#protein-panel).
 
 ## pubchem-caco3
 
@@ -606,6 +762,24 @@ Used by [qtc](api/cardiovascular.md#qtc).
 
 Used by [fhir-observation](api/agents.md#fhir-observation), [lab-conversion](api/laboratory.md#lab-conversion), [lab-panel](api/laboratory.md#lab-panel).
 
+## rautaharju
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/30260244/)
+
+Used by [qtc-rautaharju](api/specialist.md#qtc-rautaharju).
+
+## rockport
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/3600239/)
+
+Used by [rockport-vo2max](api/recovery.md#rockport-vo2max).
+
+## rockport-relative
+
+[Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC4563314/)
+
+Used by [rockport-vo2max](api/recovery.md#rockport-vo2max).
+
 ## roza-1984
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/6741850/)
@@ -622,7 +796,7 @@ Used by [salt-sodium](api/conversion.md#salt-sodium).
 
 [Source record](https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/coefvari.htm)
 
-Used by [measurement-trend](api/trends.md#measurement-trend).
+Used by [measurement-trend](api/trends.md#measurement-trend), [weight-trend](api/prevention.md#weight-trend).
 
 ## sampson-2020
 
@@ -642,17 +816,41 @@ Used by [frailty-index](api/longevity.md#frailty-index).
 
 Used by [concentration](api/conversion.md#concentration).
 
+## sleep-age
+
+[Source record](https://www.cdc.gov/sleep/about/index.html)
+
+Used by [sleep-duration](api/recovery.md#sleep-duration).
+
+## sleep-efficiency
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/26194727/)
+
+Used by [sleep-efficiency](api/recovery.md#sleep-efficiency).
+
 ## sleep-variability
 
 [Source record](https://doi.org/10.1093/sleep/zsab103)
 
-Used by [sleep-variability](api/lifestyle.md#sleep-variability).
+Used by [sleep-midpoints](api/recovery.md#sleep-midpoints), [sleep-variability](api/lifestyle.md#sleep-variability).
+
+## social-jetlag
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/16687322/)
+
+Used by [sleep-midpoints](api/recovery.md#sleep-midpoints).
 
 ## sri-2017
 
 [Source record](https://doi.org/10.1038/s41598-017-03171-4)
 
 Used by [sleep-regularity-index](api/lifestyle.md#sleep-regularity-index).
+
+## sweat-rate
+
+[Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/)
+
+Used by [sweat-rate](api/recovery.md#sweat-rate).
 
 ## tanaka-2001
 
@@ -664,7 +862,7 @@ Used by [target-heart-rate](api/cardiovascular.md#target-heart-rate).
 
 [Source record](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html)
 
-Used by [measurement-trend](api/trends.md#measurement-trend).
+Used by [measurement-trend](api/trends.md#measurement-trend), [weight-trend](api/prevention.md#weight-trend).
 
 ## thomas-2013
 
@@ -694,7 +892,7 @@ Used by [urine-acr](api/renal.md#urine-acr).
 
 [Source record](https://fdc.nal.usda.gov/Foundation_Foods_Documentation/)
 
-Used by [edible-portion](api/food.md#edible-portion), [food-portion](api/food.md#food-portion), [food-substitution](api/food.md#food-substitution), [meal-nutrients](api/food.md#meal-nutrients), [nutrient-coverage](api/food.md#nutrient-coverage), [nutrient-density](api/food.md#nutrient-density).
+Used by [edible-portion](api/food.md#edible-portion), [food-portion](api/food.md#food-portion), [food-substitution](api/food.md#food-substitution), [meal-nutrients](api/food.md#meal-nutrients), [nutrient-coverage](api/food.md#nutrient-coverage), [nutrient-density](api/food.md#nutrient-density), [protein-distribution](api/diaries.md#protein-distribution).
 
 ## usda-retention
 

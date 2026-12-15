@@ -1,5 +1,9 @@
 # Releases and migration
 
+## BioMathKit 3.0.0rc1 · Local preview
+
+The standard catalog adds 19 preventive calculations. Ten specialist calculations require explicit opt-in. The HTTP paths remain under `/v2`. MCP discovery can signal missing inputs, ambiguity and unavailable methods. The laboratory and calculation benchmarks retain their original software versions.
+
 ## BioMathKit 2.6.2
 
 The MCP tools now explain how to choose a supplement calculation and when to check a reported answer.

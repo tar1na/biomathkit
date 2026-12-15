@@ -1,5 +1,5 @@
 {
-  "version": "2.6.2",
+  "version": "3.0.0rc1",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -47,5 +47,5 @@
       "evidence": "2026-12-13. Rebuilt 270 USDA Release 6 cooking records from the pinned source. Data.gov lists CC0. retention.json SHA-256 8a0065f113782f9648125854aa974b2d04edfe3349f6c5bbaa826731c49eee9e. Source and package inventories contain independently written calculations, numeric parameters and source links. No validation datasets, NCI software, third-party forms, food catalog or personal records are included. See THIRD_PARTY.md and docs/verification.md."
     }
   },
-  "channel": "stable"
+  "channel": "prerelease"
 }

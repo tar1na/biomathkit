@@ -20,10 +20,15 @@ def build(destination: Path, *, wheel: Path | None = None) -> Path:
     if version != project["version"] or version != package["version"]:
         raise ValueError("Manifest, launcher and package must agree")
     dependencies = {
-        d.split(";")[0] for d in package["dependencies"] + package["optional-dependencies"]["mcp"]
+        d.split(";")[0]
+        for d in (
+            package["dependencies"]
+            + package["optional-dependencies"]["mcp"]
+            + package["optional-dependencies"]["optimization"]
+        )
     }
     if dependencies != set(project["dependencies"]):
-        raise ValueError("Desktop dependencies differ from the MCP runtime")
+        raise ValueError("Desktop dependencies differ from the MCP and optimization runtime")
     wheel = wheel or destination / f"biomathkit-{version}-py3-none-any.whl"
     prefix = f"biomathkit-{version}.dist-info/"
     with ZipFile(wheel) as distribution:

@@ -162,7 +162,9 @@ def test_extension(tmp_path):
         ]
         packages = tomllib.loads(z.read("uv.lock").decode())["package"]
         assert manifest["version"] == __version__
-        assert {p["name"] for p in packages}.issuperset({"fastmcp", "tzdata", "pydantic"})
+        assert {p["name"] for p in packages}.issuperset(
+            {"fastmcp", "tzdata", "pydantic", "scipy", "numpy"}
+        )
         assert all(p["name"] != "biomathkit" for p in packages)
     with ZipFile(wheel, "a") as w:
         w.writestr("biomathkit/../unexpected", b"")

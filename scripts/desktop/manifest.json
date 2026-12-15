@@ -4,7 +4,7 @@
   "display_name": "BioMathKit",
   "version": "3.0.1",
   "description": "Check nutrition, lab units, growth, sleep and fitness calculations locally with published methods.",
-  "long_description": "Use 114 calculators across 21 grouped tools. Results include method revisions, references and warnings. Installation downloads Python and dependencies. Calculations run locally. Your AI provider may receive tool inputs and outputs. Some methods require additional reference files or an optimizer. This research software cannot diagnose a condition or prescribe treatment.",
+  "long_description": "Use 114 calculators across 21 grouped tools. Results include method revisions, references and warnings. Installation downloads Python and dependencies. Calculations run locally. Your AI provider may receive tool inputs and outputs. The optimizer is installed automatically for minimum-cost meal planning. Some methods require additional reference files. This research software cannot diagnose a condition or prescribe treatment.",
   "author": { "name": "Teemu Arina", "url": "https://github.com/tar1na" },
   "homepage": "https://biomathkit.com/",
   "documentation": "https://tar1na.github.io/biomathkit/mcp.html#claude-desktop",

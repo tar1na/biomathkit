@@ -440,6 +440,7 @@ def _discovery(server: FastMCP, mode: Mode, include_specialist: bool) -> None:
         find_calculator,
         direct
         + "Search by keyword, acronym or calculator ID to compare methods or inspect exact fields. "
+        "For the cheapest meal meeting targets, search for diet-optimization. "
         "A conflicting age and population returns an error. Age filters never populate calculation inputs.\n"
         "Choose a match by purpose and limitations. Call its tool with selectors as top-level arguments alongside inputs. "
         "Check status. When stop is true, follow guidance and do not search again or substitute another equation.",
@@ -519,6 +520,10 @@ def build_mcp(mode: Mode = "grouped", *, include_specialist: bool = False) -> Fa
             "For a calculation, choose the exact calculator ID below based on the requested output. "
             "Call find_calculator with that ID as query to get the input schema. Use the returned tool and selectors. "
             "Call calculate directly when you already know the fields. Use one tool at a time. "
+            "To choose portions for the cheapest meal meeting nutrition targets, call find_calculator "
+            "with query diet-optimization, then calculate with calculator diet-optimization. "
+            "Solve each availability scenario separately. Use meal-plan-optimization for multiple meals. "
+            "Use meal-nutrients and recipe-nutrients only when quantities are already known. "
             "For nutrient maps use identifiers with units such as energy_kcal, fiber_g, protein_g or sodium_mg. "
             "Use measurement-trend for generic dated observations. Use sleep-variability for elapsed time between sleep and wake, sleep-duration for age targets. "
             "For missing information ask the user. An unavailable conversion or a null result with an issue is not a number. "

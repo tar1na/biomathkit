@@ -81,6 +81,13 @@ def test_mcp_modes(mode, count):
         ("corrected QT interval", None, "qtc"),
         ("plan meals for a week", None, "meal-plan-optimization"),
         ("single day minimum cost diet", None, "diet-optimization"),
+        ("cheapest meal with protein and fiber targets", None, "diet-optimization"),
+        ("least expensive lunch", None, "diet-optimization"),
+        ("minimize cost of a recipe", None, "diet-optimization"),
+        ("lowest price for breakfast and dinner", None, "meal-plan-optimization"),
+        ("cheapest weekly menu", None, "meal-plan-optimization"),
+        ("meal-nutrients", None, "meal-nutrients"),
+        ("recipe-nutrients", None, "recipe-nutrients"),
         ("daily caffeine exposure", None, "caffeine-exposure"),
         ("caffeine before bed", None, "caffeine-timing"),
         ("HOMA IR", None, "homa1"),
@@ -426,5 +433,32 @@ def test_upfront_index(layout, expanded):
                 raise_on_error=False,
             )
             assert bad.is_error
+
+    asyncio.run(verify())
+
+
+def test_compact_optimizer_discovery():
+    async def verify():
+        async with Client(build_mcp("compact")) as client:
+            instructions = client.instructions or client.initialize_result.instructions
+            assert "diet-optimization — choose cheapest" in instructions
+            query = "What is the cheapest lunch meeting all my nutrition targets?"
+            result = await client.call_tool("find_calculator", {"query": query})
+            assert not result.structured_content["stop"]
+            (match,) = result.structured_content["matches"]
+            assert match["calculator"] == "diet-optimization"
+            assert match["tool"] == "calculate"
+            for field in ("cost_per_100g", "increment_g", "min_g", "max_g", "optimization extra"):
+                assert field in match["input_guidance"]
+            rules = dict(protein_g=dict(minimum=20))
+            options = [
+                dict(id="a", cost_per_100g=1, nutrients=dict(protein_g=16), max_g=150, increment_g=50),
+                dict(id="b", cost_per_100g=3, nutrients=dict(protein_g=20), max_g=150, increment_g=50),
+            ]
+            for foods, cost in [(options, 1.5), (options[1:], 3)]:
+                response = await client.call_tool(
+                    match["tool"], {**match["selectors"], "inputs": dict(candidates=foods, limits=rules)}
+                )
+                assert response.structured_content["result"]["cost"] == cost
 
     asyncio.run(verify())

@@ -302,7 +302,7 @@ GROUPS = (
             "Requires the optimization extra. One solve at a time. Only status optimal has an allocation. For infeasible, limit, unbounded or solver_error report the status and do not invent a plan or relax constraints."
         ),
         {
-            "diet-optimization": "Optimize one daily diet for minimum cost or changes to food quantities.",
+            "diet-optimization": "Choose the cheapest food portions meeting nutrition targets for one meal or one day, or minimize changes to portions.",
             "meal-plan-optimization": "Plan meals for a week or multiple days with meal slots and serving constraints.",
         },
     ),
@@ -398,6 +398,10 @@ for group in GROUPS + SPECIALIST_GROUPS:
 
 # Distinguish similar methods by the requested output rather than the shared analyte.
 INTENTS = {
+    "diet-optimization": "choose cheapest food quantities for one meal or day within price, serving and nutrient limits",
+    "meal-plan-optimization": "optimize multiple meals or days with per-meal constraints",
+    "meal-nutrients": "total a meal with known ingredient weights",
+    "recipe-nutrients": "calculate nutrients per serving from known ingredient weights and cooked yield",
     "sleep-efficiency": "percent of minutes in bed spent asleep",
     "daily-intake": "sum daily amounts from foods and supplements, total mg/day or mg/kg/day",
     "nutrient-conversion": "dietary and supplement units, vitamins IU, DFE, RAE, NE",
@@ -521,6 +525,15 @@ def describe(spec: Method, mode: Mode, *, include_schema: bool) -> Data:
                 "Use the same unit-qualified IDs in keys and nutrient maps, e.g. energy_kcal, "
                 "protein_g, fiber_g, sodium_mg, magnesium_mg, vitamin_d_mcg. Do not drop unit suffixes. "
             )
+            if spec.slug in {"diet-optimization", "meal-plan-optimization"}:
+                result["input_guidance"] += (
+                    "For each candidate supply id, cost_per_100g, nutrients per 100 g and max_g. "
+                    "Set min_g for required portions, increment_g for whole serving steps. "
+                    "Use limits with minimum and/or maximum per nutrient. The default objective is minimum_cost. "
+                    "Solve each alternative separately, omitting unavailable foods. "
+                    "Only use allocation_g, daily_totals and cost when status is optimal. "
+                    "Requires the optimization extra."
+                )
             if spec.slug == "nutrient-density":
                 result["input_guidance"] += "For density per unit of energy include energy_kcal."
             if "profile" in spec.request.model_fields:
@@ -719,7 +732,32 @@ def discover(
         return "ambiguous", []
     if "anion" in terms and terms.intersection({"albumin", "adjusted", "corrected", "delta"}):
         exact = {"acid-base-gaps"}
-    if (
+    if terms & {
+        "food",
+        "foods",
+        "meal",
+        "meals",
+        "lunch",
+        "dinner",
+        "breakfast",
+        "diet",
+        "menu",
+        "bowl",
+        "ingredients",
+        "recipe",
+    } and (
+        "cheapest" in terms
+        or "least expensive" in text
+        or "lowest price" in text
+        or ("cost" in terms and terms & {"minimum", "lowest", "least", "minimize", "minimise"})
+    ):
+        multiple = (
+            terms & {"meals", "days", "week", "weekly", "slots"}
+            or len(terms & {"breakfast", "lunch", "dinner"}) > 1
+            or "per meal" in text
+        )
+        exact = {"meal-plan-optimization" if multiple else "diet-optimization"}
+    elif (
         "protein" in terms
         and terms.intersection({"meal", "distribution", "sources", "plant"})
         and "requirement" not in terms

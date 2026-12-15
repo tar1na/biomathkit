@@ -729,6 +729,17 @@ For manual setup in Claude Desktop or the Grok Build Agents Window, merge the `b
 
 Your AI client or model provider may still store prompts and tool calls. Keep personal measurements out of prompts, issues, screenshots and shell history.
 
+### Try it on Glama
+
+[![BioMathKit MCP server](https://glama.ai/mcp/servers/tar1na/biomathkit/badges/score.svg)](https://glama.ai/mcp/servers/tar1na/biomathkit)
+
+BioMathKit is listed in the [Glama MCP server directory](https://glama.ai/mcp/servers/tar1na/biomathkit). Before you install anything, you can:
+
+- browse the server’s tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+That test runs on Glama’s servers, not your computer. Use synthetic values there.
+
 ### MCP examples
 
 Once connected, ask a question in your own words. These ten examples use synthetic data. Pick one to copy into a new chat, then open the tool call and compare its inputs, units and result with the answer.

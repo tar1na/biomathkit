@@ -94,6 +94,33 @@ We tested **BioMathKit 3.0.0rc1**, a development preview. We refined discovery w
 
 [Inspect the questions, results by subject and scoring rules](https://github.com/tar1na/biomathkit/tree/main/benchmarks/wellness) · [Compare models on the website](https://biomathkit.com/#preventive-benchmark)
 
+## What’s the cheapest lunch?
+
+[Download menu A](https://biomathkit.com/downloads/nutrition/Lunch-menu-A.pdf) and ask your AI assistant the two questions below. The prices and nutrition targets are fictional.
+
+> I’m picking up lunch at this bowl bar.
+>
+> 1. What’s the cheapest bowl I can order that meets all the targets on my sheet?
+> 2. If they’re out of chicken, what’s the cheapest bowl that still works, and how much more would I pay?
+>
+> Please put the two orders side by side in one table. Show the grams of each ingredient, the total price, calories, protein, fiber and sodium.
+
+We tried five menus, each with 220,500 possible orders. We checked every combination independently. Each model had five fresh chats per menu in each condition. A pass required both cheapest orders, their prices, the extra cost and the nutrition totals.
+
+| Model | AI alone | With BioMathKit |
+|---|---:|---:|
+| Claude Opus 5.5 | 20% | 100% |
+| GPT-6.2 Sol | 84% | 100% |
+| Gemma 4 26B A4B IT (AWQ) | 0% | 100% |
+
+- **Claude** hit the 12,288-token response limit in 20 of 25 unaided chats. All five that finished passed. Unfinished answers count as misses.
+- **GPT** found both cheapest orders every time. In four unaided chats on menu A, it reported 560.75 kcal for a bowl that adds up to 568.25 kcal.
+- **Gemma** originally scored 0% with tools. We used those failures to improve [MCP discovery](https://github.com/tar1na/biomathkit/commit/9766cc9a1444775f93552121c47b0f776924ea33), then repeated both Gemma conditions on the same menus. Gemma selected the optimizer in all 25 assisted chats. Claude and GPT results use the earlier build.
+
+This test used compact MCP with the optional optimizer. To try the updated discovery from a source checkout, run `uv run --python 3.13 --extra mcp --extra optimization biomathkit mcp --mode compact`. The update is on GitHub and isn’t in the published 3.0.1 package.
+
+[Explore the nutrition benchmark](https://biomathkit.com/#nutrition-benchmark) · [Read the report](https://biomathkit.com/downloads/nutrition/Nutrition-benchmark.pdf) · [Download all runs and scoring code](https://biomathkit.com/downloads/nutrition/Nutrition-evidence.zip)
+
 ## Health and nutrition benchmark
 
 In a separate comparison covering 60 questions and 45 calculators, **11 of 12 models** answered more questions correctly with BioMathKit. Gemma 4 used full MCP in 2.6.1 and the other models used the 2.0.0 calculator menu. There were 716 matched pairs. [See the health and nutrition comparison](https://biomathkit.com/#health-benchmark).

@@ -1,0 +1,282 @@
+{
+  "sugar": {
+    "title": "FDA · Total and Added Sugars, p. 1",
+    "url": "https://www.accessdata.fda.gov/scripts/InteractiveNutritionFactsLabel/assets/InteractiveNFL_Total%26AddedSugars_October2021.pdf",
+    "checks": [
+      "Each gram of sugar provides 4 calories"
+    ]
+  },
+  "gi": {
+    "title": "University of Sydney · Glycemic Load and Diabetes, GL equation",
+    "url": "https://glycemicindex.com/2021/11/glycemic-load-and-diabetes/",
+    "checks": [
+      "GI ÷ 100 x available carbs"
+    ]
+  },
+  "kcal": {
+    "title": "UK SACN · Dietary Reference Values for Energy, §11",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7edb37ed915d74e33f2d8f/SACN_Dietary_Reference_Values_for_Energy.pdf",
+    "checks": [
+      "1 kcal = 4.184 kJ"
+    ]
+  },
+  "density": {
+    "title": "NCI · Learn More about Energy Adjustment, density method",
+    "url": "https://epi.grants.cancer.gov/dietary-assessment-primer/learn/adjustment.html",
+    "checks": [
+      "intake (in appropriate units)/1000 kcal"
+    ]
+  },
+  "serving": {
+    "title": "FDA · Serving Size, lasagna example",
+    "url": "https://www.fda.gov/food/nutrition-facts-label/serving-size-nutrition-facts-label",
+    "checks": [
+      "two times the calories and nutrients"
+    ]
+  },
+  "average": {
+    "title": "Python statistics · arithmetic mean",
+    "url": "https://docs.python.org/3/library/statistics.html",
+    "checks": [
+      "sum of the data divided by the number"
+    ]
+  },
+  "percent": {
+    "title": "Math Is Fun · Percentage Change, formula",
+    "url": "https://www.mathsisfun.com/numbers/percentage-change.html",
+    "checks": [
+      "Subtract the old from the new",
+      "divide by the old value"
+    ]
+  },
+  "points": {
+    "title": "Math Is Fun · Percentage Points, worked example",
+    "url": "https://www.mathsisfun.com/percentage-points.html",
+    "checks": [
+      "difference between percentage values",
+      "1 Percentage Point"
+    ]
+  },
+  "si": {
+    "title": "BIPM · SI Brochure, prefixes and percentages",
+    "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+    "checks": [
+      "parts per hundred",
+      "percentage by mass"
+    ]
+  },
+  "balance": {
+    "title": "Hall et al. · Energy balance and its components, first law",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3302369/",
+    "checks": [
+      "difference between the rates of E I and E O"
+    ]
+  },
+  "efsa": {
+    "title": "EFSA · Dietary Reference Values for magnesium, DOI 10.2903/j.efsa.2015.4186, abstract",
+    "url": "https://api.crossref.org/works/10.2903/j.efsa.2015.4186",
+    "checks": [
+      "AI for magnesium is set",
+      "300 mg/day for women"
+    ]
+  },
+  "bmi": {
+    "title": "CDC · Calculating BMI, metric method",
+    "url": "https://www.cdc.gov/growth-chart-training/hcp/using-bmi/calculating-bmi.html",
+    "checks": [
+      "weight in kilograms (kg) divided by height in meters (m) squared"
+    ]
+  },
+  "bsa": {
+    "title": "A Quick and Reliable Mental Formula, Mosteller comparator",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9891482/",
+    "checks": [
+      "Mosteller",
+      "height × weight ) / 3600"
+    ]
+  },
+  "waist": {
+    "title": "NICE NG246 · waist-to-height measurement in children",
+    "url": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity",
+    "checks": [
+      "Divide waist measurement by height measurement"
+    ]
+  },
+  "body": {
+    "title": "Frontiers · two-compartment identities in abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11788142/",
+    "checks": [
+      "FM = BM − FFM",
+      "FM% = (FM × 100)/BM"
+    ]
+  },
+  "sweat": {
+    "title": "NATA · Fluid Replacement, table 2",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/",
+    "checks": [
+      "Sweat loss (L)",
+      "Urine volume",
+      "Sweat loss (L) / Exercise duration (h)"
+    ]
+  },
+  "bench": {
+    "title": "Validation of a Smartwatch-Based Workout Analysis Application, Brzycki row",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8471343/",
+    "checks": [
+      "Brzycki",
+      "36/(37 − rep)"
+    ]
+  },
+  "met": {
+    "title": "Hours spent and energy expended in physical activity domains, methods",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3215175/",
+    "checks": [
+      "1 MET = 1 kcal/kg/hour",
+      "One MET was subtracted"
+    ]
+  },
+  "availability": {
+    "title": "Effect of low energy availability, methods §2",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322269/",
+    "checks": [
+      "EA = (EI − EEE) ÷ FFM",
+      "subtracting the resting metabolic rate"
+    ]
+  },
+  "walk": {
+    "title": "University of New Mexico · Rockport Walking Lab, prediction equation",
+    "url": "https://www.unm.edu/~lkravitz/Extras2/RockportLab13.pdf",
+    "checks": [
+      "132.853 - 0.0769",
+      "0.3877",
+      "6.315",
+      "3.2649",
+      "0.1565",
+      "1 for males"
+    ]
+  },
+  "efficiency": {
+    "title": "Pyjamas, Polysomnography and Professional Athletes, efficiency row",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9861232/",
+    "checks": [
+      "Sleep Duration divided by Time in Bed multiplied by 100"
+    ]
+  },
+  "sleep": {
+    "title": "CDC · About Sleep, age table",
+    "url": "https://www.cdc.gov/sleep/about/index.html",
+    "checks": [
+      "4–12 months 12–16 hours",
+      "1–2 years 11–14 hours",
+      "13–17 years 8–10 hours"
+    ]
+  },
+  "midpoint": {
+    "title": "Sleep Regularity Questionnaire study, Social Jetlag methods",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13178601/",
+    "checks": [
+      "absolute difference between mid-sleep",
+      "midpoint of this interval"
+    ]
+  },
+  "slope": {
+    "title": "SciPy · theilslopes estimator",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.theilslopes.html",
+    "checks": [
+      "median of all slopes between paired values"
+    ]
+  },
+  "rolling": {
+    "title": "pandas · Series.rolling, fixed observations and alignment",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.rolling.html",
+    "checks": [
+      "right edge of the window",
+      "number of observations"
+    ]
+  },
+  "date": {
+    "title": "WHO ICD-11 · gestational age, day zero and LMP",
+    "url": "https://icdcdn.who.int/icd11referenceguide/en/refguide.pdf",
+    "checks": [
+      "day zero (Day 0)",
+      "first day of the last menstrual period (LMP)"
+    ]
+  },
+  "lpa": {
+    "title": "ACC · Update on Lipoprotein(a), assay units",
+    "url": "https://www.acc.org/Latest-in-Cardiology/Articles/2023/09/19/10/54/An-Update-on-Lipoprotein-a",
+    "checks": [
+      "single standard conversion",
+      "not accurate"
+    ]
+  },
+  "vitamin": {
+    "title": "NHS · Vitamin D, international units",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/",
+    "checks": [
+      "1 microgram of vitamin D is equal to 40 IU"
+    ]
+  },
+  "mass": {
+    "title": "CIAAW · Abridged Standard Atomic Weights, O, Na, Mg and Cl",
+    "url": "https://ciaaw.org/abridged-atomic-weights.htm",
+    "checks": [
+      "oxygen 15.999",
+      "sodium 22.990",
+      "magnesium 24.305",
+      "chlorine 35.45"
+    ]
+  },
+  "chem": {
+    "title": "CDC NHANES 2021–23 · BIOPRO_L conversion notes",
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm",
+    "checks": [
+      "LBDSGLSI) by multiplying by 0.0555",
+      "LBDSCRSI) by multiplying by 88.4",
+      "LBDSCHSI) by multiplying by 0.0259"
+    ]
+  },
+  "tc": {
+    "title": "CDC NHANES 2007–08 · TCHOL_E conversion note",
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TCHOL_E.htm",
+    "checks": [
+      "LBDTCSI) by multiplying by 0.02586"
+    ]
+  },
+  "ldl": {
+    "title": "CDC NHANES 2007–08 · TRIGLY_E, Friedewald calculation",
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TRIGLY_E.htm",
+    "checks": [
+      "[total cholesterol] – [HDL-cholesterol] – [triglycerides/5]",
+      "400 mg/dL"
+    ]
+  },
+  "map": {
+    "title": "AHA · Measurement of Blood Pressure in Humans, pulse pressure and MAP",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11409525/",
+    "checks": [
+      "normal heart rate",
+      "1/3 SBP+2/3 DBP"
+    ]
+  },
+  "who": {
+    "title": "WHO · Healthy diet, carbohydrates, ages 6–9",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    "checks": []
+  },
+  "oxide": {
+    "title": "NIST Chemistry WebBook · magnesium oxide, MgO",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=1309-48-4",
+    "checks": []
+  },
+  "salt": {
+    "title": "NIST Chemistry WebBook · sodium chloride, ClNa",
+    "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=7647-14-5",
+    "checks": []
+  },
+  "pound": {
+    "title": "NIST Handbook 44 · appendix C, pound to kilogram, p. 17",
+    "url": "https://www.nist.gov/system/files/documents/2026/12/08/appc-27-HB44-20261202.pdf#page=17",
+    "checks": []
+  }
+}

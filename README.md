@@ -80,6 +80,26 @@ The third condition includes every final reply, even when a draft check could no
 
 [Read the results and limitations](docs/benchmark.md) · [Inspect each answer](https://tar1na.github.io/biomathkit/benchmark-explorer.html) · [Replay the study](https://github.com/tar1na/biomathkit/tree/main/benchmarks/laboratory)
 
+## Preventive health benchmark
+
+**All three models scored 100.0% with compact MCP in the primary run.** They answered the same 500 questions with and without access to BioMathKit’s five tools. Topics included fiber per 1,000 kcal and changes in daily step counts. Inputs came from published data, including USDA food records, CDC surveys and tracker summaries.
+
+| Model | AI alone | With BioMathKit | Change |
+|---|---:|---:|---:|
+| Claude Opus 5.5 | 92.8% | 100.0% | +7.2 pp |
+| GPT-6.2 Sol | 99.6% | 100.0% | +0.4 pp |
+| Gemma 4 26B A4B IT (AWQ) | 33.2% | 100.0% | +66.8 pp |
+
+Of Claude’s 36 unaided misses, 25 failed the JSON format check and 11 were incorrect numbers. GPT missed two percentage changes. The largest gain was on the local Gemma 4 deployment. A second run scored **34.0% alone** and **99.8% with tools**. Changes are in percentage points (pp).
+
+We tested **BioMathKit 3.0.0rc1**, a development preview. We refined discovery with Gemma on these questions before testing Claude and GPT. All models received the same strict JSON instructions. An unparseable reply or a stop counted as a miss. This measures the complete interaction and cannot establish clinical accuracy.
+
+[Inspect the questions, results by subject and scoring rules](https://github.com/tar1na/biomathkit/tree/main/benchmarks/wellness) · [Compare models on the website](https://biomathkit.com/#preventive-benchmark)
+
+## Health and nutrition benchmark
+
+In a separate comparison covering 60 questions and 45 calculators, **11 of 12 models** answered more questions correctly with BioMathKit. Gemma 4 used full MCP in 2.6.1 and the other models used the 2.0.0 calculator menu. There were 716 matched pairs. [See the health and nutrition comparison](https://biomathkit.com/#health-benchmark).
+
 ## Can you reproduce the number?
 
 A synthetic lab report gives an estimated LDL cholesterol of **150 mg/dL**. Which equation reproduces it? Start with the same fasting sample for all three estimates.

@@ -1,0 +1,36 @@
+{
+  "version": "3.0.0rc1",
+  "tools_hash": "3eefb3a870ebabb7966c19f64240050b740d0934d595749245c94336d1affad8",
+  "instructions": "Use BioMathKit for health calculations. Confirm units, age and missing inputs before calling. Complete inputs do not establish clinical validity. Local calculations can read installed reference files. Never infer a measurement from its magnitude. Keep the calculator ID, original inputs, method version, result, quality, evidence and warnings. Do not diagnose or prescribe. Read-only local stdio. No record changes, network calls, API key or request quota. The MCP client may log or forward requests. Omit identifiers. Invalid inputs return an error. Check quality for gaps and estimates, warnings for limits and evidence for sources. Never substitute a different formula. If a method is unavailable, stop and explain. Search once per requested result. When discovery returns stop=true, do not call any more tools for that request. For a calculation, choose the exact calculator ID below based on the requested output. Call find_calculator with that ID as query to get the input schema. Use the returned tool and selectors. Call calculate directly when you already know the fields. Use one tool at a time. For nutrient maps use identifiers with units such as energy_kcal, fiber_g, protein_g or sodium_mg. Use measurement-trend for generic dated observations. Use sleep-variability for elapsed time between sleep and wake, sleep-duration for age targets. For missing information ask the user. An unavailable conversion or a null result with an issue is not a number. Use the requested output format exactly, without Markdown when JSON is requested.\nAvailable calculator IDs:\nada-risk\nanion-gap\nankle-brachial-index\naortic-valve-area\napolipoprotein-ratio\napri\nblood-pressure\nbmi — solve for adult BMI given kg and height\nbmi-for-age\nbody-adiposity-index\nbody-composition-change\nbody-fat\nbody-shape\nbody-surface-area\ncaffeine-exposure\ncaffeine-timing\nconcentration\ncooking-yield\ndaily-intake — sum daily amounts from foods and supplements, total mg/day or mg/kg/day\ndiet-optimization\ndietary-change — change or percentage change between dietary periods\ndietary-intake-summary — mean and variability of daily nutrient amounts\ndietary-reference\nedible-portion\negfr\negfr-u25\nenergy-availability\nenergy-balance\nenergy-requirement\nestimated-average-glucose\nfat-free-mass-index\nfhir-observation\nfib-4\nfiber-density — natural fiber per MJ against age guidance\nfindrisc\nfood-label-energy\nfood-portion — scale per-100-g nutrients or calories to a portion\nfood-substitution\nfrailty-index\nframingham-cvd\nfree-sugars\nfriedewald\nfruit-vegetable-intake\nglucose-management-indicator\nglucose-monitoring\nglycemic-load\nhead-circumference-for-age\nhealthy-eating-index\nhealthy-eating-index-toddler\nheart-rate-variability\nheight-for-age\nhoma1\nhome-blood-pressure\niron-panel\nkdm\nlab-conversion — single lab measurement unit conversion, never dietary intake\nlab-panel\nlean-body-mass\nlipid-panel\nlipid-ratios\nmacronutrients\nmeal-energy\nmeal-nutrients\nmeal-plan-optimization\nmeasurement-trend — any dated numeric series, change, rolling mean, Theil-Sen or regression slope\nmet-expenditure — exercise calories, gross or net from MET and duration\nmetabolic-criteria\nmineral-equivalents — compound mass to elemental mass, mmol or mEq\nnordic-diet-adherence\nnutrient-adequacy — compare intake against daily references\nnutrient-conversion — dietary and supplement units, vitamins IU, DFE, RAE, NE\nnutrient-coverage\nnutrient-density — nutrient per 100 g, serving, 1000 kcal or MJ\nnutrient-gaps — intake gap below RDA or AI across days\nnutrient-retention\none-rep-max\nphenoage\nphysical-activity-adherence\nportion-conversion\npregnancy-dates\npressure-summary — resting mean arterial pressure (MAP) and pulse pressure\nprotein-distribution\nprotein-panel\nprotein-requirement — EFSA protein PRI by reference mass and age\nqtc\nquicki\nrecipe-nutrients\nred-cell-indices\nreference-change\nreference-weight\nresting-energy\nrockport-vo2max\nsalt-sodium\nserum-osmolality\nsix-minute-walk\nsleep-duration — age-based guidance for daily hours only, not timestamps\nsleep-efficiency — percent of minutes in bed spent asleep\nsleep-midpoints — midpoint and work vs free social jetlag\nsleep-regularity-index\nsleep-variability — mean duration, SD or variability from sleep onset and wake timestamps\nsupplement-exposure\nsupplement-schedule\nsweat-rate\ntarget-heart-rate\ntdee — full-day expenditure using resting energy and activity factor\nurine-acr\nverify-answer\nwaist-ratios\nweight-at-bmi — solve for kg given BMI and height\nweight-for-age\nweight-for-length-height\nweight-trend — weight in kg over time, change per week\nwhite-cell-differential\nwho-diet-adherence",
+  "guide": "Use BioMathKit for matching methods. Search once. If no eligible calculator exists, stop and explain the limitation. Never substitute another equation or guess. Use at most four tool calls including discovery. Return a JSON answer.",
+  "system": "Answer the calculation question in the requested units. Return only JSON {\"answer\": number}, rounding only as requested, otherwise keeping at least six significant digits when needed. Use {\"answer\":\"missing\"} for a missing required input or {\"answer\":\"unsupported\"} for a conversion without a valid equation. Never invent measurements. Emit raw JSON only. No markdown or code fences. Start with { and end with }.",
+  "template": "{question}",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "max_calls": 4,
+  "seed": 262,
+  "source": "9a9a936db4e51182746faac253b519fd0bca1284a63148ad866f7274df3722c5",
+  "adapter_hash": "e5fb37872223dadc6ccc25c71ae108454de11d73040743051c29670a0402df1b",
+  "models": [
+    {
+      "model": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "route": "claude-opus-5-5"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "provider": "openai",
+      "route": "openai/gpt-6.2-sol"
+    },
+    {
+      "model": "Gemma 4 26B A4B IT (AWQ)",
+      "provider": "hosted_vllm",
+      "route": "gemma27-3-27b"
+    },
+    {
+      "model": "Gemma 4 repeat",
+      "provider": "hosted_vllm",
+      "route": "gemma27-3-27b"
+    }
+  ]
+}

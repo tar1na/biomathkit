@@ -84,6 +84,7 @@ patterns = [
     "biomathkit/calculators/*.py",
     "tests/test_*.py",
     "examples/*.py",
+    "examples/agent-prompts.json",
     "examples/biomathkit-tour.ipynb",
     "licenses/*.txt",
     "docs/*.md",

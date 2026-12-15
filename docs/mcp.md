@@ -279,7 +279,7 @@ This is the project's **unsigned custom extension** for BioMathKit 3.0.1 on macO
 
 Use only one registration for Claude Desktop. If your organization disables custom extensions, check with your administrator. See [Anthropic’s local MCP guide](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop).
 
-**Check a calculation.** Ask Claude to use `convert_lab_units`, method `lab_conversion`, to convert a synthetic creatinine value of 1.1 mg/dL to µmol/L. Open the tool output and verify **97.24 µmol/L**. The calculation is local. Your AI provider can still receive prompts and tool calls.
+**Check a calculation.** Ask Claude to convert a synthetic creatinine value of 1.1 mg/dL to µmol/L using BioMathKit. Open the tool output and verify **97.24 µmol/L**. The calculation is local. Your AI provider can still receive prompts and tool calls.
 
 **Check installation.** Under **Settings → Desktop app → Manage** beside **Extensions**, inspect **Local MCP servers**. Older layouts show server status in **Settings → Developer** under **This computer**. Restart the app if the tools are missing. Connection logs are under `~/Library/Logs/Claude` on macOS and `%LOCALAPPDATA%\Claude\logs` on Windows. Inspect `mcp.log` and `mcp-server-NAME.log` locally. Keep logs private.
 
@@ -368,9 +368,9 @@ The terminal can also read Cursor settings. Check for an existing entry before a
 
 ## Test the connection
 
-Try this in a fresh conversation. The values are synthetic.
+Try this in a fresh conversation or [choose another example](../README.md#mcp-examples). The values are synthetic.
 
-> Use BioMathKit’s calculate_body_composition tool with method bmi for a 35-year-old adult, 175 cm tall and weighing 70 kg. Show the original JSON result, the method version and any warnings.
+> Use BioMathKit to calculate BMI for a 35-year-old adult, 175 cm tall and weighing 70 kg. Show the original JSON result, the method version and any warnings.
 
 Look for a real tool invocation. Compare `result.bmi_kg_m2` with the terminal example. If the agent only gives prose, check the tool log before relying on the answer. A tool can run successfully and the model can still [report a different number](https://biomathkit.com/articles/when-claude-reported-6-9).
 

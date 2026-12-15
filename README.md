@@ -697,15 +697,118 @@ Your AI client or model provider may still store prompts and tool calls. Keep pe
 
 ### MCP examples
 
-These prompts use grouped mode. In full mode use `lab_conversion` and `lipid_panel` directly.
+Once connected, ask a question in your own words. These ten examples use synthetic data. Pick one to copy into a new chat, then open the tool call and compare its inputs, units and result with the answer.
 
-> Use `convert_lab_units` with method `lab_conversion` to convert a synthetic creatinine result of 1.1 mg/dL to µmol/L. Use `verify_answer` on the original inputs and your proposed number. Include the unit, method revision and warnings.
+**Convert a lab result**
 
-Look for a real tool call in the client. The synthetic input should return **97.24 µmol/L** in `result.observation.value` and `result.observation.unit`. If you only see a text answer, inspect the tool log.
+```text
+Use BioMathKit to convert a creatinine result of 1.1 mg/dL to µmol/L. Show the tool result, method version and warnings.
+```
 
-Try a second example with the [local MCP tools](docs/mcp.md).
+**97.24 µmol/L** An empty issue field means the conversion succeeded. It does not tell you whether the result is normal. The Lp(a) warning concerns a different lab test.
 
-> Call `calculate_lipids` with method `lipid_panel` three times with the same synthetic fasting sample. Total cholesterol is 250, HDL is 40 and triglycerides are 300, all in mg/dL. Use `martin-hopkins`, `sampson` and `friedewald` in turn. Show the estimated LDL, equation and method version for each call. Include the warnings from the tool.
+**Try another question**
+
+<details>
+<summary>Calories and fiber in a serving</summary>
+
+```text
+Use BioMathKit to check the required inputs first, then calculate the energy and fiber in a 65 g serving. The label lists 380 kcal and 10 g of fiber per 100 g.
+```
+
+**247 kcal and 6.5 g of fiber** Both amounts scale with the portion.
+
+</details>
+
+<details>
+<summary>Sleep efficiency</summary>
+
+```text
+Use BioMathKit to calculate sleep efficiency. I spent 8 hours in bed and slept for 7 hours and 12 minutes.
+```
+
+**90%** 7 hours and 12 minutes is 432 minutes asleep out of 480 minutes in bed.
+
+</details>
+
+<details>
+<summary>Caffeine over a day</summary>
+
+```text
+Use BioMathKit to calculate daily caffeine intake in mg and mg per kg for a 35-year-old adult weighing 75 kg. They had 90 mg at breakfast, 80 mg at lunch and 55 mg in the afternoon.
+```
+
+**225 mg, or 3 mg/kg** These are totals for one day.
+
+</details>
+
+<details>
+<summary>Vitamin D units</summary>
+
+```text
+Use BioMathKit to convert 1,000 IU of vitamin D on a supplement label to micrograms.
+```
+
+**25 µg** This converts a label quantity. It does not recommend a dose.
+
+</details>
+
+<details>
+<summary>Sweat rate during a run</summary>
+
+```text
+Use BioMathKit to estimate my sweat rate in liters per hour. I’m 35. I weighed 72.4 kg before a 90-minute run and 71.8 kg afterward. I drank 600 mL of water and passed no urine.
+```
+
+**0.8 L/hour** The estimate accounts for the drink as well as the change in weight.
+
+</details>
+
+<details>
+<summary>Hematocrit over time</summary>
+
+```text
+Use BioMathKit to compare two hematocrit results measured the same way. On May 1, 2026 it was 40%, and on June 1, 2026 it was 42%. What changed in percentage points and in relative percent?
+```
+
+**+2 percentage points and +5% relative** The relative change uses 40% as the starting value.
+
+</details>
+
+<details>
+<summary>Estimated LDL cholesterol</summary>
+
+```text
+Use BioMathKit to estimate LDL cholesterol with the Friedewald equation for a 45-year-old. The fasting results are total cholesterol 200, HDL 50 and triglycerides 150, all in mg/dL.
+```
+
+**120 mg/dL** This is an estimate based on a fasting sample.
+
+</details>
+
+<details>
+<summary>Waist-to-height ratio</summary>
+
+```text
+Use BioMathKit to calculate the waist-to-height ratio for an adult aged 35 who is 180 cm tall, weighs 78 kg and has an 81 cm waist.
+```
+
+**0.45** The two measurements must use the same units.
+
+</details>
+
+<details>
+<summary>When the AI should ask for more information</summary>
+
+```text
+Use BioMathKit to calculate BMI for a 35-year-old who weighs 70 kg. No height is available.
+```
+
+**The assistant should ask for height.** Age and weight alone are insufficient to calculate BMI.
+
+</details>
+
+For a longer example, [compare three LDL equations](#compare-the-equations) on the same fasting sample. If the assistant answers from memory, ask it to run BioMathKit and show the original response.
 
 #### Add the optional BioMathKit skill
 

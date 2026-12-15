@@ -45,7 +45,8 @@ Sources include [nkf-bsa](../references.md#nkf-bsa), [mosteller-1987](../referen
 | `result` | AbsoluteEgfrResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.absolute_ml_min` | number | Yes | Absolute estimate in mL/min. |
 | `result.area_m2` | number | Yes | Estimated body surface area in square metres. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -53,7 +54,7 @@ Sources include [nkf-bsa](../references.md#nkf-bsa), [mosteller-1987](../referen
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -87,9 +88,8 @@ print(calculate("absolute-egfr", include_specialist=True, **inputs))
     "absolute_ml_min": 100.0,
     "area_m2": 2.0
   },
-  "warnings": [
-    "Input must be indexed per 1.73 m². This is a unit transformation, not measured clearance. No dosing advice."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -153,7 +153,8 @@ Sources include [figge](../references.md#figge), [delta-gap](../references.md#de
 | `result.corrected_gap_excess_mmol_l` | number or null | Yes | Adjusted gap minus reference gap, mmol/L. |
 | `result.corrected_delta_gap_mmol_l` | number or null | Yes | Delta gap after albumin adjustment, mmol/L. |
 | `result.corrected_delta_ratio` | number or null | Yes | Delta ratio after albumin adjustment. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -161,7 +162,7 @@ Sources include [figge](../references.md#figge), [delta-gap](../references.md#de
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -208,9 +209,8 @@ print(calculate("acid-base-gaps", include_specialist=True, **inputs))
     "corrected_delta_gap_mmol_l": 7.0,
     "corrected_delta_ratio": 1.875
   },
-  "warnings": [
-    "Use one draw and explicit lab baselines. Potassium excluded. Corrected fields require both albumins. Ratio requires positive deficit and elevated gap. No acid-base diagnosis."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -267,7 +267,8 @@ Sources include [espen-adjusted](../references.md#espen-adjusted), [cdc-adult](.
 | `result` | AdjustedNutritionWeightResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.reference_kg` | number | Yes | Reference body mass at BMI 25 in kg. |
 | `result.adjusted_kg` | number | Yes | Adjusted weight in kg for this nutrition protocol. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -275,7 +276,7 @@ Sources include [espen-adjusted](../references.md#espen-adjusted), [cdc-adult](.
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -309,9 +310,8 @@ print(calculate("adjusted-nutrition-weight", include_specialist=True, **inputs))
     "reference_kg": 100.0,
     "adjusted_kg": 110.0
   },
-  "warnings": [
-    "ESPEN adult obesity management nutrition convention only. Not a personal target, medication weight or dose."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -367,7 +367,8 @@ Sources include [esc-af-2024](../references.md#esc-af-2024).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | Cha2Ds2VaResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.score` | integer | Yes | Unrounded score in the specified method. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -375,7 +376,7 @@ Sources include [esc-af-2024](../references.md#esc-af-2024).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -414,9 +415,8 @@ print(calculate("cha2ds2-va", include_specialist=True, **inputs))
   "result": {
     "score": 4
   },
-  "warnings": [
-    "Confirmed adult AF only. Supply clinician-assessed criteria for the specified edition. A point total alone cannot determine treatment."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_score",
     "references": [
@@ -472,7 +472,8 @@ Sources include [cha2ds2-vasc](../references.md#cha2ds2-vasc), [acc-af-2023](../
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | Cha2Ds2VascResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.score` | integer | Yes | Unrounded score in the specified method. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -480,7 +481,7 @@ Sources include [cha2ds2-vasc](../references.md#cha2ds2-vasc), [acc-af-2023](../
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -521,9 +522,8 @@ print(calculate("cha2ds2-vasc", include_specialist=True, **inputs))
   "result": {
     "score": 5
   },
-  "warnings": [
-    "Confirmed adult AF only. Supply clinician-assessed criteria for the specified edition. A point total alone cannot determine treatment."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_score",
     "references": [
@@ -577,7 +577,8 @@ Sources include [fena](../references.md#fena).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | FenaResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.fena_percent` | number | Yes | Fractional sodium excretion as a percentage. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -585,7 +586,7 @@ Sources include [fena](../references.md#fena).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -620,9 +621,8 @@ print(calculate("fena", include_specialist=True, **inputs))
   "result": {
     "fena_percent": 1.0
   },
-  "warnings": [
-    "Paired serum and urine samples only. Diuretics and chronic kidney disease can affect interpretation. No assessment of kidney injury."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -680,7 +680,8 @@ Sources include [hard-chd](../references.md#hard-chd).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | FraminghamHardChdResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.risk_percent` | number | Yes | Estimated 10-year hard CHD risk in percent. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -688,7 +689,7 @@ Sources include [hard-chd](../references.md#hard-chd).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -733,9 +734,8 @@ print(calculate("framingham-hard-chd", include_specialist=True, **inputs))
   "result": {
     "risk_percent": 18.187182721325996
   },
-  "warnings": [
-    "MI or coronary death only. Original cohort ages 30–79 without CHD, intermittent claudication or diabetes. Population calibration limits apply. No treatment thresholds."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -793,7 +793,8 @@ Sources include [af-criteria](../references.md#af-criteria), [has-bled](../refer
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | HasBledResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.score` | integer | Yes | Unrounded score in the specified method. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -801,7 +802,7 @@ Sources include [af-criteria](../references.md#af-criteria), [has-bled](../refer
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -846,9 +847,8 @@ print(calculate("has-bled", include_specialist=True, **inputs))
   "result": {
     "score": 2
   },
-  "warnings": [
-    "Confirmed adult AF. Renal and liver criteria score separately, as do drugs and alcohol. Do not use alone to determine anticoagulation."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_score",
     "references": [
@@ -900,7 +900,8 @@ Sources include [hillier](../references.md#hillier).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | HillierSodiumResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.estimated_sodium_mmol_l` | number | Yes | Estimated sodium after glucose correction in mmol/L. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -908,7 +909,7 @@ Sources include [hillier](../references.md#hillier).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -937,8 +938,9 @@ print(calculate("hillier-sodium", include_specialist=True, **inputs))
   "result": {
     "estimated_sodium_mmol_l": 136.8
   },
-  "warnings": [
-    "Experimental mean correction for elevated glucose. The relationship is nonlinear at high glucose, especially above 400 mg/dL. No treatment inference."
+  "warnings": [],
+  "notes": [
+    "The sodium estimate uses the average Hillier correction."
   ],
   "evidence": {
     "type": "published_equation",
@@ -991,7 +993,8 @@ Sources include [rautaharju](../references.md#rautaharju).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | QtcRautaharjuResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.rautaharju_ms` | number | Yes | Rate-corrected QT in milliseconds. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -999,7 +1002,7 @@ Sources include [rautaharju](../references.md#rautaharju).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -1027,9 +1030,8 @@ print(calculate("qtc-rautaharju", include_specialist=True, **inputs))
   "result": {
     "rautaharju_ms": 420.0
   },
-  "warnings": [
-    "Adult rate correction only. No risk category or medication guidance."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [

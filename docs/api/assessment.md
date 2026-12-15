@@ -53,7 +53,8 @@ Sources include [dri-tables](../references.md#dri-tables), [dri-assessment](../r
 | `result.mean` | number | Yes | Mean across observed days. |
 | `result.targets` | map of number | Yes | Reference amounts in the same unit per day. |
 | `result.percent_of_reference` | map of number | Yes | Recorded daily mean divided by each reference amount, as a percentage. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -61,7 +62,7 @@ Sources include [dri-tables](../references.md#dri-tables), [dri-assessment](../r
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -109,9 +110,8 @@ print(calculate("nutrient-adequacy", **inputs))
       "RDA": 90.0
     }
   },
-  "warnings": [
-    "Observed intake only. A value below an AI cannot establish inadequacy. EFSA supports adults for magnesium and vitamin D."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -183,7 +183,8 @@ Sources include [dri-tables](../references.md#dri-tables), [dri-assessment](../r
 | `result.scope` | string | Yes | Sources included in the comparison. |
 | `result.ul` | number or null | Yes | Tolerable upper intake level per day, null when unavailable. |
 | `result.above_ul` | boolean or null | Yes | Whether the applicable exposure exceeds the upper level, if established. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -191,7 +192,7 @@ Sources include [dri-tables](../references.md#dri-tables), [dri-assessment](../r
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -240,8 +241,9 @@ print(calculate("supplement-exposure", **inputs))
     "above_ul": true
   },
   "warnings": [
-    "Habitual daily exposure. No UL means no comparison. Use preformed retinol, synthetic folic acid or added niacin where relevant. EFSA magnesium covers added dissociable salts and MgO including water."
+    "The compared intake exceeds the applicable upper limit on at least one day."
   ],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [

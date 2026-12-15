@@ -204,6 +204,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -213,7 +221,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -227,6 +235,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -428,6 +437,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -437,7 +454,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -451,6 +468,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -494,6 +512,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -503,7 +529,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -517,6 +543,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -560,6 +587,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -569,7 +604,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -583,6 +618,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -665,6 +701,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -674,7 +718,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -688,6 +732,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -779,6 +824,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -788,7 +841,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -802,6 +855,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1073,6 +1127,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1082,7 +1144,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1097,6 +1159,7 @@
           "evidence",
           "quality",
           "warnings",
+          "notes",
           "result"
         ],
         "title": "BatchSuccess",
@@ -1168,6 +1231,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1177,7 +1248,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1191,6 +1262,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1273,6 +1345,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1282,7 +1362,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1296,6 +1376,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1363,6 +1444,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1372,7 +1461,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1386,6 +1475,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1460,6 +1550,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1469,7 +1567,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1483,6 +1581,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1526,6 +1625,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1535,7 +1642,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1549,6 +1656,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1658,6 +1766,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1667,7 +1783,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1681,6 +1797,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1724,6 +1841,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1733,7 +1858,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1747,6 +1872,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1802,6 +1928,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1811,7 +1945,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1825,6 +1959,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -2114,6 +2249,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -2123,7 +2266,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -2137,6 +2280,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -2216,6 +2360,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -2225,7 +2377,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -2239,6 +2391,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -2643,6 +2796,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -2652,7 +2813,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -2666,6 +2827,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -2883,6 +3045,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -2892,7 +3062,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -2906,6 +3076,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -2990,6 +3161,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -2999,7 +3178,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -3013,6 +3192,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -3344,6 +3524,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -3353,7 +3541,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -3367,6 +3555,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -3590,6 +3779,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -3599,7 +3796,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -3613,6 +3810,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -3659,6 +3857,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -3668,7 +3874,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -3682,6 +3888,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -3734,6 +3941,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -3743,7 +3958,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -3757,6 +3972,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -3979,6 +4195,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -3988,7 +4212,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4002,6 +4226,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -4076,6 +4301,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -4085,7 +4318,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4099,6 +4332,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -4148,6 +4382,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -4157,7 +4399,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4171,6 +4413,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -4419,6 +4662,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -4428,7 +4679,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4442,6 +4693,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -4485,6 +4737,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -4494,7 +4754,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4508,6 +4768,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -4632,6 +4893,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -4641,7 +4910,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4655,6 +4924,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -4801,6 +5071,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -4810,7 +5088,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4824,6 +5102,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -5225,6 +5504,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -5234,7 +5521,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -5248,6 +5535,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -5297,6 +5585,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -5306,7 +5602,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -5320,6 +5616,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -5373,6 +5670,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -5382,7 +5687,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -5396,6 +5701,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -5538,6 +5844,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -5547,7 +5861,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -5561,6 +5875,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -5767,6 +6082,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -5776,7 +6099,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -5790,6 +6113,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -5939,6 +6263,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -5948,7 +6280,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -5962,6 +6294,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6011,6 +6344,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6020,7 +6361,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6034,6 +6375,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6076,6 +6418,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6085,7 +6435,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6099,6 +6449,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6177,6 +6528,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6186,7 +6545,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6200,6 +6559,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6243,6 +6603,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6252,7 +6620,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6266,6 +6634,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6309,6 +6678,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6318,7 +6695,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6332,6 +6709,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6381,6 +6759,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6390,7 +6776,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6404,6 +6790,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6459,6 +6846,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6468,7 +6863,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6482,6 +6877,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6788,6 +7184,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6797,7 +7201,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6811,6 +7215,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6854,6 +7259,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6863,7 +7276,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6877,6 +7290,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6984,6 +7398,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6993,7 +7415,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7007,6 +7429,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7191,6 +7614,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -7200,7 +7631,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7214,6 +7645,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7284,6 +7716,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -7293,7 +7733,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7307,6 +7747,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7359,6 +7800,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -7368,7 +7817,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7382,6 +7831,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7513,6 +7963,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -7522,7 +7980,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7536,6 +7994,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7591,6 +8050,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -7600,7 +8067,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7614,6 +8081,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7702,6 +8170,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -7711,7 +8187,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7725,6 +8201,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7829,6 +8306,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -7838,7 +8323,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7852,6 +8337,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -8148,6 +8634,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -8157,7 +8651,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -8171,6 +8665,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -8301,6 +8796,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -8310,7 +8813,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -8324,6 +8827,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -8422,6 +8926,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -8431,7 +8943,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -8445,6 +8957,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -8493,6 +9006,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -8502,7 +9023,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -8516,6 +9037,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -8897,6 +9419,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -8906,7 +9436,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -8920,6 +9450,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -9072,6 +9603,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -9081,7 +9620,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -9095,6 +9634,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -9199,6 +9739,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -9208,7 +9756,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -9222,6 +9770,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -9322,6 +9871,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -9331,7 +9888,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -9345,6 +9902,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -9604,6 +10162,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -9613,7 +10179,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -9627,6 +10193,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -9707,6 +10274,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -9716,7 +10291,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -9730,6 +10305,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -9797,6 +10373,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -9806,7 +10390,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -9820,6 +10404,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -9987,6 +10572,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -9996,7 +10589,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -10010,6 +10603,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -10202,6 +10796,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -10211,7 +10813,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -10225,6 +10827,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -10274,6 +10877,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -10283,7 +10894,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -10297,6 +10908,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -10392,6 +11004,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -10401,7 +11021,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -10415,6 +11035,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -10652,6 +11273,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -10661,7 +11290,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -10675,6 +11304,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -10834,6 +11464,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -10843,7 +11481,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -10857,6 +11495,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -10936,6 +11575,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -10945,7 +11592,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -10959,6 +11606,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -11008,6 +11656,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -11017,7 +11673,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -11031,6 +11687,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -11083,6 +11740,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -11092,7 +11757,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -11106,6 +11771,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -11184,6 +11850,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -11193,7 +11867,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -11207,6 +11881,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -11259,6 +11934,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -11268,7 +11951,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -11282,6 +11965,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -11511,6 +12195,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -11520,7 +12212,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -11534,6 +12226,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -11976,6 +12669,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -11985,7 +12686,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -11999,6 +12700,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -12048,6 +12750,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -12057,7 +12767,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -12071,6 +12781,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -12326,6 +13037,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -12335,7 +13054,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -12349,6 +13068,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -12474,6 +13194,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -12483,7 +13211,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -12497,6 +13225,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -12678,6 +13407,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -12687,7 +13424,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -12701,6 +13438,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -13069,6 +13807,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -13078,7 +13824,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -13092,6 +13838,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -13225,6 +13972,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -13234,7 +13989,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -13248,6 +14003,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -13347,6 +14103,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -13356,7 +14120,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -13370,6 +14134,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -13475,6 +14240,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -13484,7 +14257,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -13498,6 +14271,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -13546,7 +14320,7 @@
             "type": "boolean"
           },
           "estimated_inputs": {
-            "description": "Contributions explicitly marked as estimated by the caller.",
+            "description": "Inputs or derived quantities flagged as estimates.",
             "items": {
               "type": "string"
             },
@@ -13656,6 +14430,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -13665,7 +14447,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -13679,6 +14461,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -13923,6 +14706,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -13932,7 +14723,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -13946,6 +14737,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -14291,6 +15083,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -14300,7 +15100,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -14314,6 +15114,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -14402,6 +15203,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -14411,7 +15220,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -14425,6 +15234,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -14485,6 +15295,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -14494,7 +15312,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -14508,6 +15326,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -14604,6 +15423,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -14613,7 +15440,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -14627,6 +15454,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -14752,6 +15580,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -14761,7 +15597,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -14775,6 +15611,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -14872,6 +15709,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -14881,7 +15726,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -14895,6 +15740,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -15155,6 +16001,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -15164,7 +16018,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -15178,6 +16032,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -15277,6 +16132,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -15286,7 +16149,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -15300,6 +16163,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -15481,6 +16345,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -15490,7 +16362,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -15504,6 +16376,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -15598,6 +16471,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -15607,7 +16488,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -15621,6 +16502,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -15697,6 +16579,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -15706,7 +16596,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -15720,6 +16610,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -15805,6 +16696,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -15814,7 +16713,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -15828,6 +16727,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -15928,6 +16828,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -15937,7 +16845,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -15951,6 +16859,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -16202,6 +17111,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -16211,7 +17128,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -16225,6 +17142,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -16318,6 +17236,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -16327,7 +17253,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -16341,6 +17267,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -16543,6 +17470,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -16552,7 +17487,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -16566,6 +17501,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -16767,6 +17703,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -16776,7 +17720,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -16790,6 +17734,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -16894,6 +17839,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -16903,7 +17856,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -16917,6 +17870,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -17184,6 +18138,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -17193,7 +18155,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -17207,6 +18169,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -17382,6 +18345,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -17391,7 +18362,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -17405,6 +18376,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -17487,6 +18459,14 @@
             "title": "Original Method",
             "type": "string"
           },
+          "original_notes": {
+            "description": "Context from the original calculation.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Original Notes",
+            "type": "array"
+          },
           "original_quality": {
             "$ref": "#/components/schemas/Data",
             "description": "Quality record from the original calculation."
@@ -17497,7 +18477,7 @@
             "type": "string"
           },
           "original_warnings": {
-            "description": "Warnings carried forward from the calculation.",
+            "description": "Result-specific warnings from the original calculation.",
             "items": {
               "type": "string"
             },
@@ -17538,6 +18518,7 @@
           "original_method",
           "original_version",
           "original_warnings",
+          "original_notes",
           "original_evidence",
           "original_quality"
         ],
@@ -17607,6 +18588,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -17616,7 +18605,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -17630,6 +18619,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -17862,6 +18852,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -17871,7 +18869,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -17885,6 +18883,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -17928,6 +18927,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -17937,7 +18944,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -17951,6 +18958,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -18006,6 +19014,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -18015,7 +19031,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -18029,6 +19045,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -18213,6 +19230,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -18222,7 +19247,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -18236,6 +19261,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -18356,6 +19382,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -18365,7 +19399,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -18379,6 +19413,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -18444,6 +19479,14 @@
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/components/schemas/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -18453,7 +19496,7 @@
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -18467,6 +19510,7 @@
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -26250,7 +27294,7 @@
     },
     "/v2/calculate/friedewald": {
       "post": {
-        "description": "VLDL-C = TG/5. LDL-C = TC − HDL-C − VLDL-C.\n\nFasting sample, TG below 400 mg/dL. Unreliable at low LDL and high TG. Exclude dysbetalipoproteinemia.\n\nReferences — friedewald-1972",
+        "description": "VLDL-C = TG/5. LDL-C = TC − HDL-C − VLDL-C.\n\nFasting sample, TG below 400 mg/dL. Unreliable at low LDL and high TG. Exclude dysbetalipoproteinemia.\n\nReferences — friedewald-1972, friedewald-accuracy",
         "operationId": "friedewald",
         "requestBody": {
           "content": {
@@ -28936,7 +29980,7 @@
     },
     "/v2/calculate/lipid-panel": {
       "post": {
-        "description": "Non-HDL = TC − HDL. Martin–Hopkins uses TG / stratum factor. Sampson uses the NIH quadratic regression. All concentrations in mg/dL.\n\nSelect LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories.\n\nReferences — acc-lipids-2026, sampson-2020, martin-2013, friedewald-1972, lipid-ratios",
+        "description": "Non-HDL = TC − HDL. Martin–Hopkins uses TG / stratum factor. Sampson uses the NIH quadratic regression. All concentrations in mg/dL.\n\nSelect LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories.\n\nReferences — acc-lipids-2026, sampson-2020, martin-2013, friedewald-1972, friedewald-accuracy, lipid-ratios",
         "operationId": "lipid_panel",
         "requestBody": {
           "content": {

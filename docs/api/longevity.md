@@ -40,7 +40,8 @@ Sources include [searle-2008](../references.md#searle-2008).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | FrailtyIndexResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.index` | number | Yes | Mean deficit score on a 0 to 1 scale. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -48,7 +49,7 @@ Sources include [searle-2008](../references.md#searle-2008).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -137,9 +138,8 @@ print(calculate("frailty-index", **inputs))
   "result": {
     "index": 0.2
   },
-  "warnings": [
-    "Use a validated multidomain deficit set with at least 30 observed items. No universal categories."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_score",
     "references": [
@@ -195,7 +195,8 @@ Sources include [klemera-2006](../references.md#klemera-2006).
 | `result` | KdmResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.kdm_years` | number | Yes | Klemera–Doubal age estimate in years. |
 | `result.difference_years` | number | Yes | Estimated age minus chronological age in years. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -203,7 +204,7 @@ Sources include [klemera-2006](../references.md#klemera-2006).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -245,9 +246,8 @@ print(calculate("kdm", **inputs))
     "kdm_years": 55.0,
     "difference_years": 5.0
   },
-  "warnings": [
-    "Requires externally fitted cohort parameters in matching units. No default calibration."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -306,7 +306,8 @@ Sources include [liu-2018](../references.md#liu-2018), [phenoage-coefficients](.
 | `result` | PhenoageResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.phenoage_years` | number | Yes | Blood chemistry phenotypic age estimate in years. |
 | `result.difference_years` | number | Yes | Estimated age minus chronological age in years. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -314,7 +315,7 @@ Sources include [liu-2018](../references.md#liu-2018), [phenoage-coefficients](.
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -360,9 +361,8 @@ print(calculate("phenoage", **inputs))
     "phenoage_years": 42.63435618259908,
     "difference_years": -7.365643817400922
   },
-  "warnings": [
-    "Blood chemistry estimate, distinct from DNA methylation. CRP in mg/dL. The difference is arithmetic, not a residual."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [

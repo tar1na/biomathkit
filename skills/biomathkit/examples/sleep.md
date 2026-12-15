@@ -46,9 +46,8 @@ For the CLI, send only the object at `arguments.inputs` to `biomathkit calculate
     "wake_sd_hours": 0.16669312048410595,
     "midpoint_sd_hours": 0.1666931204841157
   },
-  "warnings": [
-    "One main sleep interval per night in chronological order. Duration spans onset to wake. Opposing clock times with no resultant direction return null."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [

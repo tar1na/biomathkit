@@ -46,7 +46,8 @@ Sources include [ada-risk](../references.md#ada-risk).
 | `result` | AdaRiskResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.points` | integer | Yes | Total screening score. |
 | `result.increased_risk` | boolean | Yes | Whether the screening score reaches the instrument threshold. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -54,7 +55,7 @@ Sources include [ada-risk](../references.md#ada-risk).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -94,9 +95,8 @@ print(calculate("ada-risk", **inputs))
     "points": 5,
     "increased_risk": true
   },
-  "warnings": [
-    "Adults without diagnosed diabetes. Supply weight points from the ADA chart. Screening only. The original Bang model excluded gestational diabetes."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_score",
     "references": [
@@ -147,7 +147,8 @@ Sources include [adag-2008](../references.md#adag-2008).
 | `result` | EstimatedAverageGlucoseResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.mg_dl` | number | Yes | Estimated average glucose in mg/dL. |
 | `result.mmol_l` | number | Yes | Estimated average glucose in mmol/L. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -155,7 +156,7 @@ Sources include [adag-2008](../references.md#adag-2008).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -184,9 +185,8 @@ print(calculate("estimated-average-glucose", **inputs))
     "mg_dl": 125.49999999999999,
     "mmol_l": 6.950000000000001
   },
-  "warnings": [
-    "Adult ADAG estimate. Altered erythrocyte turnover may invalidate it."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -245,7 +245,8 @@ Sources include [findrisc-form](../references.md#findrisc-form), [findrisc-guida
 | `result` | FindriscResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.points` | integer | Yes | Total screening score. |
 | `result.band` | string | Yes | FINDRISC screening band. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -253,7 +254,7 @@ Sources include [findrisc-form](../references.md#findrisc-form), [findrisc-guida
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -299,9 +300,8 @@ print(calculate("findrisc", **inputs))
     "points": 3,
     "band": "low"
   },
-  "warnings": [
-    "Eight-item screening score for adults without diagnosed diabetes. The original 2003 study evaluated a different version. No individual probability is inferred."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_score",
     "references": [
@@ -335,7 +335,7 @@ Fasting sample, TG below 400 mg/dL. Unreliable at low LDL and high TG. Exclude d
 
 
 
-Sources include [friedewald-1972](../references.md#friedewald-1972).
+Sources include [friedewald-1972](../references.md#friedewald-1972), [friedewald-accuracy](../references.md#friedewald-accuracy).
 
 ### Inputs
 
@@ -357,7 +357,8 @@ Sources include [friedewald-1972](../references.md#friedewald-1972).
 | `result.ldl_mg_dl` | number | Yes | LDL cholesterol in mg/dL. A lipid panel returns null without an equation. |
 | `result.vldl_mg_dl` | number | Yes | Estimated VLDL cholesterol in mg/dL, when calculated. |
 | `result.non_hdl_mg_dl` | number | Yes | Total minus HDL cholesterol in mg/dL, if both were supplied. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -365,7 +366,7 @@ Sources include [friedewald-1972](../references.md#friedewald-1972).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -400,13 +401,13 @@ print(calculate("friedewald", **inputs))
     "vldl_mg_dl": 30.0,
     "non_hdl_mg_dl": 150.0
   },
-  "warnings": [
-    "Fasting sample, TG below 400 mg/dL. Unreliable at low LDL and high TG. Exclude dysbetalipoproteinemia."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
-      "friedewald-1972"
+      "friedewald-1972",
+      "friedewald-accuracy"
     ],
     "datasets": {}
   },
@@ -455,7 +456,8 @@ Sources include [matthews-1985](../references.md#matthews-1985).
 | `result.ir` | number | Yes | Fasting HOMA1 insulin resistance index. |
 | `result.sensitivity_percent` | number | Yes | HOMA1 sensitivity as a percentage. |
 | `result.beta_percent` | number or null | Yes | HOMA1 beta-cell function percentage, null when glucose is at most 63 mg/dL. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -463,7 +465,7 @@ Sources include [matthews-1985](../references.md#matthews-1985).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -496,9 +498,8 @@ print(calculate("homa1", **inputs))
     "sensitivity_percent": 45.0,
     "beta_percent": 133.33333333333334
   },
-  "warnings": [
-    "Fasting steady state only. HOMA1 approximation. Beta unavailable at glucose ≤63 mg/dL."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -530,7 +531,7 @@ Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friede
 
 TC must cover HDL. Omit equation to skip estimation. For LDL include triglycerides and the chosen equation. Invalid estimates are rejected.
 
-Sources include [acc-lipids-2026](../references.md#acc-lipids-2026), [sampson-2020](../references.md#sampson-2020), [martin-2013](../references.md#martin-2013), [friedewald-1972](../references.md#friedewald-1972), [lipid-ratios](../references.md#lipid-ratios).
+Sources include [acc-lipids-2026](../references.md#acc-lipids-2026), [sampson-2020](../references.md#sampson-2020), [martin-2013](../references.md#martin-2013), [friedewald-1972](../references.md#friedewald-1972), [friedewald-accuracy](../references.md#friedewald-accuracy), [lipid-ratios](../references.md#lipid-ratios).
 
 ### Inputs
 
@@ -556,7 +557,8 @@ Sources include [acc-lipids-2026](../references.md#acc-lipids-2026), [sampson-20
 | `result.equation` | string or null | Yes | Selected equation. Omit for a lipid panel without an LDL estimate. |
 | `result.martin_factor` | number or null | Yes | TG to VLDL-C factor from the selected stratum, only for Martin–Hopkins. |
 | `result.ratios` | map of number | Yes | Ratios to HDL computed from the available concentrations in mg/dL. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -564,7 +566,7 @@ Sources include [acc-lipids-2026](../references.md#acc-lipids-2026), [sampson-20
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Worked comparison
 
@@ -614,9 +616,8 @@ print(calculate("lipid-panel", **inputs))
       "tg_hdl": 7.5
     }
   },
-  "warnings": [
-    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -624,6 +625,7 @@ print(calculate("lipid-panel", **inputs))
       "sampson-2020",
       "martin-2013",
       "friedewald-1972",
+      "friedewald-accuracy",
       "lipid-ratios"
     ],
     "datasets": {}
@@ -678,9 +680,8 @@ print(calculate("lipid-panel", **inputs))
       "tg_hdl": 7.5
     }
   },
-  "warnings": [
-    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -688,6 +689,7 @@ print(calculate("lipid-panel", **inputs))
       "sampson-2020",
       "martin-2013",
       "friedewald-1972",
+      "friedewald-accuracy",
       "lipid-ratios"
     ],
     "datasets": {}
@@ -742,9 +744,8 @@ print(calculate("lipid-panel", **inputs))
       "tg_hdl": 7.5
     }
   },
-  "warnings": [
-    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -752,6 +753,7 @@ print(calculate("lipid-panel", **inputs))
       "sampson-2020",
       "martin-2013",
       "friedewald-1972",
+      "friedewald-accuracy",
       "lipid-ratios"
     ],
     "datasets": {}
@@ -803,9 +805,8 @@ print(calculate("lipid-panel", **inputs))
       "tg_hdl": 7.5
     }
   },
-  "warnings": [
-    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -813,6 +814,7 @@ print(calculate("lipid-panel", **inputs))
       "sampson-2020",
       "martin-2013",
       "friedewald-1972",
+      "friedewald-accuracy",
       "lipid-ratios"
     ],
     "datasets": {}
@@ -862,7 +864,8 @@ Sources include [lipid-ratios](../references.md#lipid-ratios), [acc-lipids-2026]
 | `result` | LipidRatiosResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.non_hdl_mg_dl` | number or null | Yes | Total minus HDL cholesterol in mg/dL, if both were supplied. |
 | `result.ratios` | map of number | Yes | Ratios to HDL computed from the available concentrations in mg/dL. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -870,7 +873,7 @@ Sources include [lipid-ratios](../references.md#lipid-ratios), [acc-lipids-2026]
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -901,9 +904,8 @@ print(calculate("lipid-ratios", **inputs))
       "tc_hdl": 4.0
     }
   },
-  "warnings": [
-    "TG/HDL depends on concentration units. Use mg/dL."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -966,7 +968,8 @@ Sources include [metabolic-2009](../references.md#metabolic-2009).
 | `result` | MetabolicCriteriaResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.criteria_met` | integer | Yes | Number of criteria met out of five. |
 | `result.criteria` | map of boolean | Yes | Flags for individual metabolic criteria. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -974,7 +977,7 @@ Sources include [metabolic-2009](../references.md#metabolic-2009).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -1032,9 +1035,8 @@ print(calculate("metabolic-criteria", **inputs))
       "glucose": false
     }
   },
-  "warnings": [
-    "Provide the population- and sex-specific waist threshold from your guideline. Criteria count only."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -1085,7 +1087,8 @@ Sources include [katz-2000](../references.md#katz-2000).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | QuickiResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.quicki` | number | Yes | Quantitative insulin sensitivity check index. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -1093,7 +1096,7 @@ Sources include [katz-2000](../references.md#katz-2000).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -1124,9 +1127,8 @@ print(calculate("quicki", **inputs))
   "result": {
     "quicki": 0.3333333333333333
   },
-  "warnings": [
-    "Use µIU/mL and mg/dL."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [

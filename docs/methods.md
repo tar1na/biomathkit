@@ -93,6 +93,10 @@ Use the original instruments for collection and eligibility. BioMathKit accepts 
 - [ADA](api/metabolism.md#ada-risk) uses the caller’s points from the ADA weight chart. Family history here covers parents and siblings. The current ADA test adds prior gestational diabetes to the older Bang model.
 - [FINDRISC](api/metabolism.md#findrisc) uses the eight-item version by Jaakko Tuomilehto and Jaana Lindström. Select `first_degree` for a parent, sibling or child with diabetes. In their absence, `extended` covers grandparents, aunts, uncles and first cousins. The two groups never stack. This version can reach 26 points. The 2003 development paper describes an earlier score.
 
+## Result-specific cautions
+
+Both the standalone Friedewald calculation and the lipid panel flag possible underestimation when the Friedewald LDL-C estimate is below 70 mg/dL and triglycerides are at least 150 mg/dL. [Martin et al.](https://pubmed.ncbi.nlm.nih.gov/23524048/) reported this pattern in adults. The warning leaves the numerical estimate unchanged. The method’s fasting requirement and triglyceride ceiling still apply.
+
 ## Verification record
 
 Each of the 114 contracts has a synthetic fixture with at least one asserted reference outcome in [the example set](../examples/cases.py). Transport tests compare whole responses against the Python implementation. These tests establish parity, not independent evidence for every output.

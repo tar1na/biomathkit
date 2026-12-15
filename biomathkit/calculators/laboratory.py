@@ -69,6 +69,34 @@ class Normalized(Contract):
     note: str
 
 
+_CONVERSION_ISSUES = {
+    "missing_unit": "The original unit is missing. Confirm it before converting.",
+    "wrong_specimen": "The specimen does not match the selected analyte.",
+    "assay_dependent": "There is no universal mass-to-particle conversion for Lp(a).",
+    "unknown_analyte": "No conversion is available for this analyte.",
+    "incompatible_unit": "The source or target unit is unsupported for this analyte.",
+    "outside_scale": "The converted value or reference interval falls outside the supported scale.",
+}
+
+
+def observation_messages(rows: list[Normalized]) -> Data:
+    """Summarize conversion outcomes without copying input values or identifiers."""
+    warnings = []
+    notes = []
+    for row in rows:
+        if row.issue:
+            warnings.append(_CONVERSION_ISSUES[row.issue])
+        elif row.note:
+            notes.append(row.note)
+        if row.comparator in ("missing", "not_detected"):
+            warnings.append("A result is missing or not detected. Do not treat it as zero.")
+        elif row.comparator != "=":
+            warnings.append(
+                "Keep the inequality. The reported value is a bound, not an exact measurement."
+            )
+    return {"_warnings": warnings, "_notes": notes}
+
+
 def normalize(row: LabValue, target: str) -> Normalized:
     rule = LABS.get(row.key)
     base: Data = dict(
@@ -115,6 +143,7 @@ def lab_conversion(x: Conversion) -> Data:
     row = LabValue.model_validate(x.model_dump(exclude={"target"}))
     result = normalize(row, x.target)
     return dict(
+        **observation_messages([result]),
         observation=result,
         convertible=result.issue is None,
         _missing=[x.analyte] if result.issue or result.value is None else [],
@@ -226,7 +255,8 @@ def panel(x: Panel) -> Data:
         normalize(m, mapping.get(m.key, ("", "si" if mapping else x.target))[1]) for m in x.measurements
     ]
     issues = [f"{i}:{r.issue}" for i, r in enumerate(rows) if r.issue]
-    issues.extend(audit(x.measurements))
+    checks = audit(x.measurements)
+    issues.extend(checks)
     missing = [f"{i}:{r.original.key}" for i, r in enumerate(rows) if r.value is None]
     prepared: Data | None = None
     if mapping:
@@ -261,7 +291,17 @@ def panel(x: Panel) -> Data:
                 prepared = args
             except (ArithmeticError, ValueError):
                 issues.append("outside_method_domain")
+    messages = observation_messages(rows)
+    if checks:
+        messages["_warnings"].append(
+            "Panel consistency checks failed. Review result.issues before combining measurements."
+        )
+    if mapping and prepared is None:
+        messages["_warnings"].append(
+            "No calculator inputs were prepared. Check result.issues and quality.missing_inputs."
+        )
     return dict(
+        **messages,
         observations=rows,
         issues=issues,
         issue_count=len(issues),

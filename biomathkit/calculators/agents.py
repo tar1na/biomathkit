@@ -9,7 +9,7 @@ from pydantic import Field
 from ..core import Contract, Data, Nonnegative, require
 from ..lab_units import LAB_REFS, canonical
 from ..registry import catalog, dispatch, register
-from .laboratory import ALL, Label, LabValue, Normalized, normalize
+from .laboratory import ALL, Label, LabValue, Normalized, normalize, observation_messages
 
 
 class Gestation(Contract):
@@ -126,6 +126,7 @@ def lookup(result: Data, path: str) -> tuple[int | float | None, str | None, str
     original_method=str,
     original_version=str,
     original_warnings=list[str],
+    original_notes=list[str],
     original_evidence=Data,
     original_quality=Data,
 )
@@ -193,6 +194,18 @@ def verify(x: Claim, *, include_specialist: bool = False) -> Data:
         reason = "date_mismatch"
     elif display != reported:
         reason = "missing_value_mismatch" if diff is None else "numeric_mismatch"
+    warnings = list(answer["warnings"])
+    if reason != "match":
+        warnings.append(
+            {
+                "unverified_unit": "The reported unit could not be verified.",
+                "unit_mismatch": "The reported unit differs from the calculated unit.",
+                "comparator_mismatch": "The reported qualifier differs from the original result.",
+                "date_mismatch": "The reported date differs from the calculated date.",
+                "missing_value_mismatch": "The reported and calculated values differ in availability.",
+                "numeric_mismatch": "The reported number differs from the recalculated result.",
+            }[reason]
+        )
     return dict(
         matches=reason == "match",
         resolved_field=path,
@@ -207,6 +220,10 @@ def verify(x: Claim, *, include_specialist: bool = False) -> Data:
         original_method=answer["method"],
         original_version=answer["method_version"],
         original_warnings=answer["warnings"],
+        original_notes=answer["notes"],
+        _warnings=warnings,
+        _notes=answer["notes"],
+        _estimated=answer["quality"]["estimated_inputs"],
         original_evidence=answer["evidence"],
         original_quality=answer["quality"],
         _missing=answer["quality"]["missing_inputs"],
@@ -299,6 +316,7 @@ def fhir(x: Import) -> Data:
     )
     normalized = normalize(row, x.target)
     return dict(
+        **observation_messages([normalized]),
         normalized=normalized,
         original_code=code,
         convertible=normalized.issue is None,

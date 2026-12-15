@@ -15,7 +15,8 @@ def test_replay():
     assert r["expected"] == 7 and r["absolute_difference"] == 0.1 and r["reason"] == "numeric_mismatch"
     assert (
         r["original_version"]
-        and r["original_warnings"]
+        and r["original_warnings"] == []
+        and r["original_notes"] == []
         and "martin-2013" in r["original_evidence"]["references"]
     )
     assert replay(reported_unit="1", reported_value=7)["matches"]

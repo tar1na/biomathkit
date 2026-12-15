@@ -64,8 +64,9 @@ For the CLI, send only the object at `arguments.inputs` to `biomathkit calculate
     "weight_g": 200.0
   },
   "warnings": [
-    "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
+    "Some nutrient contributions are unknown. Treat known amounts as subtotals and check coverage."
   ],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [

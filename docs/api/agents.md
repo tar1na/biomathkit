@@ -87,7 +87,8 @@ Sources include [fhir-r4](../references.md#fhir-r4), [loinc-license](../referenc
 | `result.original_code.code` | string | Yes | LOINC identifier in the source message. pattern `^[0-9]{1,8}-[0-9]$` |
 | `result.original_code.display` | string or null | No | Original coding display if supplied. default `null` |
 | `result.convertible` | boolean | Yes | Whether the requested mapping was supported. A value may still be missing. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -95,7 +96,7 @@ Sources include [fhir-r4](../references.md#fhir-r4), [loinc-license](../referenc
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -182,9 +183,8 @@ print(calculate("fhir-observation", **inputs))
     },
     "convertible": true
   },
-  "warnings": [
-    "Use a verified local binding for the LOINC identifier, analyte, specimen and source UCUM code. No terminology lookup. Original coding describes only the original quantity."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -263,10 +263,12 @@ Sources include [decimal-rounding](../references.md#decimal-rounding), [ucum](..
 | `result.reason` | string | Yes | Structured reason for the comparison outcome. |
 | `result.original_method` | string | Yes | Recomputed method ID. |
 | `result.original_version` | string | Yes | Revision of the recomputed method. |
-| `result.original_warnings` | array of string | Yes | Warnings carried forward from the calculation. |
+| `result.original_warnings` | array of string | Yes | Result-specific warnings from the original calculation. |
+| `result.original_notes` | array of string | Yes | Context from the original calculation. |
 | `result.original_evidence` | Data | Yes | Evidence accompanying the recomputed result. |
 | `result.original_quality` | Data | Yes | Quality record from the original calculation. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -274,7 +276,7 @@ Sources include [decimal-rounding](../references.md#decimal-rounding), [ucum](..
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -327,9 +329,8 @@ print(calculate("verify-answer", **inputs))
     "reason": "numeric_mismatch",
     "original_method": "lipid-panel",
     "original_version": "1.0.0",
-    "original_warnings": [
-      "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-    ],
+    "original_warnings": [],
+    "original_notes": [],
     "original_evidence": {
       "type": "published_equation",
       "references": [
@@ -337,6 +338,7 @@ print(calculate("verify-answer", **inputs))
         "sampson-2020",
         "martin-2013",
         "friedewald-1972",
+        "friedewald-accuracy",
         "lipid-ratios"
       ],
       "datasets": {}
@@ -348,8 +350,9 @@ print(calculate("verify-answer", **inputs))
     }
   },
   "warnings": [
-    "Checks reporting against the same equation only. Review original inputs, source warnings and unit_checked. Optimization and recursive verification are excluded."
+    "The reported number differs from the recalculated result."
   ],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [

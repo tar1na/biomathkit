@@ -47,7 +47,8 @@ Sources include [ucum](../references.md#ucum).
 | `result.known_mg_day` | number | Yes | Sum of supplied masses in mg/day. |
 | `result.mg_day` | number or null | Yes | Total mass per day in milligrams. |
 | `result.mg_kg_day` | number or null | Yes | Daily milligrams per kilogram body weight. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -55,7 +56,7 @@ Sources include [ucum](../references.md#ucum).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -103,9 +104,8 @@ print(calculate("daily-intake", **inputs))
     "mg_day": 320.0,
     "mg_kg_day": 4.0
   },
-  "warnings": [
-    "Use one chemical form and mass basis. A missing amount makes both totals unknown. No dosing recommendations."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -160,7 +160,8 @@ Sources include [ciaaw](../references.md#ciaaw), [pubchem-mgo](../references.md#
 | `result.elemental_mg` | number | Yes | Elemental mass in milligrams. |
 | `result.elemental_mmol` | number | Yes | Element amount in millimoles. |
 | `result.elemental_meq` | number | Yes | Milliequivalents for the specified ionic charge. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -168,7 +169,7 @@ Sources include [ciaaw](../references.md#ciaaw), [pubchem-mgo](../references.md#
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -203,9 +204,8 @@ print(calculate("mineral-equivalents", **inputs))
     "elemental_mmol": 10.0,
     "elemental_meq": 20.0
   },
-  "warnings": [
-    "Pure compounds in the stated hydration state. Supply the actual label basis. Stoichiometric equivalents do not estimate absorption or dosing."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [

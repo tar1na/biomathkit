@@ -42,7 +42,8 @@ Sources include [abi-2012](../references.md#abi-2012).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | AnkleBrachialIndexResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.ratio` | number | Yes | Ankle-to-brachial pressure ratio. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -50,7 +51,7 @@ Sources include [abi-2012](../references.md#abi-2012).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -83,9 +84,8 @@ print(calculate("ankle-brachial-index", **inputs))
   "result": {
     "ratio": 0.9
   },
-  "warnings": [
-    "Calculate each leg separately. Requires compressible arteries."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -136,7 +136,8 @@ Sources include [ase-2017](../references.md#ase-2017).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | AorticValveAreaResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.area_cm2` | number | Yes | Estimated valve area in square centimetres. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -144,7 +145,7 @@ Sources include [ase-2017](../references.md#ase-2017).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -173,9 +174,8 @@ print(calculate("aortic-valve-area", **inputs))
   "result": {
     "area_cm2": 1.5707963267948966
   },
-  "warnings": [
-    "Assumes a circular LVOT and valid Doppler measurements."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -229,7 +229,8 @@ Sources include [aap-2017](../references.md#aap-2017), [aha-2025](../references.
 | `result` | BloodPressureResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.category` | string | Yes | Classification in the cited method’s population. |
 | `result.guideline` | string | Yes | Identifier of the classification guideline used. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -237,7 +238,7 @@ Sources include [aap-2017](../references.md#aap-2017), [aha-2025](../references.
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -273,9 +274,8 @@ print(calculate("blood-pressure", **inputs))
     "category": "stage_1",
     "guideline": "aap-2017"
   },
-  "warnings": [
-    "Single reading only. Ages 1–12 require a local aap.json, sex and a published height percentile column."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -335,7 +335,8 @@ Sources include [framingham-2008](../references.md#framingham-2008).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | FraminghamCvdResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.ten_year_percent` | number | Yes | Estimated probability of a first general cardiovascular event over ten years, in percent. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -343,7 +344,7 @@ Sources include [framingham-2008](../references.md#framingham-2008).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -386,9 +387,8 @@ print(calculate("framingham-cvd", **inputs))
   "result": {
     "ten_year_percent": 7.236996133462398
   },
-  "warnings": [
-    "Primary prevention in the original age band. General CVD outcome, calibration varies by population."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -439,7 +439,8 @@ Sources include [hrv-1996](../references.md#hrv-1996), [pnn50](../references.md#
 | `result.rmssd_ms` | number | Yes | Root mean square of successive differences in milliseconds. |
 | `result.sdnn_ms` | number | Yes | Sample standard deviation of NN intervals in milliseconds. |
 | `result.pnn50_percent` | number | Yes | Percentage of adjacent intervals differing by more than 50 ms. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -447,7 +448,7 @@ Sources include [hrv-1996](../references.md#hrv-1996), [pnn50](../references.md#
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -480,9 +481,8 @@ print(calculate("heart-rate-variability", **inputs))
     "sdnn_ms": 76.37626158259734,
     "pnn50_percent": 50.0
   },
-  "warnings": [
-    "Use artifact-corrected normal-to-normal intervals of comparable recording duration."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -536,7 +536,8 @@ Sources include [qtc-comparison](../references.md#qtc-comparison).
 | `result.fridericia_ms` | number | Yes | Fridericia corrected QT interval in milliseconds. |
 | `result.framingham_ms` | number | Yes | Framingham corrected QT interval in milliseconds. |
 | `result.hodges_ms` | number | Yes | Hodges corrected QT interval in milliseconds. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -544,7 +545,7 @@ Sources include [qtc-comparison](../references.md#qtc-comparison).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -575,9 +576,8 @@ print(calculate("qtc", **inputs))
     "framingham_ms": 410.0,
     "hodges_ms": 410.0
   },
-  "warnings": [
-    "Rate corrections only. No risk interpretation."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -631,7 +631,8 @@ Sources include [enright-1998](../references.md#enright-1998).
 | `result` | SixMinuteWalkResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.predicted_m` | number | Yes | Predicted distance in metres. |
 | `result.percent_predicted` | number | Yes | Observed distance as a percentage of predicted distance. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -639,7 +640,7 @@ Sources include [enright-1998](../references.md#enright-1998).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -675,9 +676,8 @@ print(calculate("six-minute-walk", **inputs))
     "predicted_m": 660.0400000000002,
     "percent_predicted": 90.90358160111506
   },
-  "warnings": [
-    "Healthy reference sample aged 40–80."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -743,7 +743,8 @@ Sources include [tanaka-2001](../references.md#tanaka-2001), [karvonen](../refer
 | `result.zones[].upper_percent` | number | Yes | Upper intensity boundary in percent. ≥ `0`, ≤ `100` |
 | `result.zones[].lower_bpm` | number | Yes | Lower heart rate boundary in beats/min. |
 | `result.zones[].upper_bpm` | number | Yes | Upper heart rate boundary in beats/min. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -751,7 +752,7 @@ Sources include [tanaka-2001](../references.md#tanaka-2001), [karvonen](../refer
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Predicted maximum and reserve
 
@@ -813,9 +814,8 @@ print(calculate("target-heart-rate", **inputs))
       }
     ]
   },
-  "warnings": [
-    "Adult estimates. Percent of reserve and percent of maximum are different intensity scales. The caller chooses percentages."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -882,9 +882,8 @@ print(calculate("target-heart-rate", **inputs))
       }
     ]
   },
-  "warnings": [
-    "Adult estimates. Percent of reserve and percent of maximum are different intensity scales. The caller chooses percentages."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [

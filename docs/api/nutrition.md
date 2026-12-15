@@ -50,7 +50,8 @@ Sources include [dri-tables](../references.md#dri-tables), [atwater](../referenc
 | `result.amdr_percent` | map of array of number | Yes | Acceptable macronutrient distribution ranges as percentages of energy. |
 | `result.amdr_grams_day` | map of array of number or null | Yes | Independent daily gram ranges when energy is supplied from age one. |
 | `result.who_fat_limits_grams_day` | map of number or null | Yes | Saturated and trans fat limits in g/day when energy is supplied from age two. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -58,7 +59,7 @@ Sources include [dri-tables](../references.md#dri-tables), [atwater](../referenc
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example with nutrient values omitted
 
@@ -136,9 +137,8 @@ print(calculate("dietary-reference", **inputs))
       "trans_fat": 2.2222222222222223
     }
   },
-  "warnings": [
-    "Requires a local dri.json for US/Canada reference values. Optional energy_kcal yields gram ranges from age one and separate WHO fat limits from age two. ND omitted. Check nutrient forms and UL exceptions."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "reference_lookup",
     "references": [
@@ -192,7 +192,8 @@ Sources include [who-sugars-2015](../references.md#who-sugars-2015), [atwater](.
 | `result` | FreeSugarsResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.ten_percent_g` | number | Yes | Free sugar equivalent of 10% of energy, in grams. |
 | `result.five_percent_g` | number | Yes | Free sugar equivalent of 5% of energy, in grams. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -200,7 +201,7 @@ Sources include [who-sugars-2015](../references.md#who-sugars-2015), [atwater](.
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -228,9 +229,8 @@ print(calculate("free-sugars", **inputs))
     "ten_percent_g": 50.0,
     "five_percent_g": 25.0
   },
-  "warnings": [
-    "Thresholds for free sugars. The lower threshold is conditional."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -285,7 +285,8 @@ Sources include [atwater](../references.md#atwater).
 | `result.carbohydrate_g` | number | Yes | Carbohydrate mass in grams. |
 | `result.protein_g` | number | Yes | Protein mass in grams. |
 | `result.fat_g` | number | Yes | Fat mass in grams. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -293,7 +294,7 @@ Sources include [atwater](../references.md#atwater).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -328,9 +329,8 @@ print(calculate("macronutrients", **inputs))
     "protein_g": 100.0,
     "fat_g": 66.66666666666667
   },
-  "warnings": [
-    "Caller-selected split. Excludes alcohol, polyols and special fiber factors."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -381,7 +381,8 @@ Sources include [atwater](../references.md#atwater).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | MealEnergyResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.energy_kcal` | number | Yes | Energy in kcal for the meal or daily reference calculation. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -389,7 +390,7 @@ Sources include [atwater](../references.md#atwater).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -418,9 +419,8 @@ print(calculate("meal-energy", **inputs))
   "result": {
     "energy_kcal": 210.0
   },
-  "warnings": [
-    "Excludes alcohol, polyols and special fiber factors."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [

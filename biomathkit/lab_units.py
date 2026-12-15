@@ -137,7 +137,11 @@ class Scale:
 def scale(name: str, unit: str, target: str) -> Scale | str:
     rule = LABS.get(name)
     if not rule:
-        return "assay_dependent" if name in {"lpa", "lp(a)"} else "unknown_analyte"
+        return (
+            "assay_dependent"
+            if name in {"lpa", "lp(a)", "lipoprotein_a", "lipoprotein(a)"}
+            else "unknown_analyte"
+        )
     src = canonical(unit)
     dest = {"si": rule.si, "conventional": rule.conventional}.get(target, canonical(target))
     if {src, dest} - {rule.si, rule.conventional}:

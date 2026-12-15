@@ -134,6 +134,12 @@ def hillier(x: Sodium) -> Data:
     return dict(
         estimated_sodium_mmol_l=x.sodium_mmol_l + 2.4 * (x.glucose_mg_dl - 100) / 100,
         _estimated=["estimated_sodium_mmol_l"],
+        _warnings=[
+            "Above 400 mg/dL glucose the relationship can be nonlinear. The fixed correction may be less reliable."
+        ]
+        if x.glucose_mg_dl > 400
+        else [],
+        _notes=["The sodium estimate uses the average Hillier correction."],
     )
 
 

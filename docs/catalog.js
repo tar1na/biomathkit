@@ -303,7 +303,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -349,6 +349,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -358,7 +366,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -372,6 +380,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -398,6 +407,7 @@ const catalog = {
             },
             "method": "ada-seven-item",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -407,9 +417,7 @@ const catalog = {
               "increased_risk": true,
               "points": 5
             },
-            "warnings": [
-              "Adults without diagnosed diabetes. Supply weight points from the ADA chart. Screening only. The original Bang model excluded gestational diabetes."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -533,7 +541,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -579,6 +587,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -588,7 +604,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -602,6 +618,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -628,6 +645,7 @@ const catalog = {
             },
             "method": "sodium-only",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -636,9 +654,7 @@ const catalog = {
             "result": {
               "gap_mmol_l": 11.0
             },
-            "warnings": [
-              "Same serum draw, excludes potassium. No albumin correction or interpretation."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -770,7 +786,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -816,6 +832,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -825,7 +849,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -839,6 +863,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -865,6 +890,7 @@ const catalog = {
             },
             "method": "aha-abi",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -873,9 +899,7 @@ const catalog = {
             "result": {
               "ratio": 0.9
             },
-            "warnings": [
-              "Calculate each leg separately. Requires compressible arteries."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -999,7 +1023,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -1045,6 +1069,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1054,7 +1086,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1068,6 +1100,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1094,6 +1127,7 @@ const catalog = {
             },
             "method": "continuity",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -1102,9 +1136,7 @@ const catalog = {
             "result": {
               "area_cm2": 1.5707963267948966
             },
-            "warnings": [
-              "Assumes a circular LVOT and valid Doppler measurements."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -1220,7 +1252,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -1266,6 +1298,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1275,7 +1315,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1289,6 +1329,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1315,6 +1356,7 @@ const catalog = {
             },
             "method": "apo-b-a1",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -1323,9 +1365,7 @@ const catalog = {
             "result": {
               "ratio": 0.5
             },
-            "warnings": [
-              "Descriptive ratio only. No risk threshold or probability."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -1460,7 +1500,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -1506,6 +1546,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1515,7 +1563,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1529,6 +1577,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1555,6 +1604,7 @@ const catalog = {
             },
             "method": "ast-platelet-ratio",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -1563,9 +1613,7 @@ const catalog = {
             "result": {
               "score": 0.5
             },
-            "warnings": [
-              "Adults with chronic HCV. Use the reporting laboratory's AST upper limit. No fibrosis classification."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -1736,7 +1784,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -1782,6 +1830,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -1791,7 +1847,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -1805,6 +1861,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -1834,6 +1891,7 @@ const catalog = {
             },
             "method": "bp-category",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -1843,9 +1901,7 @@ const catalog = {
               "category": "stage_1",
               "guideline": "aap-2017"
             },
-            "warnings": [
-              "Single reading only. Ages 1–12 require a local aap.json, sex and a published height percentile column."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -1971,7 +2027,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -2017,6 +2073,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -2026,7 +2090,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -2040,6 +2104,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -2066,6 +2131,7 @@ const catalog = {
             },
             "method": "quetelet",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -2075,9 +2141,7 @@ const catalog = {
               "bmi_kg_m2": 25.0,
               "category": "overweight"
             },
-            "warnings": [
-              "CDC adult categories from age 20. Use bmi-for-age for younger people."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -2338,7 +2402,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -2384,6 +2448,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -2393,7 +2465,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -2407,6 +2479,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -2437,6 +2510,7 @@ const catalog = {
             },
             "method": "bmi-lms",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -2449,9 +2523,7 @@ const catalog = {
               "reference": "who-2007",
               "z_score": 0.9391241975664769
             },
-            "warnings": [
-              "WHO results require local reference files. For term children. Use recumbent length before 24 months and standing height thereafter. A single measurement cannot establish growth trajectory."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -2571,7 +2643,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -2617,6 +2689,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -2626,7 +2706,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -2640,6 +2720,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -2666,6 +2747,7 @@ const catalog = {
             },
             "method": "bergman",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -2674,9 +2756,7 @@ const catalog = {
             "result": {
               "bai": 23.408666249996102
             },
-            "warnings": [
-              "Population dependent estimate from adult cohorts."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -2847,7 +2927,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -2893,6 +2973,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -2902,7 +2990,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -2916,6 +3004,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -2947,6 +3036,7 @@ const catalog = {
             },
             "method": "two-compartment-change",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -2958,9 +3048,7 @@ const catalog = {
               "fat_free_change_kg": 0.0,
               "fat_share_percent": 100.0
             },
-            "warnings": [
-              "Use comparable measurements. Shares are undefined at zero net change and can exceed 100% when components move in opposite directions. Fat-free mass includes water."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -3135,7 +3223,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -3181,6 +3269,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -3190,7 +3286,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -3204,6 +3300,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -3230,6 +3327,7 @@ const catalog = {
             },
             "method": "hodgdon-beckett-siri",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -3238,9 +3336,7 @@ const catalog = {
             "result": {
               "body_fat_percent": 18.367495150229843
             },
-            "warnings": [
-              "Adult US Navy cohorts. Men measure abdomen at navel. Women measure natural waist and hips."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -3382,7 +3478,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -3428,6 +3524,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -3437,7 +3541,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -3451,6 +3555,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -3479,6 +3584,7 @@ const catalog = {
             },
             "method": "absi-bri-conicity",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -3489,9 +3595,7 @@ const catalog = {
               "bri": 3.3588030217017035,
               "conicity": 1.2308631068806182
             },
-            "warnings": [
-              "Raw indices only. Follow each study's waist measurement protocol."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -3607,7 +3711,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -3653,6 +3757,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -3662,7 +3774,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -3676,6 +3788,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -3702,6 +3815,7 @@ const catalog = {
             },
             "method": "mosteller",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -3710,9 +3824,7 @@ const catalog = {
             "result": {
               "area_m2": 2.0
             },
-            "warnings": [
-              "Geometric estimate only."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -3952,7 +4064,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -3998,6 +4110,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -4007,7 +4127,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4021,6 +4141,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -4047,6 +4168,7 @@ const catalog = {
             },
             "method": "efsa-2015",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -4061,9 +4183,7 @@ const catalog = {
               "single_reference_mg": 200.0,
               "total_mg": 220.0
             },
-            "warnings": [
-              "Healthy populations. Pediatric reference from age three is weight based. Combine simultaneous sources. No intake recommendation."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -4221,7 +4341,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -4267,6 +4387,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -4276,7 +4404,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4290,6 +4418,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -4316,6 +4445,7 @@ const catalog = {
             },
             "method": "pre-bed-window",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -4325,9 +4455,7 @@ const catalog = {
               "last_dose_hours_before": 6.0,
               "within_window_mg": 65.0
             },
-            "warnings": [
-              "Logged doses during the preceding 24 hours only. No metabolic clearance or sleep effect is estimated."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -4462,7 +4590,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -4508,6 +4636,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -4517,7 +4653,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4531,6 +4667,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -4557,6 +4694,7 @@ const catalog = {
             },
             "method": "si-conversion",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -4566,9 +4704,7 @@ const catalog = {
               "unit": "mmol/L",
               "value": 5.55
             },
-            "warnings": [
-              "Factors are specific to the named analyte."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -4690,7 +4826,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -4736,6 +4872,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -4745,7 +4889,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -4759,6 +4903,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -4785,6 +4930,7 @@ const catalog = {
             },
             "method": "mass-yield",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -4794,9 +4940,7 @@ const catalog = {
               "change_g": -150.0,
               "yield_factor": 0.7
             },
-            "warnings": [
-              "Include all ingredients before cooking. Mass changes do not imply nutrient retention."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -4997,7 +5141,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -5043,6 +5187,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -5052,7 +5204,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -5066,6 +5218,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -5092,6 +5245,7 @@ const catalog = {
             },
             "method": "mass-per-body-weight",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -5103,9 +5257,7 @@ const catalog = {
               "mg_kg_day": 4.0,
               "nutrient": "magnesium"
             },
-            "warnings": [
-              "Use one chemical form and mass basis. A missing amount makes both totals unknown. No dosing recommendations."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -5479,7 +5631,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -5560,6 +5712,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -5569,7 +5729,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -5583,6 +5743,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -5611,6 +5772,7 @@ const catalog = {
             },
             "method": "bounded-diet",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -5646,9 +5808,7 @@ const catalog = {
               "objective_value": 3.0,
               "status": "optimal"
             },
-            "warnings": [
-              "Requires the optimization extra. Supply all constraints and exclusions. No dietary suitability or allergen detection is inferred."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -5891,7 +6051,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -5937,6 +6097,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -5946,7 +6114,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -5960,6 +6128,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -5986,6 +6155,7 @@ const catalog = {
             },
             "method": "daily-mean-change",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -6003,9 +6173,7 @@ const catalog = {
                 }
               }
             },
-            "warnings": [
-              "Keep diary methods and nutrient units comparable. Missing days suppress the change. A zero baseline has no relative change."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -6236,7 +6404,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -6282,6 +6450,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6291,7 +6467,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6305,6 +6481,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6331,6 +6508,7 @@ const catalog = {
             },
             "method": "recorded-days",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": false,
               "estimated_inputs": [],
@@ -6356,7 +6534,7 @@ const catalog = {
               }
             },
             "warnings": [
-              "One daily total per consecutive local calendar day. Recording variability is not an estimate of physiological requirement."
+              "Some inputs are missing. Check quality.missing_inputs before using the result."
             ]
           }
         }
@@ -6629,7 +6807,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -6675,6 +6853,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6684,7 +6870,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6698,6 +6884,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -6728,6 +6915,7 @@ const catalog = {
             },
             "method": "dri-tables",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -6785,9 +6973,7 @@ const catalog = {
                 "trans_fat": 2.2222222222222223
               }
             },
-            "warnings": [
-              "Requires a local dri.json for US/Canada reference values. Optional energy_kcal yields gram ranges from age one and separate WHO fat limits from age two. ND omitted. Check nutrient forms and UL exceptions."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -6909,7 +7095,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -6955,6 +7141,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -6964,7 +7158,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -6978,6 +7172,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7004,6 +7199,7 @@ const catalog = {
             },
             "method": "edible-fraction",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -7013,9 +7209,7 @@ const catalog = {
               "edible_g": 200.0,
               "refuse_g": 50.0
             },
-            "warnings": [
-              "Use an externally verified fraction for this preparation."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -7158,7 +7352,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -7204,6 +7398,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -7213,7 +7415,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7227,6 +7429,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7253,6 +7456,7 @@ const catalog = {
             },
             "method": "ckd-epi-2021",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -7262,9 +7466,7 @@ const catalog = {
               "egfr_ml_min_1_73m2": 104.0490129932253,
               "equation": "ckd-epi-2021-cr"
             },
-            "warnings": [
-              "Adults with stable kidney function. Use IDMS-traceable serum creatinine and standardized cystatin C. For ages 18–25 consider the separate U25 estimate. No staging or dosing."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -7451,7 +7653,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -7497,6 +7699,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -7506,7 +7716,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7520,6 +7730,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7546,6 +7757,7 @@ const catalog = {
             },
             "method": "ckid-u25",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -7556,9 +7768,7 @@ const catalog = {
               "cystatin_estimate": null,
               "egfr_ml_min_1_73m2": 72.2
             },
-            "warnings": [
-              "Ages 1 through 25 with mild to moderate CKD. Standardized assays. Cystatin C alone may underestimate GFR in healthy people. Compare adult CKD-EPI at 18–25."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -7688,7 +7898,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -7734,6 +7944,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -7743,7 +7961,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -7757,6 +7975,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -7785,6 +8004,7 @@ const catalog = {
             },
             "method": "ioc-ea",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -7793,9 +8013,7 @@ const catalog = {
             "result": {
               "kcal_kg_ffm_day": 40.0
             },
-            "warnings": [
-              "Use the same day and net exercise energy above rest. No diagnostic threshold, REDs assessment or dietary prescription."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -8006,7 +8224,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -8052,6 +8270,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -8061,7 +8287,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -8075,6 +8301,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -8105,6 +8332,9 @@ const catalog = {
             },
             "method": "recorded-energy",
             "method_version": "1.0.0",
+            "notes": [
+              "The balance uses estimated energy expenditure."
+            ],
             "quality": {
               "complete": true,
               "estimated_inputs": [
@@ -8121,9 +8351,7 @@ const catalog = {
               "observed_days": 2,
               "total_kcal": -300.0
             },
-            "warnings": [
-              "Use complete, same-day totals. No prediction of weight change. Estimated expenditure and food logs carry uncertainty."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -8422,7 +8650,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -8468,6 +8696,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -8477,7 +8713,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -8491,6 +8727,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -8517,6 +8754,7 @@ const catalog = {
             },
             "method": "dri-2023",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -8527,9 +8765,7 @@ const catalog = {
               "adjustment_kcal_day": 200.0,
               "kcal_day": 427.26
             },
-            "warnings": [
-              "Supply activity or PAL from age three and neither before three. Under two use recumbent length in height_cm. Term infants only."
-            ]
+            "warnings": []
           }
         },
         {
@@ -8550,6 +8786,7 @@ const catalog = {
             },
             "method": "dri-2023",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -8560,9 +8797,7 @@ const catalog = {
               "adjustment_kcal_day": 30.0,
               "kcal_day": 2137.5
             },
-            "warnings": [
-              "Supply activity or PAL from age three and neither before three. Under two use recumbent length in height_cm. Term infants only."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -8680,7 +8915,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -8726,6 +8961,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -8735,7 +8978,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -8749,6 +8992,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -8775,6 +9019,7 @@ const catalog = {
             },
             "method": "adag",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -8784,9 +9029,7 @@ const catalog = {
               "mg_dl": 125.49999999999999,
               "mmol_l": 6.950000000000001
             },
-            "warnings": [
-              "Adult ADAG estimate. Altered erythrocyte turnover may invalidate it."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -8920,7 +9163,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -8966,6 +9209,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -8975,7 +9226,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -8989,6 +9240,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -9015,6 +9267,7 @@ const catalog = {
             },
             "method": "ffmi",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -9024,9 +9277,7 @@ const catalog = {
               "fat_free_mass_kg": 64.8,
               "ffmi_kg_m2": 19.999999999999996
             },
-            "warnings": [
-              "Unadjusted index. Requires an independent body fat estimate."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -9747,7 +9998,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -9793,6 +10044,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -9802,7 +10061,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -9816,6 +10075,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -9855,6 +10115,7 @@ const catalog = {
             },
             "method": "r4-lab-import",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -9891,9 +10152,7 @@ const catalog = {
                 "system": "http://loinc.org"
               }
             },
-            "warnings": [
-              "Use a verified local binding for the LOINC identifier, analyte, specimen and source UCUM code. No terminology lookup. Original coding describes only the original quantity."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -10045,7 +10304,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -10091,6 +10350,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -10100,7 +10367,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -10114,6 +10381,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -10141,6 +10409,7 @@ const catalog = {
             },
             "method": "fibrosis-4",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -10150,9 +10419,7 @@ const catalog = {
               "age_caution": false,
               "score": 1.5
             },
-            "warnings": [
-              "Stable adults with chronic HCV or MASLD. Less reliable below 35 and above 65. No fibrosis stage or clinical cutoffs."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -10359,7 +10626,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -10405,6 +10672,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -10414,7 +10689,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -10428,6 +10703,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -10454,6 +10730,7 @@ const catalog = {
             },
             "method": "nnr-2023",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -10464,9 +10741,7 @@ const catalog = {
               "reference_high_g_mj": null,
               "reference_min_g_mj": 3.0
             },
-            "warnings": [
-              "NNR planning guidance from age two. The child range is not a safety ceiling."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -10647,7 +10922,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -10693,6 +10968,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -10702,7 +10985,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -10716,6 +10999,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -10744,6 +11028,7 @@ const catalog = {
             },
             "method": "finnish-eight-item",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -10753,9 +11038,7 @@ const catalog = {
               "band": "low",
               "points": 3
             },
-            "warnings": [
-              "Eight-item screening score for adults without diagnosed diabetes. The original 2003 study evaluated a different version. No individual probability is inferred."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -10933,7 +11216,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -10979,6 +11262,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -10988,7 +11279,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -11002,6 +11293,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -11028,6 +11320,7 @@ const catalog = {
             },
             "method": "eu-annex-xiv",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -11037,9 +11330,7 @@ const catalog = {
               "kcal": 146.0,
               "kj": 610.0
             },
-            "warnings": [
-              "Enter mutually exclusive components. Exclude all polyols from carbohydrate, erythritol from polyols, and salatrims from fat. Omitted components mean zero."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -11184,7 +11475,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -11243,6 +11534,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -11252,7 +11551,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -11266,6 +11565,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -11292,6 +11592,7 @@ const catalog = {
             },
             "method": "edible-weight",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -11302,9 +11603,7 @@ const catalog = {
                 "energy_kcal": 444.0
               }
             },
-            "warnings": [
-              "Supply edible weight in the same preparation state as the nutrient data."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -11492,7 +11791,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -11551,6 +11850,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -11560,7 +11867,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -11574,6 +11881,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -11600,6 +11908,7 @@ const catalog = {
             },
             "method": "portion-delta",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -11612,9 +11921,7 @@ const catalog = {
                 "protein_g": 19.95
               }
             },
-            "warnings": [
-              "No recommendation is inferred. Energy matching requires both energy amounts to be positive."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -11731,7 +12038,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -11777,6 +12084,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -11786,7 +12101,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -11800,6 +12115,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -11826,6 +12142,7 @@ const catalog = {
             },
             "method": "deficit-accumulation",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -11834,9 +12151,7 @@ const catalog = {
             "result": {
               "index": 0.2
             },
-            "warnings": [
-              "Use a validated multidomain deficit set with at least 30 observed items. No universal categories."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -11998,7 +12313,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -12044,6 +12359,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -12053,7 +12376,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -12067,6 +12390,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -12093,6 +12417,7 @@ const catalog = {
             },
             "method": "general-cvd-2008",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -12101,9 +12426,7 @@ const catalog = {
             "result": {
               "ten_year_percent": 7.236996133462398
             },
-            "warnings": [
-              "Primary prevention in the original age band. General CVD outcome, calibration varies by population."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -12218,7 +12541,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -12264,6 +12587,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -12273,7 +12604,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -12287,6 +12618,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -12314,6 +12646,7 @@ const catalog = {
             },
             "method": "who-free-sugars",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -12323,9 +12656,7 @@ const catalog = {
               "five_percent_g": 25.0,
               "ten_percent_g": 50.0
             },
-            "warnings": [
-              "Thresholds for free sugars. The lower threshold is conditional."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -12351,7 +12682,8 @@ const catalog = {
       "primary_reference": "friedewald-1972",
       "reference_files": [],
       "references": [
-        "friedewald-1972"
+        "friedewald-1972",
+        "friedewald-accuracy"
       ],
       "requestSchema": {
         "additionalProperties": false,
@@ -12465,7 +12797,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -12511,6 +12843,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -12520,7 +12860,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -12534,6 +12874,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -12554,12 +12895,14 @@ const catalog = {
             "evidence": {
               "datasets": {},
               "references": [
-                "friedewald-1972"
+                "friedewald-1972",
+                "friedewald-accuracy"
               ],
               "type": "published_equation"
             },
             "method": "friedewald-1972",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -12570,9 +12913,7 @@ const catalog = {
               "non_hdl_mg_dl": 150.0,
               "vldl_mg_dl": 30.0
             },
-            "warnings": [
-              "Fasting sample, TG below 400 mg/dL. Unreliable at low LDL and high TG. Exclude dysbetalipoproteinemia."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -12758,7 +13099,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -12804,6 +13145,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -12813,7 +13162,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -12827,6 +13176,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -12853,6 +13203,7 @@ const catalog = {
             },
             "method": "who-2023",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -12862,9 +13213,7 @@ const catalog = {
               "gap_g": 60.0,
               "minimum_g": 350.0
             },
-            "warnings": [
-              "Exclude starchy roots and juice. Record edible amounts."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -12994,7 +13343,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -13040,6 +13389,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -13049,7 +13406,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -13063,6 +13420,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -13091,6 +13449,7 @@ const catalog = {
             },
             "method": "bergenstal-2018",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -13099,9 +13458,7 @@ const catalog = {
             "result": {
               "gmi_percent": 6.898
             },
-            "warnings": [
-              "Adults using CGM. Require at least 70% coverage and a 14–90 day reporting window. GMI can differ substantially from laboratory HbA1c."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -13292,7 +13649,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -13338,6 +13695,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -13347,7 +13712,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -13361,6 +13726,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -13387,6 +13753,7 @@ const catalog = {
             },
             "method": "duration-weighted",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -13407,9 +13774,7 @@ const catalog = {
               },
               "window_minutes": 10.0
             },
-            "warnings": [
-              "Descriptive nonpregnancy bands in mg/dL. The window starts at the first reading. Unobserved time is excluded. No individual treatment targets."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -13525,7 +13890,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -13571,6 +13936,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -13580,7 +13953,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -13594,6 +13967,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -13620,6 +13994,7 @@ const catalog = {
             },
             "method": "glucose-scale",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -13628,9 +14003,7 @@ const catalog = {
             "result": {
               "glycemic_load": 12.5
             },
-            "warnings": [
-              "Supply a measured GI on the glucose = 100 scale for the same preparation. No personalized glucose prediction."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -13832,7 +14205,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -13878,6 +14251,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -13887,7 +14268,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -13901,6 +14282,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -13929,6 +14311,7 @@ const catalog = {
             },
             "method": "who-lms",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -13939,9 +14322,7 @@ const catalog = {
               "reference": "who-2006",
               "z_score": 0.0
             },
-            "warnings": [
-              "Birth through day 1826."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -14235,7 +14616,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -14281,6 +14662,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -14290,7 +14679,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -14304,6 +14693,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -14331,6 +14721,7 @@ const catalog = {
             },
             "method": "hei-2020",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -14354,9 +14745,7 @@ const catalog = {
               },
               "score": 100.0
             },
-            "warnings": [
-              "Supply FPED-compatible equivalents including legumes in both relevant food groups. Ounces and cups are equivalents, not raw measurements."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -14646,7 +15035,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -14692,6 +15081,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -14701,7 +15098,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -14715,6 +15112,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -14741,6 +15139,7 @@ const catalog = {
             },
             "method": "hei-toddlers-2020",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -14764,9 +15163,7 @@ const catalog = {
               },
               "score": 100.0
             },
-            "warnings": [
-              "Supply FPED-compatible equivalents including legumes in both relevant food groups. Ounces and cups are equivalents, not raw measurements."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -14892,7 +15289,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -14938,6 +15335,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -14947,7 +15352,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -14961,6 +15366,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -14988,6 +15394,7 @@ const catalog = {
             },
             "method": "time-domain",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -14998,9 +15405,7 @@ const catalog = {
               "rmssd_ms": 79.05694150420949,
               "sdnn_ms": 76.37626158259734
             },
-            "warnings": [
-              "Use artifact-corrected normal-to-normal intervals of comparable recording duration."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -15228,7 +15633,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -15274,6 +15679,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -15283,7 +15696,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -15297,6 +15710,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -15326,6 +15740,7 @@ const catalog = {
             },
             "method": "who-lms",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -15336,9 +15751,7 @@ const catalog = {
               "reference": "who-2006",
               "z_score": 0.0
             },
-            "warnings": [
-              "WHO results require local reference files. For term children. Use recumbent length before 24 months and standing height thereafter. A single measurement cannot establish growth trajectory."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -15477,7 +15890,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -15523,6 +15936,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -15532,7 +15953,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -15546,6 +15967,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -15572,6 +15994,7 @@ const catalog = {
             },
             "method": "matthews-homa1",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -15582,9 +16005,7 @@ const catalog = {
               "ir": 2.2222222222222223,
               "sensitivity_percent": 45.0
             },
-            "warnings": [
-              "Fasting steady state only. HOMA1 approximation. Beta unavailable at glucose ≤63 mg/dL."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -15793,7 +16214,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -15839,6 +16260,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -15848,7 +16277,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -15862,6 +16291,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -15891,6 +16321,7 @@ const catalog = {
             },
             "method": "nice-ng136-1.2.7",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -15901,9 +16332,7 @@ const catalog = {
               "mean_systolic_mmhg": 120.0,
               "readings_used": 12
             },
-            "warnings": [
-              "Adult seated measurements at least one minute apart per pair. Seven days preferred. No diagnosis or treatment advice."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -16047,7 +16476,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -16093,6 +16522,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -16102,7 +16539,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -16116,6 +16553,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -16142,6 +16580,7 @@ const catalog = {
             },
             "method": "transferrin-saturation",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -16151,9 +16590,7 @@ const catalog = {
               "saturation_percent": 25.0,
               "tibc_ug_dl": 320.0
             },
-            "warnings": [
-              "Supply serum iron and exactly one binding capacity from the same draw in µg/dL. Do not substitute ferritin."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -16319,7 +16756,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -16365,6 +16802,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -16374,7 +16819,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -16388,6 +16833,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -16414,6 +16860,7 @@ const catalog = {
             },
             "method": "klemera-doubal",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -16423,9 +16870,7 @@ const catalog = {
               "difference_years": 5.0,
               "kdm_years": 55.0
             },
-            "warnings": [
-              "Requires externally fitted cohort parameters in matching units. No default calibration."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -16991,7 +17436,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -17037,6 +17482,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -17046,7 +17499,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -17060,6 +17513,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -17097,6 +17551,7 @@ const catalog = {
             },
             "method": "analyte-units",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -17128,9 +17583,7 @@ const catalog = {
                 "value": 97.24
               }
             },
-            "warnings": [
-              "Keep inequalities and unavailable results. Check issue before using a number. No universal Lp(a) mass-to-particle conversion."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -17797,7 +18250,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -17843,6 +18296,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -17852,7 +18313,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -17866,6 +18327,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -17907,6 +18369,9 @@ const catalog = {
             },
             "method": "panel-units",
             "method_version": "1.0.0",
+            "notes": [
+              "Total 25-hydroxyvitamin D."
+            ],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -17966,9 +18431,7 @@ const catalog = {
               ],
               "prepared": null
             },
-            "warnings": [
-              "One draw per calculation. Supply collection time or shared sample ID for multi-input calculations. Pass only validated prepared inputs to a calculator."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -18098,7 +18561,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -18144,6 +18607,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -18153,7 +18624,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -18167,6 +18638,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -18193,6 +18665,7 @@ const catalog = {
             },
             "method": "boer",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -18201,9 +18674,7 @@ const catalog = {
             "result": {
               "lean_mass_kg": 61.827
             },
-            "warnings": [
-              "Adult regression estimate."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -18237,6 +18708,7 @@ const catalog = {
         "sampson-2020",
         "martin-2013",
         "friedewald-1972",
+        "friedewald-accuracy",
         "lipid-ratios"
       ],
       "requestSchema": {
@@ -18431,7 +18903,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -18477,6 +18949,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -18486,7 +18966,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -18500,6 +18980,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -18524,12 +19005,14 @@ const catalog = {
                 "sampson-2020",
                 "martin-2013",
                 "friedewald-1972",
+                "friedewald-accuracy",
                 "lipid-ratios"
               ],
               "type": "published_equation"
             },
             "method": "lipid-panel",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -18547,9 +19030,7 @@ const catalog = {
               },
               "vldl_mg_dl": 60.0
             },
-            "warnings": [
-              "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-            ]
+            "warnings": []
           }
         },
         {
@@ -18568,12 +19049,14 @@ const catalog = {
                 "sampson-2020",
                 "martin-2013",
                 "friedewald-1972",
+                "friedewald-accuracy",
                 "lipid-ratios"
               ],
               "type": "published_equation"
             },
             "method": "lipid-panel",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -18591,9 +19074,7 @@ const catalog = {
               },
               "vldl_mg_dl": 58.89591919660997
             },
-            "warnings": [
-              "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-            ]
+            "warnings": []
           }
         },
         {
@@ -18612,12 +19093,14 @@ const catalog = {
                 "sampson-2020",
                 "martin-2013",
                 "friedewald-1972",
+                "friedewald-accuracy",
                 "lipid-ratios"
               ],
               "type": "published_equation"
             },
             "method": "lipid-panel",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -18635,9 +19118,7 @@ const catalog = {
               },
               "vldl_mg_dl": 46.15384615384615
             },
-            "warnings": [
-              "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-            ]
+            "warnings": []
           }
         },
         {
@@ -18656,12 +19137,14 @@ const catalog = {
                 "sampson-2020",
                 "martin-2013",
                 "friedewald-1972",
+                "friedewald-accuracy",
                 "lipid-ratios"
               ],
               "type": "published_equation"
             },
             "method": "lipid-panel",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -18678,9 +19161,7 @@ const catalog = {
               },
               "vldl_mg_dl": null
             },
-            "warnings": [
-              "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -18850,7 +19331,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -18896,6 +19377,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -18905,7 +19394,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -18919,6 +19408,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -18946,6 +19436,7 @@ const catalog = {
             },
             "method": "lipid-ratios",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -18957,9 +19448,7 @@ const catalog = {
                 "tc_hdl": 4.0
               }
             },
-            "warnings": [
-              "TG/HDL depends on concentration units. Use mg/dL."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -19103,7 +19592,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -19149,6 +19638,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -19158,7 +19655,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -19172,6 +19669,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -19198,6 +19696,7 @@ const catalog = {
             },
             "method": "general-atwater",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -19208,9 +19707,7 @@ const catalog = {
               "fat_g": 66.66666666666667,
               "protein_g": 100.0
             },
-            "warnings": [
-              "Caller-selected split. Excludes alcohol, polyols and special fiber factors."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -19334,7 +19831,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -19380,6 +19877,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -19389,7 +19894,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -19403,6 +19908,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -19429,6 +19935,7 @@ const catalog = {
             },
             "method": "general-atwater",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -19437,9 +19944,7 @@ const catalog = {
             "result": {
               "energy_kcal": 210.0
             },
-            "warnings": [
-              "Excludes alcohol, polyols and special fiber factors."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -19655,7 +20160,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -19714,6 +20219,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -19723,7 +20236,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -19737,6 +20250,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -19764,6 +20278,7 @@ const catalog = {
             },
             "method": "edible-meal",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": false,
               "estimated_inputs": [],
@@ -19788,7 +20303,7 @@ const catalog = {
               "weight_g": 200.0
             },
             "warnings": [
-              "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
+              "Some nutrient contributions are unknown. Treat known amounts as subtotals and check coverage."
             ]
           }
         },
@@ -19811,6 +20326,7 @@ const catalog = {
             },
             "method": "edible-meal",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -19832,9 +20348,7 @@ const catalog = {
               },
               "weight_g": 200.0
             },
-            "warnings": [
-              "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
-            ]
+            "warnings": []
           }
         },
         {
@@ -19856,6 +20370,7 @@ const catalog = {
             },
             "method": "edible-meal",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -19877,9 +20392,7 @@ const catalog = {
               },
               "weight_g": 200.0
             },
-            "warnings": [
-              "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -20290,7 +20803,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -20371,6 +20884,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -20380,7 +20901,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -20394,6 +20915,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -20422,6 +20944,7 @@ const catalog = {
             },
             "method": "bounded-meals",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -20483,9 +21006,7 @@ const catalog = {
               "objective_value": 6.0,
               "status": "optimal"
             },
-            "warnings": [
-              "Requires the optimization extra. Supply all constraints and exclusions. No dietary suitability or allergen detection is inferred."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -20772,7 +21293,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -20859,6 +21380,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -20868,7 +21397,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -20882,6 +21411,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -20912,6 +21442,7 @@ const catalog = {
             },
             "method": "dated-observations",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -20940,9 +21471,7 @@ const catalog = {
               "theil_sen_per_day": 0.06451612903225806,
               "unit": "%"
             },
-            "warnings": [
-              "Confirm same analyte, units, specimen and comparable assays. One point per day. Use ratio scales for relative changes and CV. Nulls invalidate affected windows. No clinical significance inferred."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -21079,7 +21608,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -21125,6 +21654,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -21134,7 +21671,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -21148,6 +21685,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -21177,6 +21715,9 @@ const catalog = {
             },
             "method": "conventional-met",
             "method_version": "1.0.0",
+            "notes": [
+              "The net estimate subtracts 1 MET for resting expenditure."
+            ],
             "quality": {
               "complete": true,
               "estimated_inputs": [
@@ -21189,9 +21730,7 @@ const catalog = {
               "gross_kcal": 210.0,
               "net_kcal": 175.0
             },
-            "warnings": [
-              "Adults. The 1 kcal/kg/hour resting convention can differ from measured metabolism. Use an activity-specific MET."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -21394,7 +21933,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -21440,6 +21979,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -21449,7 +21996,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -21463,6 +22010,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -21489,6 +22037,7 @@ const catalog = {
             },
             "method": "harmonized-2009",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -21504,9 +22053,7 @@ const catalog = {
               },
               "criteria_met": 3
             },
-            "warnings": [
-              "Provide the population- and sex-specific waist threshold from your guideline. Criteria count only."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -21669,7 +22216,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -21715,6 +22262,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -21724,7 +22279,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -21738,6 +22293,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -21769,6 +22325,7 @@ const catalog = {
             },
             "method": "stoichiometric-mass",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -21781,9 +22338,7 @@ const catalog = {
               "elemental_mg": 243.05,
               "elemental_mmol": 10.0
             },
-            "warnings": [
-              "Pure compounds in the stated hydration state. Supply the actual label basis. Stoichiometric equivalents do not estimate absorption or dosing."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -21930,7 +22485,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -21976,6 +22531,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -21985,7 +22548,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -21999,6 +22562,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -22025,6 +22589,7 @@ const catalog = {
             },
             "method": "nnr-2023",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -22039,9 +22604,7 @@ const catalog = {
                 "whole_grain": true
               }
             },
-            "warnings": [
-              "Produce excludes potatoes, pulses and juice. Whole grain is dry weight. Fish and red meat are ready-to-eat weights. No composite score."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -22306,7 +22869,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -22352,6 +22915,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -22361,7 +22932,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -22375,6 +22946,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -22407,6 +22979,7 @@ const catalog = {
             },
             "method": "recorded-intake",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -22426,9 +22999,7 @@ const catalog = {
                 "RDA": 1000.0
               }
             },
-            "warnings": [
-              "Observed intake only. A value below an AI cannot establish inadequacy. EFSA supports adults for magnesium and vitamin D."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -22593,7 +23164,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -22639,6 +23210,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -22648,7 +23227,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -22662,6 +23241,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -22695,6 +23275,7 @@ const catalog = {
             },
             "method": "nutrient-equivalents",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -22704,9 +23285,7 @@ const catalog = {
               "unit": "mcg",
               "value": 20.0
             },
-            "warnings": [
-              "Use the form and unit in the rule. Default masses are mcg for folate and carotenoids, mg for niacin, tryptophan and sodium, g for salt. Thermochemical kcal. Never add equivalents to the source."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -22906,7 +23485,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -22952,6 +23531,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -22961,7 +23548,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -22975,6 +23562,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -23001,6 +23589,7 @@ const catalog = {
             },
             "method": "mass-coverage",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": false,
               "estimated_inputs": [],
@@ -23015,7 +23604,7 @@ const catalog = {
               "weight_g": 200.0
             },
             "warnings": [
-              "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
+              "Some nutrient contributions are unknown. Treat known amounts as subtotals and check coverage."
             ]
           }
         }
@@ -23213,7 +23802,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -23272,6 +23861,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -23281,7 +23878,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -23295,6 +23892,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -23322,6 +23920,7 @@ const catalog = {
             },
             "method": "edible-density",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -23345,9 +23944,7 @@ const catalog = {
                 "fiber_g": 2.0
               }
             },
-            "warnings": [
-              "Energy densities require positive reported energy. Units follow the nutrient identifier."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -23711,7 +24308,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -23757,6 +24354,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -23766,7 +24371,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -23780,6 +24385,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -23810,6 +24416,7 @@ const catalog = {
             },
             "method": "recorded-gaps",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -23844,9 +24451,7 @@ const catalog = {
                 }
               ]
             },
-            "warnings": [
-              "Describes recorded days only. A gap does not establish deficiency. Compare like forms and one life stage. US/Canada needs local DRI files."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -24006,7 +24611,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -24065,6 +24670,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -24074,7 +24687,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -24088,6 +24701,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -24115,6 +24729,7 @@ const catalog = {
             },
             "method": "true-retention",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -24125,9 +24740,7 @@ const catalog = {
                 "vitamin_c_mg": 40.0
               }
             },
-            "warnings": [
-              "Supply nutrient-specific fractions in [0,1] for the actual process. An unknown fraction gives a null result."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -24259,7 +24872,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -24305,6 +24918,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -24314,7 +24935,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -24328,6 +24949,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -24357,6 +24979,9 @@ const catalog = {
             },
             "method": "brzycki",
             "method_version": "1.0.0",
+            "notes": [
+              "The maximum load is an estimate based on repetitions to fatigue."
+            ],
             "quality": {
               "complete": true,
               "estimated_inputs": [
@@ -24367,9 +24992,7 @@ const catalog = {
             "result": {
               "estimated_kg": 72.0
             },
-            "warnings": [
-              "Use a recorded adult bench press set to fatigue of 1–10 repetitions. Prediction uncertainty depends on training status. No loading advice."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -24552,7 +25175,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -24598,6 +25221,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -24607,7 +25238,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -24621,6 +25252,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -24648,6 +25280,7 @@ const catalog = {
             },
             "method": "phenoage-090165",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -24657,9 +25290,7 @@ const catalog = {
               "difference_years": -7.365643817400922,
               "phenoage_years": 42.63435618259908
             },
-            "warnings": [
-              "Blood chemistry estimate, distinct from DNA methylation. CRP in mg/dL. The difference is arithmetic, not a residual."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -24951,7 +25582,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -24997,6 +25628,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -25006,7 +25645,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -25020,6 +25659,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -25046,6 +25686,7 @@ const catalog = {
             },
             "method": "who-2020",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -25059,9 +25700,7 @@ const catalog = {
               "vigorous_met": null,
               "weekly_minutes": 150.0
             },
-            "warnings": [
-              "One complete week. For youth supply vigorous and bone-strengthening days. From 65 supply multicomponent balance and strength days. General population minimums only."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -25236,7 +25875,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -25282,6 +25921,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -25291,7 +25938,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -25305,6 +25952,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -25331,6 +25979,7 @@ const catalog = {
             },
             "method": "mass-equivalents",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -25341,9 +25990,7 @@ const catalog = {
               "volume_ml": null,
               "weight_g": 90.0
             },
-            "warnings": [
-              "Supply food-specific conversion factors. No assumed density."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -25532,7 +26179,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -25578,6 +26225,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -25587,7 +26242,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -25601,6 +26256,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -25634,6 +26290,7 @@ const catalog = {
             },
             "method": "obstetric-calendar",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -25647,9 +26304,7 @@ const catalog = {
               "gestational_days": 60,
               "weeks": 8
             },
-            "warnings": [
-              "Calendar estimates only. Use clinical dating for irregular cycles or assisted reproduction. The calculated conception date cannot establish fertilization or paternity."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -25786,7 +26441,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -25832,6 +26487,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -25841,7 +26504,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -25855,6 +26518,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -25884,6 +26548,7 @@ const catalog = {
             },
             "method": "resting-map",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -25893,9 +26558,7 @@ const catalog = {
               "map_mmhg": 90.0,
               "pulse_pressure_mmhg": 45.0
             },
-            "warnings": [
-              "One resting adult cuff reading. This approximation is sensitive to heart rate and waveform and cannot replace a measured arterial pressure."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -26168,7 +26831,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -26214,6 +26877,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -26223,7 +26894,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -26237,6 +26908,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -26268,6 +26940,7 @@ const catalog = {
             },
             "method": "protein-shares",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -26294,9 +26967,7 @@ const catalog = {
               },
               "total_g": 40.0
             },
-            "warnings": [
-              "Source categories are supplied by the caller. Unknown origin stays separate. Missing grams suppress percentages. No protein prescription."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -26418,7 +27089,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -26464,6 +27135,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -26473,7 +27152,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -26487,6 +27166,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -26513,6 +27193,7 @@ const catalog = {
             },
             "method": "albumin-globulin",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -26522,9 +27203,7 @@ const catalog = {
               "albumin_globulin_ratio": 1.5,
               "globulin_g_l": 28.0
             },
-            "warnings": [
-              "Same serum specimen. Calculated globulin includes multiple protein fractions."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -26741,7 +27420,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -26787,6 +27466,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -26796,7 +27483,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -26810,6 +27497,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -26836,6 +27524,7 @@ const catalog = {
             },
             "method": "efsa-pri",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -26846,9 +27535,7 @@ const catalog = {
               "g_per_kg": 0.83,
               "increment_g": 9.0
             },
-            "warnings": [
-              "From six months. Select the most recent completed age knot. Use reference body weight, pre-pregnancy for pregnancy. Healthy populations only."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -26982,7 +27669,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -27028,6 +27715,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -27037,7 +27732,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -27051,6 +27746,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -27077,6 +27773,7 @@ const catalog = {
             },
             "method": "qt-correction",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -27088,9 +27785,7 @@ const catalog = {
               "fridericia_ms": 410.0,
               "hodges_ms": 410.0
             },
-            "warnings": [
-              "Rate corrections only. No risk interpretation."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -27195,7 +27890,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -27256,6 +27951,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -27265,7 +27968,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -27279,6 +27982,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -27305,6 +28009,7 @@ const catalog = {
             },
             "method": "katz",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -27313,9 +28018,7 @@ const catalog = {
             "result": {
               "quicki": 0.3333333333333333
             },
-            "warnings": [
-              "Use µIU/mL and mg/dL."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -27556,7 +28259,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -27670,6 +28373,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -27679,7 +28390,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -27693,6 +28404,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -27720,6 +28432,7 @@ const catalog = {
             },
             "method": "recipe-yield",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -27745,9 +28458,7 @@ const catalog = {
               "weight_g": 300.0,
               "yield_factor": 0.75
             },
-            "warnings": [
-              "Include additions explicitly. Account for discarded liquid or fat in the supplied retention fractions. Coverage uses initial ingredient weights."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -27856,7 +28567,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -27929,6 +28640,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -27938,7 +28657,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -27952,6 +28671,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -27978,6 +28698,7 @@ const catalog = {
             },
             "method": "wintrobe-indices",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -27988,9 +28709,7 @@ const catalog = {
               "mchc_g_dl": 33.333333333333336,
               "mcv_fl": 90.0
             },
-            "warnings": [
-              "Use hematocrit in percent, hemoglobin in g/dL and RBC in trillions per liter. Computed and instrument values can differ."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -28146,7 +28865,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -28304,6 +29023,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -28313,7 +29040,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -28327,6 +29054,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -28353,6 +29081,7 @@ const catalog = {
             },
             "method": "symmetric-rcv-95",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -28374,9 +29103,7 @@ const catalog = {
               "rcv_percent": 13.85929291125633,
               "relative_percent": 20.0
             },
-            "warnings": [
-              "Two single, independent, comparable measurements with stable analytical variation and symmetric normally distributed variation. Caller must verify coefficients and suitability. No inference of disease."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -28483,7 +29210,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -28544,6 +29271,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -28553,7 +29288,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -28567,6 +29302,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -28593,6 +29329,7 @@ const catalog = {
             },
             "method": "devine",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -28601,9 +29338,7 @@ const catalog = {
             "result": {
               "weight_kg": 45.5
             },
-            "warnings": [
-              "Historical adult equation. No target weight or dosing advice."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -28729,7 +29464,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -28796,6 +29531,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -28805,7 +29548,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -28819,6 +29562,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -28846,6 +29590,7 @@ const catalog = {
             },
             "method": "resting-energy-regression",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -28855,9 +29600,7 @@ const catalog = {
               "equation": "mifflin",
               "kcal_day": 1690.0
             },
-            "warnings": [
-              "Resting energy only. Mifflin derivation cohort ages 19–78."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -28992,7 +29735,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -29053,6 +29796,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -29062,7 +29813,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -29076,6 +29827,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -29105,6 +29857,9 @@ const catalog = {
             },
             "method": "rockport-relative",
             "method_version": "1.0.0",
+            "notes": [
+              "VO₂max was estimated from the one-mile walk."
+            ],
             "quality": {
               "complete": true,
               "estimated_inputs": [
@@ -29115,9 +29870,7 @@ const catalog = {
             "result": {
               "vo2_ml_kg_min": 40.47250000000001
             },
-            "warnings": [
-              "Age 30–69. Recorded one-mile track walk only. A regression estimate cannot replace direct gas exchange testing."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -29220,7 +29973,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -29287,6 +30040,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -29296,7 +30057,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -29310,6 +30071,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -29336,6 +30098,7 @@ const catalog = {
             },
             "method": "nacl",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -29345,9 +30108,7 @@ const catalog = {
               "salt_g": 58.44,
               "sodium_mg": 22990.0
             },
-            "warnings": [
-              "Pure sodium chloride only."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -29479,7 +30240,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -29553,6 +30314,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -29562,7 +30331,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -29576,6 +30345,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -29602,6 +30372,7 @@ const catalog = {
             },
             "method": "ucsf-osmolality",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -29611,9 +30382,7 @@ const catalog = {
               "calculated_mosm_kg": 290.0,
               "gap_mosm_kg": 3.0
             },
-            "warnings": [
-              "Explicit ethanol required. Zero denotes confirmed absence. Same draw. Formula-specific estimate in mOsm/kg."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -29736,7 +30505,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -29803,6 +30572,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -29812,7 +30589,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -29826,6 +30603,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -29852,6 +30630,7 @@ const catalog = {
             },
             "method": "enright-sherrill",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -29861,9 +30640,7 @@ const catalog = {
               "percent_predicted": 90.90358160111506,
               "predicted_m": 660.0400000000002
             },
-            "warnings": [
-              "Healthy reference sample aged 40–80."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -30044,7 +30821,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -30156,6 +30933,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -30165,7 +30950,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -30179,6 +30964,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -30210,6 +30996,7 @@ const catalog = {
             },
             "method": "cdc-sleep",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": false,
               "estimated_inputs": [],
@@ -30226,7 +31013,7 @@ const catalog = {
               "shortfall_hours": 0.5
             },
             "warnings": [
-              "Include naps. Use one age band per series. The adult 18–60 recommendation specifies a minimum only. Observed shortfall does not measure physiological sleep debt."
+              "Some inputs are missing. Check quality.missing_inputs before using the result."
             ]
           }
         }
@@ -30328,7 +31115,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -30389,6 +31176,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -30398,7 +31193,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -30412,6 +31207,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -30440,6 +31236,7 @@ const catalog = {
             },
             "method": "time-in-bed",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -30448,9 +31245,7 @@ const catalog = {
             "result": {
               "efficiency_percent": 87.5
             },
-            "warnings": [
-              "Use one interval with measured sleep minutes. Time between onset and waking can include wakefulness."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -30595,7 +31390,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -30698,6 +31493,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -30707,7 +31510,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -30721,6 +31524,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -30751,6 +31555,7 @@ const catalog = {
             },
             "method": "social-jetlag",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -30765,9 +31570,7 @@ const catalog = {
               "social_jetlag_hours": 2.0,
               "work_mean_hour": 2.0
             },
-            "warnings": [
-              "Use a main sleep per night and label by wake day. Both groups need defined means for social jetlag. No sleep-debt adjustment."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -30876,7 +31679,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -30961,6 +31764,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -30970,7 +31781,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -30984,6 +31795,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -31010,6 +31822,7 @@ const catalog = {
             },
             "method": "sri",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -31022,9 +31835,7 @@ const catalog = {
               "score": 100.0,
               "valid_pairs": 24
             },
-            "warnings": [
-              "One state per equally spaced epoch. Use 1 for sleep, 0 for wake and ? for missing. Raw score without a minimum recording duration. Short series are illustrative."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -31153,7 +31964,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -31259,6 +32070,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -31268,7 +32087,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -31282,6 +32101,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -31308,6 +32128,7 @@ const catalog = {
             },
             "method": "circular-clock",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -31320,9 +32141,7 @@ const catalog = {
               "onset_sd_hours": 0.16669312048410595,
               "wake_sd_hours": 0.16669312048410595
             },
-            "warnings": [
-              "One main sleep interval per night in chronological order. Duration spans onset to wake. Opposing clock times with no resultant direction return null."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -31551,7 +32370,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -31662,6 +32481,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -31671,7 +32498,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -31685,6 +32512,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -31715,6 +32543,7 @@ const catalog = {
             },
             "method": "daily-exposure",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -31730,7 +32559,7 @@ const catalog = {
               "ul": 250.0
             },
             "warnings": [
-              "Habitual daily exposure. No UL means no comparison. Use preformed retinol, synthetic folic acid or added niacin where relevant. EFSA magnesium covers added dissociable salts and MgO including water."
+              "The compared intake exceeds the applicable upper limit on at least one day."
             ]
           }
         }
@@ -32112,7 +32941,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -32245,6 +33074,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -32254,7 +33091,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -32268,6 +33105,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -32298,6 +33136,7 @@ const catalog = {
             },
             "method": "scheduled-exposure",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -32340,7 +33179,7 @@ const catalog = {
               "ul": 250.0
             },
             "warnings": [
-              "One daily amount per product. Use zero for a confirmed day off and null for unknown. A daily comparison cannot establish safety. No dose advice. US/Canada needs local DRI files."
+              "The compared intake exceeds the applicable upper limit on at least one day."
             ]
           }
         }
@@ -32473,7 +33312,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -32552,6 +33391,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -32561,7 +33408,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -32575,6 +33422,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -32606,6 +33454,9 @@ const catalog = {
             },
             "method": "exercise-fluid-balance",
             "method_version": "1.0.0",
+            "notes": [
+              "The sweat estimate treats 1 kg of mass change as 1 L of fluid."
+            ],
             "quality": {
               "complete": true,
               "estimated_inputs": [
@@ -32619,9 +33470,7 @@ const catalog = {
               "sweat_l": 1.5,
               "sweat_l_h": 1.0
             },
-            "warnings": [
-              "Assumes 1 kg/L and comparable dry measurements. Other mass changes affect estimates. No fluid prescription."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -32804,7 +33653,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -32963,6 +33812,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -32972,7 +33829,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -32986,6 +33843,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -33014,6 +33872,7 @@ const catalog = {
             },
             "method": "heart-rate-intensity",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -33041,9 +33900,7 @@ const catalog = {
                 }
               ]
             },
-            "warnings": [
-              "Adult estimates. Percent of reserve and percent of maximum are different intensity scales. The caller chooses percentages."
-            ]
+            "warnings": []
           }
         },
         {
@@ -33066,6 +33923,7 @@ const catalog = {
             },
             "method": "heart-rate-intensity",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -33087,9 +33945,7 @@ const catalog = {
                 }
               ]
             },
-            "warnings": [
-              "Adult estimates. Percent of reserve and percent of maximum are different intensity scales. The caller chooses percentages."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -33194,7 +34050,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -33267,6 +34123,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -33276,7 +34140,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -33290,6 +34154,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -33316,6 +34181,7 @@ const catalog = {
             },
             "method": "fao-pal",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -33326,9 +34192,7 @@ const catalog = {
               "pal": 1.75,
               "tdee_kcal_day": 2969.75
             },
-            "warnings": [
-              "Habitual adult activity at energy balance. Supply a basal estimate or measurement and an explicit PAL. No growth, pregnancy or lactation costs."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -33431,7 +34295,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -33498,6 +34362,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -33507,7 +34379,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -33521,6 +34393,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -33549,6 +34422,7 @@ const catalog = {
             },
             "method": "spot-uacr",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -33558,9 +34432,7 @@ const catalog = {
               "mg_g": 30.0,
               "mg_mmol": 3.39366515837104
             },
-            "warnings": [
-              "Use the same spot urine sample for both measurements. No serum inputs or 24-hour excretion estimate."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -33819,7 +34691,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -33919,6 +34791,14 @@ const catalog = {
                 "title": "Original Method",
                 "type": "string"
               },
+              "original_notes": {
+                "description": "Context from the original calculation.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Original Notes",
+                "type": "array"
+              },
               "original_quality": {
                 "$ref": "#/$defs/Data",
                 "description": "Quality record from the original calculation."
@@ -33929,7 +34809,7 @@ const catalog = {
                 "type": "string"
               },
               "original_warnings": {
-                "description": "Warnings carried forward from the calculation.",
+                "description": "Result-specific warnings from the original calculation.",
                 "items": {
                   "type": "string"
                 },
@@ -33970,6 +34850,7 @@ const catalog = {
               "original_method",
               "original_version",
               "original_warnings",
+              "original_notes",
               "original_evidence",
               "original_quality"
             ],
@@ -33998,6 +34879,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -34007,7 +34896,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -34021,6 +34910,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -34048,6 +34938,7 @@ const catalog = {
             },
             "method": "structured-replay",
             "method_version": "2.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -34067,27 +34958,27 @@ const catalog = {
                   "sampson-2020",
                   "martin-2013",
                   "friedewald-1972",
+                  "friedewald-accuracy",
                   "lipid-ratios"
                 ],
                 "type": "published_equation"
               },
               "original_method": "lipid-panel",
+              "original_notes": [],
               "original_quality": {
                 "complete": true,
                 "estimated_inputs": [],
                 "missing_inputs": []
               },
               "original_version": "1.0.0",
-              "original_warnings": [
-                "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-              ],
+              "original_warnings": [],
               "reason": "numeric_mismatch",
               "reported_value": 6.9,
               "resolved_field": "martin_factor",
               "unit_checked": false
             },
             "warnings": [
-              "Checks reporting against the same equation only. Review original inputs, source warnings and unit_checked. Optimization and recursive verification are excluded."
+              "The reported number differs from the recalculated result."
             ]
           }
         }
@@ -34244,7 +35135,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -34351,6 +35242,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -34360,7 +35259,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -34374,6 +35273,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -34402,6 +35302,7 @@ const catalog = {
             },
             "method": "circumference-ratios",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -34413,9 +35314,7 @@ const catalog = {
               "waist_height": 0.5,
               "waist_hip": 0.8
             },
-            "warnings": [
-              "NICE central adiposity bands apply from age five. Adult BMI must be below 35. Below 0.4 the ratio is unclassified."
-            ]
+            "warnings": []
           }
         },
         {
@@ -34438,6 +35337,7 @@ const catalog = {
             },
             "method": "circumference-ratios",
             "method_version": "1.1.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -34449,9 +35349,7 @@ const catalog = {
               "waist_height": 0.5061728395061729,
               "waist_hip": null
             },
-            "warnings": [
-              "NICE central adiposity bands apply from age five. Adult BMI must be below 35. Below 0.4 the ratio is unclassified."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -34559,7 +35457,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -34620,6 +35518,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -34629,7 +35535,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -34643,6 +35549,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -34671,6 +35578,7 @@ const catalog = {
             },
             "method": "inverse-bmi",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -34679,9 +35587,7 @@ const catalog = {
             "result": {
               "weight_kg": 71.28
             },
-            "warnings": [
-              "Adult arithmetic scenario only. The supplied BMI is not a recommended weight goal."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -34859,7 +35765,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -34932,6 +35838,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -34941,7 +35855,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -34955,6 +35869,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -34984,6 +35899,7 @@ const catalog = {
             },
             "method": "who-lms",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -34994,9 +35910,7 @@ const catalog = {
               "reference": "who-2006",
               "z_score": 0.0
             },
-            "warnings": [
-              "WHO weight-for-age covers through completed month 120."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -35202,7 +36116,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -35281,6 +36195,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -35290,7 +36212,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -35304,6 +36226,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -35332,6 +36255,7 @@ const catalog = {
             },
             "method": "who-lms",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -35343,9 +36267,7 @@ const catalog = {
               "reference": "who-2006",
               "z_score": 0.0
             },
-            "warnings": [
-              "WHO results require local reference files. For term children. Use recumbent length before 24 months and standing height thereafter. A single measurement cannot establish growth trajectory."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -35498,7 +36420,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -35593,6 +36515,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -35602,7 +36532,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -35616,6 +36546,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -35649,6 +36580,7 @@ const catalog = {
             },
             "method": "dated-weight",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -35664,9 +36596,7 @@ const catalog = {
                 73.5
               ]
             },
-            "warnings": [
-              "Use dates in ascending order, comparable weigh-ins in kg and nulls for missing readings. Rolling windows count observations. Short-term changes include water."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -35784,7 +36714,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -35867,6 +36797,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -35876,7 +36814,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -35890,6 +36828,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -35917,6 +36856,7 @@ const catalog = {
             },
             "method": "absolute-differential",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -35930,9 +36870,7 @@ const catalog = {
               "nlr": 2.0,
               "reported_percent": 90.0
             },
-            "warnings": [
-              "Use disjoint cell classes. No added bands in NLR. Absent percentages stay absent. No disease cutoffs."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -36140,7 +37078,7 @@ const catalog = {
                 "type": "boolean"
               },
               "estimated_inputs": {
-                "description": "Contributions explicitly marked as estimated by the caller.",
+                "description": "Inputs or derived quantities flagged as estimates.",
                 "items": {
                   "type": "string"
                 },
@@ -36213,6 +37151,14 @@ const catalog = {
             "title": "Method Version",
             "type": "string"
           },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "quality": {
             "$ref": "#/$defs/Quality",
             "description": "Completeness of requested inputs, independent of clinical validity."
@@ -36222,7 +37168,7 @@ const catalog = {
             "description": "Method-specific output. Keep full precision for subsequent calculations."
           },
           "warnings": {
-            "description": "Applicability and interpretation limits for this method.",
+            "description": "Concerns specific to this result. Empty when none were flagged.",
             "items": {
               "type": "string"
             },
@@ -36236,6 +37182,7 @@ const catalog = {
           "method_version",
           "result",
           "warnings",
+          "notes",
           "evidence",
           "quality"
         ],
@@ -36265,6 +37212,7 @@ const catalog = {
             },
             "method": "who-components",
             "method_version": "1.0.0",
+            "notes": [],
             "quality": {
               "complete": true,
               "estimated_inputs": [],
@@ -36284,9 +37232,7 @@ const catalog = {
                 "trans_fat": true
               }
             },
-            "warnings": [
-              "Complete daily intake from age two. Use naturally occurring fiber and free sugars. No composite score."
-            ]
+            "warnings": []
           }
         }
       ],
@@ -36373,6 +37319,7 @@ const catalog = {
     "fndds-2023": "https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_At_A_Glance.pdf",
     "framingham-2008": "https://pubmed.ncbi.nlm.nih.gov/18212285/",
     "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/",
+    "friedewald-accuracy": "https://pubmed.ncbi.nlm.nih.gov/23524048/",
     "glycemic-load": "https://glycemicindex.com/2021/11/glycemic-load-and-diabetes/",
     "gmi-2018": "https://doi.org/10.2337/dc18-1581",
     "gmi-consensus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532493/",

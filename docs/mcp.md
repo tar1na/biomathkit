@@ -13,7 +13,8 @@ BioMathKit is a local [Model Context Protocol](https://modelcontextprotocol.io/)
 The local stdio server runs calculations in memory and can read installed reference files. It does not update records, send data to external services, require an API key or impose a request quota. An AI client may still forward or log your inputs. These statements apply to local MCP. Shared HTTP deployments have [separate access controls](operations.md).
 
 - Check the tool error before using a result. The selected method validates its own fields, units and age range. Ask about missing inputs rather than guessing them.
-- Inspect `quality` for missing or estimated data, `warnings` for method limits and `evidence` for the sources and reference files. Complete inputs do not establish clinical validity.
+- Inspect `quality` for missing or estimated data, `warnings` for problems affecting this result, `notes` for context and `evidence` for the sources and reference files. Complete inputs do not establish clinical validity.
+- Show warnings when present. Include notes only when they help explain the result. Skip empty headings in prose. Preserve both arrays when returning JSON. Ask for the calculator’s `limitations` through discovery when checking method applicability.
 - A successful call can still report an issue. For a lab conversion, check the comparator and `observation.issue`. For an optimization, use a plan only when `result.status` is `optimal`. The solver accepts one request at a time and requires the optimization extra.
 
 ## Selecting a calculation
@@ -370,7 +371,7 @@ The terminal can also read Cursor settings. Check for an existing entry before a
 
 Try this in a fresh conversation or [choose another example](../README.md#mcp-examples). The values are synthetic.
 
-> Use BioMathKit to calculate BMI for a 35-year-old adult, 175 cm tall and weighing 70 kg. Show the original JSON result, the method version and any warnings.
+> Use BioMathKit to calculate BMI for a 35-year-old adult, 175 cm tall and weighing 70 kg. Show the original JSON result, the method version and any issues that affect this answer.
 
 Look for a real tool invocation. Compare `result.bmi_kg_m2` with the terminal example. If the agent only gives prose, check the tool log before relying on the answer. A tool can run successfully and the model can still [report a different number](https://biomathkit.com/articles/when-claude-reported-6-9).
 

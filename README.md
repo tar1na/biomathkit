@@ -26,7 +26,7 @@ For health and bioinformatics questions that depend on a calculation, [giving an
 
 [Install BioMathKit](#quick-start) · [Claude Desktop extension](#claude) · [One-command client setup](#install-biomathkit-for-mcp)
 
-BioMathKit 3.0.1 provides 114 calculators for Python, the command line, HTTP and MCP. The default MCP interface groups them into 21 tools. For the individual tool names from 2.5.0, use `biomathkit mcp --mode full`. The calculations run offline. Each result includes the method revision, references and warnings.
+BioMathKit 3.0.1 provides 114 calculators for Python, the command line, HTTP and MCP. The default MCP interface groups them into 21 tools. For the individual tool names from 2.5.0, use `biomathkit mcp --mode full`. The calculations run offline. Each result identifies the method revision and sources. Warnings flag issues with the specific result.
 
 ### What changed in my daily routine?
 
@@ -539,9 +539,8 @@ curl -fsS http://127.0.0.1:8000/v2/calculate/bmi \
     "bmi_kg_m2": 22.857142857142858,
     "category": "normal"
   },
-  "warnings": [
-    "CDC adult categories from age 20. Use bmi-for-age for younger people."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -557,7 +556,13 @@ curl -fsS http://127.0.0.1:8000/v2/calculate/bmi \
 }
 ```
 
-The warning tells you where the method applies. The reference ID points to [the source for those categories](docs/references.md#cdc-adult).
+There’s nothing to flag in this example. In a summary, skip empty warnings and notes. Keep both arrays in the original JSON.
+
+- `warnings` flag issues that affect the answer, such as a missing ingredient value or an unsupported conversion.
+- `notes` explain relevant assumptions, such as a portion size marked as estimated.
+- To check a method’s general `limitations`, run `biomathkit describe bmi` or open the [calculator index](docs/calculators.md).
+
+The reference ID points to [the source for those categories](docs/references.md#cdc-adult). An empty warning list says nothing about whether a measurement is clinically normal.
 
 <details>
 <summary>Calculate two heart rate ranges</summary>
@@ -702,10 +707,10 @@ Once connected, ask a question in your own words. These ten examples use synthet
 **Convert a lab result**
 
 ```text
-Use BioMathKit to convert a creatinine result of 1.1 mg/dL to µmol/L. Show the tool result, method version and warnings.
+Use BioMathKit to convert a creatinine result of 1.1 mg/dL to µmol/L. Show the calculation and method version. Mention any issues only if they affect this result.
 ```
 
-**97.24 µmol/L** An empty issue field means the conversion succeeded. It does not tell you whether the result is normal. The Lp(a) warning concerns a different lab test.
+**97.24 µmol/L** The conversion is 1.1 × 88.4. A successful conversion does not establish whether the measurement is normal.
 
 **Try another question**
 

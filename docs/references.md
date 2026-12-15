@@ -402,6 +402,12 @@ Used by [framingham-cvd](api/cardiovascular.md#framingham-cvd).
 
 Used by [friedewald](api/metabolism.md#friedewald), [lipid-panel](api/metabolism.md#lipid-panel).
 
+## friedewald-accuracy
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/23524048/)
+
+Used by [friedewald](api/metabolism.md#friedewald), [lipid-panel](api/metabolism.md#lipid-panel).
+
 ## glycemic-load
 
 [Source record](https://glycemicindex.com/2021/11/glycemic-load-and-diabetes/)

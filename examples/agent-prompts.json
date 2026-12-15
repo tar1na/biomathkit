@@ -1,9 +1,9 @@
 [
   {
     "title": "Lab units",
-    "prompt": "Use BioMathKit to convert a creatinine result of 1.1 mg/dL to µmol/L. Show the tool result, method version and warnings.",
+    "prompt": "Use BioMathKit to convert a creatinine result of 1.1 mg/dL to µmol/L. Show the calculation and method version. Mention any issues only if they affect this result.",
     "answer": "97.24 µmol/L",
-    "note": "An empty issue field means the conversion succeeded. It does not tell you whether the result is normal. The Lp(a) warning concerns a different lab test."
+    "note": "The conversion is 1.1 × 88.4. A successful conversion does not establish whether the measurement is normal."
   },
   {
     "title": "Calories and fiber in a serving",

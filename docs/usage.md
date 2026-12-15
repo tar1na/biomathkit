@@ -48,7 +48,21 @@ Keep the method ID, method version, reference IDs, build revision and applicable
 
 ## Evidence and quality
 
-Every successful result carries `calculator`, `method`, `method_version`, `result`, `evidence`, `quality` and `warnings`. Source IDs are in `evidence.references`. The `evidence.datasets` map records only reference files read by that calculation, including cached reads. Save your supplied measurement values, assumptions and provenance alongside this record.
+Every successful result carries `calculator`, `method`, `method_version`, `result`, `evidence`, `quality` `warnings` and `notes`. Source IDs are in `evidence.references`. The `evidence.datasets` map records only reference files read by that calculation, including cached reads. Save your supplied measurement values, assumptions and provenance alongside this record.
+
+### When to show a warning
+
+Both message arrays are always present in the structured response. When presenting results in prose, skip empty sections.
+
+| Field | When it matters | Example |
+|---|---|---|
+| `warnings` | A specific problem affects what can be reported or interpreted. | A nutrient total is incomplete, a conversion is unavailable or a reported number differs from the original calculation. |
+| `notes` | An assumption or estimate helps explain the answer. | A portion was estimated, or a method assumes a resting energy expenditure of one MET. |
+| `limitations` | Check general applicability when choosing a calculator. | Read the method record returned by `GET /v2/calculators/{id}`, `biomathkit describe` or MCP discovery. |
+
+For a creatinine conversion from 1.1 mg/dL to 97.24 µmol/L, both lists are empty. A bound such as `<` must stay attached to the value. Treat a null value as unavailable. Check the structured `issue`, `issues`, `quality` and method-specific status fields even when a summary omits a section. A successful calculation does not establish clinical safety.
+
+When verifying an answer, the result preserves `original_warnings` and `original_notes`. The top-level lists also carry these messages. A comparison failure adds a warning explaining the mismatch. Display each message once.
 
 The [nutrient catalog](nutrients.md) defines accepted composition keys. Check [the worked food examples](audit.md) before interpreting a partial total. The [evidence registry](evidence.json) identifies the expected example field and comparison tolerance for each method.
 

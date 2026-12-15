@@ -62,7 +62,8 @@ Sources include [sample-cv](../references.md#sample-cv), [linregress](../referen
 | `result.rolling[].mean` | number or null | Yes | Arithmetic mean for a complete window. |
 | `result.rolling[].median` | number or null | Yes | Median of a complete trailing window. |
 | `result.observed_count` | integer | Yes | Number of numeric observations. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -70,7 +71,7 @@ Sources include [sample-cv](../references.md#sample-cv), [linregress](../referen
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -133,9 +134,8 @@ print(calculate("measurement-trend", **inputs))
     ],
     "observed_count": 2
   },
-  "warnings": [
-    "Confirm same analyte, units, specimen and comparable assays. One point per day. Use ratio scales for relative changes and CV. Nulls invalidate affected windows. No clinical significance inferred."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -208,7 +208,8 @@ Sources include [variation](../references.md#variation).
 | `result.assumptions.analytical_source` | string | Yes | Source of the laboratory precision estimate. |
 | `result.assumptions.biological_source` | string | Yes | Publication or other evidence for the biological CV. |
 | `result.assumptions.comparable` | `true` | Yes | Confirm matching specimen, assay, unit and measurement conventions. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -216,7 +217,7 @@ Sources include [variation](../references.md#variation).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -272,9 +273,8 @@ print(calculate("reference-change", **inputs))
       "comparable": true
     }
   },
-  "warnings": [
-    "Two single, independent, comparable measurements with stable analytical variation and symmetric normally distributed variation. Caller must verify coefficients and suitability. No inference of disease."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [

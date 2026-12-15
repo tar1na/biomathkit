@@ -181,7 +181,11 @@ def rockport(x: Walk) -> Data:
         - 0.1565 * x.finish_bpm
     )
     require(v > 0, "Outside prediction domain")
-    return dict(vo2_ml_kg_min=v, _estimated=["vo2_ml_kg_min"])
+    return dict(
+        vo2_ml_kg_min=v,
+        _estimated=["vo2_ml_kg_min"],
+        _notes=["VO₂max was estimated from the one-mile walk."],
+    )
 
 
 class Lift(Contract):
@@ -202,7 +206,11 @@ class Lift(Contract):
     estimated_kg=float,
 )
 def strength(x: Lift) -> Data:
-    return dict(estimated_kg=x.load_kg * 36 / (37 - x.repetitions), _estimated=["estimated_kg"])
+    return dict(
+        estimated_kg=x.load_kg * 36 / (37 - x.repetitions),
+        _estimated=["estimated_kg"],
+        _notes=["The maximum load is an estimate based on repetitions to fatigue."],
+    )
 
 
 class Exercise(Contract):
@@ -240,6 +248,7 @@ def sweat(x: Sweat) -> Data:
         change_percent=100 * change / x.before_kg,
         change_kg=change,
         _estimated=["sweat_l"],
+        _notes=["The sweat estimate treats 1 kg of mass change as 1 L of fluid."],
     )
 
 
@@ -262,7 +271,10 @@ class Met(Exercise):
 def met_energy(x: Met) -> Data:
     rest = x.weight_kg * x.duration_minutes / 60
     return dict(
-        gross_kcal=rest * x.met, net_kcal=rest * (x.met - 1), _estimated=["gross_kcal", "net_kcal"]
+        gross_kcal=rest * x.met,
+        net_kcal=rest * (x.met - 1),
+        _estimated=["gross_kcal", "net_kcal"],
+        _notes=["The net estimate subtracts 1 MET for resting expenditure."],
     )
 
 

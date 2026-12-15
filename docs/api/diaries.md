@@ -47,7 +47,8 @@ Sources include [dri-assessment](../references.md#dri-assessment).
 | `result.differences{}.after_days` | integer | Yes | Reported days in the later period. |
 | `result.differences{}.change` | number or null | Yes | Last minus first in the original unit. |
 | `result.differences{}.relative_percent` | number or null | Yes | Relative change from a nonzero baseline in percent. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -55,7 +56,7 @@ Sources include [dri-assessment](../references.md#dri-assessment).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -105,9 +106,8 @@ print(calculate("dietary-change", **inputs))
       }
     }
   },
-  "warnings": [
-    "Keep diary methods and nutrient units comparable. Missing days suppress the change. A zero baseline has no relative change."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -160,7 +160,8 @@ Sources include [dri-energy-2023](../references.md#dri-energy-2023), [atwater](.
 | `result.total_kcal` | number or null | Yes | Total difference in kcal for a complete period. |
 | `result.mean_kcal_day` | number or null | Yes | Average difference across complete daily pairs. |
 | `result.observed_days` | integer | Yes | Days reporting this nutrient. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -168,7 +169,7 @@ Sources include [dri-energy-2023](../references.md#dri-energy-2023), [atwater](.
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -213,8 +214,9 @@ print(calculate("energy-balance", **inputs))
     "mean_kcal_day": -150.0,
     "observed_days": 2
   },
-  "warnings": [
-    "Use complete, same-day totals. No prediction of weight change. Estimated expenditure and food logs carry uncertainty."
+  "warnings": [],
+  "notes": [
+    "The balance uses estimated energy expenditure."
   ],
   "evidence": {
     "type": "arithmetic",
@@ -285,7 +287,8 @@ Sources include [dri-tables](../references.md#dri-tables), [dri-assessment](../r
 | `result.comparisons[].gap` | number or null | Yes | Positive reference shortfall in nutrient units. Null for incomplete days. |
 | `result.comparisons[].percent_short` | number or null | Yes | Positive gap as percent of the reference. |
 | `result.comparisons[].targets` | map of number | Yes | Reference amounts in the same unit per day. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -293,7 +296,7 @@ Sources include [dri-tables](../references.md#dri-tables), [dri-assessment](../r
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -367,9 +370,8 @@ print(calculate("nutrient-gaps", **inputs))
       }
     ]
   },
-  "warnings": [
-    "Describes recorded days only. A gap does not establish deficiency. Compare like forms and one life stage. US/Canada needs local DRI files."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -433,7 +435,8 @@ Sources include [usda-portion](../references.md#usda-portion), [proteins](../ref
 | `result.meal_g` | map of number or null | Yes | Grams by meal. |
 | `result.source_percent` | map of number or null | Yes | Share of protein by source. |
 | `result.meal_percent` | map of number or null | Yes | Share of protein by meal. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -441,7 +444,7 @@ Sources include [usda-portion](../references.md#usda-portion), [proteins](../ref
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -506,9 +509,8 @@ print(calculate("protein-distribution", **inputs))
       "lunch": 70.0
     }
   },
-  "warnings": [
-    "Source categories are supplied by the caller. Unknown origin stays separate. Missing grams suppress percentages. No protein prescription."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -585,7 +587,8 @@ Sources include [dri-tables](../references.md#dri-tables), [dri-assessment](../r
 | `result.peak_daily` | number or null | Yes | Maximum combined intake over a complete calendar. |
 | `result.days_above_ul` | array of integer | Yes | One-based days with a known comparison above the limit. |
 | `result.overlap_days` | array of integer | Yes | One-based days with confirmed product overlap. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -593,7 +596,7 @@ Sources include [dri-tables](../references.md#dri-tables), [dri-assessment](../r
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -688,8 +691,9 @@ print(calculate("supplement-schedule", **inputs))
     ]
   },
   "warnings": [
-    "One daily amount per product. Use zero for a confirmed day off and null for unknown. A daily comparison cannot establish safety. No dose advice. US/Canada needs local DRI files."
+    "The compared intake exceeds the applicable upper limit on at least one day."
   ],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [

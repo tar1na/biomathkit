@@ -47,7 +47,8 @@ Sources include [body-components](../references.md#body-components).
 | `result.fat_change_kg` | number | Yes | Change in fat mass in kg. |
 | `result.fat_free_change_kg` | number | Yes | Change in fat-free mass in kg. |
 | `result.fat_share_percent` | number or null | Yes | Signed fat change divided by net change, in percent. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -55,7 +56,7 @@ Sources include [body-components](../references.md#body-components).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -95,9 +96,8 @@ print(calculate("body-composition-change", **inputs))
     "fat_free_change_kg": 0.0,
     "fat_share_percent": 100.0
   },
-  "warnings": [
-    "Use comparable measurements. Shares are undefined at zero net change and can exceed 100% when components move in opposite directions. Fat-free mass includes water."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -158,7 +158,8 @@ Sources include [nice-hbpm](../references.md#nice-hbpm).
 | `result.mean_systolic_mmhg` | number | Yes | Average retained systolic pressure in mmHg. |
 | `result.mean_diastolic_mmhg` | number | Yes | Average retained diastolic pressure in mmHg. |
 | `result.readings_used` | integer | Yes | Readings retained after day one. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -166,7 +167,7 @@ Sources include [nice-hbpm](../references.md#nice-hbpm).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -329,9 +330,8 @@ print(calculate("home-blood-pressure", **inputs))
     "mean_diastolic_mmhg": 78.0,
     "readings_used": 12
   },
-  "warnings": [
-    "Adult seated measurements at least one minute apart per pair. Seven days preferred. No diagnosis or treatment advice."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -388,7 +388,8 @@ Sources include [acog-dating](../references.md#acog-dating), [nhs-dating](../ref
 | `result.gestational_days` | integer | Yes | Elapsed days on the selected gestational clock. |
 | `result.weeks` | integer | Yes | Completed gestational weeks. |
 | `result.days_remainder` | integer | Yes | Additional gestational days from 0 to 6. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -396,7 +397,7 @@ Sources include [acog-dating](../references.md#acog-dating), [nhs-dating](../ref
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -432,9 +433,8 @@ print(calculate("pregnancy-dates", **inputs))
     "weeks": 8,
     "days_remainder": 4
   },
-  "warnings": [
-    "Calendar estimates only. Use clinical dating for irregular cycles or assisted reproduction. The calculated conception date cannot establish fertilization or paternity."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -490,7 +490,8 @@ Sources include [map-estimate](../references.md#map-estimate).
 | `result` | PressureSummaryResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.map_mmhg` | number | Yes | Estimated mean arterial pressure in mmHg. |
 | `result.pulse_pressure_mmhg` | number | Yes | Systolic minus diastolic in mmHg. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -498,7 +499,7 @@ Sources include [map-estimate](../references.md#map-estimate).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -532,9 +533,8 @@ print(calculate("pressure-summary", **inputs))
     "map_mmhg": 90.0,
     "pulse_pressure_mmhg": 45.0
   },
-  "warnings": [
-    "One resting adult cuff reading. This approximation is sensitive to heart rate and waveform and cannot replace a measured arterial pressure."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -585,7 +585,8 @@ Sources include [cdc-adult](../references.md#cdc-adult).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | WeightAtBmiResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.weight_kg` | number | Yes | Measured body mass in kilograms. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -593,7 +594,7 @@ Sources include [cdc-adult](../references.md#cdc-adult).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -622,9 +623,8 @@ print(calculate("weight-at-bmi", **inputs))
   "result": {
     "weight_kg": 71.28
   },
-  "warnings": [
-    "Adult arithmetic scenario only. The supplied BMI is not a recommended weight goal."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -682,7 +682,8 @@ Sources include [theil-sen](../references.md#theil-sen), [sample-cv](../referenc
 | `result.relative_percent` | number | Yes | Relative change from a nonzero baseline in percent. |
 | `result.cv_percent` | number | Yes | Population standard deviation divided by the mean times 100. |
 | `result.rolling_means_kg` | array of number or null | Yes | Window means in kg with nulls for incomplete windows. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -690,7 +691,7 @@ Sources include [theil-sen](../references.md#theil-sen), [sample-cv](../referenc
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -745,9 +746,8 @@ print(calculate("weight-trend", **inputs))
       73.5
     ]
   },
-  "warnings": [
-    "Use dates in ascending order, comparable weigh-ins in kg and nulls for missing readings. Rolling windows count observations. Short-term changes include water."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [

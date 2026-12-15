@@ -44,7 +44,8 @@ Sources include [efsa-caffeine](../references.md#efsa-caffeine).
 | `result` | CaffeineTimingResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.within_window_mg` | number | Yes | Caffeine in the requested interval, in mg. |
 | `result.last_dose_hours_before` | number | Yes | Elapsed hours from the latest dose to bedtime. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -52,7 +53,7 @@ Sources include [efsa-caffeine](../references.md#efsa-caffeine).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -94,9 +95,8 @@ print(calculate("caffeine-timing", **inputs))
     "within_window_mg": 65.0,
     "last_dose_hours_before": 6.0
   },
-  "warnings": [
-    "Logged doses during the preceding 24 hours only. No metabolic clearance or sleep effect is estimated."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -153,7 +153,8 @@ Sources include [dri-assessment](../references.md#dri-assessment).
 | `result.summary{}.known_sum` | number or null | Yes | Sum across observed days or null without records. |
 | `result.summary{}.quartiles` | array of number or null | Yes | 25th, 50th and 75th percentiles using inclusive linear interpolation, for two or more observations. |
 | `result.summary{}.coverage_fraction` | number | Yes | Fraction of the defined observation window with usable data. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -161,7 +162,7 @@ Sources include [dri-assessment](../references.md#dri-assessment).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -215,8 +216,9 @@ print(calculate("dietary-intake-summary", **inputs))
     }
   },
   "warnings": [
-    "One daily total per consecutive local calendar day. Recording variability is not an estimate of physiological requirement."
+    "Some inputs are missing. Check quality.missing_inputs before using the result."
   ],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -277,7 +279,8 @@ Sources include [cgm-consensus](../references.md#cgm-consensus).
 | `result.observed_minutes` | number | Yes | Elapsed minutes with assigned observations. |
 | `result.coverage_fraction` | number | Yes | Fraction of the defined observation window with usable data. |
 | `result.window_minutes` | number | Yes | Total elapsed minutes, including gaps. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -285,7 +288,7 @@ Sources include [cgm-consensus](../references.md#cgm-consensus).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -336,9 +339,8 @@ print(calculate("glucose-monitoring", **inputs))
     "coverage_fraction": 1.0,
     "window_minutes": 10.0
   },
-  "warnings": [
-    "Descriptive nonpregnancy bands in mg/dL. The window starts at the first reading. Unobserved time is excluded. No individual treatment targets."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -402,7 +404,8 @@ Sources include [who-activity](../references.md#who-activity).
 | `result.bone_met` | boolean or null | Yes | Bone activity minimum met, if applicable. |
 | `result.balance_met` | boolean or null | Yes | Balance activity minimum met, if applicable. |
 | `result.weekly_minutes` | number | Yes | Actual moderate plus vigorous minutes for youth, moderate-equivalent minutes for adults. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -410,7 +413,7 @@ Sources include [who-activity](../references.md#who-activity).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -448,9 +451,8 @@ print(calculate("physical-activity-adherence", **inputs))
     "balance_met": null,
     "weekly_minutes": 150.0
   },
-  "warnings": [
-    "One complete week. For youth supply vigorous and bone-strengthening days. From 65 supply multicomponent balance and strength days. General population minimums only."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -505,7 +507,8 @@ Sources include [sri-2017](../references.md#sri-2017).
 | `result.matched_pairs` | integer | Yes | Valid pairs with matching sleep states. |
 | `result.coverage_fraction` | number | Yes | Fraction of the defined observation window with usable data. |
 | `result.pair_days` | number | Yes | Valid paired observations expressed in days. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -513,7 +516,7 @@ Sources include [sri-2017](../references.md#sri-2017).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -548,9 +551,8 @@ print(calculate("sleep-regularity-index", **inputs))
     "coverage_fraction": 1.0,
     "pair_days": 1.0
   },
-  "warnings": [
-    "One state per equally spaced epoch. Use 1 for sleep, 0 for wake and ? for missing. Raw score without a minimum recording duration. Short series are illustrative."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -606,7 +608,8 @@ Sources include [sleep-variability](../references.md#sleep-variability).
 | `result.onset_sd_hours` | number or null | Yes | Circular standard deviation of local sleep onset in hours. |
 | `result.wake_sd_hours` | number or null | Yes | Circular standard deviation of local wake time in hours. |
 | `result.midpoint_sd_hours` | number or null | Yes | Circular standard deviation of local sleep midpoints in hours. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -614,7 +617,7 @@ Sources include [sleep-variability](../references.md#sleep-variability).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Worked comparison
 
@@ -665,9 +668,8 @@ print(calculate("sleep-variability", **inputs))
     "wake_sd_hours": 0.16669312048410595,
     "midpoint_sd_hours": 0.1666931204841157
   },
-  "warnings": [
-    "One main sleep interval per night in chronological order. Duration spans onset to wake. Opposing clock times with no resultant direction return null."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [

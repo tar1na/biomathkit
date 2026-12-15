@@ -222,6 +222,9 @@ def _solve(p: Problem, bounds: Any, constraint: Any, solver: Any) -> Data:
     )
     if result.status != 0:
         return dict(
+            _warnings=[
+                "No optimal plan was returned. Check the solver status before using any allocation."
+            ],
             status={1: "limit", 2: "infeasible", 3: "unbounded"}.get(result.status, "solver_error"),
             objective=p.objective,
             objective_value=None,

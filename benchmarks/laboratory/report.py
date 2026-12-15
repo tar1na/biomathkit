@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from biomathkit import REGISTRY
+
 from .replay import CASES, check, score
 from .run import ARMS, MODELS, protocol, report, trial
 
@@ -22,7 +24,7 @@ GROUPS = {
 }
 
 
-def audit(rows):
+def audit(rows, *, legacy_envelope=False):
     seen = set()
     for row in rows:
         key = row["model"], row["arm"], row["id"]
@@ -41,6 +43,12 @@ def audit(rows):
             return json.dumps(replies.pop(0), allow_nan=False)
 
         replayed = trial(playback, model, arm, QUESTIONS[ident])
+        if legacy_envelope and "original_notes" in (verification := replayed["verification"] or {}):
+            # The frozen 2.5.0 experiment sent the static method limitation as
+            # original_warnings. Recreate that field before comparing every key.
+            spec = REGISTRY[replayed["calls"][-1]["calculator"]]
+            verification.pop("original_notes")
+            verification["original_warnings"] = [spec.limitation] if spec.limitation else []
         if responses or replayed != row:
             raise ValueError(f"Saved evidence disagrees with local replay {key}")
 

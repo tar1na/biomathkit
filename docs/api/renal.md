@@ -43,7 +43,8 @@ Sources include [ckd-epi-2021](../references.md#ckd-epi-2021).
 | `result` | EgfrResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.egfr_ml_min_1_73m2` | number | Yes | Estimated filtration rate indexed to 1.73 m² in mL/min/1.73 m². |
 | `result.equation` | string | Yes | Creatinine-only or combined 2021 CKD-EPI equation. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -51,7 +52,7 @@ Sources include [ckd-epi-2021](../references.md#ckd-epi-2021).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -81,9 +82,8 @@ print(calculate("egfr", **inputs))
     "egfr_ml_min_1_73m2": 104.0490129932253,
     "equation": "ckd-epi-2021-cr"
   },
-  "warnings": [
-    "Adults with stable kidney function. Use IDMS-traceable serum creatinine and standardized cystatin C. For ages 18–25 consider the separate U25 estimate. No staging or dosing."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -138,7 +138,8 @@ Sources include [ckid-u25](../references.md#ckid-u25).
 | `result.egfr_ml_min_1_73m2` | number | Yes | Estimated filtration rate indexed to 1.73 m² in mL/min/1.73 m². |
 | `result.creatinine_estimate` | number or null | Yes | Creatinine-based eGFR in mL/min/1.73 m². |
 | `result.cystatin_estimate` | number or null | Yes | Cystatin C estimate in mL/min/1.73 m². |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -146,7 +147,7 @@ Sources include [ckid-u25](../references.md#ckid-u25).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -181,9 +182,8 @@ print(calculate("egfr-u25", **inputs))
     "creatinine_estimate": 72.2,
     "cystatin_estimate": null
   },
-  "warnings": [
-    "Ages 1 through 25 with mild to moderate CKD. Standardized assays. Cystatin C alone may underestimate GFR in healthy people. Compare adult CKD-EPI at 18–25."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -234,7 +234,8 @@ Sources include [urine-acr](../references.md#urine-acr), [cdc-urine](../referenc
 | `result` | UrineAcrResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.mg_g` | number | Yes | Urine albumin in mg per gram of creatinine. |
 | `result.mg_mmol` | number | Yes | Urine albumin in mg per mmol creatinine. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -242,7 +243,7 @@ Sources include [urine-acr](../references.md#urine-acr), [cdc-urine](../referenc
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -271,9 +272,8 @@ print(calculate("urine-acr", **inputs))
     "mg_g": 30.0,
     "mg_mmol": 3.39366515837104
   },
-  "warnings": [
-    "Use the same spot urine sample for both measurements. No serum inputs or 24-hour excretion estimate."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [

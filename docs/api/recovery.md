@@ -42,7 +42,8 @@ Sources include [ioc-ea](../references.md#ioc-ea).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | EnergyAvailabilityResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.kcal_kg_ffm_day` | number | Yes | Energy available per kg of fat-free mass per day. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -50,7 +51,7 @@ Sources include [ioc-ea](../references.md#ioc-ea).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -83,9 +84,8 @@ print(calculate("energy-availability", **inputs))
   "result": {
     "kcal_kg_ffm_day": 40.0
   },
-  "warnings": [
-    "Use the same day and net exercise energy above rest. No diagnostic threshold, REDs assessment or dietary prescription."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -138,7 +138,8 @@ Sources include [met-energy](../references.md#met-energy).
 | `result` | MetExpenditureResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.gross_kcal` | number | Yes | Estimated session kcal including rest. |
 | `result.net_kcal` | number | Yes | Estimated session kcal above conventional rest. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -146,7 +147,7 @@ Sources include [met-energy](../references.md#met-energy).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -180,8 +181,9 @@ print(calculate("met-expenditure", **inputs))
     "gross_kcal": 210.0,
     "net_kcal": 175.0
   },
-  "warnings": [
-    "Adults. The 1 kcal/kg/hour resting convention can differ from measured metabolism. Use an activity-specific MET."
+  "warnings": [],
+  "notes": [
+    "The net estimate subtracts 1 MET for resting expenditure."
   ],
   "evidence": {
     "type": "published_equation",
@@ -237,7 +239,8 @@ Sources include [brzycki](../references.md#brzycki), [bench-validation](../refer
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | OneRepMaxResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.estimated_kg` | number | Yes | Estimated maximum load for one repetition, kg. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -245,7 +248,7 @@ Sources include [brzycki](../references.md#brzycki), [bench-validation](../refer
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -278,8 +281,9 @@ print(calculate("one-rep-max", **inputs))
   "result": {
     "estimated_kg": 72.0
   },
-  "warnings": [
-    "Use a recorded adult bench press set to fatigue of 1–10 repetitions. Prediction uncertainty depends on training status. No loading advice."
+  "warnings": [],
+  "notes": [
+    "The maximum load is an estimate based on repetitions to fatigue."
   ],
   "evidence": {
     "type": "published_equation",
@@ -337,7 +341,8 @@ Sources include [rockport](../references.md#rockport), [rockport-relative](../re
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | RockportVo2MaxResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.vo2_ml_kg_min` | number | Yes | Estimated peak oxygen uptake in mL/kg/min. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -345,7 +350,7 @@ Sources include [rockport](../references.md#rockport), [rockport-relative](../re
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -382,8 +387,9 @@ print(calculate("rockport-vo2max", **inputs))
   "result": {
     "vo2_ml_kg_min": 40.47250000000001
   },
-  "warnings": [
-    "Age 30–69. Recorded one-mile track walk only. A regression estimate cannot replace direct gas exchange testing."
+  "warnings": [],
+  "notes": [
+    "VO₂max was estimated from the one-mile walk."
   ],
   "evidence": {
     "type": "published_equation",
@@ -446,7 +452,8 @@ Sources include [sleep-age](../references.md#sleep-age).
 | `result.observed_days` | integer | Yes | Days reporting this nutrient. |
 | `result.shortfall_hours` | number or null | Yes | Sum of observed daily shortfalls in hours. |
 | `result.below_days` | integer | Yes | Count of observed days below minimum. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -454,7 +461,7 @@ Sources include [sleep-age](../references.md#sleep-age).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -493,8 +500,9 @@ print(calculate("sleep-duration", **inputs))
     "below_days": 1
   },
   "warnings": [
-    "Include naps. Use one age band per series. The adult 18–60 recommendation specifies a minimum only. Observed shortfall does not measure physiological sleep debt."
+    "Some inputs are missing. Check quality.missing_inputs before using the result."
   ],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -546,7 +554,8 @@ Sources include [sleep-efficiency](../references.md#sleep-efficiency).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | SleepEfficiencyResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.efficiency_percent` | number | Yes | Percent of time in bed spent asleep. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -554,7 +563,7 @@ Sources include [sleep-efficiency](../references.md#sleep-efficiency).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -582,9 +591,8 @@ print(calculate("sleep-efficiency", **inputs))
   "result": {
     "efficiency_percent": 87.5
   },
-  "warnings": [
-    "Use one interval with measured sleep minutes. Time between onset and waking can include wakefulness."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -640,7 +648,8 @@ Sources include [social-jetlag](../references.md#social-jetlag), [jetlag-definit
 | `result.work_mean_hour` | number or null | Yes | Circular mean workday midpoint in local decimal hours. |
 | `result.free_mean_hour` | number or null | Yes | Circular mean free-day midpoint in local decimal hours. |
 | `result.social_jetlag_hours` | number or null | Yes | Shortest clock distance between group means in hours. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -648,7 +657,7 @@ Sources include [social-jetlag](../references.md#social-jetlag), [jetlag-definit
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -699,9 +708,8 @@ print(calculate("sleep-midpoints", **inputs))
     "free_mean_hour": 4.0,
     "social_jetlag_hours": 2.0
   },
-  "warnings": [
-    "Use a main sleep per night and label by wake day. Both groups need defined means for social jetlag. No sleep-debt adjustment."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -760,7 +768,8 @@ Sources include [sweat-rate](../references.md#sweat-rate).
 | `result.sweat_l_h` | number | Yes | Estimated sweat loss rate in litres per hour. |
 | `result.change_percent` | number | Yes | Signed change relative to starting weight, percent. |
 | `result.change_kg` | number | Yes | Final minus initial body mass in kg. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -768,7 +777,7 @@ Sources include [sweat-rate](../references.md#sweat-rate).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -808,8 +817,9 @@ print(calculate("sweat-rate", **inputs))
     "change_percent": -1.25,
     "change_kg": -1.0
   },
-  "warnings": [
-    "Assumes 1 kg/L and comparable dry measurements. Other mass changes affect estimates. No fluid prescription."
+  "warnings": [],
+  "notes": [
+    "The sweat estimate treats 1 kg of mass change as 1 L of fluid."
   ],
   "evidence": {
     "type": "published_equation",

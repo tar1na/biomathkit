@@ -42,7 +42,8 @@ Sources include [cdc-adult](../references.md#cdc-adult).
 | `result` | BmiResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.bmi_kg_m2` | number | Yes | Body mass index in kg/m². |
 | `result.category` | string | Yes | Classification in the cited method’s population. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -50,7 +51,7 @@ Sources include [cdc-adult](../references.md#cdc-adult).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -80,9 +81,8 @@ print(calculate("bmi", **inputs))
     "bmi_kg_m2": 25.0,
     "category": "overweight"
   },
-  "warnings": [
-    "CDC adult categories from age 20. Use bmi-for-age for younger people."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -133,7 +133,8 @@ Sources include [bergman-2011](../references.md#bergman-2011).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | BodyAdiposityIndexResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.bai` | number | Yes | Body adiposity index from hip circumference and height. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -141,7 +142,7 @@ Sources include [bergman-2011](../references.md#bergman-2011).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -170,9 +171,8 @@ print(calculate("body-adiposity-index", **inputs))
   "result": {
     "bai": 23.408666249996102
   },
-  "warnings": [
-    "Population dependent estimate from adult cohorts."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -227,7 +227,8 @@ Sources include [navy-1984](../references.md#navy-1984).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | BodyFatResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.body_fat_percent` | number | Yes | Body fat as a percentage of weight, on a 0 to 100 scale. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -235,7 +236,7 @@ Sources include [navy-1984](../references.md#navy-1984).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -270,9 +271,8 @@ print(calculate("body-fat", **inputs))
   "result": {
     "body_fat_percent": 18.367495150229843
   },
-  "warnings": [
-    "Adult US Navy cohorts. Men measure abdomen at navel. Women measure natural waist and hips."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -326,7 +326,8 @@ Sources include [krakauer-2012](../references.md#krakauer-2012), [thomas-2013](.
 | `result.absi` | number | Yes | A Body Shape Index using metres and kilograms. |
 | `result.bri` | number | Yes | Dimensionless body roundness index. |
 | `result.conicity` | number | Yes | Dimensionless conicity index. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -334,7 +335,7 @@ Sources include [krakauer-2012](../references.md#krakauer-2012), [thomas-2013](.
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -369,9 +370,8 @@ print(calculate("body-shape", **inputs))
     "bri": 3.3588030217017035,
     "conicity": 1.2308631068806182
   },
-  "warnings": [
-    "Raw indices only. Follow each study's waist measurement protocol."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -423,7 +423,8 @@ Sources include [mosteller-1987](../references.md#mosteller-1987).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | BodySurfaceAreaResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.area_m2` | number | Yes | Estimated body surface area in square metres. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -431,7 +432,7 @@ Sources include [mosteller-1987](../references.md#mosteller-1987).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -459,9 +460,8 @@ print(calculate("body-surface-area", **inputs))
   "result": {
     "area_m2": 2.0
   },
-  "warnings": [
-    "Geometric estimate only."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -514,7 +514,8 @@ Sources include [kouri-1995](../references.md#kouri-1995).
 | `result` | FatFreeMassIndexResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.ffmi_kg_m2` | number | Yes | Unadjusted fat-free mass index in kg/m². |
 | `result.fat_free_mass_kg` | number | Yes | Fat-free mass in kilograms. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -522,7 +523,7 @@ Sources include [kouri-1995](../references.md#kouri-1995).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -556,9 +557,8 @@ print(calculate("fat-free-mass-index", **inputs))
     "ffmi_kg_m2": 19.999999999999996,
     "fat_free_mass_kg": 64.8
   },
-  "warnings": [
-    "Unadjusted index. Requires an independent body fat estimate."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -610,7 +610,8 @@ Sources include [boer-1984](../references.md#boer-1984).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | LeanBodyMassResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.lean_mass_kg` | number | Yes | Estimated lean body mass in kilograms. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -618,7 +619,7 @@ Sources include [boer-1984](../references.md#boer-1984).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -651,9 +652,8 @@ print(calculate("lean-body-mass", **inputs))
   "result": {
     "lean_mass_kg": 61.827
   },
-  "warnings": [
-    "Adult regression estimate."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -704,7 +704,8 @@ Sources include [devine-1974](../references.md#devine-1974).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | ReferenceWeightResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.weight_kg` | number | Yes | Historical reference weight in kilograms. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -712,7 +713,7 @@ Sources include [devine-1974](../references.md#devine-1974).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -741,9 +742,8 @@ print(calculate("reference-weight", **inputs))
   "result": {
     "weight_kg": 45.5
   },
-  "warnings": [
-    "Historical adult equation. No target weight or dosing advice."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -799,7 +799,8 @@ Sources include [who-waist](../references.md#who-waist), [ashwell-2012](../refer
 | `result.waist_height` | number or null | Yes | Waist divided by height, or null without height. |
 | `result.central_adiposity` | string or null | Yes | Reference band for the waist-to-height ratio when eligible. |
 | `result.unclassified_reason` | string or null | Yes | Reason the ratio has no reference band, otherwise null. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -807,7 +808,7 @@ Sources include [who-waist](../references.md#who-waist), [ashwell-2012](../refer
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Adolescent
 
@@ -843,9 +844,8 @@ print(calculate("waist-ratios", **inputs))
     "central_adiposity": "increased",
     "unclassified_reason": null
   },
-  "warnings": [
-    "NICE central adiposity bands apply from age five. Adult BMI must be below 35. Below 0.4 the ratio is unclassified."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -897,9 +897,8 @@ print(calculate("waist-ratios", **inputs))
     "central_adiposity": "increased",
     "unclassified_reason": null
   },
-  "warnings": [
-    "NICE central adiposity bands apply from age five. Adult BMI must be below 35. Below 0.4 the ratio is unclassified."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [

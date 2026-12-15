@@ -61,7 +61,8 @@ Sources include [cost-diet](../references.md#cost-diet), [linear-diet](../refere
 | `result.allocation_g` | array of map of number | Yes | Grams per candidate for each chronological slot. |
 | `result.daily_totals` | array of map of number | Yes | Recomputed amounts for constrained nutrients on each day. |
 | `result.margins` | array of map of Slack | Yes | Daily remaining distances to each nutrient bound. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -69,7 +70,7 @@ Sources include [cost-diet](../references.md#cost-diet), [linear-diet](../refere
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -162,9 +163,8 @@ print(calculate("diet-optimization", **inputs))
       }
     ]
   },
-  "warnings": [
-    "Requires the optimization extra. Supply all constraints and exclusions. No dietary suitability or allergen detection is inferred."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "optimization",
     "references": [
@@ -244,7 +244,8 @@ Sources include [cost-diet](../references.md#cost-diet), [linear-diet](../refere
 | `result.allocation_g` | array of map of number | Yes | Grams per candidate for each chronological slot. |
 | `result.daily_totals` | array of map of number | Yes | Recomputed amounts for constrained nutrients on each day. |
 | `result.margins` | array of map of Slack | Yes | Daily remaining distances to each nutrient bound. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -252,7 +253,7 @@ Sources include [cost-diet](../references.md#cost-diet), [linear-diet](../refere
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -388,9 +389,8 @@ print(calculate("meal-plan-optimization", **inputs))
       }
     ]
   },
-  "warnings": [
-    "Requires the optimization extra. Supply all constraints and exclusions. No dietary suitability or allergen detection is inferred."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "optimization",
     "references": [

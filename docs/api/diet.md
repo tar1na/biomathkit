@@ -52,7 +52,8 @@ Sources include [efsa-caffeine](../references.md#efsa-caffeine).
 | `result.single_reference_mg` | number | Yes | Single-occasion comparison level in mg. |
 | `result.above_daily` | boolean | Yes | Daily total exceeds the comparison level. |
 | `result.above_single` | boolean | Yes | An occasion exceeds the comparison level. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -60,7 +61,7 @@ Sources include [efsa-caffeine](../references.md#efsa-caffeine).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -99,9 +100,8 @@ print(calculate("caffeine-exposure", **inputs))
     "above_daily": false,
     "above_single": false
   },
-  "warnings": [
-    "Healthy populations. Pediatric reference from age three is weight based. Combine simultaneous sources. No intake recommendation."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -158,7 +158,8 @@ Sources include [nnr-fibre](../references.md#nnr-fibre).
 | `result.g_per_mj` | number | Yes | Natural dietary fiber in grams per megajoule. |
 | `result.reference_min_g_mj` | number | Yes | Lower end of the planning reference, g/MJ. |
 | `result.reference_high_g_mj` | number or null | Yes | Upper end of the child planning range, g/MJ. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -166,7 +167,7 @@ Sources include [nnr-fibre](../references.md#nnr-fibre).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -199,9 +200,8 @@ print(calculate("fiber-density", **inputs))
     "reference_min_g_mj": 3.0,
     "reference_high_g_mj": null
   },
-  "warnings": [
-    "NNR planning guidance from age two. The child range is not a safety ceiling."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -256,7 +256,8 @@ Sources include [who-carb](../references.md#who-carb).
 | `result` | FruitVegetableIntakeResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.minimum_g` | number | Yes | Age-specific daily reference in grams. |
 | `result.gap_g` | number | Yes | Additional grams to reach the comparison minimum, floored at zero. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -264,7 +265,7 @@ Sources include [who-carb](../references.md#who-carb).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -293,9 +294,8 @@ print(calculate("fruit-vegetable-intake", **inputs))
     "minimum_g": 350.0,
     "gap_g": 60.0
   },
-  "warnings": [
-    "Exclude starchy roots and juice. Record edible amounts."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -345,7 +345,8 @@ Sources include [glycemic-load](../references.md#glycemic-load).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | GlycemicLoadResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.glycemic_load` | number | Yes | Glycemic load for the supplied portion. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -353,7 +354,7 @@ Sources include [glycemic-load](../references.md#glycemic-load).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -381,9 +382,8 @@ print(calculate("glycemic-load", **inputs))
   "result": {
     "glycemic_load": 12.5
   },
-  "warnings": [
-    "Supply a measured GI on the glucose = 100 scale for the same preparation. No personalized glucose prediction."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -451,7 +451,8 @@ Sources include [hei-2020](../references.md#hei-2020), [hei-macro](../references
 | `result` | HealthyEatingIndexResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.components` | map of number | Yes | Individual index component points. |
 | `result.score` | number | Yes | Unrounded score in the specified method. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -459,7 +460,7 @@ Sources include [hei-2020](../references.md#hei-2020), [hei-macro](../references
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -529,9 +530,8 @@ print(calculate("healthy-eating-index", **inputs))
     },
     "score": 100.0
   },
-  "warnings": [
-    "Supply FPED-compatible equivalents including legumes in both relevant food groups. Ounces and cups are equivalents, not raw measurements."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_score",
     "references": [
@@ -600,7 +600,8 @@ Sources include [hei-2020](../references.md#hei-2020).
 | `result` | HealthyEatingIndexToddlerResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.components` | map of number | Yes | Individual index component points. |
 | `result.score` | number | Yes | Unrounded score in the specified method. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -608,7 +609,7 @@ Sources include [hei-2020](../references.md#hei-2020).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -678,9 +679,8 @@ print(calculate("healthy-eating-index-toddler", **inputs))
     },
     "score": 100.0
   },
-  "warnings": [
-    "Supply FPED-compatible equivalents including legumes in both relevant food groups. Ounces and cups are equivalents, not raw measurements."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_score",
     "references": [
@@ -734,7 +734,8 @@ Sources include [nnr-2023](../references.md#nnr-2023).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | NordicDietAdherenceResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.meets` | map of boolean | Yes | Whether each selected criterion is met. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -742,7 +743,7 @@ Sources include [nnr-2023](../references.md#nnr-2023).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -785,9 +786,8 @@ print(calculate("nordic-diet-adherence", **inputs))
       "red_meat": true
     }
   },
-  "warnings": [
-    "Produce excludes potatoes, pulses and juice. Whole grain is dry weight. Fish and red meat are ready-to-eat weights. No composite score."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -845,7 +845,8 @@ Sources include [efsa-protein](../references.md#efsa-protein).
 | `result.g_day` | number | Yes | Reference protein in grams per day. |
 | `result.g_per_kg` | number | Yes | Daily reference protein per kg in grams. |
 | `result.increment_g` | number | Yes | Stage-specific addition to daily protein in grams. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -853,7 +854,7 @@ Sources include [efsa-protein](../references.md#efsa-protein).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -888,9 +889,8 @@ print(calculate("protein-requirement", **inputs))
     "g_per_kg": 0.83,
     "increment_g": 9.0
   },
-  "warnings": [
-    "From six months. Select the most recent completed age knot. Use reference body weight, pre-pregnancy for pregnancy. Healthy populations only."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [
@@ -950,7 +950,8 @@ Sources include [who-carb](../references.md#who-carb), [who-diet](../references.
 | `result` | WhoDietAdherenceResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.meets` | map of boolean | Yes | Whether each selected criterion is met. |
 | `result.energy_percent` | map of number | Yes | Shares of total energy, expressed in percent. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -958,7 +959,7 @@ Sources include [who-carb](../references.md#who-carb), [who-diet](../references.
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -1008,9 +1009,8 @@ print(calculate("who-diet-adherence", **inputs))
       "trans_fat": 0.42857142857142855
     }
   },
-  "warnings": [
-    "Complete daily intake from age two. Use naturally occurring fiber and free sugars. No composite score."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "guideline_comparison",
     "references": [

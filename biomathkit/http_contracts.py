@@ -124,6 +124,7 @@ class BatchSuccess(Contract):
     evidence: Evidence
     quality: Quality
     warnings: list[str]
+    notes: list[str]
     result: Data
 
 

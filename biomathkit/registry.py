@@ -130,6 +130,12 @@ class Method:
             USED_TABLES.reset(token)
         missing = sorted(set(result.pop("_missing", [])))
         estimated = sorted(set(result.pop("_estimated", [])))
+        # Only messages produced for this invocation belong in the response.
+        # The full method limitations remain available through info() and discovery.
+        warnings = result.pop("_warnings", [])
+        notes = result.pop("_notes", [])
+        if missing and not warnings:
+            warnings = ["Some inputs are missing. Check quality.missing_inputs before using the result."]
         return self.response.model_validate(
             dict(
                 calculator=self.slug,
@@ -138,7 +144,8 @@ class Method:
                 evidence=dict(type=self.evidence_type, references=self.references, datasets=datasets),
                 quality=dict(complete=not missing, missing_inputs=missing, estimated_inputs=estimated),
                 result=result,
-                warnings=[self.limitation] if self.limitation else [],
+                warnings=list(dict.fromkeys(warnings)),
+                notes=list(dict.fromkeys(notes)),
             )
         )
 
@@ -187,6 +194,7 @@ def register(
                 method_version=str,
                 result=result,
                 warnings=list[str],
+                notes=list[str],
                 evidence=Evidence,
                 quality=Quality,
             ).items()

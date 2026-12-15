@@ -41,7 +41,8 @@ Sources include [faorecipe](../references.md#faorecipe).
 | `result` | CookingYieldResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.yield_factor` | number | Yes | Final edible mass divided by initial edible mass. |
 | `result.change_g` | number | Yes | Final minus initial mass in grams. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -49,7 +50,7 @@ Sources include [faorecipe](../references.md#faorecipe).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -78,9 +79,8 @@ print(calculate("cooking-yield", **inputs))
     "yield_factor": 0.7,
     "change_g": -150.0
   },
-  "warnings": [
-    "Include all ingredients before cooking. Mass changes do not imply nutrient retention."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -131,7 +131,8 @@ Sources include [usda-portion](../references.md#usda-portion).
 | `result` | EdiblePortionResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.edible_g` | number | Yes | Edible mass in grams. |
 | `result.refuse_g` | number | Yes | Inedible mass in grams. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -139,7 +140,7 @@ Sources include [usda-portion](../references.md#usda-portion).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -168,9 +169,8 @@ print(calculate("edible-portion", **inputs))
     "edible_g": 200.0,
     "refuse_g": 50.0
   },
-  "warnings": [
-    "Use an externally verified fraction for this preparation."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -228,7 +228,8 @@ Sources include [eu-1169](../references.md#eu-1169).
 | `result` | FoodLabelEnergyResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.kcal` | number | Yes | Energy in kilocalories. |
 | `result.kj` | number | Yes | Energy in kilojoules. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -236,7 +237,7 @@ Sources include [eu-1169](../references.md#eu-1169).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -272,9 +273,8 @@ print(calculate("food-label-energy", **inputs))
     "kcal": 146.0,
     "kj": 610.0
   },
-  "warnings": [
-    "Enter mutually exclusive components. Exclude all polyols from carbohydrate, erythritol from polyols, and salatrims from fat. Omitted components mean zero."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -326,7 +326,8 @@ Sources include [usda-portion](../references.md#usda-portion).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | FoodPortionResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.amounts` | Values | Yes | Complete amounts by nutrient, with null for incomplete totals. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -334,7 +335,7 @@ Sources include [usda-portion](../references.md#usda-portion).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -369,9 +370,8 @@ print(calculate("food-portion", **inputs))
       "energy_kcal": 444.0
     }
   },
-  "warnings": [
-    "Supply edible weight in the same preparation state as the nutrient data."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -433,7 +433,8 @@ Sources include [usda-portion](../references.md#usda-portion).
 | `result` | FoodSubstitutionResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.alternative_g` | number | Yes | Grams of the replacement portion after matching. |
 | `result.changes` | Values | Yes | Replacement minus original amounts in the units of the nutrient keys. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -441,7 +442,7 @@ Sources include [usda-portion](../references.md#usda-portion).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -500,9 +501,8 @@ print(calculate("food-substitution", **inputs))
       "protein_g": 19.95
     }
   },
-  "warnings": [
-    "No recommendation is inferred. Energy matching requires both energy amounts to be positive."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -561,7 +561,8 @@ Sources include [usda-portion](../references.md#usda-portion), [faorecipe](../re
 | `result.known` | Values | Yes | Unrounded sum of reported contributions. Null if none reported. |
 | `result.coverage` | map of number | Yes | Fraction of edible ingredient weight reporting each nutrient. |
 | `result.weight_g` | number | Yes | Edible weight in grams. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -569,7 +570,7 @@ Sources include [usda-portion](../references.md#usda-portion), [faorecipe](../re
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Worked comparison
 
@@ -641,8 +642,9 @@ print(calculate("meal-nutrients", **inputs))
     "weight_g": 200.0
   },
   "warnings": [
-    "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
+    "Some nutrient contributions are unknown. Treat known amounts as subtotals and check coverage."
   ],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -725,9 +727,8 @@ print(calculate("meal-nutrients", **inputs))
     },
     "weight_g": 200.0
   },
-  "warnings": [
-    "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -808,9 +809,8 @@ print(calculate("meal-nutrients", **inputs))
     },
     "weight_g": 200.0
   },
-  "warnings": [
-    "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -862,7 +862,8 @@ Sources include [eu-1169](../references.md#eu-1169), [ods-retinol](../references
 | `result` | NutrientConversionResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.value` | number | Yes | Numeric measurement in the indicated unit. |
 | `result.unit` | string | Yes | Unit of the accompanying measurement. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -870,7 +871,7 @@ Sources include [eu-1169](../references.md#eu-1169), [ods-retinol](../references
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -899,9 +900,8 @@ print(calculate("nutrient-conversion", **inputs))
     "value": 20.0,
     "unit": "mcg"
   },
-  "warnings": [
-    "Use the form and unit in the rule. Default masses are mcg for folate and carotenoids, mg for niacin, tryptophan and sodium, g for salt. Thermochemical kcal. Never add equivalents to the source."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -964,7 +964,8 @@ Sources include [usda-portion](../references.md#usda-portion).
 | `result` | NutrientCoverageResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.coverage` | map of number | Yes | Fraction of edible ingredient weight reporting each nutrient. |
 | `result.weight_g` | number | Yes | Edible weight in grams. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -972,7 +973,7 @@ Sources include [usda-portion](../references.md#usda-portion).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -1032,8 +1033,9 @@ print(calculate("nutrient-coverage", **inputs))
     "weight_g": 200.0
   },
   "warnings": [
-    "Null totals indicate missing contributions. Coverage describes reported weight, not accuracy."
+    "Some nutrient contributions are unknown. Treat known amounts as subtotals and check coverage."
   ],
+  "notes": [],
   "evidence": {
     "type": "descriptive_statistic",
     "references": [
@@ -1091,7 +1093,8 @@ Sources include [usda-portion](../references.md#usda-portion), [nnr-fibre](../re
 | `result.per_serving` | Values or null | Yes | Nutrients per serving. |
 | `result.per_1000_kcal` | Values or null | Yes | Nutrients per 1,000 kcal. |
 | `result.per_mj` | Values or null | Yes | Nutrients per megajoule. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -1099,7 +1102,7 @@ Sources include [usda-portion](../references.md#usda-portion), [nnr-fibre](../re
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -1150,9 +1153,8 @@ print(calculate("nutrient-density", **inputs))
       "fiber_g": 5.975143403441682
     }
   },
-  "warnings": [
-    "Energy densities require positive reported energy. Units follow the nutrient identifier."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -1204,7 +1206,8 @@ Sources include [usda-retention](../references.md#usda-retention), [faorecipe](.
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | NutrientRetentionResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.amounts` | Values | Yes | Complete amounts by nutrient, with null for incomplete totals. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -1212,7 +1215,7 @@ Sources include [usda-retention](../references.md#usda-retention), [faorecipe](.
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -1247,9 +1250,8 @@ print(calculate("nutrient-retention", **inputs))
       "vitamin_c_mg": 40.0
     }
   },
-  "warnings": [
-    "Supply nutrient-specific fractions in [0,1] for the actual process. An unknown fraction gives a null result."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -1304,7 +1306,8 @@ Sources include [fndds-2023](../references.md#fndds-2023).
 | `result.weight_g` | number | Yes | Edible weight in grams. |
 | `result.servings` | number or null | Yes | Number of equal portions. |
 | `result.volume_ml` | number or null | Yes | Volume in milliliters when density is supplied. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -1312,7 +1315,7 @@ Sources include [fndds-2023](../references.md#fndds-2023).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -1343,9 +1346,8 @@ print(calculate("portion-conversion", **inputs))
     "servings": 2.0,
     "volume_ml": null
   },
-  "warnings": [
-    "Supply food-specific conversion factors. No assumed density."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -1412,7 +1414,8 @@ Sources include [faorecipe](../references.md#faorecipe), [usda-retention](../ref
 | `result.known` | Values | Yes | Unrounded sum of reported contributions. Null if none reported. |
 | `result.coverage` | map of number | Yes | Fraction of edible ingredient weight reporting each nutrient. |
 | `result.weight_g` | number | Yes | Sum of ingredient weights before applying the final cooked yield. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -1420,7 +1423,7 @@ Sources include [faorecipe](../references.md#faorecipe), [usda-retention](../ref
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -1486,9 +1489,8 @@ print(calculate("recipe-nutrients", **inputs))
     },
     "weight_g": 300.0
   },
-  "warnings": [
-    "Include additions explicitly. Account for discarded liquid or fat in the supplied retention fractions. Coverage uses initial ingredient weights."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [

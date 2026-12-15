@@ -42,7 +42,8 @@ Sources include [si](../references.md#si).
 | `result` | ConcentrationResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.value` | number | Yes | Numeric measurement in the indicated unit. |
 | `result.unit` | string | Yes | Unit of the accompanying measurement. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -50,7 +51,7 @@ Sources include [si](../references.md#si).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -80,9 +81,8 @@ print(calculate("concentration", **inputs))
     "value": 5.55,
     "unit": "mmol/L"
   },
-  "warnings": [
-    "Factors are specific to the named analyte."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -133,7 +133,8 @@ Sources include [salt](../references.md#salt).
 | `result` | SaltSodiumResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.salt_g` | number | Yes | Mass of pure sodium chloride in grams. |
 | `result.sodium_mg` | number | Yes | Mass of sodium in milligrams. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -141,7 +142,7 @@ Sources include [salt](../references.md#salt).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -170,9 +171,8 @@ print(calculate("salt-sodium", **inputs))
     "salt_g": 58.44,
     "sodium_mg": 22990.0
   },
-  "warnings": [
-    "Pure sodium chloride only."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [

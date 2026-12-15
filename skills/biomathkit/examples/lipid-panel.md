@@ -45,9 +45,8 @@ For the CLI, send only the object at `arguments.inputs` to `biomathkit calculate
       "tg_hdl": 5.358208955223881
     }
   },
-  "warnings": [
-    "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -55,6 +54,7 @@ For the CLI, send only the object at `arguments.inputs` to `biomathkit calculate
       "sampson-2020",
       "martin-2013",
       "friedewald-1972",
+      "friedewald-accuracy",
       "lipid-ratios"
     ],
     "datasets": {}
@@ -69,4 +69,4 @@ For the CLI, send only the object at `arguments.inputs` to `biomathkit calculate
 
 ## Explanation
 
-The original Martin–Hopkins method returned **7.0** for this sample. That is a divisor, with no concentration unit. The LDL estimate is a separate field. The warning describes the supported triglyceride range. Do not assign a diagnostic category.
+The original Martin–Hopkins method returned **7.0** for this sample. That is a divisor, with no concentration unit. The LDL estimate is a separate field. The method details list the supported triglyceride range. Do not assign a diagnostic category.

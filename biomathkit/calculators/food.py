@@ -33,6 +33,7 @@ def portion(x: Portion) -> Data:
         amounts=x.amounts(),
         _missing=[k for k, v in x.nutrients.items() if v is None],
         _estimated=["portion"] if x.estimated else [],
+        _notes=["The portion size was estimated."] if x.estimated else [],
     )
 
 
@@ -209,6 +210,7 @@ def aggregate(items: list[Item], rows: list[Values], keys: list[str] | None) -> 
         known[k] = total(rows, k) if present else None
         amounts[k] = None if absent else known[k]
         missing.extend(f"{i}/{k}" for i in absent)
+    estimated = [x.id for x in items if x.estimated]
     return dict(
         amounts=amounts,
         combined=combined(amounts),
@@ -216,7 +218,13 @@ def aggregate(items: list[Item], rows: list[Values], keys: list[str] | None) -> 
         coverage=coverage,
         weight_g=weight,
         _missing=missing,
-        _estimated=[x.id for x in items if x.estimated],
+        _warnings=[
+            "Some nutrient contributions are unknown. Treat known amounts as subtotals and check coverage."
+        ]
+        if missing
+        else [],
+        _estimated=estimated,
+        _notes=["At least one portion size was estimated."] if estimated else [],
     )
 
 
@@ -281,6 +289,7 @@ def density(x: Density) -> Data:
         per_mj=scaled(row, 1000 / (4.184 * energy)) if energy else None,
         _missing=[k for k, v in row.items() if v is None],
         _estimated=["portion"] if x.estimated else [],
+        _notes=["The portion size was estimated."] if x.estimated else [],
     )
 
 
@@ -464,4 +473,7 @@ def swap(x: Swap) -> Data:
         changes=diff,
         _missing=[k for k, v in diff.items() if v is None],
         _estimated=[p.id for p in (x.original, x.alternative) if p.estimated],
+        _notes=["At least one portion size was estimated."]
+        if x.original.estimated or x.alternative.estimated
+        else [],
     )

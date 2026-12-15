@@ -28,7 +28,12 @@ class Fasting(Contract):
 def homa(x: Fasting) -> Data:
     g, i = x.fasting_glucose_mg_dl, x.fasting_insulin_uiu_ml
     ir = g * i / 405
-    return dict(ir=ir, sensitivity_percent=100 / ir, beta_percent=360 * i / (g - 63) if g > 63 else None)
+    return dict(
+        ir=ir,
+        sensitivity_percent=100 / ir,
+        beta_percent=360 * i / (g - 63) if g > 63 else None,
+        _warnings=["HOMA1 beta cannot be estimated at this glucose concentration."] if g <= 63 else [],
+    )
 
 
 @register(
@@ -118,6 +123,15 @@ def _friedewald(non_hdl: float, tg: float) -> tuple[float, float]:
     return non_hdl - vldl, vldl
 
 
+def _friedewald_warnings(ldl: float, tg: float) -> list[str]:
+    # Martin et al., JACC 2013 (PMID 23524048). No diagnostic classification.
+    if ldl < 70 and tg >= 150:
+        return [
+            "Friedewald may underestimate LDL-C when estimated LDL-C is below 70 mg/dL and triglycerides are at least 150 mg/dL."
+        ]
+    return []
+
+
 def _ratios(hdl: float, total: float | None, ldl: float | None, tg: float | None) -> dict[str, float]:
     return {
         name: v / hdl
@@ -139,7 +153,7 @@ class LipidPanel(Contract):
 @register(
     "lipid-panel",
     "lipid-panel",
-    "acc-lipids-2026 sampson-2020 martin-2013 friedewald-1972 lipid-ratios",
+    "acc-lipids-2026 sampson-2020 martin-2013 friedewald-1972 friedewald-accuracy lipid-ratios",
     "Non-HDL = TC − HDL. Martin–Hopkins uses TG / stratum factor. Sampson uses the NIH quadratic regression. All concentrations in mg/dL.",
     "Select LDL explicitly. Standard Martin–Hopkins requires 7 ≤ TG < 400. Friedewald requires fasting and TG < 400. Sampson supports TG through 800. Confirm fasting for TG ≥400. No diagnostic categories.",
     ages=(0, 125),
@@ -154,12 +168,14 @@ def lipid_panel(x: LipidPanel) -> Data:
     total, hdl, tg = x.total_cholesterol_mg_dl, x.hdl_mg_dl, x.triglycerides_mg_dl
     n = _non_hdl(total, hdl)
     ldl = vldl = factor = None
+    warnings = []
     if x.equation is not None:
         if tg is None:
             raise ValueError("An LDL estimate requires triglycerides")
         if x.equation == "friedewald":
             require(x.fasting is True, "Friedewald requires a fasting sample")
             ldl, vldl = _friedewald(n, tg)
+            warnings = _friedewald_warnings(ldl, tg)
         elif x.equation == "martin-hopkins":
             factor = _martin_factor(tg, n)
             vldl = tg / factor
@@ -177,6 +193,7 @@ def lipid_panel(x: LipidPanel) -> Data:
         vldl_mg_dl=vldl,
         equation=x.equation,
         martin_factor=factor,
+        _warnings=warnings,
         ratios=_ratios(hdl, total, ldl, tg),
     )
 
@@ -191,7 +208,7 @@ class Lipids(Contract):
 @register(
     "friedewald",
     "friedewald-1972",
-    "friedewald-1972",
+    "friedewald-1972 friedewald-accuracy",
     "VLDL-C = TG/5. LDL-C = TC − HDL-C − VLDL-C.",
     "Fasting sample, TG below 400 mg/dL. Unreliable at low LDL and high TG. Exclude dysbetalipoproteinemia.",
     ldl_mg_dl=float,
@@ -201,7 +218,12 @@ class Lipids(Contract):
 def friedewald(x: Lipids) -> Data:
     n = _non_hdl(x.total_cholesterol_mg_dl, x.hdl_mg_dl)
     ldl, vldl = _friedewald(n, x.fasting_triglycerides_mg_dl)
-    return dict(ldl_mg_dl=ldl, vldl_mg_dl=vldl, non_hdl_mg_dl=n)
+    return dict(
+        ldl_mg_dl=ldl,
+        vldl_mg_dl=vldl,
+        non_hdl_mg_dl=n,
+        _warnings=_friedewald_warnings(ldl, x.fasting_triglycerides_mg_dl),
+    )
 
 
 class Ratio(Contract):

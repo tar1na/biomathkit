@@ -41,7 +41,8 @@ Sources include [merck-anion](../references.md#merck-anion).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | AnionGapResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.gap_mmol_l` | number | Yes | Anion gap in mmol/L. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -49,7 +50,7 @@ Sources include [merck-anion](../references.md#merck-anion).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -80,9 +81,8 @@ print(calculate("anion-gap", **inputs))
   "result": {
     "gap_mmol_l": 11.0
   },
-  "warnings": [
-    "Same serum draw, excludes potassium. No albumin correction or interpretation."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -132,7 +132,8 @@ Sources include [interheart](../references.md#interheart).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | ApolipoproteinRatioResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.ratio` | number | Yes | Ankle-to-brachial pressure ratio. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -140,7 +141,7 @@ Sources include [interheart](../references.md#interheart).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -168,9 +169,8 @@ print(calculate("apolipoprotein-ratio", **inputs))
   "result": {
     "ratio": 0.5
   },
-  "warnings": [
-    "Descriptive ratio only. No risk threshold or probability."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -223,7 +223,8 @@ Sources include [uw-fibrosis](../references.md#uw-fibrosis).
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | ApriResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.score` | number | Yes | Unrounded score in the specified method. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -231,7 +232,7 @@ Sources include [uw-fibrosis](../references.md#uw-fibrosis).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -266,9 +267,8 @@ print(calculate("apri", **inputs))
   "result": {
     "score": 0.5
   },
-  "warnings": [
-    "Adults with chronic HCV. Use the reporting laboratory's AST upper limit. No fibrosis classification."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_score",
     "references": [
@@ -323,7 +323,8 @@ Sources include [uw-fibrosis](../references.md#uw-fibrosis), [aasld-fib4](../ref
 | `result` | Fib4Result | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.score` | number | Yes | Unrounded score in the specified method. |
 | `result.age_caution` | boolean | Yes | True below age 35 or above 65. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -331,7 +332,7 @@ Sources include [uw-fibrosis](../references.md#uw-fibrosis), [aasld-fib4](../ref
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -369,9 +370,8 @@ print(calculate("fib-4", **inputs))
     "score": 1.5,
     "age_caution": false
   },
-  "warnings": [
-    "Stable adults with chronic HCV or MASLD. Less reliable below 35 and above 65. No fibrosis stage or clinical cutoffs."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_score",
     "references": [
@@ -424,7 +424,8 @@ Sources include [gmi-2018](../references.md#gmi-2018), [gmi-consensus](../refere
 | `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
 | `result` | GlucoseManagementIndicatorResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.gmi_percent` | number | Yes | CGM-derived indicator in percent, distinct from measured HbA1c. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -432,7 +433,7 @@ Sources include [gmi-2018](../references.md#gmi-2018), [gmi-consensus](../refere
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -465,9 +466,8 @@ print(calculate("glucose-management-indicator", **inputs))
   "result": {
     "gmi_percent": 6.898
   },
-  "warnings": [
-    "Adults using CGM. Require at least 70% coverage and a 14–90 day reporting window. GMI can differ substantially from laboratory HbA1c."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -521,7 +521,8 @@ Sources include [cdc-iron](../references.md#cdc-iron).
 | `result` | IronPanelResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.tibc_ug_dl` | number | Yes | Total iron binding capacity in µg/dL. |
 | `result.saturation_percent` | number | Yes | Transferrin saturation in percent. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -529,7 +530,7 @@ Sources include [cdc-iron](../references.md#cdc-iron).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -558,9 +559,8 @@ print(calculate("iron-panel", **inputs))
     "tibc_ug_dl": 320.0,
     "saturation_percent": 25.0
   },
-  "warnings": [
-    "Supply serum iron and exactly one binding capacity from the same draw in µg/dL. Do not substitute ferritin."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -611,7 +611,8 @@ Sources include [proteins](../references.md#proteins).
 | `result` | ProteinPanelResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.globulin_g_l` | number | Yes | Calculated serum globulin in g/L. |
 | `result.albumin_globulin_ratio` | number | Yes | Serum albumin divided by calculated globulin. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -619,7 +620,7 @@ Sources include [proteins](../references.md#proteins).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -648,9 +649,8 @@ print(calculate("protein-panel", **inputs))
     "globulin_g_l": 28.0,
     "albumin_globulin_ratio": 1.5
   },
-  "warnings": [
-    "Same serum specimen. Calculated globulin includes multiple protein fractions."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -703,7 +703,8 @@ Sources include [cbc-indices](../references.md#cbc-indices).
 | `result.mcv_fl` | number | Yes | Mean corpuscular volume in fL. |
 | `result.mch_pg` | number | Yes | Mean corpuscular hemoglobin in pg. |
 | `result.mchc_g_dl` | number | Yes | Mean corpuscular hemoglobin concentration in g/dL. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -711,7 +712,7 @@ Sources include [cbc-indices](../references.md#cbc-indices).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -744,9 +745,8 @@ print(calculate("red-cell-indices", **inputs))
     "mch_pg": 30.0,
     "mchc_g_dl": 33.333333333333336
   },
-  "warnings": [
-    "Use hematocrit in percent, hemoglobin in g/dL and RBC in trillions per liter. Computed and instrument values can differ."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -800,7 +800,8 @@ Sources include [ucsf-osm](../references.md#ucsf-osm).
 | `result` | SerumOsmolalityResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
 | `result.calculated_mosm_kg` | number | Yes | Estimated serum osmolality in mOsm/kg. |
 | `result.gap_mosm_kg` | number or null | Yes | Measured minus calculated osmolality in mOsm/kg. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -808,7 +809,7 @@ Sources include [ucsf-osm](../references.md#ucsf-osm).
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -844,9 +845,8 @@ print(calculate("serum-osmolality", **inputs))
     "calculated_mosm_kg": 290.0,
     "gap_mosm_kg": 3.0
   },
-  "warnings": [
-    "Explicit ethanol required. Zero denotes confirmed absence. Same draw. Formula-specific estimate in mOsm/kg."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "published_equation",
     "references": [
@@ -898,7 +898,8 @@ Sources include [differential](../references.md#differential), [nlr](../referenc
 | `result.absolute_10e9_l` | map of number | Yes | Absolute counts in billions per liter for reported cell classes. |
 | `result.nlr` | number or null | Yes | Neutrophil-to-lymphocyte ratio when calculable. |
 | `result.reported_percent` | number | Yes | Sum of supplied differential percentages. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -906,7 +907,7 @@ Sources include [differential](../references.md#differential), [nlr](../referenc
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -943,9 +944,8 @@ print(calculate("white-cell-differential", **inputs))
     "nlr": 2.0,
     "reported_percent": 90.0
   },
-  "warnings": [
-    "Use disjoint cell classes. No added bands in NLR. Absent percentages stay absent. No disease cutoffs."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [

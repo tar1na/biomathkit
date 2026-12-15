@@ -115,6 +115,14 @@ def adequacy(x: Observed) -> Data:
     )
 
 
+def exposure_warnings(ul: float | None, exceeded: bool) -> list[str]:
+    if ul is None:
+        return ["No applicable upper limit was available. Exposure could not be compared."]
+    if exceeded:
+        return ["The compared intake exceeds the applicable upper limit on at least one day."]
+    return []
+
+
 def exposure_reference(x: Intake) -> tuple[float | None, str]:
     require(
         x.nutrient not in {"folate_dfe_mcg", "vitamin_a_rae_mcg", "niacin_ne_mg"},
@@ -165,4 +173,5 @@ def exposure(x: Exposure) -> Data:
         scope=scope,
         ul=ul,
         above_ul=None if ul is None else value > ul,
+        _warnings=exposure_warnings(ul, ul is not None and value > ul),
     )

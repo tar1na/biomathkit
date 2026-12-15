@@ -9,7 +9,7 @@ from pydantic import Field
 from ..core import Contract, Data, Nonnegative, Positive, Weight, require
 from ..quantities import Amounts, Identifier, Keys
 from ..registry import register
-from .assessment import REFS, Intake, exposure_reference, intake_targets
+from .assessment import REFS, Intake, exposure_reference, exposure_warnings, intake_targets
 from .lifestyle import Diary, summary
 from .nutrition import LifeStage
 
@@ -223,6 +223,7 @@ def balance(x: Balance) -> Data:
         mean_kcal_day=fmean(vals) if vals else None,
         _missing=[f"day {i + 1}" for i, v in enumerate(days) if v is None],
         _estimated=["expenditure_kcal"] if x.estimated_expenditure else [],
+        _notes=["The balance uses estimated energy expenditure."] if x.estimated_expenditure else [],
     )
 
 
@@ -311,14 +312,21 @@ def schedule(x: Schedule) -> Data:
                 overlap=True if len(active) > 1 else None if unknown else False,
             )
         )
+    above = [r.day_index for r in rows if r.above_ul]
+    warnings = exposure_warnings(limit, bool(above))
+    if missing:
+        warnings.append(
+            "The supplement log is incomplete. Daily totals and comparisons may be unavailable."
+        )
     return dict(
+        _warnings=warnings,
         nutrient=x.nutrient,
         scope=scope,
         ul=limit,
         daily=rows,
         mean_daily=fmean(totals) if not missing else None,
         peak_daily=max(totals) if not missing else None,
-        days_above_ul=[r.day_index for r in rows if r.above_ul],
+        days_above_ul=above,
         overlap_days=[r.day_index for r in rows if r.overlap],
         _missing=missing,
     )

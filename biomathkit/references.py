@@ -22,6 +22,7 @@ SOURCES = {
         "katz-2000": 10902785,
         "adag-2008": 18540046,
         "friedewald-1972": 4337382,
+        "friedewald-accuracy": 23524048,
         "liu-2018": 30596641,
         "klemera-2006": 16318865,
         "searle-2008": 18826625,

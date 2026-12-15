@@ -99,7 +99,7 @@ def replay():
     if hashlib.sha256(spec.encode()).hexdigest() != DIGEST:
         raise ValueError("Use the frozen 2.5.0 checkout to replay this benchmark")
     rows = [json.loads(line) for line in TRIALS.read_text().splitlines()]
-    audit(rows)
+    audit(rows, legacy_envelope=True)
     summary = results(rows)
     if sum(m["completed"] for m in summary) != len(rows):
         raise ValueError("Ineligible records in the publication set")

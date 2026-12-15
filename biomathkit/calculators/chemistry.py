@@ -190,9 +190,15 @@ class Fibrosis(Contract):
     age_caution=bool,
 )
 def fib(x: Fibrosis) -> Data:
+    caution = not 35 <= x.age_years <= 65
     return dict(
         score=x.age_years * x.ast_u_l / (x.platelets_10e9_l * sqrt(x.alt_u_l)),
-        age_caution=not 35 <= x.age_years <= 65,
+        age_caution=caution,
+        _warnings=[
+            "Age affects FIB-4 interpretation for this result. Review the age-specific limitations."
+        ]
+        if caution
+        else [],
     )
 
 

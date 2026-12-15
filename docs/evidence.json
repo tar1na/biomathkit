@@ -1714,11 +1714,13 @@
       "primary_reference": "friedewald-1972",
       "reference_files": [],
       "references": [
-        "friedewald-1972"
+        "friedewald-1972",
+        "friedewald-accuracy"
       ],
       "result_units": {},
       "sources": {
-        "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/"
+        "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/",
+        "friedewald-accuracy": "https://pubmed.ncbi.nlm.nih.gov/23524048/"
       },
       "specialist": false,
       "verification": "synthetic_example"
@@ -2389,12 +2391,14 @@
         "sampson-2020",
         "martin-2013",
         "friedewald-1972",
+        "friedewald-accuracy",
         "lipid-ratios"
       ],
       "result_units": {},
       "sources": {
         "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
         "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/",
+        "friedewald-accuracy": "https://pubmed.ncbi.nlm.nih.gov/23524048/",
         "lipid-ratios": "https://doi.org/10.2147/VHRM.S6269",
         "martin-2013": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/#F2",
         "sampson-2020": "https://pubmed.ncbi.nlm.nih.gov/32101259/"

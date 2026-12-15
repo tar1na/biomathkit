@@ -36,6 +36,9 @@ _INSTRUCTIONS = (
     "Complete inputs do not establish clinical validity. Local calculations can read installed reference files. "
     "Never infer a measurement from its magnitude. Keep the calculator ID, original inputs, "
     "method version, result, quality, evidence and warnings. Do not diagnose or prescribe. "
+    "Show any warnings prominently. Skip empty warnings and notes sections in prose. "
+    "Include notes only when relevant. Method limitations are available via discovery. "
+    "An empty warning list does not imply clinical safety. "
 )
 _METHODS = (
     "Use only the fields listed for your method. "
@@ -44,7 +47,7 @@ _METHODS = (
 _LOCAL = "Read-only local stdio. No record changes, network calls, API key or request quota."
 _GUIDANCE = (
     "Invalid inputs return an error. Check quality for gaps and estimates, "
-    "warnings for limits and evidence for sources."
+    "warnings for issues, notes for context and evidence for sources."
 )
 _INPUT_HELP = {
     (

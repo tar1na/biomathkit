@@ -71,7 +71,8 @@ Sources include [cdc-b](../references.md#cdc-b), [cdc-chemistry](../references.m
 | `result.observation.source` | string or null | Yes | Reference for the selected conversion. |
 | `result.observation.note` | string | Yes | Measurement convention for this conversion. |
 | `result.convertible` | boolean | Yes | Whether the requested mapping was supported. A value may still be missing. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -79,7 +80,7 @@ Sources include [cdc-b](../references.md#cdc-b), [cdc-chemistry](../references.m
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -135,9 +136,8 @@ print(calculate("lab-conversion", **inputs))
     },
     "convertible": true
   },
-  "warnings": [
-    "Keep inequalities and unavailable results. Check issue before using a number. No universal Lp(a) mass-to-particle conversion."
-  ],
+  "warnings": [],
+  "notes": [],
   "evidence": {
     "type": "arithmetic",
     "references": [
@@ -235,7 +235,8 @@ Sources include [cdc-b](../references.md#cdc-b), [cdc-chemistry](../references.m
 | `result.issue_count` | integer | Yes | Number of consistency and conversion issues in the panel. |
 | `result.prepared` | Data or null | Yes | Validated calculator inputs or null when unavailable. |
 | `result.converted_count` | integer | Yes | Number of numeric results or bounds successfully normalized. |
-| `warnings` | array of string | Yes | Applicability and interpretation limits for this method. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
 | `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
 | `evidence.type` | string | Yes | Category of evidence supporting the method. |
 | `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
@@ -243,7 +244,7 @@ Sources include [cdc-b](../references.md#cdc-b), [cdc-chemistry](../references.m
 | `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
 | `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
 | `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
-| `quality.estimated_inputs` | array of string | Yes | Contributions explicitly marked as estimated by the caller. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
 
 ### Example
 
@@ -341,8 +342,9 @@ print(calculate("lab-panel", **inputs))
     "prepared": null,
     "converted_count": 2
   },
-  "warnings": [
-    "One draw per calculation. Supply collection time or shared sample ID for multi-input calculations. Pass only validated prepared inputs to a calculator."
+  "warnings": [],
+  "notes": [
+    "Total 25-hydroxyvitamin D."
   ],
   "evidence": {
     "type": "arithmetic",

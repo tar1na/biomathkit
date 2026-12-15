@@ -24,11 +24,13 @@ People use AI to make sense of lab results, food logs and wearable data. But an 
 
 For health and bioinformatics questions that depend on a calculation, [giving an AI access to a dedicated calculator can improve accuracy](https://pubmed.ncbi.nlm.nih.gov/40097720/). [Connect your AI to BioMathKit](#connect-an-ai-agent) and ask it to run the numbers, show the inputs and units, and name the equation it used. You can then reproduce the result yourself.
 
-**Local preview.** Install from this checkout with `uv tool install --python 3.13 --with tzdata ".[api,mcp]"`. The versioned package commands below are for use once this build is published.
+**Choose your version.** [Stable 2.6.2](https://pypi.org/project/biomathkit/2.6.2/) includes 95 calculators in 18 grouped tools. [Claude Desktop](#claude) can install it as an extension. This checkout also previews 3.0.0rc1 and its [one-command client setup](#install-biomathkit-for-mcp).
 
 BioMathKit 3.0.0rc1 provides 114 calculators for Python, the command line, HTTP and MCP. The default MCP interface groups them into 21 tools. For the individual tool names from 2.5.0, use `biomathkit mcp --mode full`. The calculations run offline. Each result includes the method revision, references and warnings.
 
 ### What changed in my daily routine?
+
+This example needs the [3.0 preview](docs/prevention.md).
 
 Suppose you slept 6, 8 and 6.5 hours on three recorded days and missed a night of tracking. How far below the age-specific minimum were the short nights? A long night can hide them in an average.
 
@@ -144,35 +146,50 @@ The verifier recomputes the original equation. It can catch a reporting mistake 
 
 ## Quick start
 
-**Want to use BioMathKit with an AI agent?** Install it once on your computer, then [connect your client](#connect-an-ai-agent). The same installation gives you a terminal command and an optional local HTTP server. No Docker or API key is needed for local MCP.
+**Using Claude Desktop?** [Install the extension](#claude) directly. For the CLI, HTTP server or another client, install stable BioMathKit 2.6.2 below, then [connect your agent](#connect-an-ai-agent).
 
 ### Mac and Linux
 
-In Terminal, install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don’t already have it. On a Mac with Homebrew, run `brew install uv`. For macOS or Linux without Homebrew, use the [standalone installer](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer). Open a new terminal, then run
+With Homebrew on macOS, skip the first line if `uv --version` already works. On Linux or a Mac without Homebrew, [install uv](https://docs.astral.sh/uv/getting-started/installation/) first and start at the second line.
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.0rc1"
-biomathkit verify
+brew install uv
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool update-shell
 ```
 
-On Intel Macs, see the [build prerequisites](docs/mcp.md#troubleshooting) if a dependency needs compiling.
+Open a **new terminal** so the shell picks up the tool directory.
+
+```sh
+biomathkit verify
+command -v biomathkit
+```
+
+Save the path printed by the last command. Desktop apps sometimes have a different search path. On Intel Macs, see [build prerequisites](docs/mcp.md#troubleshooting) if the first install takes several minutes.
 
 ### Windows
 
-In PowerShell, install uv with [WinGet](https://docs.astral.sh/uv/getting-started/installation/#winget). Skip this first step if `uv --version` already works.
+In PowerShell, install [uv with WinGet](https://docs.astral.sh/uv/getting-started/installation/#winget) if needed.
 
 ```powershell
 winget install --id astral-sh.uv -e
 ```
 
-Reopen PowerShell, then run
+Reopen PowerShell before continuing.
 
 ```powershell
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.0rc1"
-biomathkit verify
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool update-shell
 ```
 
-uv can install Python for you. If the command isn’t found, run `uv tool update-shell` and reopen your terminal. The extra `tzdata` supplies the time zones used in sleep calculations.
+Open a **new PowerShell window** and check the installation.
+
+```powershell
+biomathkit verify
+(Get-Command biomathkit).Source
+```
+
+The last line prints the path to `biomathkit.exe`. The extra `tzdata` supplies the time zones used in sleep calculations.
 
 ### Check the installation
 
@@ -189,14 +206,14 @@ To explore the HTTP API, run `biomathkit serve` and open [the interactive docume
 For Python code or the [notebook examples](examples/biomathkit-tour.ipynb), install the [package](https://pypi.org/project/biomathkit/) in your project’s own Python 3.12–3.14 environment. The isolated uv tool installation does not make the library importable in a notebook.
 
 ```sh
-python -m pip install "biomathkit==3.0.0rc1" tzdata
+python -m pip install "biomathkit==2.6.2" tzdata
 biomathkit verify
 ```
 
 On a fresh install you’ll see
 
 ```text
-114 calculation contracts verified
+95 calculation contracts verified
 2/2 bundled datasets verified
 11 optional datasets available for installation
 ```
@@ -469,13 +486,13 @@ answer = calculate(
 print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
 ```
 
-The output is `dri-2023 1.1.0 2374.41`. Here the **package version is 3.0.0rc1** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+The output is `dri-2023 1.1.0 2374.41`. With the stable installation the **package version is 2.6.2** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
 
 For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](docs/methods.md#optional-reference-files).
 
 </details>
 
-For constrained planning, install `python -m pip install "biomathkit[optimization]==3.0.0rc1"` and try the [minimum-cost example](docs/audit.md#optimization).
+For constrained planning, install `python -m pip install "biomathkit[optimization]==2.6.2"` and try the [minimum-cost example](docs/audit.md#optimization).
 
 ## Use the HTTP API
 
@@ -485,7 +502,7 @@ From the local checkout on Linux, build the server with Docker Compose. See the 
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install "biomathkit[api]==3.0.0rc1"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install "biomathkit[api]==2.6.2"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 
@@ -566,14 +583,19 @@ BioMathKit 3.0.0rc1 advertises **21 MCP tools covering all 114 calculators**. Ea
 
 The Model Context Protocol (MCP) lets your agent call BioMathKit on your computer. The client starts a local process when it needs one. You don’t need Docker, a web server or a BioMathKit API key.
 
-**Already on 3.0.0rc1 with the MCP extra?** Skip to [Codex](#codex), [Claude](#claude) or [Grok Build](#grok-build). Otherwise, install [uv](https://docs.astral.sh/uv/getting-started/installation/) first. On macOS with Homebrew run `brew install uv`. In Windows PowerShell run `winget install --id astral-sh.uv -e`. Open a new terminal and run these commands on either platform or Linux.
+**Stable 2.6.2.** Use the [Claude Desktop extension](#claude) or [install the CLI](#quick-start) and follow your client’s instructions below. A fresh stable install verifies 95 calculation contracts and both bundled datasets.
 
-```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.0rc1"
-biomathkit verify
-```
+**3.0 preview.** This checkout includes a one-command installer. From the project root, run `uv tool install --python 3.13 --with tzdata ".[api,mcp]"` in place of the stable package command. Close the client and choose one command below.
 
-Look for **114 calculation contracts verified** and **2/2 bundled datasets verified**. The first example below needs no optional datasets. If the command isn’t found, run `uv tool update-shell` and reopen your terminal. Choose **one connection method** for each client.
+| Client | Command |
+|---|---|
+| Claude Desktop, manual configuration | `biomathkit install claude-desktop` |
+| Claude Code | `biomathkit install claude-code` |
+| Codex CLI and desktop | `biomathkit install codex` |
+| Grok Build Terminal | `biomathkit install grok-build` |
+| Grok Build Agents Window (formerly Cursor) | `biomathkit install grok-build-desktop` |
+
+Add `--dry-run` to preview the file and command, or `--mode full` for direct access. This updates your user settings, saves a backup before changing an existing file and stops on a conflicting registration. Restart the client. Skip the corresponding manual setup below. [See paths and rollback](docs/mcp.md#one-command-client-setup).
 
 ### Codex
 
@@ -594,7 +616,23 @@ Start `codex`, sign in if prompted and enter `/mcp`. Check that BioMathKit is en
 
 ### Claude
 
-**Claude Code**. Follow the [installation guide](https://code.claude.com/docs/en/setup) or use `brew install --cask claude-code` on macOS or `winget install Anthropic.ClaudeCode` on Windows. Reopen your terminal, then register BioMathKit across your projects.
+#### Claude Desktop
+
+[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-2.6.2.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-2.6.2.mcpb.sha256)
+
+This is the project's **unsigned custom extension** for BioMathKit 2.6.2 on macOS and Windows. Use a current [Claude Desktop](https://claude.ai/download). Claude manages Python and dependencies through uv, so you can skip the terminal installation. Allow network access for the initial download.
+
+1. In **Settings → Desktop app**, select **Manage** beside **Extensions**. Older layouts use **Settings → Extensions**.
+2. Open **Advanced settings**. Under **Extension Developer**, select **Install Extension…** and choose the downloaded `.mcpb` file.
+3. Review the publisher and permissions, install and enable BioMathKit. Open a new chat and select **+ → Connectors** to check the available tools.
+
+Use only one registration for Claude Desktop. If your organization disables custom extensions, check with your administrator. See [Anthropic’s local MCP guide](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop).
+
+For an existing CLI install, the [manual JSON setup](docs/mcp.md#manual-claude-desktop-setup) is another option.
+
+#### Claude Code
+
+Follow the [installation guide](https://code.claude.com/docs/en/setup) or use `brew install --cask claude-code` on macOS or `winget install Anthropic.ClaudeCode` on Windows. Reopen your terminal, then register BioMathKit across your projects.
 
 ```sh
 claude mcp add --scope user --transport stdio biomathkit -- biomathkit mcp
@@ -602,8 +640,6 @@ claude mcp get biomathkit
 ```
 
 Start `claude` in a project you trust. Sign in, review the permission prompts and enter `/mcp` to check the connection. If the status says the folder is untrusted, open the project in Claude Code before checking again. A [Claude Code plugin](docs/mcp.md#claude-code-plugin-alternative) is also available.
-
-**Claude Desktop**. Install [Claude Desktop](https://claude.ai/download), then open **Settings → Developer → Edit Config**. Use the [desktop JSON](#desktop-json) below and fully quit and reopen Claude. Check the tools menu in a new chat.
 
 ### Grok Build
 
@@ -616,11 +652,11 @@ grok mcp add biomathkit -- biomathkit mcp
 grok mcp doctor biomathkit
 ```
 
-Look for **handshake OK** and **21 tools discovered** by default, or **114** in full mode. Start a new `grok` session and try the example below.
+Look for **handshake OK**. Stable 2.6.2 lists **18 tools** by default or **95** in full mode. The 3.0 preview lists 21 or 114 respectively. Start a new `grok` session and try the example below.
 
 ### Desktop JSON
 
-For Claude Desktop or the Grok Build Agents Window, merge the `biomathkit` entry into your existing `mcpServers` object. Keep other servers. If your app can’t find the command, use the absolute path from `command -v biomathkit` on macOS or `(Get-Command biomathkit).Source` in PowerShell. Double the backslashes in Windows JSON paths.
+For manual setup in Claude Desktop or the Grok Build Agents Window, merge the `biomathkit` entry into your existing `mcpServers` object. Keep other servers. If your app can’t find the command, use the absolute path from `command -v biomathkit` on macOS or `(Get-Command biomathkit).Source` in PowerShell. Double the backslashes in Windows JSON paths.
 
 ```json
 {
@@ -633,7 +669,7 @@ For Claude Desktop or the Grok Build Agents Window, merge the `biomathkit` entry
 }
 ```
 
-[Copy the macOS and Windows path examples](https://tar1na.github.io/biomathkit/mcp.html#claude-desktop) or read the [complete MCP guide](docs/mcp.md).
+[Copy the macOS and Windows path examples](https://tar1na.github.io/biomathkit/mcp.html#manual-claude-desktop-setup) or read the [complete MCP guide](docs/mcp.md).
 
 **Running a local model?** Choose a client that supports tool calls and local MCP servers. The client starts BioMathKit as a Python process on your machine. It needs no web server or API key. To keep the whole workflow on-device, run inference locally too and check your client’s cloud fallback, logging and telemetry settings.
 

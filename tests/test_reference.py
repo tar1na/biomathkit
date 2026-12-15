@@ -80,7 +80,19 @@ def test_markdown_and_catalog():
             Draft202012Validator(m["responseSchema"]).validate(case["response"])
 
 
-def test_readme(capsys):
+def test_readme(capsys, tmp_path, monkeypatch):
+    # Never point executable README examples at a developer's real client settings.
+    for name in (
+        "HOME",
+        "USERPROFILE",
+        "APPDATA",
+        "XDG_CONFIG_HOME",
+        "CLAUDE_CONFIG_DIR",
+        "CODEX_HOME",
+        "GROK_HOME",
+    ):
+        monkeypatch.setenv(name, str(tmp_path))
+
     readme = (ROOT / "README.md").read_text()
     env = {"__name__": "__main__"}
     for block in blocks(readme, "python"):

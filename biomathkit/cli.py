@@ -10,6 +10,7 @@ from . import __version__, catalog
 from .calculators.optimization import SolverUnavailable
 from .config import ConfigurationError, Settings
 from .core import BUNDLED, MANIFEST, DatasetUnavailable, verify_data
+from .install import CLIENTS, InstallError, install
 from .quantities import NUTRIENTS
 from .registry import POPULATIONS, dispatch
 
@@ -26,11 +27,22 @@ def main() -> None:
     sub = parser.add_subparsers(dest="cmd", required=True)
     for name in ("version", "verify", "nutrients", "populations"):
         sub.add_parser(name)
+    modes = ("grouped", "full", "compact", "search")
+    setup = sub.add_parser("install", help="Register BioMathKit in one AI client's user settings")
+    setup.add_argument("client", choices=CLIENTS)
+    setup.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Show the target file and new registration without writing",
+    )
+    setup.add_argument(
+        "--mode", choices=modes, default="grouped", help="MCP tool layout (default: grouped)"
+    )
     mcp = sub.add_parser("mcp", help="Start the local MCP server")
     mcp.add_argument(
         "--mode",
         "--model",
-        choices=("grouped", "full", "compact", "search"),
+        choices=modes,
         default="grouped",
         help="Tool discovery layout. Use full for one tool per calculator (default: grouped).",
     )
@@ -92,6 +104,8 @@ def main() -> None:
                 for k, v in zip(args.fields[::2], args.fields[1::2], strict=True)
             }
             print(json.dumps(dispatch(methods, args.calculator, inputs), indent=2))
+        elif args.cmd == "install":
+            print(install(args.client, args.mode, args.dry_run))
         elif args.cmd == "mcp":
             from .mcp import build_mcp
 
@@ -145,7 +159,7 @@ def main() -> None:
                 forwarded_allow_ips=cfg.proxies,
                 root_path=cfg.root,
             )
-    except (ConfigurationError, DatasetUnavailable, SolverUnavailable) as exc:
+    except (ConfigurationError, DatasetUnavailable, SolverUnavailable, InstallError) as exc:
         parser.error(str(exc))
     except ValueError:
         parser.error("Invalid input or configuration. Check the method schema.")

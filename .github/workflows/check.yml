@@ -66,6 +66,8 @@ jobs:
         run: |
           stage="$RUNNER_TEMP/stage"
           uv build --out-dir "$stage"
+          uv lock --check --project scripts/desktop
+          uv run --no-sync python scripts/mcpb.py "$stage"
           uv run --no-sync twine check --strict "$stage"/*.whl "$stage"/*.tar.gz
           uv run --no-sync python scripts/check_metadata.py "$stage"
           git archive --prefix=biomathkit-source/ -o "$stage/source-$GITHUB_SHA.tar.gz" "$GITHUB_SHA"

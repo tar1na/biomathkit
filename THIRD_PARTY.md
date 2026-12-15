@@ -67,3 +67,8 @@ The [USDA catalog record](https://catalog.data.gov/dataset/usda-table-of-nutrien
 The conversion catalog contains independently encoded numerical rules with source links in [the laboratory guide](docs/laboratory.md). The optional verification script reads CDC/NCHS NHANES public-use files for 2007–08, 2017–18 and August 2021–August 2023. It reports aggregate comparisons. No survey records, full laboratory tables, LOINC terminology database or biological variation database are distributed.
 
 The FHIR adapter processes a caller-supplied LOINC identifier on a laboratory observation. The synthetic creatinine observation uses a code documented by [Regenstrief](https://loinc.org/2160-0). The caller must supply its local verified binding and comply with the applicable [LOINC license](https://loinc.org/kb/license). The adapter supports a limited numeric message shape and makes no claim of FHIR certification.
+
+
+## Preventive benchmark data
+
+[Wellness edition 3](benchmarks/preventive/DATA.md) uses public CDC/NCHS and USDA data and published summary tables. Its daily tracker summaries adapt Robert Furberg, Julia Brinton, Michael Keating and Alexa Ortiz, [Crowd-sourced Fitbit datasets 03.12.2016–05.12.2016](https://doi.org/10.5281/zenodo.53894), 2016, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Records were deduplicated, selected and aggregated into rounded sleep and step statistics. Retain the source attribution with these data. Raw source files are excluded.

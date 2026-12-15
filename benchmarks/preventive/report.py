@@ -26,7 +26,10 @@ LABEL = {
 
 def read_trial(root, i, arm, hit, q, methods, source):
     r = json.loads((root / "trials" / f"{i:04d}-{arm}.json").read_bytes())
-    if r.get("source", None if source == wellness.AUDIT_SHA else source) != source:
+    if (
+        r.get("source", None if source in (wellness.AUDIT_SHA, wellness.OBSERVED_SHA) else source)
+        != source
+    ):
         raise ValueError("Trial and question set do not match")
     if (r["row"], r["mode"], r["correct"]) != (i, arm, hit(q, r["value"])):
         raise ValueError((i, arm))
@@ -60,6 +63,7 @@ def collect(prior=None):
     well_dir = Path(os.environ["WELLNESS_DIR"])
     digest = json.loads((well_dir / "direct-protocol.json").read_bytes())["source"]
     well_rows = wellness.dataset(digest)
+    prompt = wellness.SYSTEM if digest == wellness.OBSERVED_SHA else wellness.LEGACY_SYSTEM
     for study, source, cases, hit, root in [
         (
             MED,
@@ -82,7 +86,7 @@ def collect(prior=None):
             deployments.add(pin["deployment_hash"])
             if pin["source"] != source or (pin["temperature"], pin["max_tokens"]) != (0, 4096):
                 raise ValueError("Protocol mismatch")
-            if study == WELL and (pin["system"], pin["template"]) != (wellness.SYSTEM, "{question}"):
+            if study == WELL and (pin["system"], pin["template"]) != (prompt, "{question}"):
                 raise ValueError("Unexpected wellness prompt")
             protocols.append((pin["system"], pin["template"]))
         if len(set(protocols)) != 1:
@@ -123,6 +127,7 @@ def collect(prior=None):
                     group=group,
                     name=name,
                     target=" / ".join(methods),
+                    evidence=q.get("evidence", ""),
                     previous=old,
                     results=results,
                 )
@@ -174,6 +179,9 @@ def summaries(rows):
                 r for r in subset if r["group"] in ("Previous coverage", "New standard")
             ]
             groups["Expanded families"] = [r for r in subset if r["target"]]
+        elif subset[0]["edition"] == "v3":
+            for kind in ("published_pair", "derived", "status"):
+                groups[kind] = [r for r in subset if r["evidence"] == kind]
         for key in ("group", "name" if study == MED else "target"):
             for tag in sorted({r[key] for r in subset}):
                 groups[tag] = [r for r in subset if r[key] == tag]
@@ -192,8 +200,15 @@ def render(rows, stats):
     content = json.dumps(
         dict(rows=rows, stats=stats, arms=ARMS, labels=LABEL), ensure_ascii=False, separators=(",", ":")
     ).replace("<", "\\u003c")
+    edition = next(r["edition"] for r in rows if r["study"] == WELL)
+    note = (
+        "Edition 3 uses published data. The 45 paired conversions require the published rounded number. The other numeric keys are calculated from the displayed inputs. Do not compare scores across editions."
+        if edition == "v3"
+        else "The 500 wellness questions are variations of 45 synthetic templates."
+    )
     for key, value in [
-        ("EDITION", next(r["edition"] for r in rows if r["study"] == WELL)),
+        ("EDITION", edition),
+        ("NOTE", note),
         ("STYLE", (docs / "controls.css").read_text()),
         ("LICENSE", (docs / "controls-licenses.txt").read_text().replace("--", "—")),
         ("DATA", content),
@@ -214,6 +229,7 @@ def export(rows, out):
                 row = dict(
                     id=r["id"],
                     edition=r["edition"],
+                    evidence=r["evidence"],
                     study=r["study"],
                     group=r["group"],
                     target=r["target"],

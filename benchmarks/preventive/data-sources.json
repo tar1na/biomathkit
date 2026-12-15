@@ -1,0 +1,240 @@
+{
+  "DEMO_J.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm",
+    "fields": [
+      "RIDAGEYR",
+      "RIAGENDR"
+    ],
+    "sha256": "c0b46e0345ea19404928656277c8b0d10b0cca348a9b2fe4fc3c67e8b7ee73ec"
+  },
+  "BMX_J.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.htm",
+    "fields": [
+      "BMXHT",
+      "BMXWT",
+      "BMXWAIST",
+      "BMXBMI"
+    ],
+    "sha256": "8d675e42d8826ac98714b2c3dd4c5138a5e353fb4424f7eff5e6db4a01ce838a"
+  },
+  "BPX_J.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.htm",
+    "fields": [
+      "BPXSY1",
+      "BPXDI1",
+      "BPXPLS"
+    ],
+    "sha256": "f98f1d9a4c18173e715c749b4294f6f1525140d5ad5751316bb17cc038fb3423"
+  },
+  "PAQ_J.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/PAQ_J.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/PAQ_J.htm",
+    "fields": [
+      "PAQ650",
+      "PAD660",
+      "PAQ665",
+      "PAD675"
+    ],
+    "sha256": "048120aa3a5c8b5cd457ad3e13dfd62d728b12ea6644960e933ad374ec907e79"
+  },
+  "SLQ_J.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/SLQ_J.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/SLQ_J.htm",
+    "fields": [
+      "SLQ300",
+      "SLQ310",
+      "SLQ320",
+      "SLQ330",
+      "SLD012",
+      "SLD013"
+    ],
+    "sha256": "5486e1c51d56a959c94106d131a11b2e58bdec8ff30917ad7748917c6fa09f3a"
+  },
+  "DR1TOT_J.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DR1TOT_J.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DR1TOT_J.htm",
+    "fields": [
+      "DR1DRSTZ",
+      "DR1TFIBE",
+      "DR1TMAGN",
+      "DR1TSODI",
+      "DR1TCALC"
+    ],
+    "sha256": "390ae5205acfbcb87e0ca3d9aabd1c801b60657d3f2802ac08d5b3ed93f0af6d"
+  },
+  "DR2TOT_J.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DR2TOT_J.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DR2TOT_J.htm",
+    "fields": [
+      "DR2DRSTZ",
+      "DR2TFIBE",
+      "DR2TMAGN",
+      "DR2TSODI"
+    ],
+    "sha256": "b73be9b0a4787e73eb831d22b356d03657ffae7d41e5713b60aaa49b828d9c1b"
+  },
+  "DS1TOT_J.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DS1TOT_J.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DS1TOT_J.htm",
+    "fields": [
+      "DS1TMAGN",
+      "DS1TCALC",
+      "DS1TVD"
+    ],
+    "sha256": "037d3db810b833304c85443ad7d5a11914a9f17e4dc2ab7733f874deb508500e"
+  },
+  "BIOPRO_L.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BIOPRO_L.htm",
+    "fields": [
+      "LBXSCR",
+      "LBDSCRSI"
+    ],
+    "sha256": "912b345aad6b71d53a3bc299a7f3bb0d5530e9fa5b6e76d2d00103979861a476"
+  },
+  "TCHOL_E.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TCHOL_E.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TCHOL_E.htm",
+    "fields": [
+      "LBXTC",
+      "LBDTCSI"
+    ],
+    "sha256": "1e137eb4fcccd0c0e104b4b1849f00b09e8a9077e2143e844a09bb673507fff1"
+  },
+  "TRIGLY_E.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TRIGLY_E.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/TRIGLY_E.htm",
+    "fields": [
+      "LBXTR",
+      "LBDTRSI",
+      "LBDLDL"
+    ],
+    "sha256": "59b5e7d9d15e003c6892893052a1820851c744fffa091f637c3b8881bab1e85e"
+  },
+  "HDL_E.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/HDL_E.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/HDL_E.htm",
+    "fields": [
+      "LBDHDD"
+    ],
+    "sha256": "3c7021fb4411990551c3ea3f86c5b870c325a23b2b1656054d1ec10883bee19c"
+  },
+  "DEMO_E.xpt": {
+    "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DEMO_E.xpt",
+    "documentation": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DEMO_E.htm",
+    "fields": [
+      "RIDAGEYR"
+    ],
+    "sha256": "02b8e97703d04bc99769c751881bece51ac9ba68cf18a2992a45d3bdfb856147"
+  },
+  "portions.xlsx": {
+    "url": "https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2021-2023%20FNDDS%20At%20A%20Glance%20-%20Portions%20and%20Weights.xlsx",
+    "documentation": "https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_Contents_of_Datasets.pdf",
+    "sha256": "f0f34892cf4d9f1ca997344814acd9d3dfef11ce827a46abda02f46988bcf0b7"
+  },
+  "nutrients.xlsx": {
+    "url": "https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2021-2023%20FNDDS%20At%20A%20Glance%20-%20FNDDS%20Nutrient%20Values.xlsx",
+    "documentation": "https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_Contents_of_Datasets.pdf",
+    "sha256": "518ea282df6e9dc949cbcfff0e95d458ae479ce7b19244fd36e66457939ea77a"
+  },
+  "tracker.zip": {
+    "url": "https://zenodo.org/api/records/53894/files/mturkfitbit_export_4.12.16-5.12.16.zip/content",
+    "documentation": "https://doi.org/10.5281/zenodo.53894",
+    "sha256": "4741dfabd18453de19b6dd0a7204e8fea6e45e70bc9ddbe396956c8e4fde02f8"
+  },
+  "lpa-table": {
+    "documentation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11198068/#tbl2",
+    "locator": "Table 2, Lp(a) mg/dL row, lower and upper quartiles from the overall column and four strata",
+    "pairs": [
+      [
+        17,
+        78
+      ],
+      [
+        11,
+        21
+      ],
+      [
+        33,
+        43
+      ],
+      [
+        54,
+        64
+      ],
+      [
+        92,
+        194
+      ]
+    ]
+  },
+  "protein-table": {
+    "documentation": "https://www.efsa.europa.eu/sites/default/files/assets/DRV_Summary_tables_jan_17.pdf#page=3",
+    "locator": "Protein PRI, g per kg per day, ages 3 to 17, boys and girls respectively",
+    "pairs": [
+      [
+        0.9,
+        0.9
+      ],
+      [
+        0.86,
+        0.86
+      ],
+      [
+        0.85,
+        0.85
+      ],
+      [
+        0.89,
+        0.89
+      ],
+      [
+        0.91,
+        0.91
+      ],
+      [
+        0.92,
+        0.92
+      ],
+      [
+        0.92,
+        0.92
+      ],
+      [
+        0.91,
+        0.91
+      ],
+      [
+        0.91,
+        0.9
+      ],
+      [
+        0.9,
+        0.89
+      ],
+      [
+        0.9,
+        0.88
+      ],
+      [
+        0.89,
+        0.87
+      ],
+      [
+        0.88,
+        0.85
+      ],
+      [
+        0.87,
+        0.84
+      ],
+      [
+        0.86,
+        0.83
+      ]
+    ]
+  }
+}

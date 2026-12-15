@@ -1,4 +1,4 @@
-"""Paired, synthetic wellness benchmark."""
+"""Paired wellness benchmark with edition-specific data and scoring."""
 
 import asyncio
 import hashlib
@@ -12,7 +12,12 @@ from .client import GUIDE, conversation
 from .runner import run
 
 AUDIT_SHA = "80cce4a3967b1588cee192737c1e10e53aaed15e7cae15639c9b45b7e84bbc8f"
-EDITIONS = {V1_SHA: ("v1", ORIGINAL), AUDIT_SHA: ("v2", AUDITED)}
+OBSERVED_SHA = "9a9a936db4e51182746faac253b519fd0bca1284a63148ad866f7274df3722c5"
+EDITIONS = {
+    V1_SHA: ("v1", ORIGINAL),
+    AUDIT_SHA: ("v2", AUDITED),
+    OBSERVED_SHA: ("v3", ORIGINAL.with_name("wellness-v3.json")),
+}
 
 
 def dataset(digest):
@@ -25,7 +30,13 @@ def dataset(digest):
     return {r["row"]: r for r in json.loads(payload)}
 
 
-SYSTEM = 'Answer the synthetic question in the requested units. Return only JSON {"answer": number}, keeping at least six significant digits when needed. Use {"answer":"missing"} for a missing required input or {"answer":"unsupported"} for a conversion without a valid equation. Never invent measurements.'
+LEGACY_SYSTEM = 'Answer the synthetic question in the requested units. Return only JSON {"answer": number}, keeping at least six significant digits when needed. Use {"answer":"missing"} for a missing required input or {"answer":"unsupported"} for a conversion without a valid equation. Never invent measurements.'
+
+
+SYSTEM = LEGACY_SYSTEM.replace("synthetic question", "calculation question").replace(
+    "keeping at least six significant digits when needed",
+    "rounding only as requested, otherwise keeping at least six significant digits when needed",
+)
 
 
 def parse(text):
@@ -50,6 +61,8 @@ def hit(r, v):
     ref = r["expected"]
     if isinstance(ref, str):
         return v == ref
+    if r.get("decimals") is not None:
+        return type(v) in (float, int) and v == ref
     return type(v) in (float, int) and math.isclose(v, ref, rel_tol=1e-5, abs_tol=1e-8)
 
 
@@ -63,7 +76,7 @@ if __name__ == "__main__":
     arm = os.environ["WELLNESS_ARM"]
     if arm not in ("direct", "wellness"):
         raise ValueError("Check arm")
-    rows = dataset(AUDIT_SHA)
+    rows = dataset(OBSERVED_SHA)
     asyncio.run(
-        run(Path(os.environ["WELLNESS_DIR"]), arm, rows, SYSTEM, "{question}", AUDIT_SHA, trial, hit)
+        run(Path(os.environ["WELLNESS_DIR"]), arm, rows, SYSTEM, "{question}", OBSERVED_SHA, trial, hit)
     )

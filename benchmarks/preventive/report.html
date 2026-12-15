@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:right
 </main>
 <footer><b>How to read this report</b>
 <p>Gemma 4 26B A4B IT (AWQ), temperature zero. Compact MCP offered five tools with a four-call budget, at most one search and one description. The harness terminated on a stop signal. A successful method call cannot establish whether the model supplied the right inputs.</p>
-<p>The 500 wellness questions in edition @@EDITION@@ are variations of 45 synthetic templates. Scores apply only to this edition. Numeric tolerance is 0.001% relative or 10⁻⁸ absolute. Missing and unsupported cases require the exact status as the final answer. These results measure this model and protocol only.</p>
+<p>@@NOTE@@ Default numeric tolerance is 0.001% relative or 10⁻⁸ absolute. Missing and unsupported cases require the exact status as the final answer. These results measure this model and protocol only.</p>
 <p>MedCalc-Bench Verified 1.0.8 has 55 families with 20 questions each. Coverage groups describe comparable math. Some cases lack the data or eligibility required by BioMathKit. Historical results reflect a different discovery policy and a separate run. This report omits clinical notes, measurements, and free-form replies.</p>
 </footer>
 <script id="data" type="application/json">@@DATA@@</script>
@@ -73,8 +73,9 @@ function display(){
  const pool=rows.filter(q=>q.study===state.study);
  const modes=arms[state.study],current=modes.at(-1),med=state.study==="MedCalc";
  const groups=[...new Set(pool.map(q=>q.group))].sort();
- const ranges=med?["Standard families","Expanded families"]:[];
- const included=(q,g)=>g==="All"||q.group===g||(g==="Standard families"&&["New standard","Previous coverage"].includes(q.group))||(g==="Expanded families"&&q.target);
+ const checks={"Published numeric pairs":"published_pair","Calculated from inputs":"derived","Missing or unsupported inputs":"status"};
+ const ranges=med?["Standard families","Expanded families"]:pool[0].edition==="v3"?Object.keys(checks):[];
+ const included=(q,g)=>g==="All"||q.group===g||(checks[g] && q.evidence===checks[g])||(g==="Standard families"&&["New standard","Previous coverage"].includes(q.group))||(g==="Expanded families"&&q.target);
  controls([
   {id:"study",label:"Question set",options:choices(["Wellness","MedCalc"])},
   {id:"group",label:"Coverage or subject",options:choices(["All",...ranges,...groups])},

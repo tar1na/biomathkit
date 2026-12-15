@@ -18,15 +18,13 @@ The local stdio server runs calculations in memory and can read installed refere
 
 ## Selecting a calculation
 
-The specialist catalog and enhanced discovery fields described here require the 3.0 preview. The [published 2.6.2 release](https://pypi.org/project/biomathkit/2.6.2/) supports the standard installation and client setup below.
-
 `find_calculator` can accept `provided_fields` with measurement **names** only. Supply a specific method or question and inspect `status`, `missing_fields` and `stop`. Use the matched schema for units and conditional requirements. When the result is ambiguous, ask which method applies. If data are missing, ask for them. If the method is unavailable or disabled, explain that limitation and stop. Never retry by silently changing equations.
 
 For a separate local server with ten additional methods, use `biomathkit mcp --include-specialist`. This yields 23 grouped or 124 full tools. Compact and search still expose five and two. The server controls availability for discovery, calls and verification. See [eligibility and configuration](prevention.md).
 
 ## Choose a tool layout
 
-Stable 2.6.2 groups 95 calculators into **18 visible tools** by default. BioMathKit 3.0.0rc1 groups 114 calculators into **21 tools**. The table shows preview counts. It requires FastMCP 4.2.9 or later in the 4.x series. The installation commands below include this dependency.
+BioMathKit 3.0.1 groups 114 calculators into **21 tools** by default. It requires FastMCP 4.2.9 or later in the 4.x series. The installation commands below include this dependency.
 
 **Using a local model?** On 198 laboratory questions, Gemma 4 scored 16.7% alone and 74.2% with full mode. With the skill and verification available, it reached 78.3%. Compact mode scored highest on the separate health questions. [Compare all four layouts](benchmark.md#gemma-4-across-mcp-layouts).
 
@@ -45,7 +43,7 @@ For a limited comparison of tool selection, input accuracy, final numbers, laten
 
 ### Compact MCP for local models
 
-Start the preview with `biomathkit mcp --mode compact`. Forward the server’s initialization instructions and the tool schemas to the model. The instructions include an index of enabled calculator IDs with short distinctions between related methods. The `calculate.calculator` schema also lists the IDs in `examples` for clients that omit server instructions. This adds context to the first turn and can save a second lookup.
+Start the server with `biomathkit mcp --mode compact`. Forward the server’s initialization instructions and the tool schemas to the model. The instructions include an index of enabled calculator IDs with short distinctions between related methods. The `calculate.calculator` schema also lists the IDs in `examples` for clients that omit server instructions. This adds context to the first turn and can save a second lookup.
 
 1. Choose the output you need. A nutrient amount in food goes to `nutrient-conversion` for unit conversions or `daily-intake` for a sum across sources. A concentration measured in blood goes to `lab-conversion`.
 2. Call `find_calculator` with the exact ID as `query` to get its fields. When the task is unclear, search by purpose and check `status` and `stop` first. Do not send measurements in the search text.
@@ -121,7 +119,7 @@ Use the returned `tool`, copy the key-value pairs in `selectors` directly into i
 
 ## Install once
 
-For stable 2.6.2 choose your operating system below. Install once for the CLI and your MCP clients. If updating a uv tool installation, add `--force` after `uv tool install` and keep any extras you need. The initial download requires internet access. Calculations run locally.
+For stable 3.0.1 choose your operating system below. Install once for the CLI and your MCP clients. If updating a uv tool installation, add `--force` after `uv tool install` and keep any extras you need. The initial download requires internet access. Calculations run locally.
 
 ### Mac
 
@@ -129,7 +127,7 @@ With Homebrew on macOS, skip the first line if `uv --version` already works. On 
 
 ```sh
 brew install uv
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.1"
 uv tool update-shell
 ```
 
@@ -153,7 +151,7 @@ winget install --id astral-sh.uv -e
 Reopen PowerShell before continuing.
 
 ```powershell
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.1"
 uv tool update-shell
 ```
 
@@ -170,7 +168,7 @@ If your client runs inside WSL, install BioMathKit in that environment and use t
 
 ### Check the installation
 
-Stable 2.6.2 reports **95 calculation contracts** and **2/2 bundled datasets**. The preview reports 114 contracts and the same two datasets. The other eleven files are optional. To try the same synthetic calculation outside an agent, run
+Stable 3.0.1 reports **114 calculation contracts** and **2/2 bundled datasets**. The other eleven files are optional. To try the same synthetic calculation outside an agent, run
 
 ```sh
 biomathkit calculate bmi --age-years 35 --height-cm 175 --weight-kg 70
@@ -180,7 +178,7 @@ The BMI is about 22.86 kg/m². To run a local HTTP server separately, use `bioma
 
 ## One-command client setup
 
-This feature ships in the 3.0 preview. For a local checkout, follow the shell setup above and replace the package installation line with `uv tool install --python 3.13 --with tzdata ".[api,mcp]"` from the repository root. Run `biomathkit version` to check which version is active.
+Run `biomathkit version` to confirm you have 3.0.1. Install the CLI with the MCP extra before registering a client.
 
 Close your client first. To preview a change without writing anything, try `biomathkit install claude-desktop --dry-run`. Then run one command from this table for each client you need.
 
@@ -271,9 +269,9 @@ The plugin runs the pinned server through `uvx`. Reload plugins or start a new s
 
 ## Claude Desktop
 
-[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-2.6.2.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-2.6.2.mcpb.sha256)
+[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.1.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-3.0.1.mcpb.sha256)
 
-This is the project's **unsigned custom extension** for BioMathKit 2.6.2 on macOS and Windows. Use a current [Claude Desktop](https://claude.ai/download). Claude manages Python and dependencies through uv, so you can skip the terminal installation. Allow network access for the initial download.
+This is the project's **unsigned custom extension** for BioMathKit 3.0.1 on macOS and Windows. Use a current [Claude Desktop](https://claude.ai/download). Claude manages Python and dependencies through uv, so you can skip the terminal installation. Allow network access for the initial download.
 
 1. In **Settings → Desktop app**, select **Manage** beside **Extensions**. Older layouts use **Settings → Extensions**.
 2. Open **Advanced settings**. Under **Extension Developer**, select **Install Extension…** and choose the downloaded `.mcpb` file.
@@ -285,11 +283,11 @@ Use only one registration for Claude Desktop. If your organization disables cust
 
 **Check installation.** Under **Settings → Desktop app → Manage** beside **Extensions**, inspect **Local MCP servers**. Older layouts show server status in **Settings → Developer** under **This computer**. Restart the app if the tools are missing. Connection logs are under `~/Library/Logs/Claude` on macOS and `%LOCALAPPDATA%\Claude\logs` on Windows. Inspect `mcp.log` and `mcp-server-NAME.log` locally. Keep logs private.
 
-**Inspect the extension.** The [MCPB format](https://github.com/modelcontextprotocol/mcpb/blob/main/MANIFEST.md#uv-runtime-v04) uses a small ZIP archive. The launcher requests Python 3.13 and the locked stable MCP dependencies. It exposes 18 grouped tools. Optional datasets and optimization dependencies are separate. Compare the downloaded checksum with `shasum -a 256 biomathkit-2.6.2.mcpb` on macOS or `Get-FileHash .\biomathkit-2.6.2.mcpb -Algorithm SHA256` in PowerShell. From the project checkout, `python scripts/mcpb.py dist` builds the custom extension and checksum.
+**Inspect the extension.** The [MCPB format](https://github.com/modelcontextprotocol/mcpb/blob/main/MANIFEST.md#uv-runtime-v04) uses a small ZIP archive. The launcher requests Python 3.13 and the locked stable MCP dependencies. It includes the BioMathKit package from the release wheel and exposes 21 grouped tools. Optional datasets and optimization dependencies are separate. Compare the downloaded checksum with `shasum -a 256 biomathkit-3.0.1.mcpb` on macOS or `Get-FileHash .\biomathkit-3.0.1.mcpb -Algorithm SHA256` in PowerShell. From the project checkout, run `uv build --out-dir dist` followed by `python scripts/mcpb.py dist` to build the extension from the wheel and generate its checksum.
 
 ### Manual Claude Desktop setup
 
-For another tool layout or an installed CLI, use the [one-command installer](#one-command-client-setup) in the preview or edit [Claude’s local MCP configuration](https://modelcontextprotocol.io/docs/develop/connect-local-servers) directly. If you already installed the extension, remove it before registering the command. Quit the app before editing the file.
+For another tool layout or an installed CLI, use the [one-command installer](#one-command-client-setup) or edit [Claude’s local MCP configuration](https://modelcontextprotocol.io/docs/develop/connect-local-servers) directly. If you already installed the extension, remove it before registering the command. Quit the app before editing the file.
 
 - Mac — `~/Library/Application Support/Claude/claude_desktop_config.json`
 - Windows — `%APPDATA%\Claude\claude_desktop_config.json`
@@ -349,7 +347,7 @@ grok mcp add biomathkit -- biomathkit mcp
 grok mcp doctor biomathkit
 ```
 
-Look for a successful handshake and **18 tools discovered** by default or **95** in full mode with stable 2.6.2. The 3.0 preview lists 21 or 114 respectively. Use `grok mcp list` to check for duplicates or `grok mcp remove biomathkit` to remove the entry. Manual configuration in `~/.grok/config.toml` uses the same TOML block as Codex.
+Look for a successful handshake and **21 tools discovered** by default or **114** in full mode with BioMathKit 3.0.1. Use `grok mcp list` to check for duplicates or `grok mcp remove biomathkit` to remove the entry. Manual configuration in `~/.grok/config.toml` uses the same TOML block as Codex.
 
 ### Agents Window and Cursor
 
@@ -381,7 +379,7 @@ Look for a real tool invocation. Compare `result.bmi_kg_m2` with the terminal ex
 For an isolated launch without a persistent tool installation, use this command in an MCP client. It also works as a first-run test in a terminal. The process waits for input until the client disconnects or you press Ctrl+C.
 
 ```sh
-uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==2.6.2 mcp
+uvx --python 3.13 --with "biomathkit[mcp],tzdata" biomathkit==3.0.1 mcp
 ```
 
 The base package leaves the MCP dependency optional. Keep the `--with` argument. The first launch downloads dependencies and may exceed the client timeout. To prepare the environment, run the same command with `verify` in place of `mcp` first.
@@ -393,7 +391,7 @@ The base package leaves the MCP dependency optional. Keep the `--with` argument.
 | Command not found | Run `uv tool update-shell` and open a new terminal. Check `uv tool dir --bin`. Use an absolute executable path in a desktop app. |
 | macOS builds a dependency | On Intel Macs, a dependency such as [cryptography](https://cryptography.io/en/latest/installation/) may need a source build. Install Apple’s command line tools with `xcode-select --install` if missing. With Homebrew install `brew install rust openssl@3 pkgconf`. Set `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and retry. |
 | A blank terminal after starting MCP | Stdio is waiting for a client. Stop it with Ctrl+C and let the client start its own process. |
-| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==2.6.2"`. Restart the client. |
+| Missing MCP or solver dependency | Reinstall with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==3.0.1"`. Restart the client. |
 | A method needs a reference file | Follow the [optional data guide](methods.md#optional-reference-files). Set `BIOMATHKIT_DATA_DIR` to the verified folder in the MCP client’s server environment. A desktop app may not inherit shell variables. |
 | A client shows only some tools | Check its tool limits, permissions and server selection. Try the BMI tool first. |
 | The Python import fails | uv tools live outside your notebook’s Python environment. Install BioMathKit in the interpreter that runs your code. |

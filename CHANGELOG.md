@@ -1,6 +1,13 @@
-# BioMathKit 3.0.0rc1 · Local preview
+# BioMathKit 3.0.1
 
-Added 19 preventive calculations, ten opt-in specialist methods and explicit stop signals for agent discovery. See [the guide](docs/prevention.md).
+BioMathKit now offers **114 standard calculators** and **10 opt-in specialist methods**. The HTTP API keeps its `/v2` paths.
+
+- Compact MCP lists the available calculator IDs before the first search. Agents get clearer routing between lab concentrations, supplement amounts, food diaries and dated measurements. The default grouped layout exposes 21 tools.
+- Connect a client with `biomathkit install` and the client name. Use `--dry-run` to inspect the proposed change. The release includes an unsigned Claude Desktop extension.
+- The 19 new standard methods cover dietary comparisons, supplement schedules, exercise, sleep, body measurements, home pressure and pregnancy dates. Specialist methods require explicit opt-in.
+- The preventive health benchmark records the 3.0.0rc1 development runs. Its results describe those model deployments and do not establish clinical validity.
+
+Upgrade with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.1"`, then run `biomathkit verify` and restart your AI client.
 
 # BioMathKit 2.6.2
 

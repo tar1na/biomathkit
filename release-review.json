@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0rc1",
+  "version": "3.0.1",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -34,7 +34,7 @@
     "nice_guidance": {
       "decision": "cleared",
       "reviewer": "Codex (automated distribution scope review)",
-      "evidence": "Original arithmetic comparisons for waist-to-height bands only. No NICE text, tables, pathways or syndication content. Cite NG246 as the scientific reference. See THIRD_PARTY.md for the basis and scope."
+      "evidence": "Independent waist-to-height comparison and home pressure diary arithmetic. NG246 and NG136 are linked. No NICE text, tables, pathways or syndication content. See THIRD_PARTY.md."
     },
     "martin_hopkins": {
       "decision": "cleared",
@@ -44,8 +44,8 @@
     "nutrition_and_lifestyle": {
       "decision": "cleared",
       "reviewer": "Codex (automated distribution scope review)",
-      "evidence": "2026-12-13. Rebuilt 270 USDA Release 6 cooking records from the pinned source. Data.gov lists CC0. retention.json SHA-256 8a0065f113782f9648125854aa974b2d04edfe3349f6c5bbaa826731c49eee9e. Source and package inventories contain independently written calculations, numeric parameters and source links. No validation datasets, NCI software, third-party forms, food catalog or personal records are included. See THIRD_PARTY.md and docs/verification.md."
+      "evidence": "2026-12-13. Rebuilt 270 USDA Release 6 cooking records from the pinned source. Data.gov lists CC0. retention.json SHA-256 8a0065f113782f9648125854aa974b2d04edfe3349f6c5bbaa826731c49eee9e. Source and package inventories contain independently written calculations, numeric parameters and source links. No validation datasets, NCI software, third-party forms, food catalog or personal records are included. See THIRD_PARTY.md and docs/verification.md. The public benchmark separately distributes group summaries and referenced examples with source and CC BY attribution. The package and extension include only the two bundled data files and their manifest."
     }
   },
-  "channel": "prerelease"
+  "channel": "stable"
 }

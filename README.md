@@ -24,13 +24,11 @@ People use AI to make sense of lab results, food logs and wearable data. But an 
 
 For health and bioinformatics questions that depend on a calculation, [giving an AI access to a dedicated calculator can improve accuracy](https://pubmed.ncbi.nlm.nih.gov/40097720/). [Connect your AI to BioMathKit](#connect-an-ai-agent) and ask it to run the numbers, show the inputs and units, and name the equation it used. You can then reproduce the result yourself.
 
-**Choose your version.** [Stable 2.6.2](https://pypi.org/project/biomathkit/2.6.2/) includes 95 calculators in 18 grouped tools. [Claude Desktop](#claude) can install it as an extension. This checkout also previews 3.0.0rc1 and its [one-command client setup](#install-biomathkit-for-mcp).
+[Install BioMathKit](#quick-start) · [Claude Desktop extension](#claude) · [One-command client setup](#install-biomathkit-for-mcp)
 
-BioMathKit 3.0.0rc1 provides 114 calculators for Python, the command line, HTTP and MCP. The default MCP interface groups them into 21 tools. For the individual tool names from 2.5.0, use `biomathkit mcp --mode full`. The calculations run offline. Each result includes the method revision, references and warnings.
+BioMathKit 3.0.1 provides 114 calculators for Python, the command line, HTTP and MCP. The default MCP interface groups them into 21 tools. For the individual tool names from 2.5.0, use `biomathkit mcp --mode full`. The calculations run offline. Each result includes the method revision, references and warnings.
 
 ### What changed in my daily routine?
-
-This example needs the [3.0 preview](docs/prevention.md).
 
 Suppose you slept 6, 8 and 6.5 hours on three recorded days and missed a night of tracking. How far below the age-specific minimum were the short nights? A long night can hide them in an average.
 
@@ -166,7 +164,7 @@ The verifier recomputes the original equation. It can catch a reporting mistake 
 
 ## Quick start
 
-**Using Claude Desktop?** [Install the extension](#claude) directly. For the CLI, HTTP server or another client, install stable BioMathKit 2.6.2 below, then [connect your agent](#connect-an-ai-agent).
+**Using Claude Desktop?** [Install the extension](#claude) directly. For the CLI, HTTP server or another client, install stable BioMathKit 3.0.1 below, then [connect your agent](#connect-an-ai-agent).
 
 ### Mac and Linux
 
@@ -174,7 +172,7 @@ With Homebrew on macOS, skip the first line if `uv --version` already works. On 
 
 ```sh
 brew install uv
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.1"
 uv tool update-shell
 ```
 
@@ -198,7 +196,7 @@ winget install --id astral-sh.uv -e
 Reopen PowerShell before continuing.
 
 ```powershell
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==2.6.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.1"
 uv tool update-shell
 ```
 
@@ -226,14 +224,14 @@ To explore the HTTP API, run `biomathkit serve` and open [the interactive docume
 For Python code or the [notebook examples](examples/biomathkit-tour.ipynb), install the [package](https://pypi.org/project/biomathkit/) in your project’s own Python 3.12–3.14 environment. The isolated uv tool installation does not make the library importable in a notebook.
 
 ```sh
-python -m pip install "biomathkit==2.6.2" tzdata
+python -m pip install "biomathkit==3.0.1" tzdata
 biomathkit verify
 ```
 
 On a fresh install you’ll see
 
 ```text
-95 calculation contracts verified
+114 calculation contracts verified
 2/2 bundled datasets verified
 11 optional datasets available for installation
 ```
@@ -506,13 +504,13 @@ answer = calculate(
 print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
 ```
 
-The output is `dri-2023 1.1.0 2374.41`. With the stable installation the **package version is 2.6.2** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+The output is `dri-2023 1.1.0 2374.41`. With the stable installation the **package version is 3.0.1** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
 
 For macronutrient ranges, pass that estimate to [dietary-reference](docs/api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](docs/methods.md#optional-reference-files).
 
 </details>
 
-For constrained planning, install `python -m pip install "biomathkit[optimization]==2.6.2"` and try the [minimum-cost example](docs/audit.md#optimization).
+For constrained planning, install `python -m pip install "biomathkit[optimization]==3.0.1"` and try the [minimum-cost example](docs/audit.md#optimization).
 
 ## Use the HTTP API
 
@@ -522,7 +520,7 @@ From the local checkout on Linux, build the server with Docker Compose. See the 
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install "biomathkit[api]==2.6.2"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install "biomathkit[api]==3.0.1"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 
@@ -595,19 +593,19 @@ The local Compose setup binds to `127.0.0.1:8000`. Explore [Swagger UI](http://1
 
 ### Choose an MCP layout
 
-BioMathKit 3.0.0rc1 advertises **21 MCP tools covering all 114 calculators**. Each domain lists its methods and fields up front. For example, call `calculate_lipids` with `method="lipid_panel"` and the panel under `inputs`. Use `find_calculator` for exact schemas and age-specific options. No search is needed when you know the method.
+BioMathKit 3.0.1 advertises **21 MCP tools covering all 114 calculators**. Each domain lists its methods and fields up front. For example, call `calculate_lipids` with `method="lipid_panel"` and the panel under `inputs`. Use `find_calculator` for exact schemas and age-specific options. No search is needed when you know the method.
 
 **Upgrading an existing client?** To keep direct access to all 114 individual tools, change the server arguments from `["mcp"]` to `["mcp", "--mode", "full"]`. The command is `biomathkit mcp --mode full`. The spelling `--model full` works too. Restart your client after a change. For smaller tool lists use `--mode compact` (five tools) or `--mode search` (two). [See the mode guide](docs/mcp.md#choose-a-tool-layout) and [the four-mode pilot](benchmarks/mcp/README.md).
 
-**Using a smaller local model?** In the 3.0 preview, `biomathkit mcp --mode compact` shows five tools. The agent can see the available calculator IDs before its first search. [See the compact setup and JSON instructions](docs/mcp.md#compact-mcp-for-local-models).
+**Using a smaller local model?** In 3.0.1, `biomathkit mcp --mode compact` shows five tools. The agent can see the available calculator IDs before its first search. [See the compact setup and JSON instructions](docs/mcp.md#compact-mcp-for-local-models).
 
 ### Install BioMathKit for MCP
 
 The Model Context Protocol (MCP) lets your agent call BioMathKit on your computer. The client starts a local process when it needs one. You don’t need Docker, a web server or a BioMathKit API key.
 
-**Stable 2.6.2.** Use the [Claude Desktop extension](#claude) or [install the CLI](#quick-start) and follow your client’s instructions below. A fresh stable install verifies 95 calculation contracts and both bundled datasets.
+Use the [Claude Desktop extension](#claude) or [install the CLI](#quick-start). If upgrading from a previous uv installation, run `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.1"` and restart your client.
 
-**3.0 preview.** This checkout includes a one-command installer. From the project root, run `uv tool install --python 3.13 --with tzdata ".[api,mcp]"` in place of the stable package command. Close the client and choose one command below.
+**One-command setup.** Close your client and choose one command below. Skip this step if you installed the Claude Desktop extension.
 
 | Client | Command |
 |---|---|
@@ -640,9 +638,9 @@ Start `codex`, sign in if prompted and enter `/mcp`. Check that BioMathKit is en
 
 #### Claude Desktop
 
-[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-2.6.2.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-2.6.2.mcpb.sha256)
+[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.1.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-3.0.1.mcpb.sha256)
 
-This is the project's **unsigned custom extension** for BioMathKit 2.6.2 on macOS and Windows. Use a current [Claude Desktop](https://claude.ai/download). Claude manages Python and dependencies through uv, so you can skip the terminal installation. Allow network access for the initial download.
+This is the project's **unsigned custom extension** for BioMathKit 3.0.1 on macOS and Windows. Use a current [Claude Desktop](https://claude.ai/download). Claude manages Python and dependencies through uv, so you can skip the terminal installation. Allow network access for the initial download.
 
 1. In **Settings → Desktop app**, select **Manage** beside **Extensions**. Older layouts use **Settings → Extensions**.
 2. Open **Advanced settings**. Under **Extension Developer**, select **Install Extension…** and choose the downloaded `.mcpb` file.
@@ -674,7 +672,7 @@ grok mcp add biomathkit -- biomathkit mcp
 grok mcp doctor biomathkit
 ```
 
-Look for **handshake OK**. Stable 2.6.2 lists **18 tools** by default or **95** in full mode. The 3.0 preview lists 21 or 114 respectively. Start a new `grok` session and try the example below.
+Look for **handshake OK**. BioMathKit 3.0.1 lists **21 tools** by default or **114** in full mode. Start a new `grok` session and try the example below.
 
 ### Desktop JSON
 

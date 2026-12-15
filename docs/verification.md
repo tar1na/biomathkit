@@ -1,4 +1,4 @@
-# Scientific verification for 3.0.0rc1
+# Scientific verification for 3.0.1
 
 This version includes 114 standard methods and ten opt-in specialist methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. BioMathKit uses published methods and automated numerical checks. It has not undergone independent scientific review or clinical validation.
 

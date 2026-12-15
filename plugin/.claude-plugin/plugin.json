@@ -1,6 +1,6 @@
 {
   "name": "biomathkit",
-  "version": "3.0.0rc1",
+  "version": "3.0.1",
   "description": "Run local health, nutrition and sleep calculations with evidence and warnings. For research and education.",
   "author": {
     "name": "Teemu Arina"

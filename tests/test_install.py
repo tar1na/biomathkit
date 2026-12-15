@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 import pytest
 
+from biomathkit import __version__
 from biomathkit import install as setup
 from scripts.mcpb import build
 
@@ -125,14 +126,22 @@ def test_cli_registration(home):
 
 
 def test_extension(tmp_path):
+    wheel = tmp_path / f"biomathkit-{__version__}-py3-none-any.whl"
+    meta = f"biomathkit-{__version__}.dist-info/METADATA"
+    with ZipFile(wheel, "w") as w:
+        w.writestr(meta, f"Name: biomathkit\nVersion: {__version__}\n")
+        w.writestr("biomathkit/mcp.py", b"# test\r\n")
     archive = build(tmp_path)
     assert (
         archive.with_suffix(".mcpb.sha256").read_text().split()[0]
         == hashlib.sha256(archive.read_bytes()).hexdigest()
     )
-    assert build(tmp_path / "repeat").read_bytes() == archive.read_bytes()
+    assert build(tmp_path / "repeat", wheel=wheel).read_bytes() == archive.read_bytes()
     with ZipFile(archive) as z:
+        assert z.read("biomathkit/mcp.py") == b"# test\r\n"
         assert set(z.namelist()) == {
+            meta,
+            "biomathkit/mcp.py",
             "LICENSE",
             "icon.png",
             "manifest.json",
@@ -152,6 +161,10 @@ def test_extension(tmp_path):
             "server.py",
         ]
         packages = tomllib.loads(z.read("uv.lock").decode())["package"]
-        (pkg,) = (p for p in packages if p["name"] == "biomathkit")
-        assert pkg["version"] == manifest["version"] == "2.6.2"
-        assert pkg["source"] == {"registry": "https://pypi.org/simple"}
+        assert manifest["version"] == __version__
+        assert {p["name"] for p in packages}.issuperset({"fastmcp", "tzdata", "pydantic"})
+        assert all(p["name"] != "biomathkit" for p in packages)
+    with ZipFile(wheel, "a") as w:
+        w.writestr("biomathkit/../unexpected", b"")
+    with pytest.raises(ValueError, match="Unexpected wheel entry"):
+        build(tmp_path)

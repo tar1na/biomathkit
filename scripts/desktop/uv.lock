@@ -55,35 +55,19 @@ wheels = [
 ]
 
 [[package]]
-name = "biomathkit"
-version = "2.6.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pydantic" },
-    { name = "tzdata", marker = "sys_platform == 'win32'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/c4/17/bbd53b7a4e855e71ca9e4bd6e429379fab41f16adf724232d4b2f8f21600/biomathkit-2.6.2.tar.gz", hash = "sha256:d76e705905f4ab1814c4fc14cebdb8517a89019229ba4f26e9a9e3ce2430e3e5", size = 1741457, upload-time = "2026-12-14T23:55:47.447Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/17/fa/2e6090382bd2a12eb1d483d229c95912f229f04aa66137e14381a0dc6ae2/biomathkit-2.6.2-py3-none-any.whl", hash = "sha256:895c195904b43445da8aabab37e5bcd85e6373c7389c55c07331824def711d28", size = 178451, upload-time = "2026-12-14T23:55:45.479Z" },
-]
-
-[package.optional-dependencies]
-mcp = [
-    { name = "fastmcp" },
-]
-
-[[package]]
 name = "biomathkit-desktop"
-version = "2.6.2"
+version = "3.0.1"
 source = { virtual = "." }
 dependencies = [
-    { name = "biomathkit", extra = ["mcp"] },
+    { name = "fastmcp" },
+    { name = "pydantic" },
     { name = "tzdata" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "biomathkit", extras = ["mcp"], specifier = "==2.6.2" },
+    { name = "fastmcp", specifier = ">=4.2.9,<5" },
+    { name = "pydantic", specifier = ">=2.11,<3" },
     { name = "tzdata" },
 ]
 

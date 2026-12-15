@@ -1,6 +1,6 @@
 # What changed in my measurements?
 
-The local preview adds 19 standard methods and ten opt-in specialist methods. Every link below leads to inputs, a worked example, limitations and the sources used. Examples use synthetic measurements.
+BioMathKit 3.0.1 adds 19 standard methods and ten opt-in specialist methods. Every link below leads to inputs, a worked example, limitations and the sources used. Examples use synthetic measurements.
 
 ## Comparing two periods
 

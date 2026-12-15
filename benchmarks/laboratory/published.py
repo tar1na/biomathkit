@@ -6,6 +6,9 @@ from collections import Counter
 from pathlib import Path
 
 from benchmarks.mcp import scores
+from benchmarks.wellness.replay import read as wellness_read
+from benchmarks.wellness.replay import summarize as wellness_summary
+from benchmarks.wellness.replay import table as wellness_table
 
 from .compare import LABELS, comparisons
 from .replay import CASES, check
@@ -192,6 +195,22 @@ Questions reuse templates. The results describe these deployments and cannot est
 [GPT and Claude MCP records](https://github.com/tar1na/biomathkit/blob/main/benchmarks/mcp/cloud-2.6.1.jsonl) · [Scoring rules](https://github.com/tar1na/biomathkit/blob/main/benchmarks/laboratory/replay.py) · [Independent arithmetic checks](verification.md)
 """
     text += f"\nGPT and Claude MCP records SHA-256 `{scores.CLOUD_DIGEST}`\n\nGemma MCP records SHA-256 `{scores.DIGEST}`\n"
+    results = wellness_summary(*wellness_read())
+    text += f"""
+## Preventive health benchmark
+
+A separate test used 500 questions based on published data, including meals, sleep, activity and lab values. We tested the five-tool compact MCP layout in the BioMathKit 3.0.0rc1 preview.
+
+{wellness_table(results)}
+
+Changes are in percentage points. The models had to return a correctly formatted JSON answer. Of Claude’s 36 unaided misses, 25 failed that format check. GPT missed two percentage changes. Discovery stops and invalid replies counted as misses. We refined the adapter using Gemma on this question set before testing Claude and GPT. The Gemma repeat scored {results["All"][3]["direct"] / 5:.1f}% alone and {results["All"][3]["assisted"] / 5:.1f}% with tools. These are development results. They cannot establish clinical validity.
+
+[Review the 500 questions, recorded results and source data](https://github.com/tar1na/biomathkit/tree/main/benchmarks/wellness)
+
+## Health and nutrition benchmark
+
+In the separate 60-question comparison, 11 of 12 models improved. It used different software versions and scoring rules. [See all 12 models](https://biomathkit.com/#health-benchmark).
+"""
     (ROOT / "docs/benchmark.md").write_text(text, encoding="utf-8")
     (ROOT / "docs/benchmark-explorer.html").write_text(
         render(rows, scores.CLOUD_DIGEST, mcp_digest=scores.DIGEST), encoding="utf-8"

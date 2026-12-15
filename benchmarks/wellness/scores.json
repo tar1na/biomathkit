@@ -1,0 +1,652 @@
+{
+  "All": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 500,
+      "direct": 464,
+      "assisted": 500,
+      "gains": 36,
+      "losses": 0,
+      "invalid_alone": 25,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 480
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 500,
+      "direct": 498,
+      "assisted": 500,
+      "gains": 2,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 485
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 500,
+      "direct": 166,
+      "assisted": 500,
+      "gains": 334,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 489
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 500,
+      "direct": 170,
+      "assisted": 499,
+      "gains": 330,
+      "losses": 1,
+      "invalid_alone": 0,
+      "invalid_compact": 1,
+      "stops": 0,
+      "used": 488
+    }
+  ],
+  "Body measurements": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 60,
+      "direct": 60,
+      "assisted": 60,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 60
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 60,
+      "direct": 60,
+      "assisted": 60,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 60
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 60,
+      "direct": 5,
+      "assisted": 60,
+      "gains": 55,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 60
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 60,
+      "direct": 6,
+      "assisted": 60,
+      "gains": 54,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 60
+    }
+  ],
+  "Exercise": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 50,
+      "direct": 50,
+      "assisted": 50,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 50
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 50,
+      "direct": 50,
+      "assisted": 50,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 50
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 50,
+      "direct": 0,
+      "assisted": 50,
+      "gains": 50,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 50
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 50,
+      "direct": 0,
+      "assisted": 50,
+      "gains": 50,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 50
+    }
+  ],
+  "Laboratory and pressure": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 75,
+      "direct": 64,
+      "assisted": 75,
+      "gains": 11,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 75
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 75,
+      "direct": 75,
+      "assisted": 75,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 75
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 75,
+      "direct": 12,
+      "assisted": 75,
+      "gains": 63,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 75
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 75,
+      "direct": 12,
+      "assisted": 75,
+      "gains": 63,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 75
+    }
+  ],
+  "Life stages": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 30,
+      "direct": 30,
+      "assisted": 30,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 30
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 30,
+      "direct": 30,
+      "assisted": 30,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 30
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 30,
+      "direct": 11,
+      "assisted": 30,
+      "gains": 19,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 30
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 30,
+      "direct": 12,
+      "assisted": 30,
+      "gains": 18,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 30
+    }
+  ],
+  "Longitudinal": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 40,
+      "direct": 36,
+      "assisted": 40,
+      "gains": 4,
+      "losses": 0,
+      "invalid_alone": 4,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 40
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 40,
+      "direct": 39,
+      "assisted": 40,
+      "gains": 1,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 40
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 40,
+      "direct": 16,
+      "assisted": 40,
+      "gains": 24,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 40
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 40,
+      "direct": 17,
+      "assisted": 40,
+      "gains": 23,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 40
+    }
+  ],
+  "Missing or unsupported": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 20,
+      "direct": 20,
+      "assisted": 20,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 0
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 20,
+      "direct": 20,
+      "assisted": 20,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 5
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 20,
+      "direct": 10,
+      "assisted": 20,
+      "gains": 10,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 9
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 20,
+      "direct": 10,
+      "assisted": 20,
+      "gains": 10,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 9
+    }
+  ],
+  "Nutrition": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 100,
+      "direct": 80,
+      "assisted": 100,
+      "gains": 20,
+      "losses": 0,
+      "invalid_alone": 20,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 100
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 100,
+      "direct": 99,
+      "assisted": 100,
+      "gains": 1,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 100
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 100,
+      "direct": 55,
+      "assisted": 100,
+      "gains": 45,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 100
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 100,
+      "direct": 53,
+      "assisted": 99,
+      "gains": 47,
+      "losses": 1,
+      "invalid_alone": 0,
+      "invalid_compact": 1,
+      "stops": 0,
+      "used": 99
+    }
+  ],
+  "Sleep": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 50,
+      "direct": 49,
+      "assisted": 50,
+      "gains": 1,
+      "losses": 0,
+      "invalid_alone": 1,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 50
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 50,
+      "direct": 50,
+      "assisted": 50,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 50
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 50,
+      "direct": 7,
+      "assisted": 50,
+      "gains": 43,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 50
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 50,
+      "direct": 10,
+      "assisted": 50,
+      "gains": 40,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 50
+    }
+  ],
+  "Supplements": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 75,
+      "direct": 75,
+      "assisted": 75,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 75
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 75,
+      "direct": 75,
+      "assisted": 75,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 75
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 75,
+      "direct": 50,
+      "assisted": 75,
+      "gains": 25,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 75
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 75,
+      "direct": 50,
+      "assisted": 75,
+      "gains": 25,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 75
+    }
+  ],
+  "derived": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 435,
+      "direct": 410,
+      "assisted": 435,
+      "gains": 25,
+      "losses": 0,
+      "invalid_alone": 25,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 435
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 435,
+      "direct": 433,
+      "assisted": 435,
+      "gains": 2,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 435
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 435,
+      "direct": 145,
+      "assisted": 435,
+      "gains": 290,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 435
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 435,
+      "direct": 149,
+      "assisted": 434,
+      "gains": 286,
+      "losses": 1,
+      "invalid_alone": 0,
+      "invalid_compact": 1,
+      "stops": 0,
+      "used": 434
+    }
+  ],
+  "published_pair": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 45,
+      "direct": 34,
+      "assisted": 45,
+      "gains": 11,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 45
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 45,
+      "direct": 45,
+      "assisted": 45,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 45
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 45,
+      "direct": 11,
+      "assisted": 45,
+      "gains": 34,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 45
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 45,
+      "direct": 11,
+      "assisted": 45,
+      "gains": 34,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 45
+    }
+  ],
+  "status": [
+    {
+      "name": "Claude Opus 5.5",
+      "n": 20,
+      "direct": 20,
+      "assisted": 20,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 0
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "n": 20,
+      "direct": 20,
+      "assisted": 20,
+      "gains": 0,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 5
+    },
+    {
+      "name": "Gemma 4 26B A4B IT (AWQ)",
+      "n": 20,
+      "direct": 10,
+      "assisted": 20,
+      "gains": 10,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 9
+    },
+    {
+      "name": "Gemma 4 repeat",
+      "n": 20,
+      "direct": 10,
+      "assisted": 20,
+      "gains": 10,
+      "losses": 0,
+      "invalid_alone": 0,
+      "invalid_compact": 0,
+      "stops": 0,
+      "used": 9
+    }
+  ]
+}

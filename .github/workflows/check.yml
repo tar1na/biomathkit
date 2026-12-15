@@ -41,7 +41,7 @@ jobs:
           uv run --locked --all-extras --with openpyxl python -m scripts.verify_food > "$RUNNER_TEMP/verification.json"
           uv run --locked --all-extras --with openpyxl python -m scripts.verify_renal
           uv run --locked --all-extras --with pandas python -m scripts.verify_labs
-          uv run --no-sync pytest -q benchmarks/laboratory benchmarks/mcp
+          uv run --no-sync pytest -q benchmarks/laboratory benchmarks/mcp benchmarks/wellness
           uv run --no-sync python -m benchmarks.laboratory.published
           uv run --no-sync python -m scripts.check_skill
           uv run --no-sync python -m scripts.docs

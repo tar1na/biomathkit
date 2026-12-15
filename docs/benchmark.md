@@ -94,3 +94,21 @@ Questions reuse templates. The results describe these deployments and cannot est
 GPT and Claude MCP records SHA-256 `7b0df3aea068294bd6f80fd5c1672b81d2b511c51678d758282030053c5ffc1b`
 
 Gemma MCP records SHA-256 `c87033a2524f69e81f85906314c1ace95ce9119dd7e0ddc044869929dd1a7feb`
+
+## Preventive health benchmark
+
+A separate test used 500 questions based on published data, including meals, sleep, activity and lab values. We tested the five-tool compact MCP layout in the BioMathKit 3.0.0rc1 preview.
+
+| Model | AI alone | With BioMathKit | Change |
+|---|---:|---:|---:|
+| Claude Opus 5.5 | 92.8% | 100.0% | +7.2 pp |
+| GPT-6.2 Sol | 99.6% | 100.0% | +0.4 pp |
+| Gemma 4 26B A4B IT (AWQ) | 33.2% | 100.0% | +66.8 pp |
+
+Changes are in percentage points. The models had to return a correctly formatted JSON answer. Of Claude’s 36 unaided misses, 25 failed that format check. GPT missed two percentage changes. Discovery stops and invalid replies counted as misses. We refined the adapter using Gemma on this question set before testing Claude and GPT. The Gemma repeat scored 34.0% alone and 99.8% with tools. These are development results. They cannot establish clinical validity.
+
+[Review the 500 questions, recorded results and source data](https://github.com/tar1na/biomathkit/tree/main/benchmarks/wellness)
+
+## Health and nutrition benchmark
+
+In the separate 60-question comparison, 11 of 12 models improved. It used different software versions and scoring rules. [See all 12 models](https://biomathkit.com/#health-benchmark).

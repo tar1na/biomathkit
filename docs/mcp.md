@@ -270,9 +270,9 @@ The plugin runs the pinned server through `uvx`. Reload plugins or start a new s
 
 ## Claude Desktop
 
-[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.1-6e3635e.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-3.0.1-6e3635e.mcpb.sha256)
+[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.1-18d038e.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-3.0.1-18d038e.mcpb.sha256)
 
-This **unsigned custom extension** for macOS and Windows includes the [updated warning behavior](https://github.com/tar1na/biomathkit/commit/6e3635ee588c697eac5d4d07115388100299f603). It keeps version 3.0.1. If you installed the original extension, reinstall from the link above to get the update.
+This **unsigned custom extension** for macOS and Windows installs the meal optimizer automatically. The [updated build](https://github.com/tar1na/biomathkit/tree/18d038e4ab646d839937a1cc57a1567c9e6a3f07) improves tool discovery and keeps warnings specific to each result. It still displays version 3.0.1. Reinstall from the link above if you have an earlier build.
 
 Use a current [Claude Desktop](https://claude.ai/download). Claude manages Python and dependencies through uv, so you can skip the terminal installation. Allow network access for the initial download.
 
@@ -286,7 +286,7 @@ Use only one registration for Claude Desktop. If your organization disables cust
 
 **Check installation.** Under **Settings → Desktop app → Manage** beside **Extensions**, inspect **Local MCP servers**. Older layouts show server status in **Settings → Developer** under **This computer**. Restart the app if the tools are missing. Connection logs are under `~/Library/Logs/Claude` on macOS and `%LOCALAPPDATA%\Claude\logs` on Windows. Inspect `mcp.log` and `mcp-server-NAME.log` locally. Keep logs private.
 
-**Inspect the extension.** The [MCPB format](https://github.com/modelcontextprotocol/mcpb/blob/main/MANIFEST.md#uv-runtime-v04) uses a small ZIP archive. The launcher requests Python 3.13 and the locked stable MCP dependencies. It includes BioMathKit built from the linked source revision and exposes 21 grouped tools. Optional datasets and optimization dependencies are separate. Compare the downloaded checksum with `shasum -a 256 biomathkit-3.0.1-6e3635e.mcpb` on macOS or `Get-FileHash .\biomathkit-3.0.1-6e3635e.mcpb -Algorithm SHA256` in PowerShell. To reproduce this build, check out `6e3635e`, run `uv build --wheel --out-dir dist`, then run `python scripts/mcpb.py dist`. The local filename omits the revision suffix.
+**Inspect the extension.** The [MCPB format](https://github.com/modelcontextprotocol/mcpb/blob/main/MANIFEST.md#uv-runtime-v04) uses a small ZIP archive. The launcher requests Python 3.13 and the locked stable MCP dependencies. It includes BioMathKit built from the linked source revision and exposes 21 grouped tools. The locked dependencies include SciPy for optimization. Optional datasets are separate. Compare the downloaded checksum with `shasum -a 256 biomathkit-3.0.1-18d038e.mcpb` on macOS or `Get-FileHash .\biomathkit-3.0.1-18d038e.mcpb -Algorithm SHA256` in PowerShell. To reproduce this build, check out `18d038e`, run `uv build --wheel --out-dir dist`, then run `python scripts/mcpb.py dist`. The local filename omits the revision suffix.
 
 ### Manual Claude Desktop setup
 

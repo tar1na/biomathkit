@@ -117,7 +117,7 @@ We tried five menus, each with 220,500 possible orders. We checked every combina
 - **GPT** found both cheapest orders every time. In four unaided chats on menu A, it reported 560.75 kcal for a bowl that adds up to 568.25 kcal.
 - **Gemma** originally scored 0% with tools. We used those failures to improve [MCP discovery](https://github.com/tar1na/biomathkit/commit/9766cc9a1444775f93552121c47b0f776924ea33), then repeated both Gemma conditions on the same menus. Gemma selected the optimizer in all 25 assisted chats. Claude and GPT results use the earlier build.
 
-This test used compact MCP with the optional optimizer. To try the updated discovery from a source checkout, run `uv run --python 3.13 --extra mcp --extra optimization biomathkit mcp --mode compact`. The update is on GitHub and isn’t in the published 3.0.1 package.
+This test used compact MCP with the optional optimizer. To try the updated discovery from a source checkout, run `uv run --python 3.13 --extra mcp --extra optimization biomathkit mcp --mode compact`. The [Claude Desktop extension](#claude-desktop) includes the update and optimizer. The published 3.0.1 Python package predates the discovery change.
 
 [Explore the nutrition benchmark](https://biomathkit.com/#nutrition-benchmark) · [Read the report](https://biomathkit.com/downloads/nutrition/Nutrition-benchmark.pdf) · [Download all runs and scoring code](https://biomathkit.com/downloads/nutrition/Nutrition-evidence.zip)
 
@@ -670,9 +670,9 @@ Start `codex`, sign in if prompted and enter `/mcp`. Check that BioMathKit is en
 
 #### Claude Desktop
 
-[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.1-6e3635e.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-3.0.1-6e3635e.mcpb.sha256)
+[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.1-18d038e.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-3.0.1-18d038e.mcpb.sha256)
 
-This **unsigned custom extension** for macOS and Windows includes the [updated warning behavior](https://github.com/tar1na/biomathkit/commit/6e3635ee588c697eac5d4d07115388100299f603). It keeps version 3.0.1. If you installed the original extension, reinstall from the link above to get the update.
+This **unsigned custom extension** for macOS and Windows installs the meal optimizer automatically. The [updated build](https://github.com/tar1na/biomathkit/tree/18d038e4ab646d839937a1cc57a1567c9e6a3f07) improves tool discovery and keeps warnings specific to each result. It still displays version 3.0.1. Reinstall from the link above if you have an earlier build.
 
 Use a current [Claude Desktop](https://claude.ai/download). Claude manages Python and dependencies through uv, so you can skip the terminal installation. Allow network access for the initial download.
 

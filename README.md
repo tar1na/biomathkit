@@ -643,9 +643,11 @@ Start `codex`, sign in if prompted and enter `/mcp`. Check that BioMathKit is en
 
 #### Claude Desktop
 
-[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.1.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-3.0.1.mcpb.sha256)
+[Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.1-6e3635e.mcpb) · [SHA-256 checksum](https://biomathkit.com/downloads/biomathkit-3.0.1-6e3635e.mcpb.sha256)
 
-This is the project's **unsigned custom extension** for BioMathKit 3.0.1 on macOS and Windows. Use a current [Claude Desktop](https://claude.ai/download). Claude manages Python and dependencies through uv, so you can skip the terminal installation. Allow network access for the initial download.
+This **unsigned custom extension** for macOS and Windows includes the [updated warning behavior](https://github.com/tar1na/biomathkit/commit/6e3635ee588c697eac5d4d07115388100299f603). It keeps version 3.0.1. If you installed the original extension, reinstall from the link above to get the update.
+
+Use a current [Claude Desktop](https://claude.ai/download). Claude manages Python and dependencies through uv, so you can skip the terminal installation. Allow network access for the initial download.
 
 1. In **Settings → Desktop app**, select **Manage** beside **Extensions**. Older layouts use **Settings → Extensions**.
 2. Open **Advanced settings**. Under **Extension Developer**, select **Install Extension…** and choose the downloaded `.mcpb` file.

@@ -1,0 +1,27 @@
+name: Retry failed checks
+# Runner shortages and registry outages fail jobs that never ran a test.
+# Rerun the failed jobs twice, 20 minutes apart. A real failure fails again and stays red.
+on:
+  workflow_run:
+    workflows: [BioMathKit checks]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Failed BioMathKit checks run to rerun now
+        required: true
+permissions:
+  actions: write
+jobs:
+  retry:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 3)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
+    steps:
+      - if: github.event_name == 'workflow_run'
+        name: Wait for runners and registries to recover
+        run: sleep 1200
+      - name: Rerun the failed jobs
+        run: gh run rerun "$RUN_ID" --repo "$GITHUB_REPOSITORY" --failed

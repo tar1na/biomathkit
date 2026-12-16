@@ -19,9 +19,18 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
     steps:
       - if: github.event_name == 'workflow_run'
         name: Wait for runners and registries to recover
         run: sleep 1200
       - name: Rerun the failed jobs
-        run: gh run rerun "$RUN_ID" --repo "$GITHUB_REPOSITORY" --failed
+        run: |
+          # Someone may have rerun it by hand during the wait. Then there is nothing to do.
+          read -r status conclusion attempt < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq '"\(.status) \(.conclusion) \(.run_attempt)"')
+          echo "Run $RUN_ID: $status, $conclusion, attempt $attempt"
+          if [[ "$status" != completed || "$conclusion" != failure || ( -n "$ATTEMPT" && "$attempt" != "$ATTEMPT" ) ]]; then
+            echo "Nothing to rerun."
+            exit 0
+          fi
+          gh run rerun "$RUN_ID" --repo "$GITHUB_REPOSITORY" --failed

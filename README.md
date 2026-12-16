@@ -8,6 +8,24 @@
 <p align="center"><strong>Health calculations you can run locally and trace back to the equation.</strong></p>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/servers/tar1na/biomathkit"><img src="https://glama.ai/mcp/servers/tar1na/biomathkit/badges/score.svg" alt="Glama MCP server"></a>
+  <a href="https://github.com/tar1na/biomathkit/actions/workflows/check.yml?query=branch%3Amain"><img src="https://github.com/tar1na/biomathkit/actions/workflows/check.yml/badge.svg?branch=main" alt="Build status"></a>
+  <a href="https://pypi.org/project/biomathkit/"><img src="https://img.shields.io/pypi/v/biomathkit" alt="PyPI version"></a>
+  <a href="https://pypi.org/project/biomathkit/"><img src="https://img.shields.io/pypi/pyversions/biomathkit" alt="Supported Python versions"></a>
+  <a href="https://pypi.org/project/biomathkit/"><img src="https://img.shields.io/pypi/dm/biomathkit" alt="PyPI downloads per month"></a>
+  <a href="https://github.com/tar1na/biomathkit/releases/latest"><img src="https://img.shields.io/github/v/release/tar1na/biomathkit" alt="GitHub release"></a>
+  <a href="https://github.com/tar1na/biomathkit/blob/main/LICENSE"><img src="https://img.shields.io/pypi/l/biomathkit" alt="License"></a>
+  <a href="https://github.com/tar1na/biomathkit/commits/main"><img src="https://img.shields.io/github/last-commit/tar1na/biomathkit" alt="Last commit"></a>
+  <a href="https://github.com/tar1na/biomathkit/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome"></a>
+</p>
+
+<p align="center">
+  <a href="#claude"><img src="https://img.shields.io/badge/Claude-Desktop%20%C2%B7%20Code-D97757" alt="Works with Claude Desktop and Claude Code"></a>
+  <a href="#codex"><img src="https://img.shields.io/badge/Codex-CLI%20%C2%B7%20desktop-000000" alt="Works with Codex CLI and desktop"></a>
+  <a href="#grok-build"><img src="https://img.shields.io/badge/Grok_Build-Terminal%20%C2%B7%20Agents%20Window-000000" alt="Works with Grok Build Terminal and Agents Window"></a>
+</p>
+
+<p align="center">
   <a href="https://biomathkit.com/demo"><img src="https://biomathkit.com/assets/biomathkit-demo.gif?story=food" width="880" alt="A seven-year-old ate 218 g of fruit and vegetables. GPT alone said 182 g more would reach the WHO daily minimum. With BioMathKit it used the 350 g minimum for ages 6–9 and answered 132 g more."></a>
 </p>
 

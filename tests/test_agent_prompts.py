@@ -18,7 +18,7 @@ def result(name, **inputs):
 
 def test_agent_prompts():
     examples = json.loads((ROOT / "examples/agent-prompts.json").read_bytes())
-    readme = (ROOT / "README.md").read_text(encoding="utf-8").split("### MCP examples\n", 1)[1]
+    readme = (ROOT / "docs/mcp.md").read_text(encoding="utf-8").split("### MCP examples\n", 1)[1]
     assert len(examples) == len({r["prompt"] for r in examples}) == 10
     for r in examples:
         assert r["prompt"] in readme and r["answer"] in readme and r["note"] in readme

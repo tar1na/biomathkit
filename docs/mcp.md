@@ -371,11 +371,126 @@ The terminal can also read Cursor settings. Check for an existing entry before a
 
 ## Test the connection
 
-Try this in a fresh conversation or [choose another example](../README.md#mcp-examples). The values are synthetic.
+Try this in a fresh conversation or [choose another example](#mcp-examples). The values are synthetic.
 
 > Use BioMathKit to calculate BMI for a 35-year-old adult, 175 cm tall and weighing 70 kg. Show the original JSON result, the method version and any issues that affect this answer.
 
 Look for a real tool invocation. Compare `result.bmi_kg_m2` with the terminal example. If the agent only gives prose, check the tool log before relying on the answer. A tool can run successfully and the model can still [report a different number](https://biomathkit.com/articles/when-claude-reported-6-9).
+
+### MCP examples
+
+Once connected, ask a question in your own words. These ten examples use synthetic data. Pick one to copy into a new chat, then open the tool call and compare its inputs, units and result with the answer.
+
+**Convert a lab result**
+
+```text
+Use BioMathKit to convert a creatinine result of 1.1 mg/dL to µmol/L. Show the calculation and method version. Mention any issues only if they affect this result.
+```
+
+**97.24 µmol/L** The conversion is 1.1 × 88.4. A successful conversion does not establish whether the measurement is normal.
+
+**Try another question**
+
+<details>
+<summary>Calories and fiber in a serving</summary>
+
+```text
+Use BioMathKit to check the required inputs first, then calculate the energy and fiber in a 65 g serving. The label lists 380 kcal and 10 g of fiber per 100 g.
+```
+
+**247 kcal and 6.5 g of fiber** Both amounts scale with the portion.
+
+</details>
+
+<details>
+<summary>Sleep efficiency</summary>
+
+```text
+Use BioMathKit to calculate sleep efficiency. I spent 8 hours in bed and slept for 7 hours and 12 minutes.
+```
+
+**90%** 7 hours and 12 minutes is 432 minutes asleep out of 480 minutes in bed.
+
+</details>
+
+<details>
+<summary>Caffeine over a day</summary>
+
+```text
+Use BioMathKit to calculate daily caffeine intake in mg and mg per kg for a 35-year-old adult weighing 75 kg. They had 90 mg at breakfast, 80 mg at lunch and 55 mg in the afternoon.
+```
+
+**225 mg, or 3 mg/kg** These are totals for one day.
+
+</details>
+
+<details>
+<summary>Vitamin D units</summary>
+
+```text
+Use BioMathKit to convert 1,000 IU of vitamin D on a supplement label to micrograms.
+```
+
+**25 µg** This converts a label quantity. It does not recommend a dose.
+
+</details>
+
+<details>
+<summary>Sweat rate during a run</summary>
+
+```text
+Use BioMathKit to estimate my sweat rate in liters per hour. I’m 35. I weighed 72.4 kg before a 90-minute run and 71.8 kg afterward. I drank 600 mL of water and passed no urine.
+```
+
+**0.8 L/hour** The estimate accounts for the drink as well as the change in weight.
+
+</details>
+
+<details>
+<summary>Hematocrit over time</summary>
+
+```text
+Use BioMathKit to compare two hematocrit results measured the same way. On May 1, 2026 it was 40%, and on June 1, 2026 it was 42%. What changed in percentage points and in relative percent?
+```
+
+**+2 percentage points and +5% relative** The relative change uses 40% as the starting value.
+
+</details>
+
+<details>
+<summary>Estimated LDL cholesterol</summary>
+
+```text
+Use BioMathKit to estimate LDL cholesterol with the Friedewald equation for a 45-year-old. The fasting results are total cholesterol 200, HDL 50 and triglycerides 150, all in mg/dL.
+```
+
+**120 mg/dL** This is an estimate based on a fasting sample.
+
+</details>
+
+<details>
+<summary>Waist-to-height ratio</summary>
+
+```text
+Use BioMathKit to calculate the waist-to-height ratio for an adult aged 35 who is 180 cm tall, weighs 78 kg and has an 81 cm waist.
+```
+
+**0.45** The two measurements must use the same units.
+
+</details>
+
+<details>
+<summary>When the AI should ask for more information</summary>
+
+```text
+Use BioMathKit to calculate BMI for a 35-year-old who weighs 70 kg. No height is available.
+```
+
+**The assistant should ask for height.** Age and weight alone are insufficient to calculate BMI.
+
+</details>
+
+For a longer example, [compare three LDL equations](../README.md#compare-the-equations) on the same fasting sample. If the assistant answers from memory, ask it to run BioMathKit and show the original response.
 
 ## Run with uvx
 
@@ -432,6 +547,12 @@ $skill-installer install https://github.com/tar1na/biomathkit/tree/main/skills/b
 ### Check the result
 
 Try the [synthetic meal example](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/nutrition.md) with the skill enabled. Confirm that the fiber total remains null and that the known subtotal stays separate.
+
+Or try this prompt with the skill enabled.
+
+> Use $biomathkit to calculate the energy and fiber in 150 g of food A (160 kcal and 4 g fiber per 100 g) and 50 g of food B (60 kcal for my portion, fiber unreported). Show the full result and explain what is missing.
+
+The [worked example](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/nutrition.md) shows **300 kcal**, **6 g of known fiber** and a **null fiber total**. You can also try [a lipid divisor](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/lipid-panel.md) or [bedtimes across midnight](https://github.com/tar1na/biomathkit/blob/main/skills/biomathkit/examples/sleep.md).
 
 If your client can render a structured response directly, show that object alongside the explanation. The agent can choose the right method and still misreport the answer. In [one benchmark case](https://github.com/tar1na/biomathkit/blob/v2.0.1/benchmarks/calculations/results.md#q48--laboratory), the tool returned a divisor of 7.0 and the model wrote 6.9. The benchmark predates this skill and did not measure its effect.
 

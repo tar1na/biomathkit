@@ -1,3 +1,7 @@
+import json
+
+from benchmarks.wellness.replay import span
+
 from .published import current, eligible, replay
 
 
@@ -17,16 +21,8 @@ def test_readme_and_illustrations():
     from .published import ROOT
 
     rows, summary, _, _ = current()
-    readme = (ROOT / "README.md").read_text().replace("‑", "-").replace("**", "")
-    for model in summary:
-        planned = model["n"] * 3
-        scores = [f"{100 * model[a] / model['n']:.1f}%" for a in ("direct", "assisted", "verified")]
-        assert (
-            "| "
-            + " | ".join([model["name"], *scores, f"{100 * model['completed'] / planned:.1f}%"])
-            + " |"
-            in readme
-        )
+    row = f"| 198 laboratory questions | {span(summary, 'direct')} | {span(summary, 'assisted')} |"
+    assert row in (ROOT / "README.md").read_text()
     for name, q, before, after in [
         ("claude-opus-5-5", "L010", 32.0512, 32),
         ("gemma27-3-27b", "L007", 1104.38, 110.5),
@@ -36,6 +32,12 @@ def test_readme_and_illustrations():
         assert answers["assisted"]["answer"]["answer"] == after
         assisted = answers["assisted"]
         assert assisted["calls"] == [dict(tool="lab_conversion", method="lab-conversion", ok=True)]
+    # The chat illustration shows the two recorded answers to one question.
+    chat = (ROOT / "docs/brand/example-chat.svg").read_text()
+    trials = (ROOT / "benchmarks/calculations/trials.jsonl").read_text().splitlines()
+    shown = [t for t in map(json.loads, trials) if t["id"] == "Q15" and t["model"] == "gpt-6.2-sol"]
+    assert [t["answer"] for t in shown] == [182, 132]
+    assert all(f">{t['answer']} g<" in chat for t in shown)
 
 
 def test_current_full_mcp_records():
@@ -77,13 +79,13 @@ def test_headline_scores_match_the_retained_trials():
         (60, 44, 55, 52),
         (60, 38, 59, 58),
     ]
-    for path in (ROOT / "README.md", ROOT / "docs/benchmark.md"):
-        assert headline(rows) in path.read_text()
+    assert headline(rows) in (ROOT / "docs/benchmark.md").read_text()
+    unit = table[0]
+    scores = [f"{100 * unit[arm] / unit['n']:.1f}%" for arm in ("direct", "verified")]
+    assert "accuracy rose from {} to {}.".format(*scores) in (ROOT / "README.md").read_text()
 
 
 def test_explorer_reproduces_scored_answers():
-    import json
-
     from bs4 import BeautifulSoup
 
     from .published import ROOT

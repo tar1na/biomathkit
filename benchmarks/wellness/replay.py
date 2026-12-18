@@ -91,6 +91,12 @@ def table(scores):
     )
 
 
+def span(rows, arm):
+    """Lowest and highest model score, as the root README reports them."""
+    low, high = (f"{pick(100 * r[arm] / r['n'] for r in rows):.1f}%" for pick in (min, max))
+    return low if low == high else f"{low} to {high}"
+
+
 if __name__ == "__main__":
     scores = summarize(*read())
     if scores != json.loads((HERE / "scores.json").read_bytes()):

@@ -93,7 +93,7 @@ def test_readme(capsys, tmp_path, monkeypatch):
     ):
         monkeypatch.setenv(name, str(tmp_path))
 
-    readme = (ROOT / "README.md").read_text()
+    readme = (ROOT / "README.md").read_text() + (DOC / "examples.md").read_text()
     env = {"__name__": "__main__"}
     for block in blocks(readme, "python"):
         exec(compile(block, "README.md", "exec"), env)
@@ -127,7 +127,7 @@ def test_readme(capsys, tmp_path, monkeypatch):
                         check=True,
                         capture_output=True,
                     )
-    records = json.loads(blocks(readme, "json")[1])
+    records = json.loads(blocks((DOC / "mcp.md").read_text(), "json")[4])
     assert records["mcpServers"]["biomathkit"]["args"] == ["mcp"]
 
 

@@ -4,12 +4,14 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 from statistics import pstdev
+from textwrap import wrap
 
 MINT = "#8be2c8"
 LIME = "#dbf6a0"
 PAPER = "#f4fbfa"
 MUTED = "#b5d3cb"
 RULE = "#39635d"
+CORAL = "#ffb4a2"
 
 
 def label(x, y, content, size=28, color=PAPER, weight=500, anchor="middle"):
@@ -20,12 +22,12 @@ def line(a, b, c, d, color=RULE, width=2):
     return f'<path d="M {a} {b} L {c} {d}" stroke="{color}" stroke-width="{width}"/>'
 
 
-def save(path, title, description, chart):
-    path.write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 436" width="1120" height="436" role="img" aria-labelledby="title description">
+def save(path, title, description, chart, height=436):
+    path.write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 {height}" width="1120" height="{height}" role="img" aria-labelledby="title description">
 <title id="title">{escape(title)}</title>
 <desc id="description">{escape(description)}</desc>
 <defs><linearGradient id="ink" x2="1" y2=".6"><stop stop-color="#0b2221"/><stop offset="1" stop-color="#113632"/></linearGradient></defs>
-<rect width="1120" height="436" rx="20" fill="url(#ink)"/>
+<rect width="1120" height="{height}" rx="20" fill="url(#ink)"/>
 <g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
 {label(48, 64, title, 42, PAPER, 700, "start")}
 {label(48, 109, description, 27, MUTED, 400, "start")}
@@ -124,4 +126,62 @@ def generate_charts(methods):
         "Two bedtimes, 20 minutes apart",
         "Two nights in Tallinn   ·   The same clock times give two measures of variability.",
         marks,
+    )
+
+    # Question Q15 and the GPT-6.2 Sol answers recorded in benchmarks/calculations/trials.jsonl.
+    question = "A 7-year-old ate 218 g fruit and vegetables, excluding juice and starchy roots. Under WHO 2023 recommendations how many more grams reach the daily minimum?"
+    alone, produce = 182, 218
+    from biomathkit import calculate
+
+    result = calculate("fruit-vegetable-intake", age_years=7, produce_g=produce)["result"]
+    asked = wrap(question, 35)
+    top = 238 + 27 * len(asked) + 48
+    marks = []
+    for x, name, tool, answer, color, verdict, sign in [
+        (
+            48,
+            "AI alone",
+            "No calculator available",
+            alone,
+            CORAL,
+            f"{produce} + {alone} = {produce + alone} g, the minimum from age 10",
+            "M-6-6 6 6M6-6-6 6",
+        ),
+        (
+            572,
+            "AI with BioMathKit",
+            "BioMathKit · fruit-vegetable-intake",
+            f"{result['gap_g']:g}",
+            MINT,
+            f"{result['minimum_g']:g} g is the WHO minimum for ages 6–9",
+            "M-7 0-2 5 7-6",
+        ),
+    ]:
+        marks.extend(
+            [
+                f'<rect x="{x}" y="162" width="500" height="{top + 196 - 162}" rx="18" fill="#0a1f1e" stroke="{RULE}" stroke-width="2"/>',
+                label(x + 24, 200, name, 25, PAPER, 700, "start"),
+                line(x, 218, x + 500, 218),
+                f'<rect x="{x + 76}" y="238" width="400" height="{top - 258}" rx="18" fill="#1c4a44"/>',
+                *[
+                    label(x + 98, 272 + 27 * i, text, 20, PAPER, 400, "start")
+                    for i, text in enumerate(asked)
+                ],
+                f'<rect x="{x + 24}" y="{top}" width="452" height="44" rx="10" fill="none" stroke="{RULE}" stroke-width="2" stroke-dasharray="6 5"/>',
+                label(x + 40, top + 29, tool, 18, MUTED, 600, "start"),
+                f'<circle cx="{x + 46}" cy="{top + 93}" r="22" fill="{RULE}"/>',
+                label(x + 46, top + 99, "AI", 17, PAPER, 700),
+                f'<rect x="{x + 82}" y="{top + 62}" width="170" height="62" rx="18" fill="#123431"/>',
+                label(x + 104, top + 106, f"{answer} g", 38, color, 700, "start"),
+                f'<circle cx="{x + 40}" cy="{top + 160}" r="15" fill="{color}"/>',
+                f'<path d="{sign}" transform="translate({x + 40} {top + 160})" fill="none" stroke="#0b2221" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+                label(x + 66, top + 167, verdict, 19, color, 600, "start"),
+            ]
+        )
+    save(
+        out / "example-chat.svg",
+        "Same question, two answers",
+        "One recorded benchmark question   ·   Two separate GPT-6.2 Sol chats",
+        marks,
+        top + 224,
     )

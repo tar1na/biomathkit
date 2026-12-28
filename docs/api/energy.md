@@ -1,10 +1,10 @@
 # Energy calculations
 
-BioMathKit 3.0.2 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 3.1.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
-[energy-requirement](#energy-requirement) · [resting-energy](#resting-energy) · [tdee](#tdee)
+[energy-requirement](#energy-requirement) · [resting-energy](#resting-energy) · [resting-energy-ffm](#resting-energy-ffm) · [tdee](#tdee)
 
 ## energy-requirement
 
@@ -256,6 +256,103 @@ print(calculate("resting-energy", **inputs))
     "references": [
       "mifflin-1990",
       "roza-1984"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
+}
+```
+
+## resting-energy-ffm
+
+`POST /v2/calculate/resting-energy-ffm` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**cunningham-1991** · Revision 1.0.0 · 18 ≤ age < 125 years
+
+**Calculation**
+
+Evidence type `published_equation`
+
+Resting energy in kcal/day = 370 + 21.6 × fat-free mass in kg. When supplied as a pair, FFM = weight × (1 − body fat % / 100).
+
+Adult estimate. Use independently assessed fat-free mass or matching weight and body fat measurements. Individual error can be substantial. Excludes activity and life-stage adjustments.
+
+Supply fat_free_mass_kg alone or weight_kg with body_fat_percent from the same assessment. Also supply age_years.
+
+Sources include [cunningham-1991](../references.md#cunningham-1991), [iraki-ree](../references.md#iraki-ree), [athlete-ree-review](../references.md#athlete-ree-review), [ace-ree-example](../references.md#ace-ree-example).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `age_years` | number | Yes | Age at measurement in years. For integer inputs use completed years. ≥ `18`, < `125` |
+| `fat_free_mass_kg` | number or null | No | Independently assessed fat-free mass in kg. Omit when using weight and body fat percentage. ≤ `700`, > `0`, default `null` |
+| `weight_kg` | number or null | No | Total body mass in kg, paired with a body fat percentage from the same assessment. ≤ `700`, > `0`, default `null` |
+| `body_fat_percent` | number or null | No | Measured body fat percentage, strictly between 0 and 100. Requires weight_kg. > `0`, < `100`, default `null` |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | RestingEnergyFfmResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.fat_free_mass_kg` | number | Yes | Fat-free mass in kilograms. |
+| `result.kcal_day` | number | Yes | Estimated resting energy expenditure in kcal/day. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v2/calculate/resting-energy-ffm \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "age_years": 48,
+  "fat_free_mass_kg": 72
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'age_years': 48, 'fat_free_mass_kg': 72}
+print(calculate("resting-energy-ffm", **inputs))
+```
+
+```json
+{
+  "calculator": "resting-energy-ffm",
+  "method": "cunningham-1991",
+  "method_version": "1.0.0",
+  "result": {
+    "fat_free_mass_kg": 72.0,
+    "kcal_day": 1925.2
+  },
+  "warnings": [],
+  "notes": [
+    "This estimates resting energy expenditure. Daily energy needs also depend on activity."
+  ],
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "cunningham-1991",
+      "iraki-ree",
+      "athlete-ree-review",
+      "ace-ree-example"
     ],
     "datasets": {}
   },

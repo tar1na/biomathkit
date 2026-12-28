@@ -1,12 +1,14 @@
-# Scientific verification for 3.0.2
+# Scientific verification for 3.1.0
 
-This version includes 114 standard methods and ten opt-in specialist methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. BioMathKit uses published methods and automated numerical checks. It has not undergone independent scientific review or clinical validation.
+BioMathKit 3.1.0 includes 117 standard methods and ten opt-in specialist methods. Each has a documented numerical rule, a synthetic example with an expected result and a set of references in the [evidence registry](evidence.json). Automated comparisons cover the populations and outputs described below. BioMathKit uses published methods and automated numerical checks. It has not undergone independent scientific review or clinical validation.
+
+The [legacy method review](legacy-methods.md) records the independent examples, limits of the evidence and reasons for excluding unsupported scores.
 
 ## MCP compatibility
 
-We started each MCP layout over standard input and output and exercised all 114 calculators and eight additional examples. All 122 structured responses per launch matched the Python API. The default launch and explicit grouped mode listed the same 21 tools. Both spellings of full mode listed 114. Compact and search listed five and two respectively. See [the layout guide](mcp.md) and [the separate local Gemma pilot](../benchmarks/mcp/README.md). The [laboratory comparison](benchmark.md) uses 2.6.1 full MCP for GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 on 198 shared synthetic questions.
+We started each MCP layout over standard input and output and exercised all 117 calculators and eight additional examples. All 125 structured responses per launch matched the Python API. The default launch and explicit grouped mode listed the same 21 tools. Both spellings of full mode listed 117. Compact and search listed five and two respectively. See [the layout guide](mcp.md) and [the separate local Gemma pilot](../benchmarks/mcp/README.md). The [laboratory comparison](benchmark.md) uses 2.6.1 full MCP for GPT‑6.2 Sol, Claude Opus 5.5 and Gemma 4 on 198 shared synthetic questions.
 
-The [preventive guide](prevention.md) documents the two profiles. Run `python -m scripts.check_catalog` with the reference files installed to compare every example over stdio in all four layouts. The expanded profile has 23 grouped or 124 full tools and 132 examples per layout. Compact and search retain five and two tools.
+The [preventive guide](prevention.md) documents the two profiles. Run `python -m scripts.check_catalog` with the reference files installed to compare every example over stdio in all four layouts. The standard profile has 117 full tools and 125 examples. The expanded profile has 23 grouped or 127 full tools and 135 examples per layout. Compact and search retain five and two tools.
 
 The [local preventive evaluation](../benchmarks/preventive/README.md) includes a trial protocol and a [source audit of all 500 wellness questions](../benchmarks/preventive/AUDIT.md). The [current edition](../benchmarks/preventive/DATA.md) replaces synthetic inputs with public survey summaries, published measurements and table values. Existing model scores use edition 1. Model results assess the entire agent pipeline. A model can select the wrong method, supply incorrect arguments or alter a valid answer.
 
@@ -14,6 +16,7 @@ The [local preventive evaluation](../benchmarks/preventive/README.md) includes a
 
 | Check | Input and criterion | Observed |
 |---|---|---|
+| Framingham risk-equivalent age | [Published coefficients](https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/cardiovascular-disease-10-year-risk/) and [decimal forward calculation](../scripts/verify_heart_age.py) | 2,880 matching ages and bounds. See [the review](legacy-methods.md) for a one-year discrepancy with one published example. |
 | Age-specific sleep | [CDC daily sleep ranges](https://www.cdc.gov/sleep/about/index.html), read from the publisher and checked at every completed month from 0 to 1,499 | 1,500 matches, including the minimum, upper bound and observed shortfall |
 | Hard coronary disease | [Framingham Heart Study](https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/), 42-digit decimal arithmetic using the publisher’s continuous coefficients, predictor means and baseline survival | 288 profiles, maximum absolute difference below 0.000000000001 percentage points |
 | Portions | [USDA FNDDS 2021–23](https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_At_A_Glance.pdf), positive portion weights matched to published energy per 100 g, independent decimal calculation | 22,043 pairs, maximum difference below 0.000000001 kcal |

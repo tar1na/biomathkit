@@ -402,6 +402,12 @@ def _discovery(server: FastMCP, mode: Mode, include_specialist: bool) -> None:
                     missing.extend(f for f in ("last_period", "cycle_days") if f not in provided_fields)
                 else:
                     missing.append("clinical_due_date or both last_period and cycle_days")
+            if specs[0].slug == "resting-energy-ffm" and "fat_free_mass_kg" not in provided_fields:
+                pair = ("weight_kg", "body_fat_percent")
+                if any(f in provided_fields for f in pair):
+                    missing.extend(f for f in pair if f not in provided_fields)
+                else:
+                    missing.append("fat_free_mass_kg or both weight_kg and body_fat_percent")
             if specs[0].slug == "acid-base-gaps":
                 pair = ("albumin_g_dl", "reference_albumin_g_dl")
                 if any(f in provided_fields for f in pair):

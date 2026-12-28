@@ -2,7 +2,7 @@
 
 Start with the method's population and required units. The [catalog](index.html) includes synthetic results, equations, source links and JSON Schema. [OpenAPI](openapi.json) describes the shared deployment. The [input guide](audit.md) covers food, time series and optimization. See [verification](verification.md) for reproducible checks.
 
-A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 3.0.2 has automated software tests. It has not undergone independent scientific review or clinical validation.
+A calculation reproduces a published transformation or reference lookup. The result does not establish an individual diagnosis, the applicability of the source cohort, or the causal effect of a lifestyle change. BioMathKit 3.1.0 has automated software tests. It has not undergone independent scientific review or clinical validation.
 
 See [working with laboratory results](laboratory.md) for specimen, unit, age, uncertainty and reporting conventions.
 
@@ -37,6 +37,8 @@ The calculation uses the sex-specific L, M and S parameters. It linearly interpo
 For blood pressure, use completed years and the appropriate published height percentile column from the [AAP guideline](https://doi.org/10.1542/peds.2017-1904) at ages 1 through 12. The input is a table column, not height in cm. Age 13 and above uses absolute thresholds. Adult categories apply from 18. A single reading is a measurement classification only.
 
 ## Nutrition and energy
+
+For resting expenditure from measured body composition, see [Cunningham 1991](api/energy.md#resting-energy-ffm). For European population references from age two, see [EFSA total water](api/nutrition.md#efsa-water). Both are documented in the [evidence review](legacy-methods.md).
 
 The [2023 energy equations](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html) use a separate set of infant coefficients and growth adjustments. From age three supply inactive, low_active, active or very_active according to the source's age-specific PAL bands. The pregnancy model uses the nonpregnant equation through week 13, then requires pre-pregnancy BMI. Breastfeeding models distinguish months 0 to 6 and 7 to 12.
 
@@ -83,7 +85,7 @@ BioMathKit requires explicit confirmation of fasting for Friedewald and for high
 - Inputs use named units. Calculations retain floating-point precision through classification. Display rounding belongs to the caller.
 - The HOMA1 approximation reports a null beta estimate at or below 63 mg/dL. It is separate from the HOMA2 model. Fasting glucose and insulin are required.
 - The blood PhenoAge implementation uses the [published 0.090165 variant](https://doi.org/10.3389/fendo.2026.1995443) and mg/dL for CRP. Cancellation in log space avoids saturation. Other implementations may use different coefficients. KDM requires the caller's fitted intercepts, slopes, residual deviations and age variance.
-- Framingham general CVD uses the 2008 lipid equation for a first event in adults aged 30 through 74. No surrogate heart age is derived.
+- Framingham general CVD uses the 2008 lipid equation for a first event in adults aged 30 through 74. The separate [heart age calculation](api/cardiovascular.md#framingham-heart-age) expresses the same absolute risk using a reference profile. See the [evidence review](legacy-methods.md).
 - Each equation, scientific revision, output unit and limitation is part of the public interface. Changes to reference data, coefficients or classification rules require a method revision, new reference tests, a changelog entry and a new release.
 
 ## Diabetes screening scores
@@ -99,7 +101,7 @@ Both the standalone Friedewald calculation and the lipid panel flag possible und
 
 ## Verification record
 
-Each of the 114 contracts has a synthetic fixture with at least one asserted reference outcome in [the example set](../examples/cases.py). Transport tests compare whole responses against the Python implementation. These tests establish parity, not independent evidence for every output.
+Each of the 117 standard contracts has a synthetic fixture with at least one asserted reference outcome in [the example set](../examples/cases.py). Transport tests compare whole responses against the Python implementation. These tests establish parity, not independent evidence for every output.
 
 The implementation was compared to WHO AnthroPlus sample data for 924 height, 919 BMI and 258 weight z-scores within 0.006 units. Each available reference output was checked independently, including fractional ages in the last supported month. The [verification script](../scripts/compare_growth.py) accepts the public sample CSV locally. A second check compared 336 pediatric blood-pressure threshold pairs with the [boys](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-boys-by-age-and-height-measured-and-percentile) and [girls](https://www.msdmanuals.com/professional/multimedia/table/blood-pressure-bp-percentile-levels-for-girls-by-age-and-height-measured-and-percentile) tables.
 

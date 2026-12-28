@@ -262,13 +262,13 @@ answer = calculate(
 print(answer["method"], answer["method_version"], answer["result"]["kcal_day"])
 ```
 
-The output is `dri-2023 1.1.0 2374.41`. With the stable installation the **package version is 3.0.2** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
+The output is `dri-2023 1.1.0 2374.41`. With the stable installation the **package version is 3.1.0** and the **method revision is 1.1.0**. The last number is the estimated energy requirement in kcal/day.
 
 For macronutrient ranges, pass that estimate to [dietary-reference](api/nutrition.md#dietary-reference) as `energy_kcal`. This additional step requires [the optional `dri.json` file](methods.md#optional-reference-files).
 
 </details>
 
-For constrained planning, install `python -m pip install "biomathkit[optimization]==3.0.2"` and try the [minimum-cost example](audit.md#optimization).
+For constrained planning, install `python -m pip install "biomathkit[optimization]==3.1.0"` and try the [minimum-cost example](audit.md#optimization).
 
 ## Use the HTTP API
 
@@ -278,7 +278,7 @@ From the local checkout on Linux, build the server with Docker Compose. See the 
 docker compose up -d --build --wait
 ```
 
-For a Python server, run `python -m pip install "biomathkit[api]==3.0.2"` and then `biomathkit serve`.
+For a Python server, run `python -m pip install "biomathkit[api]==3.1.0"` and then `biomathkit serve`.
 
 ### Inspect a complete response
 

@@ -1,10 +1,10 @@
 # Nutrition calculations
 
-BioMathKit 3.0.2 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 3.1.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
-[dietary-reference](#dietary-reference) · [free-sugars](#free-sugars) · [macronutrients](#macronutrients) · [meal-energy](#meal-energy)
+[dietary-reference](#dietary-reference) · [efsa-water](#efsa-water) · [free-sugars](#free-sugars) · [macronutrients](#macronutrients) · [meal-energy](#meal-energy)
 
 ## dietary-reference
 
@@ -149,6 +149,104 @@ print(calculate("dietary-reference", **inputs))
     "datasets": {
       "dri.json": "9121fd1132cd6ed9f7ac8d4b3269284758fd7b34d2571228c72550fcfa3693fa"
     }
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
+}
+```
+
+## efsa-water
+
+`POST /v2/calculate/efsa-water` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**efsa-total-water-2010** · Revision 1.0.0 · 2 ≤ age < 125 years
+
+**Calculation**
+
+Evidence type `reference_lookup`
+
+Select the EFSA adequate intake of total water by age, sex and life stage.
+
+Population reference for moderate temperature and activity (PAL 1.6). Includes food moisture and all beverages. This lookup cannot estimate individual fluid needs, sweat replacement or fluid restrictions.
+
+Supply one age field or both ISO dates, never both forms. Select the life stage explicitly. Pregnancy and lactation use the female reference from ages 18 through 50. Use only in moderate conditions.
+
+Sources include [efsa-water-2010](../references.md#efsa-water-2010), [nnr-water-2023](../references.md#nnr-water-2023), [zhou-water](../references.md#zhou-water).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `age_days` | integer or null | No | Elapsed days at the measurement. Supply just one age or the date pair. ≥ `0`, < `45657`, default `null` |
+| `age_months` | number or null | No | Age in months, including fractions. Supply just one age or the date pair. ≥ `0`, < `1500`, default `null` |
+| `age_years` | number or null | No | Age at measurement in years. For integer inputs use completed years. ≥ `0`, < `125`, default `null` |
+| `birth_date` | string or null | No | ISO calendar date of birth (YYYY-MM-DD). Requires measurement_date. pattern `^\d{4}-\d{2}-\d{2}$`, default `null` |
+| `measurement_date` | string or null | No | ISO measurement date (YYYY-MM-DD). Requires birth_date. pattern `^\d{4}-\d{2}-\d{2}$`, default `null` |
+| `sex` | `female`, `male` | Yes | Sex category used by the source equation or reference table. |
+| `stage` | `standard`, `pregnant`, `lactating` | Yes | Specify standard, pregnant or lactating. Life-stage increments are supported for females aged 18 through 50. |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | EfsaWaterResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.total_water_ml_day` | integer | Yes | Population adequate intake in mL/day from all drinks and food moisture. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v2/calculate/efsa-water \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "age_years": 35,
+  "sex": "female",
+  "stage": "standard"
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'age_years': 35, 'sex': 'female', 'stage': 'standard'}
+print(calculate("efsa-water", **inputs))
+```
+
+```json
+{
+  "calculator": "efsa-water",
+  "method": "efsa-total-water-2010",
+  "method_version": "1.0.0",
+  "result": {
+    "total_water_ml_day": 2000
+  },
+  "warnings": [],
+  "notes": [
+    "Total water includes food moisture and all drinks. This is a population reference."
+  ],
+  "evidence": {
+    "type": "reference_lookup",
+    "references": [
+      "efsa-water-2010",
+      "nnr-water-2023",
+      "zhou-water"
+    ],
+    "datasets": {}
   },
   "quality": {
     "complete": true,

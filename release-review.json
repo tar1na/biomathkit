@@ -1,5 +1,5 @@
 {
-  "version": "3.0.2",
+  "version": "3.1.0",
   "review": {
     "original_code_and_agpl": {
       "decision": "cleared",
@@ -44,7 +44,7 @@
     "nutrition_and_lifestyle": {
       "decision": "cleared",
       "reviewer": "Codex (automated distribution scope review)",
-      "evidence": "2026-12-13. Rebuilt 270 USDA Release 6 cooking records from the pinned source. Data.gov lists CC0. retention.json SHA-256 8a0065f113782f9648125854aa974b2d04edfe3349f6c5bbaa826731c49eee9e. Source and package inventories contain independently written calculations, numeric parameters and source links. No validation datasets, NCI software, third-party forms, food catalog or personal records are included. See THIRD_PARTY.md and docs/verification.md. The public benchmark separately distributes group summaries and referenced examples with source and CC BY attribution. The package and extension include only the two bundled data files and their manifest."
+      "evidence": "2026-12-13. Rebuilt 270 USDA Release 6 cooking records from the pinned source. Data.gov lists CC0. retention.json SHA-256 8a0065f113782f9648125854aa974b2d04edfe3349f6c5bbaa826731c49eee9e. Source and package inventories contain independently written calculations, numeric parameters and source links. No validation datasets, NCI software, third-party forms, food catalog or personal records are included. See THIRD_PARTY.md and docs/verification.md. The public benchmark separately distributes group summaries and referenced examples with source and CC BY attribution. The package and extension include only the two bundled data files and their manifest. 2026-12-28. Reviewed the three additions for 3.1.0. Original implementations use published numerical coefficients, reference values, synthetic examples and citations. No additional datasets, publisher tables, questionnaires or patient records are distributed. See docs/legacy-methods.md."
     }
   },
   "channel": "stable"

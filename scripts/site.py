@@ -32,6 +32,7 @@ GUIDES = [
     "nutrients",
     "retention",
     "verification",
+    "legacy-methods",
     "release-notes",
 ]
 EXTERNAL = {

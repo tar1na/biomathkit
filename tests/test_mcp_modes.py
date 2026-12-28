@@ -176,8 +176,8 @@ def test_executable_aliases():
 
     for args, n in [
         ([], 21),
-        (["--model", "full"], 114),
-        (["--mode", "full"], 114),
+        (["--model", "full"], 117),
+        (["--mode", "full"], 117),
         (["--mode", "compact"], 5),
         (["--mode", "search"], 2),
     ]:

@@ -1,6 +1,6 @@
 # Calculator index
 
-Generated for BioMathKit 3.0.2 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 3.1.0 from the registered methods and [OpenAPI](openapi.json).
 
 The ten [specialist calculations](api/specialist.md) require explicit opt-in. The default OpenAPI schema and offline explorer cover the standard catalog.
 
@@ -42,6 +42,7 @@ The ten [specialist calculations](api/specialist.md) require explicit opt-in. Th
 | [aortic-valve-area](api/cardiovascular.md#aortic-valve-area) | continuity | all |
 | [blood-pressure](api/cardiovascular.md#blood-pressure) | bp-category | all |
 | [framingham-cvd](api/cardiovascular.md#framingham-cvd) | general-cvd-2008 | adult |
+| [framingham-heart-age](api/cardiovascular.md#framingham-heart-age) | framingham-risk-age-2008 | adult |
 | [heart-rate-variability](api/cardiovascular.md#heart-rate-variability) | time-domain | all |
 | [qtc](api/cardiovascular.md#qtc) | qt-correction | all |
 | [six-minute-walk](api/cardiovascular.md#six-minute-walk) | enright-sherrill | adult |
@@ -99,6 +100,7 @@ The ten [specialist calculations](api/specialist.md) require explicit opt-in. Th
 |---|---|---|
 | [energy-requirement](api/energy.md#energy-requirement) | dri-2023 | all |
 | [resting-energy](api/energy.md#resting-energy) | resting-energy-regression | adult |
+| [resting-energy-ffm](api/energy.md#resting-energy-ffm) | cunningham-1991 | adult |
 | [tdee](api/energy.md#tdee) | fao-pal | adult |
 
 ## Food
@@ -173,6 +175,7 @@ The ten [specialist calculations](api/specialist.md) require explicit opt-in. Th
 | Calculator | Method | Population |
 |---|---|---|
 | [dietary-reference](api/nutrition.md#dietary-reference) | dri-tables | all |
+| [efsa-water](api/nutrition.md#efsa-water) | efsa-total-water-2010 | all |
 | [free-sugars](api/nutrition.md#free-sugars) | who-free-sugars | all |
 | [macronutrients](api/nutrition.md#macronutrients) | general-atwater | all |
 | [meal-energy](api/nutrition.md#meal-energy) | general-atwater | all |

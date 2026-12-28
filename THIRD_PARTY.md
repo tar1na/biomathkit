@@ -8,6 +8,10 @@ Copyright © 2026 Teemu Arina. The [AGPL-3.0-only licence](LICENSE) covers BioMa
 
 See [release-review.json](release-review.json) for the version, decisions and outstanding checks. This review distinguishes using a published equation from copying a source publication or database. [US Copyright Office guidance](https://www.copyright.gov/help/faq/faq-protect.html) and the [EU Database Directive](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A31996L0009) illustrate why the scope matters. A pending decision means the basis for this distribution needs review. These automated decisions apply only to the material actually shipped. They do not represent legal advice, independent scientific approval, permission from the publishers or a grant for downstream use of additional datasets.
 
+### Calculators added in 3.1.0
+
+The [evidence review](docs/legacy-methods.md) identifies the sources for the Cunningham equation, EFSA total water values and Framingham cardiovascular risk transformation. The release includes original implementations, numerical parameters and test cases. The optional [risk comparison](scripts/verify_heart_age.py) reads the published coefficients at verification time. No source articles, third-party calculators or additional reference files are bundled.
+
 ### Reference tables
 
 The [dataset manifest](biomathkit/datasets/manifest.json) lists expected hashes and sources for all thirteen normalized files. The bundled references are cdc.json and retention.json. The other eleven references are optional local inputs. Users must establish their own rights for retrieval, use and any redistribution.

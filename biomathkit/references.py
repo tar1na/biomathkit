@@ -229,3 +229,18 @@ SOURCES.update(
         "af-criteria": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11104284/",
     }
 )
+SOURCES.update(
+    {
+        "cunningham-1991": "https://doi.org/10.1093/ajcn/54.6.963",
+        "iraki-ree": "https://pubmed.ncbi.nlm.nih.gov/34931931/",
+        "athlete-ree-review": "https://pubmed.ncbi.nlm.nih.gov/37632665/",
+        "ace-ree-example": "https://www.acefitness.org/certifiednewsarticle/2882/resting-metabolic-rate-best-ways-to-measure-it-and-raise-it-too/",
+        "efsa-water-2010": "https://doi.org/10.2903/j.efsa.2010.1459",
+        "nnr-water-2023": "https://pub.norden.org/nord2023-003/fluid-and-water-balance.html",
+        "zhou-water": "https://doi.org/10.1186/s12884-019-2301-z",
+        "framingham-tables": "https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/cardiovascular-disease-10-year-risk/",
+        "marma-2009": "https://doi.org/10.1161/CIRCULATIONAHA.108.835470",
+        "framingham-calibration": "https://pubmed.ncbi.nlm.nih.gov/37424687/",
+        "heart-age-review": "https://pubmed.ncbi.nlm.nih.gov/34738908/",
+    }
+)

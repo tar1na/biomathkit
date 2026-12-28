@@ -145,3 +145,39 @@ class Sugar(Contract):
 )
 def sugars(x: Sugar) -> Data:
     return dict(ten_percent_g=x.energy_kcal / 40, five_percent_g=x.energy_kcal / 80)
+
+
+class WaterReference(Age):
+    sex: Sex
+    stage: Literal["standard", "pregnant", "lactating"]
+
+
+@register(
+    "efsa-water",
+    "efsa-total-water-2010",
+    "efsa-water-2010 nnr-water-2023 zhou-water",
+    "Select the EFSA adequate intake of total water by age, sex and life stage.",
+    "Population reference for moderate temperature and activity (PAL 1.6). Includes food moisture and all beverages. This lookup cannot estimate individual fluid needs, sweat replacement or fluid restrictions.",
+    ages=(2, 125),
+    kind="reference_lookup",
+    aliases=("EFSA total water", "daily water intake", "water adequate intake"),
+    units={"total_water_ml_day": "mL/day"},
+    total_water_ml_day=int,
+)
+def water_reference(x: WaterReference) -> Data:
+    months = x.months
+    require(months >= 24, "Single-value references start at age two")
+    notes = ["Total water includes food moisture and all drinks. This is a population reference."]
+    if x.stage != "standard":
+        require(x.sex == "female" and 18 * 12 <= months < 51 * 12, "Unsupported life stage")
+        amount = 2300 if x.stage == "pregnant" else 2700
+        notes.append("The life-stage increment is a theoretical allowance.")
+    elif months < 48:
+        amount = 1300
+    elif months < 108:
+        amount = 1600
+    elif months < 168:
+        amount = 2100 if x.sex == "male" else 1900
+    else:
+        amount = 2500 if x.sex == "male" else 2000
+    return dict(total_water_ml_day=amount, _notes=notes)

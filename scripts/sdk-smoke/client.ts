@@ -32,3 +32,21 @@ const { data: lab } = await client.POST("/v2/calculate/lab-conversion", {
 });
 assert.equal(lab?.result.observation.value, 97.24);
 assert.equal(lab?.result.observation.unit, "µmol/L");
+
+const { data: energy } = await client.POST("/v2/calculate/resting-energy-ffm", {
+  body: { age_years: 48, weight_kg: 80, body_fat_percent: 10 },
+});
+assert.equal(energy?.result.fat_free_mass_kg, 72);
+assert.equal(energy?.result.kcal_day, 1925.2);
+const { data: water } = await client.POST("/v2/calculate/efsa-water", {
+  body: { age_years: 35, sex: "female", stage: "standard" },
+});
+assert.equal(water?.result.total_water_ml_day, 2000);
+const { data: heart } = await client.POST("/v2/calculate/framingham-heart-age", {
+  body: {
+    age_years: 45, sex: "male", systolic_mmhg: 110, total_cholesterol_mg_dl: 160, hdl_mg_dl: 58,
+    bp_treatment: false, smoker: false, diabetes: false, prior_cvd: false,
+  },
+});
+assert.equal(heart?.result.heart_age_years, 37);
+assert.equal(heart.result.ten_year_percent.toFixed(1), "3.1");

@@ -1,3 +1,17 @@
+# BioMathKit 3.1.0
+
+Three new calculators bring the standard catalog to **117**. The 21 grouped MCP tools and all previous HTTP routes remain available. No additional reference files are needed for the new methods.
+
+- `resting-energy-ffm` estimates adult resting energy expenditure with the Cunningham 1991 equation. Supply fat-free mass or paired weight and body fat percentage.
+- `efsa-water` looks up population adequate intake from food and beverages from age two under moderate conditions.
+- `framingham-heart-age` presents general ten-year cardiovascular risk alongside the equivalent age or a reporting bound for adults aged 30–74 without prior cardiovascular disease.
+
+The [evidence review](https://github.com/tar1na/biomathkit/blob/v3.1.0/docs/legacy-methods.md) covers 31 legacy requests and wrist-based frame size. It documents the independent numerical checks, a published rounding discrepancy and reasons for excluding unsupported scores. Heart age is a risk communication tool. These methods cannot determine individual treatment or hydration needs.
+
+Upgrade with `python -m pip install --upgrade "biomathkit==3.1.0"` or `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==3.1.0"`. Run `biomathkit verify` and refresh the tool list in your AI client.
+
+[Claude Desktop extension](https://github.com/tar1na/biomathkit/releases/download/v3.1.0/biomathkit-3.1.0.mcpb) · [Checksum](https://github.com/tar1na/biomathkit/releases/download/v3.1.0/biomathkit-3.1.0.mcpb.sha256)
+
 # BioMathKit 3.0.2
 
 BioMathKit 3.0.2 improves how AI assistants choose calculators and report results. It keeps the 114 standard calculators, 10 opt-in specialist methods and existing `/v2` routes.

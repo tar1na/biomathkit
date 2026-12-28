@@ -1048,6 +1048,52 @@
       "specialist": false,
       "verification": "synthetic_example"
     },
+    "efsa-water": {
+      "aliases": [
+        "EFSA total water",
+        "daily water intake",
+        "water adequate intake"
+      ],
+      "category": "nutrition",
+      "evidence_type": "reference_lookup",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 2000,
+        "field": "total_water_ml_day"
+      },
+      "formula": "Select the EFSA adequate intake of total water by age, sex and life stage.",
+      "id": "efsa-water",
+      "limitations": "Population reference for moderate temperature and activity (PAL 1.6). Includes food moisture and all beverages. This lookup cannot estimate individual fluid needs, sweat replacement or fluid restrictions.",
+      "max_years_exclusive": 125,
+      "method": "efsa-total-water-2010",
+      "method_version": "1.0.0",
+      "min_years": 2,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "efsa-water-2010",
+      "reference_files": [],
+      "references": [
+        "efsa-water-2010",
+        "nnr-water-2023",
+        "zhou-water"
+      ],
+      "result_units": {
+        "total_water_ml_day": "mL/day"
+      },
+      "sources": {
+        "efsa-water-2010": "https://doi.org/10.2903/j.efsa.2010.1459",
+        "nnr-water-2023": "https://pub.norden.org/nord2023-003/fluid-and-water-balance.html",
+        "zhou-water": "https://doi.org/10.1186/s12884-019-2301-z"
+      },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
     "egfr": {
       "aliases": [],
       "category": "renal",
@@ -1647,6 +1693,54 @@
       "result_units": {},
       "sources": {
         "framingham-2008": "https://pubmed.ncbi.nlm.nih.gov/18212285/"
+      },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
+    "framingham-heart-age": {
+      "aliases": [
+        "heart age",
+        "vascular age",
+        "Framingham risk age"
+      ],
+      "category": "cardiovascular",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0,
+        "expected": 37,
+        "field": "heart_age_years"
+      },
+      "formula": "Match the continuous ten-year general CVD risk to a same-sex reference with untreated SBP 125 mmHg, total cholesterol 180 and HDL 45 mg/dL, no smoking or diabetes.",
+      "id": "framingham-heart-age",
+      "limitations": "Risk communication for ages 30–74 without prior CVD. Report with absolute risk. Calibration varies by population. No physiological age or treatment inference.",
+      "max_years_exclusive": 75,
+      "method": "framingham-risk-age-2008",
+      "method_version": "1.0.0",
+      "min_years": 30,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "framingham-2008",
+      "reference_files": [],
+      "references": [
+        "framingham-2008",
+        "framingham-tables",
+        "marma-2009",
+        "framingham-calibration",
+        "heart-age-review"
+      ],
+      "result_units": {
+        "heart_age_years": "years",
+        "ten_year_percent": "%"
+      },
+      "sources": {
+        "framingham-2008": "https://pubmed.ncbi.nlm.nih.gov/18212285/",
+        "framingham-calibration": "https://pubmed.ncbi.nlm.nih.gov/37424687/",
+        "framingham-tables": "https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/cardiovascular-disease-10-year-risk/",
+        "heart-age-review": "https://pubmed.ncbi.nlm.nih.gov/34738908/",
+        "marma-2009": "https://doi.org/10.1161/CIRCULATIONAHA.108.835470"
       },
       "specialist": false,
       "verification": "synthetic_example"
@@ -3695,6 +3789,52 @@
       "specialist": false,
       "verification": "synthetic_example"
     },
+    "resting-energy-ffm": {
+      "aliases": [
+        "Cunningham 1991",
+        "Katch-McArdle",
+        "resting energy from fat free mass"
+      ],
+      "category": "energy",
+      "evidence_type": "published_equation",
+      "fixture": {
+        "absolute_tolerance": 0.5,
+        "expected": 1925,
+        "field": "kcal_day"
+      },
+      "formula": "Resting energy in kcal/day = 370 + 21.6 × fat-free mass in kg. When supplied as a pair, FFM = weight × (1 − body fat % / 100).",
+      "id": "resting-energy-ffm",
+      "limitations": "Adult estimate. Use independently assessed fat-free mass or matching weight and body fat measurements. Individual error can be substantial. Excludes activity and life-stage adjustments.",
+      "max_years_exclusive": 125,
+      "method": "cunningham-1991",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "cunningham-1991",
+      "reference_files": [],
+      "references": [
+        "cunningham-1991",
+        "iraki-ree",
+        "athlete-ree-review",
+        "ace-ree-example"
+      ],
+      "result_units": {
+        "fat_free_mass_kg": "kg",
+        "kcal_day": "kcal/day"
+      },
+      "sources": {
+        "ace-ree-example": "https://www.acefitness.org/certifiednewsarticle/2882/resting-metabolic-rate-best-ways-to-measure-it-and-raise-it-too/",
+        "athlete-ree-review": "https://pubmed.ncbi.nlm.nih.gov/37632665/",
+        "cunningham-1991": "https://doi.org/10.1093/ajcn/54.6.963",
+        "iraki-ree": "https://pubmed.ncbi.nlm.nih.gov/34931931/"
+      },
+      "specialist": false,
+      "verification": "synthetic_example"
+    },
     "rockport-vo2max": {
       "aliases": [
         "Rockport",
@@ -4626,7 +4766,7 @@
       "verification": "synthetic_example"
     }
   },
-  "package_version": "3.0.2",
+  "package_version": "3.1.0",
   "specialist_methods": {
     "absolute-egfr": {
       "aliases": [

@@ -93,7 +93,7 @@ async def stdio():
         )
         assert response.structured_content == reference
     async with Client(StdioTransport(command=str(exe), args=["mcp", "--mode", "full"])) as client:
-        assert len(await client.list_tools()) == 114
+        assert len(await client.list_tools()) == 117
         response = await client.call_tool("bmi", {"inputs": example})
         assert response.structured_content == reference
 

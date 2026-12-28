@@ -1,8 +1,8 @@
 # HTTP API reference
 
-Generated for BioMathKit 3.0.2 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 3.1.0 from the registered methods and [OpenAPI](openapi.json).
 
-The service has 129 HTTP operations, including 114 typed calculator endpoints. Start with the [calculator index](calculators.md), [usage guide](usage.md) or [MCP guide](mcp.md).
+The service has 132 HTTP operations, including 117 typed calculator endpoints. Start with the [calculator index](calculators.md), [usage guide](usage.md) or [MCP guide](mcp.md).
 
 The ten [specialist calculations](api/specialist.md) require explicit opt-in. The default OpenAPI schema and offline explorer cover the standard catalog.
 
@@ -311,6 +311,7 @@ Each link includes input and output types, measurement units, defaults, populati
 | `POST /v2/calculate/dietary-intake-summary` | [dietary-intake-summary](api/lifestyle.md#dietary-intake-summary) |
 | `POST /v2/calculate/dietary-reference` | [dietary-reference](api/nutrition.md#dietary-reference) |
 | `POST /v2/calculate/edible-portion` | [edible-portion](api/food.md#edible-portion) |
+| `POST /v2/calculate/efsa-water` | [efsa-water](api/nutrition.md#efsa-water) |
 | `POST /v2/calculate/egfr` | [egfr](api/renal.md#egfr) |
 | `POST /v2/calculate/egfr-u25` | [egfr-u25](api/renal.md#egfr-u25) |
 | `POST /v2/calculate/energy-availability` | [energy-availability](api/recovery.md#energy-availability) |
@@ -327,6 +328,7 @@ Each link includes input and output types, measurement units, defaults, populati
 | `POST /v2/calculate/food-substitution` | [food-substitution](api/food.md#food-substitution) |
 | `POST /v2/calculate/frailty-index` | [frailty-index](api/longevity.md#frailty-index) |
 | `POST /v2/calculate/framingham-cvd` | [framingham-cvd](api/cardiovascular.md#framingham-cvd) |
+| `POST /v2/calculate/framingham-heart-age` | [framingham-heart-age](api/cardiovascular.md#framingham-heart-age) |
 | `POST /v2/calculate/free-sugars` | [free-sugars](api/nutrition.md#free-sugars) |
 | `POST /v2/calculate/friedewald` | [friedewald](api/metabolism.md#friedewald) |
 | `POST /v2/calculate/fruit-vegetable-intake` | [fruit-vegetable-intake](api/diet.md#fruit-vegetable-intake) |
@@ -378,6 +380,7 @@ Each link includes input and output types, measurement units, defaults, populati
 | `POST /v2/calculate/reference-change` | [reference-change](api/trends.md#reference-change) |
 | `POST /v2/calculate/reference-weight` | [reference-weight](api/anthropometry.md#reference-weight) |
 | `POST /v2/calculate/resting-energy` | [resting-energy](api/energy.md#resting-energy) |
+| `POST /v2/calculate/resting-energy-ffm` | [resting-energy-ffm](api/energy.md#resting-energy-ffm) |
 | `POST /v2/calculate/rockport-vo2max` | [rockport-vo2max](api/recovery.md#rockport-vo2max) |
 | `POST /v2/calculate/salt-sodium` | [salt-sodium](api/conversion.md#salt-sodium) |
 | `POST /v2/calculate/serum-osmolality` | [serum-osmolality](api/chemistry.md#serum-osmolality) |

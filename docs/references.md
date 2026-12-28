@@ -1,6 +1,6 @@
 # References
 
-Generated for BioMathKit 3.0.2 from the registered methods and [OpenAPI](openapi.json).
+Generated for BioMathKit 3.1.0 from the registered methods and [OpenAPI](openapi.json).
 
 Source: CDC/NCHS. The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 
@@ -35,6 +35,12 @@ Used by [cha2ds2-vasc](api/specialist.md#cha2ds2-vasc).
 [Source record](https://doi.org/10.1161/CIR.0000000000001423)
 
 Used by [lab-panel](api/laboratory.md#lab-panel), [lipid-panel](api/metabolism.md#lipid-panel), [lipid-ratios](api/metabolism.md#lipid-ratios).
+
+## ace-ree-example
+
+[Source record](https://www.acefitness.org/certifiednewsarticle/2882/resting-metabolic-rate-best-ways-to-measure-it-and-raise-it-too/)
+
+Used by [resting-energy-ffm](api/energy.md#resting-energy-ffm).
 
 ## acog-dating
 
@@ -89,6 +95,12 @@ Used by [waist-ratios](api/anthropometry.md#waist-ratios).
 [Source record](https://pmc.ncbi.nlm.nih.gov/articles/PMC9586849/)
 
 Used by [target-heart-rate](api/cardiovascular.md#target-heart-rate).
+
+## athlete-ree-review
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/37632665/)
+
+Used by [resting-energy-ffm](api/energy.md#resting-energy-ffm).
 
 ## atwater
 
@@ -210,6 +222,12 @@ Used by [egfr-u25](api/renal.md#egfr-u25).
 
 Used by [diet-optimization](api/optimization.md#diet-optimization), [meal-plan-optimization](api/optimization.md#meal-plan-optimization).
 
+## cunningham-1991
+
+[Source record](https://doi.org/10.1093/ajcn/54.6.963)
+
+Used by [resting-energy-ffm](api/energy.md#resting-energy-ffm).
+
 ## dating-limit
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/33079400/)
@@ -306,6 +324,12 @@ Used by [nutrient-conversion](api/food.md#nutrient-conversion).
 
 Used by [nutrient-adequacy](api/assessment.md#nutrient-adequacy), [nutrient-gaps](api/diaries.md#nutrient-gaps), [supplement-exposure](api/assessment.md#supplement-exposure), [supplement-schedule](api/diaries.md#supplement-schedule).
 
+## efsa-water-2010
+
+[Source record](https://doi.org/10.2903/j.efsa.2010.1459)
+
+Used by [efsa-water](api/nutrition.md#efsa-water).
+
 ## enright-1998
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/9817683/)
@@ -394,7 +418,19 @@ Used by [portion-conversion](api/food.md#portion-conversion).
 
 [Source record](https://pubmed.ncbi.nlm.nih.gov/18212285/)
 
-Used by [framingham-cvd](api/cardiovascular.md#framingham-cvd).
+Used by [framingham-cvd](api/cardiovascular.md#framingham-cvd), [framingham-heart-age](api/cardiovascular.md#framingham-heart-age).
+
+## framingham-calibration
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/37424687/)
+
+Used by [framingham-heart-age](api/cardiovascular.md#framingham-heart-age).
+
+## framingham-tables
+
+[Source record](https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/cardiovascular-disease-10-year-risk/)
+
+Used by [framingham-heart-age](api/cardiovascular.md#framingham-heart-age).
 
 ## friedewald-1972
 
@@ -438,6 +474,12 @@ Used by [framingham-hard-chd](api/specialist.md#framingham-hard-chd).
 
 Used by [has-bled](api/specialist.md#has-bled).
 
+## heart-age-review
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/34738908/)
+
+Used by [framingham-heart-age](api/cardiovascular.md#framingham-heart-age).
+
 ## hei-2020
 
 [Source record](https://epi.grants.cancer.gov/hei/hei-2020-table1.html)
@@ -479,6 +521,12 @@ Used by [apolipoprotein-ratio](api/chemistry.md#apolipoprotein-ratio).
 [Source record](https://doi.org/10.1136/bjsports-2023-106994)
 
 Used by [energy-availability](api/recovery.md#energy-availability).
+
+## iraki-ree
+
+[Source record](https://pubmed.ncbi.nlm.nih.gov/34931931/)
+
+Used by [resting-energy-ffm](api/energy.md#resting-energy-ffm).
 
 ## jetlag-definition
 
@@ -563,6 +611,12 @@ Used by [measurement-trend](api/trends.md#measurement-trend).
 [Source record](https://pubmed.ncbi.nlm.nih.gov/30855814/)
 
 Used by [pressure-summary](api/prevention.md#pressure-summary).
+
+## marma-2009
+
+[Source record](https://doi.org/10.1161/CIRCULATIONAHA.108.835470)
+
+Used by [framingham-heart-age](api/cardiovascular.md#framingham-heart-age).
 
 ## martin-2013
 
@@ -683,6 +737,12 @@ Used by [nordic-diet-adherence](api/diet.md#nordic-diet-adherence).
 [Source record](https://pub.norden.org/nord2023-003/dietary-fibre.html)
 
 Used by [fiber-density](api/diet.md#fiber-density), [nutrient-density](api/food.md#nutrient-density).
+
+## nnr-water-2023
+
+[Source record](https://pub.norden.org/nord2023-003/fluid-and-water-balance.html)
+
+Used by [efsa-water](api/nutrition.md#efsa-water).
 
 ## ods-e
 
@@ -971,3 +1031,9 @@ Used by [free-sugars](api/nutrition.md#free-sugars), [who-diet-adherence](api/di
 [Source record](https://www.who.int/publications/i/item/9789241501491)
 
 Used by [waist-ratios](api/anthropometry.md#waist-ratios).
+
+## zhou-water
+
+[Source record](https://doi.org/10.1186/s12884-019-2301-z)
+
+Used by [efsa-water](api/nutrition.md#efsa-water).

@@ -16,7 +16,7 @@ def test_pilot_calculations_and_aggregates():
     for mode in MODES:
         row = pilot[mode]
         assert row["tools"] == {"full": 95, "grouped": 18, "compact": 5, "search": 2}[mode]
-        assert observed[mode]["tools"] == {"full": 114, "grouped": 21, "compact": 5, "search": 2}[mode]
+        assert observed[mode]["tools"] == {"full": 117, "grouped": 21, "compact": 5, "search": 2}[mode]
         assert row["metrics"] == summary(list(row["cases"].values()))
         assert row["transfer"] == summary([row["cases"][k] for k in TRANSFER])
         assert set(row["cases"]) == set(TASKS)

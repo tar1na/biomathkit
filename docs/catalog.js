@@ -7216,6 +7216,324 @@ const catalog = {
       "specialist": false
     },
     {
+      "aliases": [
+        "EFSA total water",
+        "daily water intake",
+        "water adequate intake"
+      ],
+      "category": "nutrition",
+      "conditions": "Supply one age field or both ISO dates, never both forms. Select the life stage explicitly. Pregnancy and lactation use the female reference from ages 18 through 50. Use only in moderate conditions.",
+      "evidence_type": "reference_lookup",
+      "formula": "Select the EFSA adequate intake of total water by age, sex and life stage.",
+      "id": "efsa-water",
+      "limitations": "Population reference for moderate temperature and activity (PAL 1.6). Includes food moisture and all beverages. This lookup cannot estimate individual fluid needs, sweat replacement or fluid restrictions.",
+      "max_years_exclusive": 125,
+      "method": "efsa-total-water-2010",
+      "method_version": "1.0.0",
+      "min_years": 2,
+      "population": "all",
+      "populations": [
+        "child",
+        "adolescent",
+        "pediatric",
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "efsa-water-2010",
+      "reference_files": [],
+      "references": [
+        "efsa-water-2010",
+        "nnr-water-2023",
+        "zhou-water"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_days": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 45657,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Elapsed days at the measurement. Supply just one age or the date pair.",
+            "title": "Age Days"
+          },
+          "age_months": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 1500,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Age in months, including fractions. Supply just one age or the date pair.",
+            "title": "Age Months"
+          },
+          "age_years": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 125,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "title": "Age Years"
+          },
+          "birth_date": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO calendar date of birth (YYYY-MM-DD). Requires measurement_date.",
+            "title": "Birth Date"
+          },
+          "measurement_date": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ISO measurement date (YYYY-MM-DD). Requires birth_date.",
+            "title": "Measurement Date"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          },
+          "stage": {
+            "description": "Specify standard, pregnant or lactating. Life-stage increments are supported for females aged 18 through 50.",
+            "enum": [
+              "standard",
+              "pregnant",
+              "lactating"
+            ],
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sex",
+          "stage"
+        ],
+        "title": "WaterReference",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "EfsaWaterResult": {
+            "additionalProperties": false,
+            "properties": {
+              "total_water_ml_day": {
+                "description": "Population adequate intake in mL/day from all drinks and food moisture.",
+                "title": "Total Water Ml Day",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "total_water_ml_day"
+            ],
+            "title": "EfsaWaterResult",
+            "type": "object"
+          },
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Inputs or derived quantities flagged as estimates.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/EfsaWaterResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Concerns specific to this result. Empty when none were flagged.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "notes",
+          "evidence",
+          "quality"
+        ],
+        "title": "EfsaWaterResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "total_water_ml_day": "mL/day"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/efsa-water \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 35,\n  \"sex\": \"female\",\n  \"stage\": \"standard\"\n}'",
+            "json": "{\n  \"age_years\": 35,\n  \"sex\": \"female\",\n  \"stage\": \"standard\"\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 35, 'sex': 'female', 'stage': 'standard'}\nprint(calculate(\"efsa-water\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "efsa-water",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "efsa-water-2010",
+                "nnr-water-2023",
+                "zhou-water"
+              ],
+              "type": "reference_lookup"
+            },
+            "method": "efsa-total-water-2010",
+            "method_version": "1.0.0",
+            "notes": [
+              "Total water includes food moisture and all drinks. This is a population reference."
+            ],
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "total_water_ml_day": 2000
+            },
+            "warnings": []
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
       "aliases": [],
       "category": "renal",
       "conditions": "",
@@ -12425,6 +12743,324 @@ const catalog = {
             },
             "result": {
               "ten_year_percent": 7.236996133462398
+            },
+            "warnings": []
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [
+        "heart age",
+        "vascular age",
+        "Framingham risk age"
+      ],
+      "category": "cardiovascular",
+      "conditions": "Requires prior_cvd=false. HDL cannot exceed total cholesterol. Report the ten-year risk with the age or its bound.",
+      "evidence_type": "published_equation",
+      "formula": "Match the continuous ten-year general CVD risk to a same-sex reference with untreated SBP 125 mmHg, total cholesterol 180 and HDL 45 mg/dL, no smoking or diabetes.",
+      "id": "framingham-heart-age",
+      "limitations": "Risk communication for ages 30–74 without prior CVD. Report with absolute risk. Calibration varies by population. No physiological age or treatment inference.",
+      "max_years_exclusive": 75,
+      "method": "framingham-risk-age-2008",
+      "method_version": "1.0.0",
+      "min_years": 30,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "framingham-2008",
+      "reference_files": [],
+      "references": [
+        "framingham-2008",
+        "framingham-tables",
+        "marma-2009",
+        "framingham-calibration",
+        "heart-age-review"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "maximum": 74,
+            "minimum": 30,
+            "title": "Age Years",
+            "type": "integer"
+          },
+          "bp_treatment": {
+            "description": "Whether blood pressure is treated.",
+            "title": "Bp Treatment",
+            "type": "boolean"
+          },
+          "diabetes": {
+            "description": "Whether diabetes is present.",
+            "title": "Diabetes",
+            "type": "boolean"
+          },
+          "hdl_mg_dl": {
+            "description": "HDL cholesterol concentration in mg/dL.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Hdl Mg Dl",
+            "type": "number"
+          },
+          "prior_cvd": {
+            "description": "Prior cardiovascular disease excludes use of this first-event equation.",
+            "title": "Prior Cvd",
+            "type": "boolean"
+          },
+          "sex": {
+            "description": "Sex category used by the source equation or reference table.",
+            "enum": [
+              "female",
+              "male"
+            ],
+            "title": "Sex",
+            "type": "string"
+          },
+          "smoker": {
+            "description": "Current cigarette smoking status.",
+            "title": "Smoker",
+            "type": "boolean"
+          },
+          "systolic_mmhg": {
+            "description": "Systolic pressure in mmHg, above the diastolic value.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Systolic Mmhg",
+            "type": "number"
+          },
+          "total_cholesterol_mg_dl": {
+            "description": "Total cholesterol in mg/dL.",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0,
+            "title": "Total Cholesterol Mg Dl",
+            "type": "number"
+          }
+        },
+        "required": [
+          "age_years",
+          "sex",
+          "systolic_mmhg",
+          "total_cholesterol_mg_dl",
+          "hdl_mg_dl",
+          "bp_treatment",
+          "smoker",
+          "diabetes",
+          "prior_cvd"
+        ],
+        "title": "CVD",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "FraminghamHeartAgeResult": {
+            "additionalProperties": false,
+            "properties": {
+              "age_band": {
+                "description": "Reporting range for the equivalent age. A bounded result must be reported as under 30 or over 80.",
+                "enum": [
+                  "below_30",
+                  "30_to_80",
+                  "above_80"
+                ],
+                "title": "Age Band",
+                "type": "string"
+              },
+              "heart_age_years": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "General cardiovascular risk-equivalent age in whole years. Null outside the reporting bounds.",
+                "title": "Heart Age Years"
+              },
+              "ten_year_percent": {
+                "description": "Estimated probability of a first general cardiovascular event over ten years, in percent.",
+                "title": "Ten Year Percent",
+                "type": "number"
+              }
+            },
+            "required": [
+              "ten_year_percent",
+              "heart_age_years",
+              "age_band"
+            ],
+            "title": "FraminghamHeartAgeResult",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Inputs or derived quantities flagged as estimates.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/FraminghamHeartAgeResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Concerns specific to this result. Empty when none were flagged.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "notes",
+          "evidence",
+          "quality"
+        ],
+        "title": "FraminghamHeartAgeResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "heart_age_years": "years",
+        "ten_year_percent": "%"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/framingham-heart-age \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 45,\n  \"sex\": \"male\",\n  \"systolic_mmhg\": 110,\n  \"total_cholesterol_mg_dl\": 160,\n  \"hdl_mg_dl\": 58,\n  \"bp_treatment\": false,\n  \"smoker\": false,\n  \"diabetes\": false,\n  \"prior_cvd\": false\n}'",
+            "json": "{\n  \"age_years\": 45,\n  \"sex\": \"male\",\n  \"systolic_mmhg\": 110,\n  \"total_cholesterol_mg_dl\": 160,\n  \"hdl_mg_dl\": 58,\n  \"bp_treatment\": false,\n  \"smoker\": false,\n  \"diabetes\": false,\n  \"prior_cvd\": false\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 45,\n 'bp_treatment': False,\n 'diabetes': False,\n 'hdl_mg_dl': 58,\n 'prior_cvd': False,\n 'sex': 'male',\n 'smoker': False,\n 'systolic_mmhg': 110,\n 'total_cholesterol_mg_dl': 160}\nprint(calculate(\"framingham-heart-age\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "framingham-heart-age",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "framingham-2008",
+                "framingham-tables",
+                "marma-2009",
+                "framingham-calibration",
+                "heart-age-review"
+              ],
+              "type": "published_equation"
+            },
+            "method": "framingham-risk-age-2008",
+            "method_version": "1.0.0",
+            "notes": [
+              "Heart age expresses the same ten-year risk in years. It does not measure arterial aging."
+            ],
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "age_band": "30_to_80",
+              "heart_age_years": 37,
+              "ten_year_percent": 3.0682330658401393
             },
             "warnings": []
           }
@@ -29608,6 +30244,290 @@ const catalog = {
     },
     {
       "aliases": [
+        "Cunningham 1991",
+        "Katch-McArdle",
+        "resting energy from fat free mass"
+      ],
+      "category": "energy",
+      "conditions": "Supply fat_free_mass_kg alone or weight_kg with body_fat_percent from the same assessment. Also supply age_years.",
+      "evidence_type": "published_equation",
+      "formula": "Resting energy in kcal/day = 370 + 21.6 × fat-free mass in kg. When supplied as a pair, FFM = weight × (1 − body fat % / 100).",
+      "id": "resting-energy-ffm",
+      "limitations": "Adult estimate. Use independently assessed fat-free mass or matching weight and body fat measurements. Individual error can be substantial. Excludes activity and life-stage adjustments.",
+      "max_years_exclusive": 125,
+      "method": "cunningham-1991",
+      "method_version": "1.0.0",
+      "min_years": 18,
+      "population": "adult",
+      "populations": [
+        "adult",
+        "older_adult"
+      ],
+      "primary_reference": "cunningham-1991",
+      "reference_files": [],
+      "references": [
+        "cunningham-1991",
+        "iraki-ree",
+        "athlete-ree-review",
+        "ace-ree-example"
+      ],
+      "requestSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "age_years": {
+            "description": "Age at measurement in years. For integer inputs use completed years.",
+            "exclusiveMaximum": 125,
+            "minimum": 18,
+            "title": "Age Years",
+            "type": "number"
+          },
+          "body_fat_percent": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 100,
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Measured body fat percentage, strictly between 0 and 100. Requires weight_kg.",
+            "title": "Body Fat Percent"
+          },
+          "fat_free_mass_kg": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 700,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Independently assessed fat-free mass in kg. Omit when using weight and body fat percentage.",
+            "title": "Fat Free Mass Kg"
+          },
+          "weight_kg": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 700,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total body mass in kg, paired with a body fat percentage from the same assessment.",
+            "title": "Weight Kg"
+          }
+        },
+        "required": [
+          "age_years"
+        ],
+        "title": "FatFreeResting",
+        "type": "object"
+      },
+      "responseSchema": {
+        "$defs": {
+          "Evidence": {
+            "additionalProperties": false,
+            "properties": {
+              "datasets": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Reference filenames mapped to SHA-256 checksums used for this result.",
+                "title": "Datasets",
+                "type": "object"
+              },
+              "references": {
+                "description": "Source identifiers resolved by GET /v2/references.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "References",
+                "type": "array"
+              },
+              "type": {
+                "description": "Category of evidence supporting the method.",
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "references",
+              "datasets"
+            ],
+            "title": "Evidence",
+            "type": "object"
+          },
+          "Quality": {
+            "additionalProperties": false,
+            "properties": {
+              "complete": {
+                "description": "No required contribution to the requested quantities is missing.",
+                "title": "Complete",
+                "type": "boolean"
+              },
+              "estimated_inputs": {
+                "description": "Inputs or derived quantities flagged as estimates.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Estimated Inputs",
+                "type": "array"
+              },
+              "missing_inputs": {
+                "description": "Missing contributions or intervals.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Inputs",
+                "type": "array"
+              }
+            },
+            "required": [
+              "complete",
+              "missing_inputs",
+              "estimated_inputs"
+            ],
+            "title": "Quality",
+            "type": "object"
+          },
+          "RestingEnergyFfmResult": {
+            "additionalProperties": false,
+            "properties": {
+              "fat_free_mass_kg": {
+                "description": "Fat-free mass in kilograms.",
+                "title": "Fat Free Mass Kg",
+                "type": "number"
+              },
+              "kcal_day": {
+                "description": "Estimated resting energy expenditure in kcal/day.",
+                "title": "Kcal Day",
+                "type": "number"
+              }
+            },
+            "required": [
+              "fat_free_mass_kg",
+              "kcal_day"
+            ],
+            "title": "RestingEnergyFfmResult",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "calculator": {
+            "description": "Registry ID used in /v2/calculate/{id}.",
+            "title": "Calculator",
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/$defs/Evidence",
+            "description": "Method classification, source IDs and exact reference files used."
+          },
+          "method": {
+            "description": "Scientific method or family of equations used.",
+            "title": "Method",
+            "type": "string"
+          },
+          "method_version": {
+            "description": "Revision of the calculation, independent of the package version.",
+            "title": "Method Version",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional context about this calculation, such as estimation or reference assumptions.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "quality": {
+            "$ref": "#/$defs/Quality",
+            "description": "Completeness of requested inputs, independent of clinical validity."
+          },
+          "result": {
+            "$ref": "#/$defs/RestingEnergyFfmResult",
+            "description": "Method-specific output. Keep full precision for subsequent calculations."
+          },
+          "warnings": {
+            "description": "Concerns specific to this result. Empty when none were flagged.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "calculator",
+          "method",
+          "method_version",
+          "result",
+          "warnings",
+          "notes",
+          "evidence",
+          "quality"
+        ],
+        "title": "RestingEnergyFfmResponse",
+        "type": "object"
+      },
+      "result_units": {
+        "fat_free_mass_kg": "kg",
+        "kcal_day": "kcal/day"
+      },
+      "scenarios": [
+        {
+          "examples": {
+            "curl": "curl -fsS http://127.0.0.1:8000/v2/calculate/resting-energy-ffm \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"age_years\": 48,\n  \"fat_free_mass_kg\": 72\n}'",
+            "json": "{\n  \"age_years\": 48,\n  \"fat_free_mass_kg\": 72\n}",
+            "python": "from biomathkit import calculate\n\ninputs = {'age_years': 48, 'fat_free_mass_kg': 72}\nprint(calculate(\"resting-energy-ffm\", **inputs))"
+          },
+          "label": "Example",
+          "response": {
+            "calculator": "resting-energy-ffm",
+            "evidence": {
+              "datasets": {},
+              "references": [
+                "cunningham-1991",
+                "iraki-ree",
+                "athlete-ree-review",
+                "ace-ree-example"
+              ],
+              "type": "published_equation"
+            },
+            "method": "cunningham-1991",
+            "method_version": "1.0.0",
+            "notes": [
+              "This estimates resting energy expenditure. Daily energy needs also depend on activity."
+            ],
+            "quality": {
+              "complete": true,
+              "estimated_inputs": [],
+              "missing_inputs": []
+            },
+            "result": {
+              "fat_free_mass_kg": 72.0,
+              "kcal_day": 1925.2
+            },
+            "warnings": []
+          }
+        }
+      ],
+      "specialist": false
+    },
+    {
+      "aliases": [
         "Rockport",
         "VO2max walk",
         "one mile walk"
@@ -37258,6 +38178,7 @@ const catalog = {
     "abi-2012": "https://pubmed.ncbi.nlm.nih.gov/23159553/",
     "acc-af-2023": "https://doi.org/10.1161/CIR.0000000000001193",
     "acc-lipids-2026": "https://doi.org/10.1161/CIR.0000000000001423",
+    "ace-ree-example": "https://www.acefitness.org/certifiednewsarticle/2882/resting-metabolic-rate-best-ways-to-measure-it-and-raise-it-too/",
     "acog-dating": "https://pubmed.ncbi.nlm.nih.gov/28426621/",
     "ada-risk": "https://professional.diabetes.org/sites/dpro/files/2023-12/type_2_diabetes_risk_test.pdf",
     "adag-2008": "https://pubmed.ncbi.nlm.nih.gov/18540046/",
@@ -37267,6 +38188,7 @@ const catalog = {
     "ase-2017": "https://pubmed.ncbi.nlm.nih.gov/28385280/",
     "ashwell-2012": "https://pubmed.ncbi.nlm.nih.gov/22106927/",
     "aspc-exercise": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9586849/",
+    "athlete-ree-review": "https://pubmed.ncbi.nlm.nih.gov/37632665/",
     "atwater": "https://www.fao.org/4/y5022e/y5022e00.htm",
     "bench-validation": "https://pubmed.ncbi.nlm.nih.gov/7500624/",
     "bergman-2011": "https://pubmed.ncbi.nlm.nih.gov/21372804/",
@@ -37287,6 +38209,7 @@ const catalog = {
     "ckd-epi-2021": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults",
     "ckid-u25": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/children-adolescents-young-adults",
     "cost-diet": "https://pubmed.ncbi.nlm.nih.gov/32153808/",
+    "cunningham-1991": "https://doi.org/10.1093/ajcn/54.6.963",
     "dating-limit": "https://pubmed.ncbi.nlm.nih.gov/33079400/",
     "decimal-rounding": "https://docs.python.org/3/library/decimal.html#rounding-modes",
     "delta-gap": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3562975/",
@@ -37303,6 +38226,7 @@ const catalog = {
     "efsa-protein": "https://doi.org/10.2903/j.efsa.2012.2557",
     "efsa-re": "https://doi.org/10.2903/j.efsa.2015.4028",
     "efsa-ul": "https://www.efsa.europa.eu/sites/default/files/assets/UL_Summary_tables.pdf",
+    "efsa-water-2010": "https://doi.org/10.2903/j.efsa.2010.1459",
     "enright-1998": "https://pubmed.ncbi.nlm.nih.gov/9817683/",
     "esc-af-2024": "https://doi.org/10.1093/eurheartj/ehae176",
     "espen-adjusted": "https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf",
@@ -37318,6 +38242,8 @@ const catalog = {
     "findrisc-guidance": "https://diabetes.fi/lahteet-ja-kayttoohjeet-kansansairauksien-riskitesti/",
     "fndds-2023": "https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_At_A_Glance.pdf",
     "framingham-2008": "https://pubmed.ncbi.nlm.nih.gov/18212285/",
+    "framingham-calibration": "https://pubmed.ncbi.nlm.nih.gov/37424687/",
+    "framingham-tables": "https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/cardiovascular-disease-10-year-risk/",
     "friedewald-1972": "https://pubmed.ncbi.nlm.nih.gov/4337382/",
     "friedewald-accuracy": "https://pubmed.ncbi.nlm.nih.gov/23524048/",
     "glycemic-load": "https://glycemicindex.com/2021/11/glycemic-load-and-diabetes/",
@@ -37325,6 +38251,7 @@ const catalog = {
     "gmi-consensus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532493/",
     "hard-chd": "https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/hard-coronary-heart-disease-10-year-risk/",
     "has-bled": "https://pubmed.ncbi.nlm.nih.gov/20299623/",
+    "heart-age-review": "https://pubmed.ncbi.nlm.nih.gov/34738908/",
     "hei-2020": "https://epi.grants.cancer.gov/hei/hei-2020-table1.html",
     "hei-macro": "https://epi.grants.cancer.gov/hei/sas-code.html",
     "highs": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html",
@@ -37332,6 +38259,7 @@ const catalog = {
     "hrv-1996": "https://pubmed.ncbi.nlm.nih.gov/8598068/",
     "interheart": "https://pubmed.ncbi.nlm.nih.gov/18640459/",
     "ioc-ea": "https://doi.org/10.1136/bjsports-2023-106994",
+    "iraki-ree": "https://pubmed.ncbi.nlm.nih.gov/34931931/",
     "jetlag-definition": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8707256/",
     "karvonen": "Karvonen MJ et al. The effects of training on heart rate. Ann Med Exp Biol Fenn 1957;35:307–315.",
     "katz-2000": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
@@ -37346,6 +38274,7 @@ const catalog = {
     "loinc-license": "https://loinc.org/kb/license",
     "mad": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.median_abs_deviation.html",
     "map-estimate": "https://pubmed.ncbi.nlm.nih.gov/30855814/",
+    "marma-2009": "https://doi.org/10.1161/CIRCULATIONAHA.108.835470",
     "martin-2013": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4226221/#F2",
     "matthews-1985": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
     "mayo-si": "https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html",
@@ -37366,6 +38295,7 @@ const catalog = {
     "nlr": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5217256/",
     "nnr-2023": "https://pub.norden.org/nord2023-003/recommendations.html",
     "nnr-fibre": "https://pub.norden.org/nord2023-003/dietary-fibre.html",
+    "nnr-water-2023": "https://pub.norden.org/nord2023-003/fluid-and-water-balance.html",
     "ods-e": "https://ods.od.nih.gov/factsheets/vitaminE-consumer/",
     "ods-folate": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
     "ods-k": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
@@ -37413,7 +38343,8 @@ const catalog = {
     "who-diet": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
     "who-fats-2023": "https://www.who.int/publications/i/item/9789240073630",
     "who-sugars-2015": "https://www.who.int/publications/i/item/9789241549028",
-    "who-waist": "https://www.who.int/publications/i/item/9789241501491"
+    "who-waist": "https://www.who.int/publications/i/item/9789241501491",
+    "zhou-water": "https://doi.org/10.1186/s12884-019-2301-z"
   },
-  "version": "3.0.2"
+  "version": "3.1.0"
 };

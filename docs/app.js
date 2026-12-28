@@ -3,7 +3,7 @@ const $ = selector => document.querySelector(selector);
 const methods = catalog.methods;
 const pretty = data => JSON.stringify(data, null, 2);
 const title = slug => slug.split("-").map((word,i) =>
-  ["bmi","ada","kdm","qtc","homa1","cvd","quicki","tdee","findrisc","who"].includes(word)
+  ["bmi","ada","kdm","qtc","homa1","cvd","quicki","tdee","findrisc","who","ffm","efsa"].includes(word)
     ? word.toUpperCase() : i ? word : word[0].toUpperCase()+word.slice(1)
 ).join(" ");
 const illustrations = {
@@ -43,9 +43,14 @@ compact.addEventListener("change",()=>browse(false));
 function selected() {
   return methods.find(m=>m.id===location.hash.slice(1)) || methods.find(m=>m.id==="lipid-panel");
 }
+const searchText = text => text.trim().toLowerCase().replace(/[-_‐‑–—]+/g, " ");
 function filter() {
-  const term=query.trim().toLowerCase();
-  const matches=methods.filter(m=>(category==="all"||category===m.category)&&[title(m.id),m.id,m.method,m.category,...m.references,...m.scenarios.map(s=>s.label)].join(" ").toLowerCase().includes(term));
+  const term=searchText(query);
+  const matches=methods.filter(m=>{
+    if(category!=="all" && category!==m.category)return false;
+    const labels=[title(m.id),m.id,m.method,m.category,...m.aliases,...m.references,...m.scenarios.map(s=>s.label)];
+    return labels.some(label=>searchText(label).includes(term));
+  });
   ExplorerUI.filters({
     query, category, categories,
     count:matches.length+" / "+methods.length,

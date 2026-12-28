@@ -36,11 +36,13 @@
 
 People ask AI about lab results, food logs and sleep data. The AI can pick the wrong formula, mix up units or slip on the arithmetic, and the answer still sounds sure.
 
-**BioMathKit gives your AI a health calculator.** It adds 114 calculators to Claude, Codex, Grok Build or your own Python code. They run on your computer. Each result names the method and its source, so you can check it.
+**BioMathKit gives your AI a health calculator.** It adds 117 calculators to Claude, Codex, Grok Build or your own Python code. They run on your computer. Each result names the method and its source, so you can check it.
 
 [![Two chats ask the same question about a 7-year-old who ate 218 g of fruit and vegetables. The AI alone answers 182 g more. With BioMathKit it answers 132 g more, using the WHO minimum of 350 g for ages 6–9.](docs/brand/example-chat.svg)](https://biomathkit.com/demo)
 
 This is [question 15 of our 60-question benchmark](benchmarks/calculations/results.md#q15--diet-and-energy). Both numbers are the answers GPT‑6.2 Sol gave. The chat layout is an illustration.
+
+**New in 3.1.0** · Estimate resting energy from fat-free mass, look up EFSA total water intake, or express Framingham cardiovascular risk as an equivalent age. See the [evidence and limitations](docs/legacy-methods.md).
 
 ## Quick start
 
@@ -54,7 +56,7 @@ Pick how you want to use it. Each path takes a few minutes.
 
 **Claude Desktop on Mac or Windows**
 
-1. [Download BioMathKit for Claude Desktop](https://biomathkit.com/downloads/biomathkit-3.0.2.mcpb).
+1. [Download BioMathKit for Claude Desktop](https://github.com/tar1na/biomathkit/releases/download/v3.1.0/biomathkit-3.1.0.mcpb).
 2. In Claude Desktop, open **Settings → Extensions**. Newer versions use **Settings → Desktop app → Manage**. Open **Advanced settings**, select **Install Extension…** and choose the file.
 3. Review the permissions, install and enable BioMathKit. Then [ask your first question](#ask-your-first-question).
 
@@ -63,7 +65,7 @@ This is an unsigned custom extension, so Claude asks you to review it first. [De
 **Claude Code**
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.1.0"
 biomathkit install claude-code
 ```
 
@@ -72,7 +74,7 @@ Close Claude Code before the second command. Then start it again and enter `/mcp
 ### Codex
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.1.0"
 biomathkit install codex
 ```
 
@@ -81,7 +83,7 @@ Close Codex before the second command. Then start it again and enter `/mcp`. The
 ### Grok Build
 
 ```sh
-uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.0.2"
+uv tool install --python 3.13 --with tzdata "biomathkit[api,mcp]==3.1.0"
 biomathkit install grok-build
 ```
 
@@ -94,7 +96,7 @@ For the Agents Window (formerly Cursor), use `biomathkit install grok-build-desk
 Use Python 3.12, 3.13 or 3.14.
 
 ```sh
-python -m pip install "biomathkit==3.0.2" tzdata
+python -m pip install "biomathkit==3.1.0" tzdata
 ```
 
 ```python
@@ -149,7 +151,7 @@ Every result includes
 
 There is no account or API key. The calculation makes no network request.
 
-[Browse all 114 calculators](https://tar1na.github.io/biomathkit/) · [Try the live demo](https://biomathkit.com/demo) · [See worked examples](docs/examples.md)
+[Browse all 117 calculators](https://tar1na.github.io/biomathkit/) · [Try the live demo](https://biomathkit.com/demo) · [See worked examples](docs/examples.md)
 
 > **For research and education.** The examples use synthetic data. BioMathKit has automated tests and has not undergone independent scientific review or clinical validation.
 
@@ -267,7 +269,7 @@ The same calculator ID works everywhere.
 
 Ten additional [specialist methods](docs/api/specialist.md) are disabled by default. Enabling them is a separate choice for each server.
 
-**The meal solver is optional.** The Claude Desktop extension includes it. For the other clients, install with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==3.0.2"`. In Python, use `python -m pip install "biomathkit[optimization]==3.0.2"`.
+**The meal solver is optional.** The Claude Desktop extension includes it. For the other clients, install with `uv tool install --force --python 3.13 --with tzdata "biomathkit[api,mcp,optimization]==3.1.0"`. In Python, use `python -m pip install "biomathkit[optimization]==3.1.0"`.
 
 **Source: CDC/NCHS.** The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 

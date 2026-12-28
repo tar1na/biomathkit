@@ -1,10 +1,10 @@
 # Cardiovascular calculations
 
-BioMathKit 3.0.2 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
+BioMathKit 3.1.0 · [All calculators](../calculators.md) · [HTTP guide](../api.md) · [Method notes](../methods.md)
 
 Use these synthetic examples with a local server. On a shared service add a client bearer key. Python calls run locally. A 422 response means the input failed validation or a mathematical constraint.
 
-[ankle-brachial-index](#ankle-brachial-index) · [aortic-valve-area](#aortic-valve-area) · [blood-pressure](#blood-pressure) · [framingham-cvd](#framingham-cvd) · [heart-rate-variability](#heart-rate-variability) · [qtc](#qtc) · [six-minute-walk](#six-minute-walk) · [target-heart-rate](#target-heart-rate)
+[ankle-brachial-index](#ankle-brachial-index) · [aortic-valve-area](#aortic-valve-area) · [blood-pressure](#blood-pressure) · [framingham-cvd](#framingham-cvd) · [framingham-heart-age](#framingham-heart-age) · [heart-rate-variability](#heart-rate-variability) · [qtc](#qtc) · [six-minute-walk](#six-minute-walk) · [target-heart-rate](#target-heart-rate)
 
 ## ankle-brachial-index
 
@@ -393,6 +393,126 @@ print(calculate("framingham-cvd", **inputs))
     "type": "published_equation",
     "references": [
       "framingham-2008"
+    ],
+    "datasets": {}
+  },
+  "quality": {
+    "complete": true,
+    "missing_inputs": [],
+    "estimated_inputs": []
+  }
+}
+```
+
+## framingham-heart-age
+
+`POST /v2/calculate/framingham-heart-age` · [Authentication](../api.md#authentication) · [Errors](../api.md#errors)
+
+**framingham-risk-age-2008** · Revision 1.0.0 · 30 ≤ age < 75 years
+
+**Calculation**
+
+Evidence type `published_equation`
+
+Match the continuous ten-year general CVD risk to a same-sex reference with untreated SBP 125 mmHg, total cholesterol 180 and HDL 45 mg/dL, no smoking or diabetes.
+
+Risk communication for ages 30–74 without prior CVD. Report with absolute risk. Calibration varies by population. No physiological age or treatment inference.
+
+Requires prior_cvd=false. HDL cannot exceed total cholesterol. Report the ten-year risk with the age or its bound.
+
+Sources include [framingham-2008](../references.md#framingham-2008), [framingham-tables](../references.md#framingham-tables), [marma-2009](../references.md#marma-2009), [framingham-calibration](../references.md#framingham-calibration), [heart-age-review](../references.md#heart-age-review).
+
+### Inputs
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `age_years` | integer | Yes | Age at measurement in years. For integer inputs use completed years. ≥ `30`, ≤ `74` |
+| `sex` | `female`, `male` | Yes | Sex category used by the source equation or reference table. |
+| `systolic_mmhg` | number | Yes | Systolic pressure in mmHg, above the diastolic value. ≤ `10000000.0`, > `0` |
+| `total_cholesterol_mg_dl` | number | Yes | Total cholesterol in mg/dL. ≤ `10000000.0`, > `0` |
+| `hdl_mg_dl` | number | Yes | HDL cholesterol concentration in mg/dL. ≤ `10000000.0`, > `0` |
+| `bp_treatment` | boolean | Yes | Whether blood pressure is treated. |
+| `smoker` | boolean | Yes | Current cigarette smoking status. |
+| `diabetes` | boolean | Yes | Whether diabetes is present. |
+| `prior_cvd` | boolean | Yes | Prior cardiovascular disease excludes use of this first-event equation. |
+
+### Response
+
+| Field | Type or choices | Required | Meaning and constraints |
+|---|---|---|---|
+| `calculator` | string | Yes | Registry ID used in /v2/calculate/{id}. |
+| `method` | string | Yes | Scientific method or family of equations used. |
+| `method_version` | string | Yes | Revision of the calculation, independent of the package version. |
+| `result` | FraminghamHeartAgeResult | Yes | Method-specific output. Keep full precision for subsequent calculations. |
+| `result.ten_year_percent` | number | Yes | Estimated probability of a first general cardiovascular event over ten years, in percent. |
+| `result.heart_age_years` | integer or null | Yes | General cardiovascular risk-equivalent age in whole years. Null outside the reporting bounds. |
+| `result.age_band` | `below_30`, `30_to_80`, `above_80` | Yes | Reporting range for the equivalent age. A bounded result must be reported as under 30 or over 80. |
+| `warnings` | array of string | Yes | Concerns specific to this result. Empty when none were flagged. |
+| `notes` | array of string | Yes | Optional context about this calculation, such as estimation or reference assumptions. |
+| `evidence` | Evidence | Yes | Method classification, source IDs and exact reference files used. |
+| `evidence.type` | string | Yes | Category of evidence supporting the method. |
+| `evidence.references` | array of string | Yes | Source identifiers resolved by GET /v2/references. |
+| `evidence.datasets` | map of string | Yes | Reference filenames mapped to SHA-256 checksums used for this result. |
+| `quality` | Quality | Yes | Completeness of requested inputs, independent of clinical validity. |
+| `quality.complete` | boolean | Yes | No required contribution to the requested quantities is missing. |
+| `quality.missing_inputs` | array of string | Yes | Missing contributions or intervals. |
+| `quality.estimated_inputs` | array of string | Yes | Inputs or derived quantities flagged as estimates. |
+
+### Example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v2/calculate/framingham-heart-age \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "age_years": 45,
+  "sex": "male",
+  "systolic_mmhg": 110,
+  "total_cholesterol_mg_dl": 160,
+  "hdl_mg_dl": 58,
+  "bp_treatment": false,
+  "smoker": false,
+  "diabetes": false,
+  "prior_cvd": false
+}'
+```
+
+```python
+from biomathkit import calculate
+
+inputs = {'age_years': 45,
+ 'bp_treatment': False,
+ 'diabetes': False,
+ 'hdl_mg_dl': 58,
+ 'prior_cvd': False,
+ 'sex': 'male',
+ 'smoker': False,
+ 'systolic_mmhg': 110,
+ 'total_cholesterol_mg_dl': 160}
+print(calculate("framingham-heart-age", **inputs))
+```
+
+```json
+{
+  "calculator": "framingham-heart-age",
+  "method": "framingham-risk-age-2008",
+  "method_version": "1.0.0",
+  "result": {
+    "ten_year_percent": 3.0682330658401393,
+    "heart_age_years": 37,
+    "age_band": "30_to_80"
+  },
+  "warnings": [],
+  "notes": [
+    "Heart age expresses the same ten-year risk in years. It does not measure arterial aging."
+  ],
+  "evidence": {
+    "type": "published_equation",
+    "references": [
+      "framingham-2008",
+      "framingham-tables",
+      "marma-2009",
+      "framingham-calibration",
+      "heart-age-review"
     ],
     "datasets": {}
   },

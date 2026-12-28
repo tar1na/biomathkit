@@ -97,6 +97,9 @@ FIELDS = {
     "smoker": "Current cigarette smoking status.",
     "diabetes": "Whether diabetes is present.",
     "prior_cvd": "Prior cardiovascular disease excludes use of this first-event equation.",
+    "heart_age_years": "General cardiovascular risk-equivalent age in whole years. Null outside the reporting bounds.",
+    "age_band": "Reporting range for the equivalent age. A bounded result must be reported as under 30 or over 80.",
+    "total_water_ml_day": "Population adequate intake in mL/day from all drinks and food moisture.",
     "ten_year_percent": "Estimated probability of a first general cardiovascular event over ten years, in percent.",
     "pal": "Dimensionless physical activity level for the selected method.",
     "activity": "Activity band for the method and age group.",
@@ -455,6 +458,23 @@ OVERRIDES.update(
             "increment_g",
         ): "Stage-specific addition to daily protein in grams.",
         ("Protein", "stage"): "EFSA protein reference stage. Subscripts for lactation refer to months.",
+        (
+            "FatFreeResting",
+            "fat_free_mass_kg",
+        ): "Independently assessed fat-free mass in kg. Omit when using weight and body fat percentage.",
+        (
+            "FatFreeResting",
+            "weight_kg",
+        ): "Total body mass in kg, paired with a body fat percentage from the same assessment.",
+        (
+            "FatFreeResting",
+            "body_fat_percent",
+        ): "Measured body fat percentage, strictly between 0 and 100. Requires weight_kg.",
+        ("RestingEnergyFfmResult", "kcal_day"): "Estimated resting energy expenditure in kcal/day.",
+        (
+            "WaterReference",
+            "stage",
+        ): "Specify standard, pregnant or lactating. Life-stage increments are supported for females aged 18 through 50.",
         ("Caffeine", "stage"): "Adult pregnancy or lactation, or standard reference.",
         ("Diary", "days"): "Consecutive daily nutrient totals with null for missing days.",
         (

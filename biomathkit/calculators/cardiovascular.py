@@ -256,16 +256,8 @@ class CVD(Contract):
     prior_cvd: bool
 
 
-@register(
-    "framingham-cvd",
-    "general-cvd-2008",
-    "framingham-2008",
-    "10-year risk = 1 − S₀ ^ exp(βX − mean), lipid-based sex-specific coefficients.",
-    "Primary prevention in the original age band. General CVD outcome, calibration varies by population.",
-    ages=(30, 75),
-    ten_year_percent=float,
-)
-def framingham(x: CVD) -> Data:
+def _general_cvd(x: CVD) -> tuple[float, float, float]:
+    """Ten-year risk in percent, linear predictor and coefficient of log age."""
     require(
         not x.prior_cvd and x.total_cholesterol_mg_dl >= x.hdl_mg_dl, "Outside cohort or invalid lipids"
     )
@@ -284,4 +276,72 @@ def framingham(x: CVD) -> Data:
         float(x.diabetes),
     )
     xb = sum(c * v for c, v in zip(coefs, values, strict=True))
-    return dict(ten_year_percent=-100 * expm1(log(survival) * exp(xb - mean)))
+    return -100 * expm1(log(survival) * exp(xb - mean)), xb, coefs[0]
+
+
+@register(
+    "framingham-cvd",
+    "general-cvd-2008",
+    "framingham-2008",
+    "10-year risk = 1 − S₀ ^ exp(βX − mean), lipid-based sex-specific coefficients.",
+    "Primary prevention in the original age band. General CVD outcome, calibration varies by population.",
+    ages=(30, 75),
+    ten_year_percent=float,
+)
+def framingham(x: CVD) -> Data:
+    risk, _, _ = _general_cvd(x)
+    return dict(ten_year_percent=risk)
+
+
+@register(
+    "framingham-heart-age",
+    "framingham-risk-age-2008",
+    "framingham-2008 framingham-tables marma-2009 framingham-calibration heart-age-review",
+    "Match the continuous ten-year general CVD risk to a same-sex reference with untreated SBP 125 mmHg, total cholesterol 180 and HDL 45 mg/dL, no smoking or diabetes.",
+    "Risk communication for ages 30–74 without prior CVD. Report with absolute risk. Calibration varies by population. No physiological age or treatment inference.",
+    ages=(30, 75),
+    aliases=("heart age", "vascular age", "Framingham risk age"),
+    units={"ten_year_percent": "%", "heart_age_years": "years"},
+    ten_year_percent=float,
+    heart_age_years=int | None,
+    age_band=Literal["below_30", "30_to_80", "above_80"],
+)
+def heart_age(x: CVD) -> Data:
+    risk, xb, age_coefficient = _general_cvd(x)
+    reference = CVD(
+        age_years=x.age_years,
+        sex=x.sex,
+        systolic_mmhg=125,
+        total_cholesterol_mg_dl=180,
+        hdl_mg_dl=45,
+        bp_treatment=False,
+        smoker=False,
+        diabetes=False,
+        prior_cvd=False,
+    )
+    _, reference_xb, _ = _general_cvd(reference)
+    # Equal linear predictors imply equal event risk. Solve for log age directly
+    # to avoid loss of precision from rounded percentages or saturated risks.
+    log_age = log(x.age_years) + (xb - reference_xb) / age_coefficient
+    warnings = []
+    years = None
+    if log_age < log(30):
+        band = "below_30"
+        warnings.append("Report heart age as under 30 years.")
+    elif log_age > log(80):
+        band = "above_80"
+        warnings.append("Report heart age as over 80 years.")
+    else:
+        band = "30_to_80"
+        years = round(exp(log_age))
+        if years > 74:
+            warnings.append("This equivalent age extends above the model's original age range.")
+    return dict(
+        ten_year_percent=risk,
+        heart_age_years=years,
+        age_band=band,
+        _warnings=warnings,
+        _notes=[
+            "Heart age expresses the same ten-year risk in years. It does not measure arterial aging."
+        ],
+    )

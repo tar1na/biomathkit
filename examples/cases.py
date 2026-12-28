@@ -86,6 +86,27 @@ CASES = {
         7.23699613346,
         1e-7,
     ),
+    # Marma and Lloyd-Jones (2009), optimal risk-factor profile, pp. 387–388.
+    "framingham-heart-age": (
+        dict(
+            age_years=45,
+            sex="male",
+            systolic_mmhg=110,
+            total_cholesterol_mg_dl=160,
+            hdl_mg_dl=58,
+            bp_treatment=False,
+            smoker=False,
+            diabetes=False,
+            prior_cvd=False,
+        ),
+        "heart_age_years",
+        37,
+        0,
+    ),
+    # ACE worked example, 1925 kcal/day at whole-kcal precision.
+    "resting-energy-ffm": (dict(age_years=48, fat_free_mass_kg=72), "kcal_day", 1925, 0.5),
+    # Nordic Nutrition Recommendations 2023, Fluid and water balance.
+    "efsa-water": (dict(age_years=35, sex="female", stage="standard"), "total_water_ml_day", 2000, 0),
     "resting-energy": (dict(**MALE, equation="mifflin"), "kcal_day", 1690, 1e-6),
     "energy-requirement": (dict(**NEWBORN, height_cm=50, weight_kg=3.5), "kcal_day", 427.26, 1e-6),
     "bmi-for-age": (

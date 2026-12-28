@@ -218,3 +218,38 @@ def eer(x: Energy) -> Data:
     result = c + y * a + h * x.height_cm + w * x.weight_kg + addition
     require(result > 0, "Outside equation domain")
     return dict(activity=activity, kcal_day=result, adjustment_kcal_day=addition)
+
+
+class FatFreeResting(Contract):
+    age_years: Adult
+    fat_free_mass_kg: Weight | None = None
+    weight_kg: Weight | None = None
+    body_fat_percent: Annotated[float, Field(gt=0, lt=100)] | None = None
+
+
+@register(
+    "resting-energy-ffm",
+    "cunningham-1991",
+    "cunningham-1991 iraki-ree athlete-ree-review ace-ree-example",
+    "Resting energy in kcal/day = 370 + 21.6 × fat-free mass in kg. When supplied as a pair, FFM = weight × (1 − body fat % / 100).",
+    "Adult estimate. Use independently assessed fat-free mass or matching weight and body fat measurements. Individual error can be substantial. Excludes activity and life-stage adjustments.",
+    aliases=("Cunningham 1991", "Katch-McArdle", "resting energy from fat free mass"),
+    units={"fat_free_mass_kg": "kg", "kcal_day": "kcal/day"},
+    fat_free_mass_kg=float,
+    kcal_day=float,
+)
+def resting_ffm(x: FatFreeResting) -> Data:
+    mass = x.fat_free_mass_kg
+    if mass is None:
+        if x.weight_kg is None or x.body_fat_percent is None:
+            raise ValueError("Supply fat-free mass or both weight and body fat percentage")
+        mass = x.weight_kg * (1 - x.body_fat_percent / 100)
+    elif x.weight_kg is not None or x.body_fat_percent is not None:
+        raise ValueError("Use only one source of fat-free mass")
+    return dict(
+        fat_free_mass_kg=mass,
+        kcal_day=370 + 21.6 * mass,
+        _notes=[
+            "This estimates resting energy expenditure. Daily energy needs also depend on activity."
+        ],
+    )

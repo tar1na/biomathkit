@@ -147,10 +147,12 @@ GROUPS = (
         (
             "Estimate energy needs in kcal/day. For calories supplied by a meal use calculate_food_and_recipes.\n"
             "• resting_energy requires a named regression. mifflin accepts ages 19–78. roza selects revised Harris–Benedict.\n"
+            "• resting_energy_ffm uses Cunningham 1991 with fat-free mass, or weight plus measured body fat. It estimates resting expenditure.\n"
             "• tdee multiplies supplied basal energy by FAO physical activity level (PAL). It excludes growth, pregnancy and lactation costs.\n"
             "• energy_requirement uses DRI equations. From age 3 supply either activity or pal, never both. Before 3 omit both. Supply pre_pregnancy_bmi only from gestational week 14. Pregnancy and breastfeeding cannot be combined."
         ),
         {
+            "resting-energy-ffm": "Cunningham 1991 resting energy from fat-free mass, also called Katch-McArdle.",
             "resting-energy": "Resting metabolic rate (RMR) or basal energy estimate. Specify the equation.",
             "tdee": "Total daily energy expenditure (TDEE) using basal metabolic rate and physical activity level (BMR × PAL).",
             "energy-requirement": "Estimated energy requirement (EER) by age and life stage using DRI 2023.",
@@ -159,13 +161,15 @@ GROUPS = (
     Group(
         "calculate_nutrition",
         (
-            "Assess dietary intake. For meal totals use calculate_food_and_recipes. For supplement limits use calculate_supplements.\n"
-            "• Look up a target with dietary_reference or compare recorded days with nutrient_adequacy. For specific goals use protein_requirement, macronutrients or free_sugars.\n"
-            "• Use dietary_intake_summary for daily logs, fiber_density or fruit_vegetable_intake for single measures. caffeine_exposure covers age 3+. For timing use calculate_sleep.\n"
-            "• For diet quality choose nordic_diet_adherence, who_diet_adherence, healthy_eating_index (24 months and up) or healthy_eating_index_toddler (12 to under 24 months).\n"
-            "Use food-pattern equivalents for HEI. Lookups need local tables. Confirm life stage and nutrient form. Preserve missing values. Do not prescribe a diet."
+            "For meal totals use calculate_food_and_recipes. For supplement limits use calculate_supplements.\n"
+            "• dietary_reference and nutrient_adequacy use local US/Canada DRI tables. Check life stage and nutrient form.\n"
+            "• efsa_water covers total water from food and drinks at age 2+. Do not infer needs from weight.\n"
+            "• Use protein_requirement, macronutrients, free_sugars, fiber_density or fruit_vegetable_intake for specific nutrients or foods.\n"
+            "• dietary_intake_summary preserves gaps. caffeine_exposure starts at age 3. For timing use calculate_sleep.\n"
+            "• Choose nordic_diet_adherence, who_diet_adherence or HEI with food equivalents. Use healthy_eating_index from 24 months and healthy_eating_index_toddler at 12 to under 24 months. Do not prescribe a diet."
         ),
         {
+            "efsa-water": "EFSA adequate intake of total water by age, sex and life stage under moderate conditions.",
             "dietary-reference": "Dietary reference intake (DRI) lookup by nutrient, age and sex.",
             "nutrient-adequacy": "Compare daily nutrient intake with the dietary reference.",
             "macronutrients": "Convert calorie targets into carbohydrate, fat and protein grams from macro percentages.",
@@ -231,6 +235,7 @@ GROUPS = (
             "• blood_pressure uses age-specific criteria. ankle_brachial_index compares limb pressures. aortic_valve_area uses the continuity equation.\n"
             "• qtc corrects QT using RR in milliseconds. heart_rate_variability uses NN intervals. target_heart_rate calculates exercise zones.\n"
             "• six_minute_walk compares walking distance with a reference. physical_activity_adherence summarizes a week. framingham_cvd estimates first-event risk.\n"
+            "• framingham_heart_age expresses the same general risk as an equivalent age. Always include absolute risk and respect age bounds.\n"
             "Check age and measurement conditions. Do not infer a diagnosis from a category or score."
         ),
         {
@@ -241,6 +246,7 @@ GROUPS = (
             "aortic-valve-area": "Aortic valve area from the continuity equation.",
             "target-heart-rate": "Target heart rate and exercise intensity zones.",
             "six-minute-walk": "Six minute walk test distance compared with a reference estimate.",
+            "framingham-heart-age": "Risk-equivalent heart age with ten-year Framingham general cardiovascular risk.",
             "framingham-cvd": "Framingham ten-year cardiovascular disease risk.",
             "physical-activity-adherence": "Weekly physical activity and strength training compared with WHO recommendations.",
         },
@@ -588,6 +594,13 @@ _UNAVAILABLE = (
     "insulin dose",
     "medication dose",
     "free water deficit",
+    "cunningham 1980",
+    "body frame size",
+    "wrist frame",
+    "wrist circumference",
+    "fitness age",
+    "weight based water",
+    "healthy life expectancy",
     "maintenance fluid",
     "steroid conversion",
     "morphine milligram",
@@ -767,14 +780,22 @@ def discover(
         # Distinguish the requested operation from the subject alone. Never
         # prefer a form conversion over a concentration or an intake limit.
         exact.update(_operation(text, terms))
+    if "water" in terms and terms & {"dri", "us", "usa", "canada", "canadian"}:
+        if "efsa" in terms:
+            return "ambiguous", []
+        exact = {"dietary-reference"}
+    if "framingham-heart-age" in exact and terms & {"chd", "hard", "coronary"}:
+        return "unsupported", []
     if "hard" in terms and "framingham" in terms:
         exact = {"framingham-hard-chd"}
     if "qtc" in terms and "rautaharju" in terms:
         exact = {"qtc-rautaharju"}
     if "adjusted body weight" in text and "espen" not in terms:
         return "ambiguous", []
-    if "framingham" in terms and not terms.intersection(
-        {"hard", "general", "cvd", "cardiovascular", "qt", "qtc", "coronary"}
+    if (
+        "framingham" in terms
+        and "framingham-heart-age" not in exact
+        and not terms.intersection({"hard", "general", "cvd", "cardiovascular", "qt", "qtc", "coronary"})
     ):
         return "ambiguous", []
     if exact and not exact.intersection(enabled):

@@ -11,6 +11,7 @@
   <a href="https://glama.ai/mcp/servers/tar1na/biomathkit"><img src="https://glama.ai/mcp/servers/tar1na/biomathkit/badges/score.svg" alt="Glama MCP server"></a>
   <a href="https://github.com/tar1na/biomathkit/actions/workflows/check.yml?query=branch%3Amain"><img src="https://github.com/tar1na/biomathkit/actions/workflows/check.yml/badge.svg?branch=main" alt="Build status"></a>
   <a href="https://pypi.org/project/biomathkit/"><img src="https://img.shields.io/pypi/v/biomathkit" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/@biomathkit/client"><img src="https://img.shields.io/npm/v/%40biomathkit%2Fclient" alt="Node.js SDK on npm"></a>
   <a href="https://pypi.org/project/biomathkit/"><img src="https://img.shields.io/pypi/pyversions/biomathkit" alt="Supported Python versions"></a>
   <a href="https://pypi.org/project/biomathkit/"><img src="https://img.shields.io/pypi/dm/biomathkit" alt="PyPI downloads per month"></a>
   <a href="https://github.com/tar1na/biomathkit/releases/latest"><img src="https://img.shields.io/github/v/release/tar1na/biomathkit" alt="GitHub release"></a>
@@ -50,7 +51,8 @@ Pick how you want to use it. Each path takes a few minutes.
 
 - **Claude Desktop.** Install one file. No terminal needed. [Go to Claude](#claude)
 - **Claude Code, Codex or Grok Build.** Two commands. They need [uv](https://docs.astral.sh/uv/getting-started/installation/).
-- **Python.** One install line. [Go to the Python library](#python-library)
+- **Python.** [Run the library locally](#python-library) in your own process.
+- **JavaScript and TypeScript.** [Use the Node.js SDK](#javascript-and-typescript-sdk) with a local or hosted API.
 
 ### Claude
 
@@ -108,6 +110,35 @@ print(round(answer["result"]["bmi_kg_m2"], 2), answer["method"])
 ```
 
 The command line comes with it. Try `biomathkit calculate bmi --age-years 35 --height-cm 175 --weight-kg 70`. [See worked examples](docs/examples.md)
+
+### JavaScript and TypeScript SDK
+
+Use Node.js 22.14 or newer. The [npm client](https://www.npmjs.com/package/@biomathkit/client) calls a BioMathKit server. To try it locally, start the API with [uv](https://docs.astral.sh/uv/getting-started/installation/) in a separate terminal.
+
+```sh
+uvx --python 3.13 --from 'biomathkit[api]==3.1.0' biomathkit serve --host 127.0.0.1 --port 8000
+```
+
+In your Node.js project, install the SDK.
+
+```sh
+npm install @biomathkit/client@1.0.0
+```
+
+Save this as `example.mjs` and run `node example.mjs`. It uses the same inputs as the Python example.
+
+```js
+import { BioMathKit } from "@biomathkit/client";
+
+const bio = new BioMathKit({ baseUrl: "http://127.0.0.1:8000" });
+const answer = await bio.calculate("bmi", {
+  age_years: 35, height_cm: 175, weight_kg: 70,
+});
+console.log(answer.result.bmi_kg_m2.toFixed(2), answer.method);
+// 22.86 quetelet
+```
+
+For a hosted service, pass its HTTPS root without `/v2` as `baseUrl` and a client key as `apiKey`. Read both from server-side environment variables. [SDK guide with discovery, batches and verification](https://github.com/tar1na/biomathkit/tree/main/packages/client)
 
 ### Ask your first question
 

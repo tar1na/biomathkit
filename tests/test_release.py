@@ -35,6 +35,12 @@ def test_snapshot(tmp_path):
     }
     assert (tree / "docs/api.md").is_file()
     assert (tree / ".github/workflows/check.yml").is_file()
+    if Path("packages/client").is_dir():
+        assert (tree / "packages/client/src/index.ts").is_file()
+        assert (tree / "packages/client/LICENSE").is_file()
+        assert not (tree / "packages/client/node_modules").exists()
+        assert not (tree / "packages/client/dist").exists()
+        assert not (tree / "packages/client/src/schema.d.ts").exists()
     assert (tree / "tests/test_reference.py").is_file()
     if Path("benchmarks/calculations").is_dir():
         for name in ("test_benchmark.py", "trials.jsonl", "additional.jsonl"):

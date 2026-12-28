@@ -1,0 +1,4 @@
+/dist/
+/src/generated.ts
+/src/schema.d.ts
+/*.tgz

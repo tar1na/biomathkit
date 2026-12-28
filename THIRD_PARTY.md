@@ -1,6 +1,6 @@
 # Reference data and dependencies
 
-Copyright © 2026 Teemu Arina. The [AGPL-3.0-only licence](LICENSE) covers BioMathKit code. Teemu Arina confirmed control of the original code and selected this licence for the rebuild. Third-party material retains its own terms. BioMathKit is research software without independent scientific review or clinical validation.
+Copyright © 2026 Teemu Arina. The [AGPL-3.0-only licence](LICENSE) covers BioMathKit code except for the separately licensed Node.js SDK in `packages/client`. The [MIT licence](https://github.com/tar1na/biomathkit/blob/main/packages/client/LICENSE) covers that SDK and its generated TypeScript declarations. The engine, server and reference data keep their existing terms. Teemu Arina confirmed control of the original code and selected these licences. Third-party material retains its own terms. BioMathKit is research software without independent scientific review or clinical validation.
 
 **Source: CDC/NCHS.** The [2022 extended BMI data](https://www.cdc.gov/growthcharts/extended-bmi-data-files.htm) are freely available. Use of these data and links implies no endorsement by CDC, ATSDR, HHS or the U.S. Government.
 

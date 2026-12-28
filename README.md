@@ -231,6 +231,7 @@ Omit the equation and the last line shows **210 mg/dL non-HDL** and `None` for L
 The same calculator ID works everywhere.
 
 - **Python.** `calculate("lipid-panel", ...)` returns a dictionary. [See worked examples](docs/examples.md) or [open the notebook](examples/biomathkit-tour.ipynb).
+- **JavaScript and TypeScript.** Install [`@biomathkit/client`](https://www.npmjs.com/package/@biomathkit/client) with npm. The [Node.js SDK](https://github.com/tar1na/biomathkit/tree/main/packages/client) calls your BioMathKit server and provides typed inputs, results, discovery, batches and verification.
 - **Command line.** Run `biomathkit describe lipid-panel` to read a method and `biomathkit list --population adolescent` to find one.
 - **HTTP.** Run `biomathkit serve` and open [the interactive documentation](http://127.0.0.1:8000/docs). For Docker and shared servers, see the [deployment guide](deploy/README.md).
 
@@ -290,6 +291,6 @@ Ten additional [specialist methods](docs/api/specialist.md) are disabled by defa
 
 Open `docs/index.html` to explore the catalog offline. Interactive API docs load external assets. The calculations make no network requests.
 
-Copyright © 2026 Teemu Arina. BioMathKit code is licensed under [AGPL-3.0-only](LICENSE). See [third-party notices](THIRD_PARTY.md) and the server’s `/source` route.
+Copyright © 2026 Teemu Arina. The BioMathKit engine and server use [AGPL-3.0-only](LICENSE). The separate Node.js SDK and its generated TypeScript declarations use [MIT](https://github.com/tar1na/biomathkit/blob/main/packages/client/LICENSE). See [third-party notices](THIRD_PARTY.md) and the server’s `/source` route.
 
 <!-- mcp-name: io.github.tar1na/biomathkit -->

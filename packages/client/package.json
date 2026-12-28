@@ -1,0 +1,62 @@
+{
+  "name": "@biomathkit/client",
+  "version": "1.0.0-rc.1",
+  "description": "Typed server-side JavaScript and TypeScript client for the BioMathKit HTTP API",
+  "type": "module",
+  "author": "Teemu Arina",
+  "homepage": "https://github.com/tar1na/biomathkit/tree/main/packages/client",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tar1na/biomathkit.git",
+    "directory": "packages/client"
+  },
+  "bugs": {
+    "url": "https://github.com/tar1na/biomathkit/issues"
+  },
+  "keywords": [
+    "biomathkit",
+    "health",
+    "biomarkers",
+    "nutrition",
+    "typescript",
+    "sdk"
+  ],
+  "engines": {
+    "node": ">=22.14"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "npm run generate && tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "npm run build && npm run test:types && node --test test/*.test.mjs",
+    "test:types": "tsc -p test/tsconfig.json && node node_modules/typescript7/bin/tsc -p test/tsconfig.json",
+    "test:api": "npm run build && cd ../.. && uv run --locked --all-extras python -m packages.client.test.reference",
+    "test:pack": "npm run build && node scripts/check-pack.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "typescript7": "npm:typescript@7.0.2"
+  },
+  "license": "MIT"
+}

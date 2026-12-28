@@ -33,6 +33,12 @@ Render a Pages preview with `uv run --no-sync python -m scripts.site dist/site-p
 
 The SDK smoke test uses TypeScript 5 as the peer required by `openapi-typescript` and runs TypeScript 7 through the `typescript7` alias. Dependabot skips major version bumps of the generator's `typescript` dependency in this directory. When the generator supports a newer peer, update both together, remove the exception in `.github/dependabot.yml` and check that the compiler commands still test distinct supported versions.
 
+## Release the Node.js SDK
+
+The MIT-licensed client in `packages/client` uses the checked-in standard `docs/openapi.json`. Its version is independent of the engine. Regenerate the API document first when changing the contract. In the client directory, use Node 24 and run `npm ci --ignore-scripts`, `npm test`, `npm run test:api` and `npm run test:pack`. The API check requires `BIOMATHKIT_DATA_DIR` with the optional reference files. It starts an authenticated loopback server and compares synthetic examples against Python. The pack check installs only the release archive outside the checkout and tests the exports, examples and declarations. Keep generated files out of Git.
+
+Run `npm version <version> --no-git-tag-version` in `packages/client` and commit the manifest and lockfile. Push the reviewed commit to main, then push a matching `client-v<version>` Git tag. A stable tag publishes the tested archive to npm with provenance using the `npm` environment and the trusted `npm.yml` workflow. Prerelease tags only build and verify. The first public candidate bootstraps the npm package and its trusted publisher. Never put a long-lived npm token in GitHub. Reserve GitHub release events and `v*` tags for the Python engine.
+
 Create a fresh local tree using `python scripts/snapshot.py dist/review-tree`. It copies allowlisted release sources, including untracked project files, and excludes private history, caches, experiments and local data. Run Gitleaks with redaction on the exported directory, inspect THIRD_PARTY.md and rerun checks from that directory. Do not expose a review snapshot or its history publicly.
 
 Record the package version and distribution decisions in `release-review.json`. Document ownership of the original code and the evidence for each third-party clearance. Remove excluded material and dependent methods, examples and generated references. Keep private correspondence out of the report. Run `python scripts/release_gate.py v3.0.0` with the tag for the version being prepared.
